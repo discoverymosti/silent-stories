@@ -36,9 +36,10 @@ WINDOWS = {
 }
 if CHANNEL == "tech":  # Discovery Mosti TECH (English): viewers in the USA, Eastern time
     # Shorts every day: 11:00-15:00 ET (lunch on the East coast, morning on the West coast) and
-    # 18:00-22:00 ET (evening in the East, after work in the West). TECH makes no long video yet.
+    # 18:00-22:00 ET (evening in the East, after work in the West). Weekly deep dive (long video):
+    # Saturday 14:00-18:00 ET, between the two Shorts, when people have time for a longer watch.
     TZ = ZoneInfo("America/New_York")
-    WINDOWS = {"film": [], "short": [(11, 15, set(range(7))), (18, 22, set(range(7)))]}
+    WINDOWS = {"film": [(14, 18, {5})], "short": [(11, 15, set(range(7))), (18, 22, set(range(7)))]}
 
 
 def last_upload(fmt: str) -> datetime | None:

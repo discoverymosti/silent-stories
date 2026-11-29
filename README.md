@@ -134,6 +134,7 @@ Every video carries a semi-transparent **DiscoveryMosti** watermark (top-left on
   | Entertainment (India) | Sunday 14:00 – 18:00 IST | same | weekly film | 4, hourly |
   | TECH (USA) | 11:00 – 15:00 US Eastern, daily | 21:30 – 01:30 (winter) | Short | hourly |
   | TECH (USA) | 18:00 – 22:00 US Eastern, daily | 04:30 – 08:30 (winter) | Short | hourly |
+  | TECH (USA) | Saturday 14:00 – 18:00 US Eastern | Sunday 00:30 – 04:30 (winter) | weekly deep dive | hourly |
 
   Each window opens about an hour before that audience is most online (lunch break and evening), so the video is up when they start scrolling. US daylight saving is handled automatically; in summer the TECH times are one hour earlier in IST.
 
@@ -144,6 +145,8 @@ Every video carries a semi-transparent **DiscoveryMosti** watermark (top-left on
 
 ## Second channel: Discovery Mosti TECH
 Silent tech Shorts (AI visuals, captions, original music, no voice), 2 a day, from the same repo and the same free AI keys:
+
+**Weekly deep dive:** every Saturday the TECH channel makes one widescreen long video of about three minutes from `channels/tech/films.txt` (`deepdive | topic`): one technology explained properly (what it is, how it works step by step, where you already use it, what people get wrong, what comes next), narrated in your voice with subtitles. The AI adds topics when fewer than two are left.
 
 **Spoken-word subtitles:** on the TECH channel the narration appears on screen two or three words at a time, in step with the voice; numbered items move to a yellow label near the top (`TECH_SUBTITLES=off` returns to short captions). **More formats:** `myths` (tech myths busted), `hacks` (three quick tricks) and `versus` (two technologies compared), next to explainer, tip, product, list and news.
 

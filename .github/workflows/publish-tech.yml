@@ -11,6 +11,8 @@ on:
     - cron: "35 15-19 * * *"   # 11:35 ET onwards, winter and summer
     - cron: "35 22,23 * * *"   # 18:35 ET onwards (summer: 22 UTC, winter: 23 UTC)
     - cron: "35 0-2 * * *"     # the rest of the evening window, after midnight UTC
+    # weekly deep dive (long video): Saturday 14:00-18:00 ET; the evening tries above also count for it
+    - cron: "5 18-22 * * 6"    # Saturday 14:05 ET onwards, winter and summer
   # optional exact timer: any free cron service can POST a "publish-tick" repository_dispatch
   # (see README); it is treated like a scheduled try
   repository_dispatch:
@@ -22,9 +24,9 @@ on:
         type: boolean
         default: true
       format:
-        description: "Discovery Mosti TECH makes Shorts only"
+        description: "short = daily vertical Short, film = weekly ~3 min deep dive (widescreen)"
         type: choice
-        options: [short]
+        options: [short, film]
         default: short
       only_if_due:
         description: "Timer mode: upload only if this window's video isn't up yet (format and preview are ignored)"
@@ -185,7 +187,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add channels/tech/stories.txt channels/tech/done.txt spend.txt
+          git add channels/tech/stories.txt channels/tech/films.txt channels/tech/done.txt spend.txt
           if [ -f channels/tech/repos_used.txt ]; then git add channels/tech/repos_used.txt; fi
           # narration scripts written, and scripts + recordings used up by this run
           if [ -d channels/tech/voice ] || git ls-files --error-unmatch channels/tech/voice >/dev/null 2>&1; then git add -A channels/tech/voice; fi
