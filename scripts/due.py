@@ -15,22 +15,30 @@ from __future__ import annotations
 import os
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parent.parent
 CHANNEL = (os.getenv("CHANNEL") or "main").strip().lower()
 CH_DIR = ROOT if CHANNEL == "main" else ROOT / "channels" / CHANNEL
 DONE = CH_DIR / "done.txt"
 
-# publishing windows in UTC: (start hour, end hour, weekdays with Monday = 0)
+# Publishing windows in the AUDIENCE's local time: (start hour, end hour, weekdays with Monday = 0).
+# Each window opens about an hour before that audience is most online, so the video is already up
+# when they start scrolling. Daylight saving is handled by the time zone, not by hand.
+#
+# Main (entertainment, Hindi) channel: viewers in India.
+#   Shorts every day: 11:00-15:00 (up before the lunch break, 12-2 pm) and 18:00-22:00 (up before
+#   the evening peak, 7-10 pm). Weekly film: Sunday 14:00-18:00, up before Sunday evening.
+TZ = ZoneInfo("Asia/Kolkata")
 WINDOWS = {
-    "film": [(16, 22, {6})],                     # Sunday evening, worldwide prime time
-    "short": [(1, 7, {0, 1, 2, 3, 4, 5}),        # Mon-Sat: Asia morning / Americas evening
-              (14, 20, {0, 1, 2, 3, 4, 5, 6})],  # daily: Asia/Europe evening / Americas morning
+    "film": [(14, 18, {6})],
+    "short": [(11, 15, set(range(7))), (18, 22, set(range(7)))],
 }
-if CHANNEL == "tech":  # Discovery Mosti TECH: two Shorts a day, between the main channel's windows
-    WINDOWS = {"film": [],
-               "short": [(7, 13, set(range(7))),     # 12:30-18:30 IST: India afternoon / Europe morning
-                         (19, 24, set(range(7)))]}   # 00:30-05:30 IST: Americas afternoon-evening
+if CHANNEL == "tech":  # Discovery Mosti TECH (English): viewers in the USA, Eastern time
+    # Shorts every day: 11:00-15:00 ET (lunch on the East coast, morning on the West coast) and
+    # 18:00-22:00 ET (evening in the East, after work in the West). TECH makes no long video yet.
+    TZ = ZoneInfo("America/New_York")
+    WINDOWS = {"film": [], "short": [(11, 15, set(range(7))), (18, 22, set(range(7)))]}
 
 
 def last_upload(fmt: str) -> datetime | None:
@@ -84,15 +92,16 @@ def decide(now: datetime, event: str, manual_format: str, schedule: str = "",
         return True, manual_format or "short", "manual run"
     when = (planned_time(schedule, now) if event == "schedule" else None) or now
     late = f", started {(now - when).total_seconds() / 3600:.1f} h late" if now - when > timedelta(minutes=30) else ""
-    for fmt in ("film", "short"):  # on Sunday evening the film goes first, the Short after it
+    local = when.astimezone(TZ)  # the windows are in the audience's own time
+    for fmt in ("film", "short"):  # where a film and a Short window overlap, the film goes first
         for start, end, days in WINDOWS[fmt]:
-            if when.weekday() not in days or not start <= when.hour < end:
+            if local.weekday() not in days or not start <= local.hour < end:
                 continue
-            opened = when.replace(hour=start, minute=0, second=0, microsecond=0)
+            opened = local.replace(hour=start, minute=0, second=0, microsecond=0)
             last = last_upload(fmt)
             if last and last >= opened:
-                break  # this window's video is already up
-            return True, fmt, f"{fmt} due ({start:02d}:00-{end:02d}:00 UTC window{late})"
+                continue  # this window's video is already up; another format may still be due
+            return True, fmt, f"{fmt} due ({start:02d}:00-{end:02d}:00 {TZ.key} window{late})"
     return False, "short", f"nothing due (outside a window, or this window's video is already up{late})"
 
 

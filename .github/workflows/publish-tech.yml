@@ -4,10 +4,13 @@ run-name: "${{ (github.event_name == 'schedule' || github.event_name == 'reposit
 
 on:
   schedule:
-    # Discovery Mosti TECH: two Shorts a day (windows in scripts/due.py, UTC): 07-13 and 19-24.
-    # GitHub drops many scheduled runs, so the Claude upload timer also presses Run workflow.
-    - cron: "35 7-12 * * *"
-    - cron: "35 19-23 * * *"
+    # Discovery Mosti TECH: two Shorts a day for viewers in the USA. The windows are in US EASTERN
+    # time (scripts/due.py): 11:00-15:00 ET and 18:00-22:00 ET. Cron is always UTC, and Eastern time
+    # is UTC-5 in winter and UTC-4 in summer, so the tries cover both; a try outside the window
+    # stops within seconds.
+    - cron: "35 15-19 * * *"   # 11:35 ET onwards, winter and summer
+    - cron: "35 22,23 * * *"   # 18:35 ET onwards (summer: 22 UTC, winter: 23 UTC)
+    - cron: "35 0-2 * * *"     # the rest of the evening window, after midnight UTC
   # optional exact timer: any free cron service can POST a "publish-tick" repository_dispatch
   # (see README); it is treated like a scheduled try
   repository_dispatch:

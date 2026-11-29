@@ -127,16 +127,20 @@ Every video carries a semi-transparent **DiscoveryMosti** watermark (top-left on
 - **Free teaser Short from every weekly film:** right after the film is up, the same run cuts a 25-40 s vertical teaser from the film's own pictures (no new images): a new hook and new captions, the whole picture sharp over a blurred copy, original music, and a link to the full film. It appears in `done.txt` as `teaser` and never uses up a Short window.
 - **Never misses, never doubles:** GitHub can delay or drop scheduled runs when it is busy (this repo has seen 3.5 h delays and skipped slots), so every publishing window gets 5-6 tries an hour apart. Each try first runs `scripts/due.py`, which reads `done.txt` in seconds: the first try that gets through makes the video, the others see it is up and stop. Exactly one video per window:
 
-  | Window (IST) | Window (UTC) | Video | Tries |
-  |---|---|---|---|
-  | 06:30 – 12:30, Mon–Sat | 01:00 – 07:00 | Short | 5, hourly |
-  | 19:30 – 01:30, daily | 14:00 – 20:00 | Short | 6, hourly |
-  | Sunday 21:30 – 03:30 | Sunday 16:00 – 22:00 | weekly film | 6, hourly |
+  | Channel | Window (audience's time) | In IST | Video | Tries |
+  |---|---|---|---|---|
+  | Entertainment (India) | 11:00 – 15:00 IST, daily | same | Short | 4, hourly |
+  | Entertainment (India) | 18:00 – 22:00 IST, daily | same | Short | 4, hourly |
+  | Entertainment (India) | Sunday 14:00 – 18:00 IST | same | weekly film | 4, hourly |
+  | TECH (USA) | 11:00 – 15:00 US Eastern, daily | 21:30 – 01:30 (winter) | Short | hourly |
+  | TECH (USA) | 18:00 – 22:00 US Eastern, daily | 04:30 – 08:30 (winter) | Short | hourly |
+
+  Each window opens about an hour before that audience is most online (lunch break and evening), so the video is up when they start scrolling. US daylight saving is handled automatically; in summer the TECH times are one hour earlier in IST.
 
   A try that GitHub starts late still counts for the window it was planned for. In the Actions list these runs are called *"Automatic: uploads only if a video is due"*; most of them finish in seconds with nothing to do, which is normal.
-- **Timer mode:** *Run workflow* with **only_if_due** ticked behaves like a timer tick: it uploads only if the current window's video isn't up yet (format and preview are then ignored), so any timer can press it safely. This repo uses Claude scheduled tasks as that punctual timer, because GitHub dropped every scheduled try on 29 Oct 2026. They send *Timer tick* to a small Claude session (*YouTube upload timer*), which presses the button in timer mode at 07:20 and 10:20 IST (Mon–Sat), 20:20 and 23:20 IST (daily) and 21:50 and 00:50 IST (Sunday film); the second tick of each window is a backup that finds the video up and stops. Each tick uses under a cent of Claude usage (Haiku). Pause or delete them under *Scheduled tasks* in claude.ai; GitHub's own tries keep running either way.
+- **Timer mode:** *Run workflow* with **only_if_due** ticked behaves like a timer tick: it uploads only if the current window's video isn't up yet (format and preview are then ignored), so any timer can press it safely. This repo uses Claude scheduled tasks as that punctual timer, because GitHub dropped every scheduled try on 29 Oct 2026. They send *Timer tick* to a small Claude session (*YouTube upload timer*), which presses the button in timer mode. **Those ticks must fall inside the windows above** (for the main channel: around 11:20 and 13:20 IST, 18:20 and 20:20 IST daily, and 14:30 IST on Sunday for the film); a tick outside a window does nothing. The second tick of each window is a backup that finds the video up and stops. Each tick uses under a cent of Claude usage (Haiku). Pause or delete them under *Scheduled tasks* in claude.ai; GitHub's own tries keep running either way.
 - **Exact timing (optional, free):** if GitHub keeps skipping, let a free cron service trigger the tries instead. Create a fine-grained GitHub token (Settings → Developer settings → Fine-grained tokens → only this repo → *Contents: Read and write*), then on cron-job.org add a job every hour at :40 that sends `POST https://api.github.com/repos/discoverymosti/silent-stories/dispatches` with headers `Authorization: Bearer <token>`, `Accept: application/vnd.github+json` and body `{"event_type": "publish-tick"}`. The due check still guarantees one video per window.
-- **Change windows:** edit `WINDOWS` in `scripts/due.py` and the matching `cron` lines in `.github/workflows/publish.yml` (times are UTC).
+- **Change windows:** edit `WINDOWS` in `scripts/due.py` (hours in the audience's own time zone, set by `TZ`) and the matching `cron` lines in `.github/workflows/publish.yml` / `publish-tech.yml` (cron times are UTC).
 
 ## Second channel: Discovery Mosti TECH
 Silent tech Shorts (AI visuals, captions, original music, no voice), 2 a day, from the same repo and the same free AI keys:
