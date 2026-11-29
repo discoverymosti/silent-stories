@@ -316,6 +316,7 @@ TECH_RULES = """TECH CHANNEL RULES ("{channel}" explains technology to everyone,
   the narration says exactly where to tap or what to press; only features you are sure exist.
   "versus" = two technologies compared fairly (how each works, what each is better at, who each suits);
   no winner unless the facts are clear.
+  "deepdive" = the weekly long video: one technology explained properly (see STORY RULES).
   "repos" = a "list" video about free open-source projects on GitHub that replace paid apps, built ONLY
   from the REAL PROJECTS block at the end of this prompt (see there).
 - Accuracy first: leave out any detail you are not sure of. Captions explain step by step, like a smart friend.
@@ -391,7 +392,7 @@ TECH_VISUALS_TOON = ("bright, friendly cartoon tech look: chunky stylized device
 
 def refill_queue(min_left: int = 2 if FILM else 5) -> None:
     """Never run dry: when few ideas are left, ask the AI for fresh original ones."""
-    if TECH:
+    if TECH and not FILM:  # news goes into the Shorts queue only
         add_tech_news()
     lines = STORIES.read_text(encoding="utf-8").splitlines()
     left = [l for l in lines if l.strip() and not l.lstrip().startswith("#")]
@@ -429,7 +430,12 @@ def refill_queue(min_left: int = 2 if FILM else 5) -> None:
             "Heroes can be people, animals, "
              "robots or everyday objects that come alive, with big visible emotions and a visual surprise.",
             "The technology is the star (cutaway views, the invisible made visible); never a drama or "
-            "an emotional character story.") + (
+            "an emotional character story.").replace(
+            "three-act short-film (about 3 minutes)", "deep-dive explainer videos (about 3 minutes, widescreen)").replace(
+            'genre is always "story".',
+            'genre is always "deepdive": one technology explained properly in three minutes (what it is, how it '
+            'works step by step, a real-world example, a common misunderstanding, what comes next). Pick things '
+            'many people have heard of but few could explain. Only facts you are sure of.') + ("" if FILM else
             '\nGenres for this tech channel: about half "explainer" (how a technology works), a fifth "tip" '
             '(a practical phone/PC/app/AI tip anyone can try), a fifth "list" (a numbered countdown of 4-6 '
             'items, e.g. free apps that replace paid ones, with the money or time saved), one idea in eight each of '
@@ -803,6 +809,24 @@ FILM_RULES = """STORY RULES (weekly widescreen SHORT FILM, not a Short)
   (silent beats) so the images breathe.
 - "ending": shareable closing line, max 10 words.
 - "music_mood": one of warm, sad, tense, curious, uplifting.
+"""
+
+TECH_FILM_RULES = """STORY RULES (weekly widescreen DEEP DIVE: one technology explained properly, not a Short)
+- 18 to 24 scenes, total 150-190 seconds, each scene 6-10 seconds.
+- Structure, in this order:
+  1. Hook (scenes 1-2): the everyday moment where this technology matters and the question most people
+     cannot answer about it.
+  2. What it is (2-3 scenes): the idea in plain words, with one comparison to something familiar.
+  3. How it works (6-9 scenes): step by step, each step following from the one before, the invisible made
+     visible (cutaways, signals travelling, zooming inside).
+  4. In real life (2-3 scenes): where the viewer already uses it without noticing.
+  5. The common misunderstanding (2 scenes): what most people get wrong, and what is true.
+  6. What comes next (1-2 scenes): where it is heading, only what is already known, no predictions as facts.
+  7. Takeaway (last 1-2 scenes): the answer to the opening question in one sentence the viewer can repeat.
+- Accuracy first: no invented numbers, dates, names or quotes. If you are not sure of a detail, leave it out.
+- Captions: max 8 simple words, present tense, no emojis; they name the step being shown.
+- "ending": the takeaway, max 10 words.
+- "music_mood": curious or uplifting.
 """
 
 GEMINI_BASE = "https://generativelanguage.googleapis.com/v1beta"
@@ -1278,7 +1302,7 @@ def storyboard(genre: str, idea: str) -> dict:
         engage_rules=(ENGAGE_RULES_TECH if TECH else ENGAGE_RULES_TOON) if ANIMATED else "")
     if FILM:
         start, end = prompt.index("STORY RULES"), prompt.index("VISUAL RULES")
-        prompt = (prompt[:start] + FILM_RULES + "\n" + prompt[end:]).replace(
+        prompt = (prompt[:start] + (TECH_FILM_RULES if TECH else FILM_RULES) + "\n" + prompt[end:]).replace(
             "YouTube\nShorts channel", "YouTube\nchannel").replace("vertical image", "widescreen 16:9 image")
     prompt = prompt.replace("VISUAL RULES", (SCREENPLAY_RULES_TECH if TECH else SCREENPLAY_RULES) + "\nVISUAL RULES", 1)
     if TECH:
@@ -1289,7 +1313,9 @@ def storyboard(genre: str, idea: str) -> dict:
             "invites viewers to subscribe for more silent stories", f"invites viewers to subscribe to {CHANNEL_NAME}")
         # the shared prompt is written for emotional micro-dramas: TECH gets explainer wording instead
         for old, new in TECH_WORDING:
-            if old not in prompt:
+            if FILM:  # the long video's prompt already says "widescreen" where the Short's says "vertical"
+                old, new = (x.replace("vertical image", "widescreen 16:9 image") for x in (old, new))
+            if old not in prompt and not (FILM and "Clear arc" in old):
                 print(f"  note: tech wording not applied ({old[:40]!r} missing from the prompt)")
             prompt = prompt.replace(old, new)
     if not TECH and genre not in ("explainer", "fact"):
@@ -1963,7 +1989,8 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         lines.append(f"Dialogue: 0,{ass_time(0.4)},{ass_time(title_len - 0.2)},Title,,0,0,0,,"
                      f"{{\\fad(700,500)}}{ass_escape(title)}")
         lines.append(f"Dialogue: 0,{ass_time(1.1)},{ass_time(title_len - 0.2)},Tag,,0,0,0,,"
-                     f"{{\\fad(700,500)}}{ass_escape(('a ' + CHANNEL_NAME + (' film' if VOICED else ' silent film')).upper())}")
+                     f"{{\\fad(700,500)}}{ass_escape(((CHANNEL_NAME + ' deep dive') if TECH else
+                                                    ('a ' + CHANNEL_NAME + (' film' if VOICED else ' silent film'))).upper())}")
     for s, t in zip(scenes, starts):
         cap = ass_escape(s.get("caption", "").strip())
         if cap:

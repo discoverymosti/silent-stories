@@ -1,0 +1,8 @@
+# Discovery Mosti TECH weekly deep dive (about 3 minutes, widescreen): one per line, "deepdive | topic".
+# One technology explained properly: what it is, how it works, where you already use it, what people
+# get wrong. The top line is made next; the AI adds more when fewer than 2 are left.
+
+deepdive | How your phone knows exactly where you are: what GPS satellites actually send, why four of them are needed, and why it is slow to start indoors.
+deepdive | What really happens in the two seconds after you tap "send" on a message: from your thumb to a phone on the other side of the world.
+deepdive | How noise-cancelling headphones make silence: microphones, mirror-image sound waves, and why they work better on engines than on voices.
+deepdive | How a QR code works: the three big squares, the hidden error correction that lets a torn code still scan, and what it can and cannot do to your phone.
