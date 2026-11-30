@@ -61,6 +61,32 @@ def tail_cut(y, sr: int, expected: float, over: tuple = (1.2, 0.3), after: float
     return n
 
 
+def voiced_end(y, sr: int) -> int:
+    """Where the voice itself stops. Speech is mostly voiced (it has a pitch); a breath, a hiss or a burst
+    of noise after the last word has none. Returns the number of samples up to the last voiced moment plus
+    a short allowance for a final consonant, so whatever unvoiced sound trails after the speech is dropped,
+    however long or loud it is. All samples are kept when no voice is found at all."""
+    import numpy as np
+    y = np.asarray(y, dtype="float32")
+    win, hop = int(sr * 0.04), int(sr * 0.01)
+    if len(y) < 2 * win:
+        return len(y)
+    lo, hi = int(sr / 400), int(sr / 70)  # pitch between 70 and 400 Hz
+    peak = float(np.sqrt(np.mean(y ** 2)) + 1e-9)
+    last = -1
+    for start in range(len(y) - win, -1, -hop):  # from the end backwards: stop at the first voiced frame
+        frame = y[start:start + win]
+        energy = float(np.dot(frame, frame))
+        if energy / win < (0.25 * peak) ** 2:
+            continue  # too quiet to be a word
+        frame = frame - frame.mean()
+        ac = np.correlate(frame, frame, mode="full")[win - 1:]
+        if ac[0] > 0 and float(ac[lo:hi].max()) / float(ac[0]) > 0.55:
+            last = start + win
+            break
+    return len(y) if last < 0 else min(len(y), last + int(sr * 0.12))
+
+
 def fade_out(wav, sr: int, seconds: float = 0.06):
     """A short fade at the very end, so a take never stops with a click."""
     import torch
@@ -168,10 +194,10 @@ def main() -> int:
                 # at a real pause near the time the words should be over (never at a mere dip in loudness).
                 keep = (tail_cut(wav.numpy(), model.sr, expected) if character else
                         tail_cut(wav.numpy(), model.sr, expected, over=(1.35, 0.5), dip_ok=False))
-                if keep < wav.numel():
+                keep = min(keep, voiced_end(wav.numpy()[:keep], model.sr))  # and nothing unvoiced trailing after the voice
+                if wav.numel() - keep > int(model.sr * 0.15):
                     print(f"  {name}: {(wav.numel() - keep) / model.sr:.1f} s of sound after the last word removed")
-                    wav = wav[:keep]
-                wav = fade_out(wav, model.sr)
+                wav = fade_out(wav[:keep], model.sr)
                 seconds = wav.numel() / model.sr
                 longest = (1.2 * expected + 0.3) if character else (1.6 * expected + 0.8)
                 if 0.3 * expected <= seconds <= longest:
