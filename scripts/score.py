@@ -6,6 +6,12 @@ tension, peak, release) and the instruments come in and drop out with it. String
 all the way through; a plucked arpeggio, a bass, a melody and light percussion join as the cue
 rises; a swell and a low hit mark the peak; everything thins out again for the release.
 
+How the music is used, as an editor would use it:
+- it is not wall to wall: a "silence" cue takes the music right down, so the moment after it lands harder;
+- it is cut to the picture: a soft accent falls on a scene change where the story steps up, and the hit
+  of the peak lands exactly on its scene;
+- it ends, it does not just fade: the last bar comes home to the key's own chord and rings out.
+
     compose(mood, seconds, cues, dest_wav, seed)
 
 mood: warm | sad | tense | curious | uplifting (key, tempo and chords).
@@ -28,7 +34,7 @@ MOODS = {
     "curious":   {"root": 53, "bpm": 96,  "scale": (0, 2, 4, 6, 7, 9, 11), "chords": (0, 1, 0, 4, 5, 1, 0, 4)},
     "uplifting": {"root": 55, "bpm": 108, "scale": (0, 2, 4, 5, 7, 9, 11), "chords": (3, 0, 4, 5, 3, 0, 4, 4)},
 }
-CUE_LEVEL = {"calm": 1.0, "build": 2.0, "tension": 3.0, "peak": 4.0, "release": 1.3, "silence": 0.3}
+CUE_LEVEL = {"calm": 1.0, "build": 2.0, "tension": 3.0, "peak": 4.0, "release": 1.3, "silence": 0.0}
 
 
 def _hz(midi: float) -> float:
@@ -157,14 +163,18 @@ def compose(mood: str, seconds: float, cues: list[tuple[float, str]], dest: Path
              [(b, 1.0, int(rng.choice(steps))) for b in (0, 1, 2)] + [(3, 1.0, 0)]]
     kick = _kick()
 
+    last_bar = max(0, int(seconds / bar) - 1)
     for b in range(bars):
         t0 = b * bar
         chord = m["chords"][b % len(m["chords"])]
         lv = level(t0)
+        if b >= last_bar:  # the ending: home to the key's own chord, no drums, and let it ring
+            chord, lv = 0, min(lv, 1.3)
         triad = [_degree(m, chord + k) for k in (0, 2, 4)]
         # strings: the bed under everything, a little fuller as the story rises
         for n, note in enumerate(triad):
-            _add(mix, _strings(_hz(note - 12 if n == 0 else note), bar), t0, 0.30 + 0.07 * lv, 0.35 + 0.15 * n)
+            _add(mix, _strings(_hz(note - 12 if n == 0 else note), bar), t0,
+                 (0.30 + 0.07 * lv) * min(1.0, 0.12 + lv), 0.35 + 0.15 * n)  # almost nothing under a "silence" cue
         if lv >= 3.5:  # an octave doubling at the peak
             _add(mix, _strings(_hz(triad[2] + 12), bar), t0, 0.22, 0.6)
         # arpeggio: quarter notes when calm, eighths once the story builds
@@ -191,13 +201,37 @@ def compose(mood: str, seconds: float, cues: list[tuple[float, str]], dest: Path
             for k in range(8):
                 _add(mix, _shaker(rng), t0 + k * beat / 2, 0.5 if k % 2 else 0.3, 0.75)
 
-    # a swell into every peak and a low hit as it lands
-    previous = 0.0
+    # a "silence" cue really is one: the whole score drops away for that scene (the bars above only change
+    # instruments bar by bar, which is too slow for a held breath)
+    ends = [at for at, _ in levels[1:]] + [seconds]
+    gain = np.ones(mix.shape[1], dtype=np.float32)
+    ramp = int(0.3 * SR)
+    for (at, lv), end in zip(levels, ends):
+        if lv < 0.5:
+            a, b = int(at * SR), min(int(end * SR), mix.shape[1])
+            gain[a:b] = 0.08
+            gain[max(0, a - ramp):a] = np.minimum(gain[max(0, a - ramp):a], np.linspace(1, 0.08, a - max(0, a - ramp)))
+            if b + ramp <= mix.shape[1]:
+                gain[b:b + ramp] = np.linspace(0.08, 1, ramp)
+    mix *= gain
+    # cut to the picture: a swell into every peak and a low hit as it lands (after a silence, the hit
+    # alone: the quiet is the build-up); a soft accent (the chord, plucked low) on a scene change where
+    # the story steps up
+    previous = levels[0][1]
     for at, lv in levels:
         if lv >= 3.9 > previous and at > 2.0:
-            _add(mix, _swell(1.8, rng), at - 1.8, 0.5, 0.5)
+            if previous >= 0.5:
+                _add(mix, _swell(1.8, rng), at - 1.8, 0.5, 0.5)
             _add(mix, _hit(), at, 0.6, 0.5)
+        elif lv > previous + 0.5 and at > 1.0 and at < seconds - 2:
+            chord = m["chords"][int(at / bar) % len(m["chords"])]
+            for k in (0, 2, 4):
+                _add(mix, _pluck(_hz(_degree(m, chord + k) - 12), 1.2, 0.8), at, 0.22, 0.5)
         previous = lv
+    # the last note: the key's own chord, plucked, ringing into the fade
+    end = max(0.0, seconds - 2.6)
+    for n, k in enumerate((0, 2, 4, 7)):
+        _add(mix, _pluck(_hz(_degree(m, k)), 2.4, 1.2), end + 0.06 * n, 0.24, 0.5)
 
     mix = mix[:, :int(seconds * SR)]
     mix = np.tanh(mix * 1.1)  # gentle limiter

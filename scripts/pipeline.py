@@ -649,9 +649,10 @@ VISUAL RULES (images are AI-generated; work like a film crew so every shot match
   "location": one location id,
   "lighting": e.g. "warm window light from the left, soft shadows",
   "camera": one of zoom_in, zoom_out, pan_left, pan_right, pan_up,
-  "music": the score under this scene, one of calm, build, tension, peak, release. The music follows
-  the story like a film score: calm to open, build as things develop, tension before the turn, exactly
-  one or two "peak" scenes at the biggest moment, release after it,
+  "music": the score under this scene, one of calm, build, tension, peak, release, silence. The music
+  follows the story like a film score: calm to open, build as things develop, tension before the turn,
+  exactly one or two "peak" scenes at the biggest moment, release after it. At most one "silence" (the
+  music drops away): the held breath right before the peak or the punchline, never the first or last scene,
   "query": 2-4 word stock-video search fallback (e.g. "rain on window").
 - Original characters only, no celebrities, brands, logos, readable text, or copyrighted characters.
 {engage_rules}
@@ -2447,7 +2448,9 @@ def mix_voice(voice: Path, music: Path, lead: float, total: float, dest: Path) -
     """Voice over the music: the music drops while you speak and comes back up in the gaps and at the end."""
     ms = int(lead * 1000)
     graph = (f"[0:a]adelay={ms}|{ms},apad=whole_dur={total:.2f},asplit[v][key];"
-             f"[1:a]volume=0.5[m];[m][key]sidechaincompress=threshold=0.05:ratio=4:attack=40:release=700[duck];"
+             # under the voice the music also gives up the band where speech is understood (2-4 kHz)
+             f"[1:a]volume=0.5,equalizer=f=2800:t=q:w=1.1:g=-5[m];"
+             f"[m][key]sidechaincompress=threshold=0.05:ratio=4:attack=40:release=700[duck];"
              f"[duck][v]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[a]")
     ff("-i", str(voice), "-i", str(music), "-filter_complex", graph, "-map", "[a]", "-t", f"{total:.2f}",
        "-c:a", "aac", "-b:a", "192k", str(dest))
