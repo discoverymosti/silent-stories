@@ -131,8 +131,8 @@ STYLES = {
                "bold readable silhouettes, vibrant saturated colours, soft warm lighting, "
                "polished animated family film look",
     "2d": "2D hand-drawn cartoon illustration, bold clean black outlines, flat cel-shaded colours, bright "
-          "saturated palette, simple expressive characters with big eyes, animated TV series look, drawn not "
-          "rendered (no 3D, no realistic shading)",
+          "saturated palette, simple expressive characters with big eyes, flat hand-drawn animated TV "
+          "series look",  # no "not 3D" wording: image models tend to draw the word they are told to avoid
     "anime": "anime illustration, clean line art, cel shading, large expressive eyes, "
              "richly painted backgrounds, animated film look",
     "storybook": "children's storybook illustration, soft watercolour and gouache textures, "
