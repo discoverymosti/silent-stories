@@ -1,6 +1,9 @@
 # Music (BGM)
 
-Without any tracks here, every video gets an original score composed for it in code (`scripts/score.py`):
+Without any tracks here, every video gets a royalty-free recording that suits its story, picked automatically
+from Kevin MacLeod's library at incompetech.com (Creative Commons Attribution 4.0; the credit goes into the
+video description). If that library can't be reached, or with `MUSIC_SOURCE=score`, the video gets an
+original score composed for it in code (`scripts/score.py`):
 strings, a plucked arpeggio, bass, a melody and light percussion that follow each scene's cue (calm, build,
 tension, peak, release).
 

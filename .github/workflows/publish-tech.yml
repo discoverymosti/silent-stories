@@ -157,6 +157,8 @@ jobs:
           PAID_BUDGET_USD: ${{ vars.PAID_BUDGET_USD }}
           CLAUDE_MODEL: ${{ vars.CLAUDE_MODEL }}
           FREE_ONLY: ${{ vars.FREE_ONLY }}
+          # library = a royalty-free recording that suits the story (credited in the description); score = composed in code
+          MUSIC_SOURCE: ${{ vars.MUSIC_SOURCE || 'library' }}
           # narration in the owner's own voice: clone (AI speaks in the voice of voice/sample.*) | record | optional | off
           NARRATION: ${{ vars.NARRATION || 'clone' }}
           # the TECH channel is narrated in English, the main (entertainment) channel in Hindi
@@ -189,6 +191,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
           git add channels/tech/stories.txt channels/tech/films.txt channels/tech/done.txt spend.txt
+          if [ -f channels/tech/music_used.txt ]; then git add channels/tech/music_used.txt; fi
           if [ -f channels/tech/repos_used.txt ]; then git add channels/tech/repos_used.txt; fi
           # narration scripts written, and scripts + recordings used up by this run
           if [ -d channels/tech/voice ] || git ls-files --error-unmatch channels/tech/voice >/dev/null 2>&1; then git add -A channels/tech/voice; fi

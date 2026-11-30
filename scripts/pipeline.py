@@ -29,7 +29,7 @@ import sys
 import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from urllib.parse import quote
+from urllib.parse import quote, unquote
 
 import requests
 
@@ -1457,6 +1457,7 @@ def storyboard(genre: str, idea: str) -> dict:
         # one look per video, whatever the storyboard answered: the series' or genre's own, else the channel's
         sb["style"] = (series or {}).get("style") or GENRE_STYLE.get(genre) or STYLE
     sb.setdefault("characters", "")
+    sb["genre"] = GENRE_ALIASES.get(genre, genre)  # the music is chosen to suit the kind of story
     if sb.get("grade") not in GRADES:
         sb["grade"] = "teal_orange"
     sb.setdefault("hashtags", [])
@@ -2171,10 +2172,84 @@ def film_score(mood: str, seconds: float, dest: Path, cues: list | None, seed: i
         return False
 
 
-def make_music(mood: str, seconds: float, dest: Path, cues: list | None = None, seed: int = 1) -> str:
-    """Background music that supports the story without taking the focus: one of your royalty-free tracks
-    from music/ if there are any, else an original score composed for this video. Either way it follows
-    the scenes' cues (calm, build, tension, peak, release). A track that can't be used is skipped."""
+# Where the background music comes from (MUSIC_SOURCE):
+#   library - (default) a royalty-free recording that suits the story, chosen from Kevin MacLeod's library at
+#             incompetech.com (free under Creative Commons Attribution 4.0: the credit is added to the video's
+#             description, which the licence requires and which lets YouTube release a Content ID claim).
+#             If the library can't be reached, the composed score is used.
+#   score   - always the original score composed in code for the video (nothing to credit, nothing to claim).
+# Tracks you put in music/ are used before either.
+MUSIC_SOURCE = (os.getenv("MUSIC_SOURCE") or "library").strip().lower()
+LIBRARY = "https://incompetech.com/music/royalty-free"
+# the library tags every piece with "feels"; these are the ones that suit each mood and each kind of story
+MOOD_FEEL = {"warm": ("Relaxed", "Calming", "Bright", "Uplifting"), "sad": ("Somber", "Calming"),
+             "tense": ("Suspenseful", "Intense", "Dark", "Unnerving"),
+             "curious": ("Mysterious", "Bouncy", "Bright", "Grooving"),
+             "uplifting": ("Uplifting", "Bright", "Epic", "Driving")}
+GENRE_FEEL = {"comedy": ("Humorous", "Bouncy"), "relatable": ("Humorous", "Bouncy", "Grooving"),
+              "horror": ("Eerie", "Unnerving", "Dark"), "suspense": ("Suspenseful", "Mysterious", "Dark"),
+              "thriller": ("Suspenseful", "Intense", "Action", "Driving"), "mystery": ("Mysterious", "Suspenseful"),
+              "romance": ("Relaxed", "Calming", "Bright"), "drama": ("Somber", "Calming"),
+              "emotional": ("Somber", "Calming", "Uplifting"), "adventure": ("Epic", "Action", "Driving", "Uplifting"),
+              "fantasy": ("Mystical", "Epic"), "sci-fi": ("Mysterious", "Mystical", "Driving"),
+              "moral": ("Calming", "Relaxed", "Mystical"), "motivational": ("Uplifting", "Epic", "Driving"),
+              "deepdive": ("Mysterious", "Calming", "Bright")}
+DARK_GENRES = {"horror", "suspense", "thriller", "mystery"}
+
+
+def library_track(mood: str, genre: str, seconds: float, work: Path) -> tuple[Path, str, str] | None:
+    """A royalty-free recording that suits this story: (file, title, credit line), or None if the library
+    can't be reached or has nothing suitable. Pieces with singing are skipped (they fight the narration),
+    pieces already used on this channel are avoided, and the piece is long enough not to loop."""
+    agent = {"User-Agent": "Mozilla/5.0 (compatible; video-pipeline)"}
+    try:
+        pieces = requests.get(f"{LIBRARY}/pieces.json", headers=agent, timeout=40).json()
+    except (requests.RequestException, ValueError) as e:
+        print(f"  music library unavailable ({str(e)[:100]})")
+        return None
+    used_file = CH_DIR / "music_used.txt"
+    used = set(used_file.read_text(encoding="utf-8").splitlines()[-80:]) if used_file.exists() else set()
+    want_genre = GENRE_FEEL.get(genre, ("Bright", "Grooving", "Uplifting") if TECH else ())
+    want_mood = MOOD_FEEL.get(mood, MOOD_FEEL["warm"])
+    avoid = {"Aggressive"} | (set() if genre in DARK_GENRES or mood == "tense" else {"Eerie", "Unnerving", "Dark"})
+    ranked = []
+    for p in pieces if isinstance(pieces, list) else []:
+        try:
+            h, m, s = (int(x) for x in str(p.get("length") or "").split(":"))
+            title, name = str(p["title"]).strip(), str(p["filename"])
+        except (ValueError, KeyError):
+            continue
+        feels = {x.strip() for x in str(p.get("feel") or "").split(",")}
+        if (not title or title in used or h * 3600 + m * 60 + s < seconds + 8 or feels & avoid
+                or re.search(r"vocal|voice|choir|sing|fart|speech", f"{p.get('instruments')} {p.get('description')}", re.I)):
+            continue
+        fit = 2 * len(feels & set(want_genre)) + len(feels & set(want_mood))
+        if fit:
+            ranked.append((fit, title, name))
+    if not ranked:
+        print("  music library: nothing suitable found")
+        return None
+    best = max(x[0] for x in ranked)
+    _, title, name = random.choice([x for x in ranked if x[0] >= best - 1][:60])  # variety among the best fits
+    dest = work / "library.mp3"
+    try:
+        r = requests.get(f"{LIBRARY}/mp3-royaltyfree/{quote(unquote(name))}", headers=agent, timeout=120)
+        r.raise_for_status()
+        dest.write_bytes(r.content)
+    except (requests.RequestException, OSError) as e:
+        print(f"  music library: could not download {title!r} ({str(e)[:100]})")
+        return None
+    credit = (f'Music: "{title}" by Kevin MacLeod (incompetech.com). Licensed under Creative Commons: '
+              "By Attribution 4.0. https://creativecommons.org/licenses/by/4.0/")
+    return dest, title, credit
+
+
+def make_music(mood: str, seconds: float, dest: Path, cues: list | None = None, seed: int = 1,
+               genre: str = "", report: dict | None = None) -> str:
+    """Background music that supports the story without taking the focus. In order: one of your own tracks
+    from music/; a royalty-free recording that suits the story (MUSIC_SOURCE=library); the original score
+    composed for this video. Whatever it is, it follows the scenes' cues (calm, build, tension, peak,
+    release). A track that can't be used is skipped."""
     pool = bgm_pool(mood)
     random.shuffle(pool)
     for track in pool[:4]:
@@ -2184,7 +2259,17 @@ def make_music(mood: str, seconds: float, dest: Path, cues: list | None = None, 
         except (ValueError, OSError, subprocess.SubprocessError) as e:
             print(f"  music: {track.name} can't be used ({str(e)[:120]}); trying another")
     if pool:
-        print("  music: none of the tracks in music/ worked; using the built-in score")
+        print("  music: none of the tracks in music/ worked")
+    if MUSIC_SOURCE == "library":
+        found = library_track(mood, genre, seconds, dest.parent)
+        if found:
+            try:
+                bgm_track(found[0], seconds, dest, cues)
+                if report is not None:  # the licence asks for this credit in the description
+                    report["music_title"], report["music_credit"] = found[1], found[2]
+                return f'"{found[1]}" by Kevin MacLeod (incompetech.com, CC BY 4.0)'
+            except (ValueError, OSError, subprocess.SubprocessError) as e:
+                print(f"  music: the library piece can't be used ({str(e)[:120]}); composing a score instead")
     if film_score(mood, seconds, dest, cues, seed):
         return "original score composed for this video"
     fade_out = max(0.0, seconds - 2.5)
@@ -2514,7 +2599,8 @@ def finish_video(sb: dict, parts: list[Path], lengths: list[float], work: Path, 
     music = work / "music.m4a"
     cues = [(t, s.get("music", "")) for s, t in zip(sb["scenes"], scene_starts)]  # the score follows the scenes
     report["music"] = make_music(sb.get("music_mood", "warm"), total, music, cues,
-                                 seed=sum(map(ord, sb.get("title", ""))) or 1)
+                                 seed=sum(map(ord, sb.get("title", ""))) or 1,
+                                 genre=sb.get("genre", ""), report=report)
     if voice:  # the first scene starts where the film's title card ends
         mixed = work / "audio.m4a"
         mix_voice(voice, music, scene_starts[0] + VOICE_LEAD, total, mixed)
@@ -2635,7 +2721,8 @@ def build_metadata(sb: dict, report: dict, genre: str = "story") -> dict:
         if t and t.lower() not in (x.lower() for x in tags) and total + len(t) + 3 < 480:
             tags.append(t)
             total += len(t) + 3
-    description = f"{sb['description'].strip()}\n\n{' '.join(hashtags)}"
+    credit = f"\n\n{report['music_credit']}" if report.get("music_credit") else ""  # required by the music's licence
+    description = f"{sb['description'].strip()}{credit}\n\n{' '.join(hashtags)}"
     title = sb["title"].strip()[:90]
     return {
         "title": title,
@@ -3091,6 +3178,9 @@ def main() -> int:
         return 0
     vid = upload(final, thumb, meta)
     mark_done(idea, vid)
+    if report.get("music_title"):  # a different piece of music next time
+        with (CH_DIR / "music_used.txt").open("a", encoding="utf-8") as f:
+            f.write(report["music_title"] + "\n")
     if sb.get("repos"):  # never the same project in two videos
         with (CH_DIR / "repos_used.txt").open("a", encoding="utf-8") as f:
             f.write("\n".join(sb["repos"]) + "\n")
