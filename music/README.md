@@ -1,6 +1,11 @@
 # Music (BGM)
 
-Drop royalty-free tracks here to replace the built-in ambient pad.
+Without any tracks here, every video gets an original score composed for it in code (`scripts/score.py`):
+strings, a plucked arpeggio, bass, a melody and light percussion that follow each scene's cue (calm, build,
+tension, peak, release).
+
+Drop royalty-free tracks here to use real recordings instead. Their volume follows the same cues: softer
+under calm scenes, full at the peak.
 Formats: mp3, m4a, aac, wav, ogg, opus, flac.
 
 - `music/<mood>/`: used for that mood (`warm`, `sad`, `tense`, `curious`, `uplifting`)

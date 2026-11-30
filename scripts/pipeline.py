@@ -649,6 +649,10 @@ VISUAL RULES (images are AI-generated; work like a film crew so every shot match
   "location": one location id,
   "lighting": e.g. "warm window light from the left, soft shadows",
   "camera": one of zoom_in, zoom_out, pan_left, pan_right, pan_up,
+  "music": the score under this scene, one of calm, build, tension, peak, release, silence. The music
+  follows the story like a film score: calm to open, build as things develop, tension before the turn,
+  exactly one or two "peak" scenes at the biggest moment, release after it. At most one "silence" (the
+  music drops away): the held breath right before the peak or the punchline, never the first or last scene,
   "query": 2-4 word stock-video search fallback (e.g. "rain on window").
 - Original characters only, no celebrities, brands, logos, readable text, or copyrighted characters.
 {engage_rules}
@@ -675,7 +679,7 @@ the scenes must follow):
   "style": str, "grade": str, "music_mood": str, "ending": str,
   "cast": [{{"id": str, "name": str, "look": str}}], "locations": [{{"id": str, "look": str}}],
   "scenes": [{{"shot": str, "image_prompt": str, "cast": [str], "location": str,
-               "lighting": str, "camera": str, "query": str, "caption": str, "seconds": number}}]}}"""
+               "lighting": str, "camera": str, "music": str, "query": str, "caption": str, "seconds": number}}]}}"""
 
 
 STYLE_RULE_REAL = """- "style": one visual style for the whole film (e.g. "cinematic film still, 35mm lens,
@@ -823,7 +827,7 @@ CURRENT SCENES
 {scenes}
 
 Return ONLY JSON: {{"beats": [str], "scenes": [{{"shot": str, "image_prompt": str, "cast": [str],
-  "location": str, "lighting": str, "camera": str, "query": str, "caption": str, "seconds": number}}]}}"""
+  "location": str, "lighting": str, "camera": str, "music": str, "query": str, "caption": str, "seconds": number}}]}}"""
 
 FILM_RULES = """STORY RULES (weekly widescreen SHORT FILM, not a Short)
 - 18 to 24 scenes, total 150-190 seconds, each scene 6-10 seconds (let shots breathe).
@@ -1148,7 +1152,7 @@ def fix_screenplay(sb: dict, idea: str) -> None:
         print("  screenplay check: OK")
         return
     print(f"  screenplay check: {'; '.join(x[:160] for x in problems)}")
-    keys = ("shot", "image_prompt", "cast", "location", "lighting", "camera", "query", "caption", "seconds") \
+    keys = ("shot", "image_prompt", "cast", "location", "lighting", "camera", "music", "query", "caption", "seconds") \
         + (("narration",) if VOICED else ()) + (("dialogue", "dialogue_voice") if CHARACTERS else ())
     try:
         fix = json.loads(_strip_fences(ask_ai(SCREENPLAY_FIX_PROMPT.format(
@@ -1433,6 +1437,7 @@ def storyboard(genre: str, idea: str) -> dict:
         if s.get("camera") not in CAMERA_MOVES:
             s["camera"] = "zoom_in"
         s["caption"] = _caption(s)
+        s["music"] = str(s.get("music") or "").strip().lower()  # the score's cue; an unknown word means "follow the arc"
         s["narration"] = " ".join(str(s.get("narration") or "").split()) if VOICED else ""
         s["dialogue"] = " ".join(str(s.get("dialogue") or "").split()) if CHARACTERS and s["narration"] else ""
         s["dialogue_voice"] = str(s.get("dialogue_voice") or "").strip().lower().replace(" ", "_") if s["dialogue"] else ""
@@ -2119,7 +2124,7 @@ def audio_seconds(track: Path) -> float:
         return 0.0
 
 
-def bgm_track(track: Path, seconds: float, dest: Path) -> None:
+def bgm_track(track: Path, seconds: float, dest: Path, cues: list | None = None) -> None:
     """Cut one of your tracks to the video: audio only (downloaded tracks often carry cover art),
     silence at its start skipped, looped if it is shorter than the video, levelled to one loudness
     so every upload sounds the same, faded in and out."""
@@ -2133,25 +2138,55 @@ def bgm_track(track: Path, seconds: float, dest: Path) -> None:
           f"atrim=duration={seconds:.2f},loudnorm=I=-16:TP=-1.5:LRA=11,"
           f"afade=t=in:d={0.3 if start == 0 else 1.2},afade=t=out:st={max(0.0, seconds - 2.5):.2f}:d=2.5,"
           f"apad=whole_dur={seconds:.2f}")  # never shorter than the picture
+    try:  # your track breathes with the story: softer under calm scenes, full at the peak
+        import score
+        levels = score.cue_levels(cues, seconds) if cues else []
+    except Exception:  # noqa: BLE001 - without numpy the track simply plays at one level
+        levels = []
+    if levels:
+        levels[0] = (0.0, levels[0][1])  # from the first frame, title card included
+        ends = [x[0] for x in levels[1:]] + [seconds + 1]
+        af += ",volume='" + "+".join(f"{0.70 + 0.075 * lv:.3f}*between(t,{a:.2f},{b - 0.001:.3f})"
+                                      for (a, lv), b in zip(levels, ends)) + "':eval=frame"
     ff(*loop, "-ss", f"{start:.2f}", "-i", str(track), "-map", "0:a:0", "-vn", "-af", af,
        "-t", f"{seconds:.2f}", "-ar", "44100", "-ac", "2", "-c:a", "aac", "-b:a", "192k", str(dest))
     if audio_seconds(dest) < seconds - 1.5:
         raise ValueError("the cut came out shorter than the video")
 
 
-def make_music(mood: str, seconds: float, dest: Path) -> str:
-    """Background music: one of your royalty-free tracks from music/ if there are any, else an
-    original synthesized pad. A track that can't be used is skipped, never a reason to lose the video."""
+def film_score(mood: str, seconds: float, dest: Path, cues: list | None, seed: int) -> bool:
+    """An original score composed for this video (scripts/score.py): strings, a plucked arpeggio, bass,
+    a melody and light percussion that come and go with each scene's cue, in a small room reverb.
+    False if it can't be made (numpy missing), so the simple pad is used instead."""
+    try:
+        import score
+        raw = dest.with_suffix(".score.wav")
+        score.compose(mood, seconds, cues or [], raw, seed)
+        ff("-i", str(raw), "-af", "aecho=0.8:0.6:55|105:0.22|0.16,lowpass=f=9500,"
+           f"afade=t=in:d=0.8,afade=t=out:st={max(0.0, seconds - 2.5):.2f}:d=2.5,volume=0.7",
+           "-t", f"{seconds:.2f}", "-c:a", "aac", "-b:a", "192k", str(dest))
+        return True
+    except Exception as e:  # noqa: BLE001 - music must never cost the video
+        print(f"  score not composed ({str(e)[:120]}); using the simple pad")
+        return False
+
+
+def make_music(mood: str, seconds: float, dest: Path, cues: list | None = None, seed: int = 1) -> str:
+    """Background music that supports the story without taking the focus: one of your royalty-free tracks
+    from music/ if there are any, else an original score composed for this video. Either way it follows
+    the scenes' cues (calm, build, tension, peak, release). A track that can't be used is skipped."""
     pool = bgm_pool(mood)
     random.shuffle(pool)
     for track in pool[:4]:
         try:
-            bgm_track(track, seconds, dest)
+            bgm_track(track, seconds, dest, cues)
             return track.name
         except (ValueError, OSError, subprocess.SubprocessError) as e:
             print(f"  music: {track.name} can't be used ({str(e)[:120]}); trying another")
     if pool:
         print("  music: none of the tracks in music/ worked; using the built-in score")
+    if film_score(mood, seconds, dest, cues, seed):
+        return "original score composed for this video"
     fade_out = max(0.0, seconds - 2.5)
     chords = CHORDS.get(mood, CHORDS["warm"])
     bar, step = 4.0, 0.5  # 4 s per chord; arpeggio note every 0.5 s
@@ -2413,7 +2448,9 @@ def mix_voice(voice: Path, music: Path, lead: float, total: float, dest: Path) -
     """Voice over the music: the music drops while you speak and comes back up in the gaps and at the end."""
     ms = int(lead * 1000)
     graph = (f"[0:a]adelay={ms}|{ms},apad=whole_dur={total:.2f},asplit[v][key];"
-             f"[1:a]volume=0.5[m];[m][key]sidechaincompress=threshold=0.05:ratio=4:attack=40:release=700[duck];"
+             # under the voice the music also gives up the band where speech is understood (2-4 kHz)
+             f"[1:a]volume=0.5,equalizer=f=2800:t=q:w=1.1:g=-5[m];"
+             f"[m][key]sidechaincompress=threshold=0.05:ratio=4:attack=40:release=700[duck];"
              f"[duck][v]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[a]")
     ff("-i", str(voice), "-i", str(music), "-filter_complex", graph, "-map", "[a]", "-t", f"{total:.2f}",
        "-c:a", "aac", "-b:a", "192k", str(dest))
@@ -2475,7 +2512,9 @@ def finish_video(sb: dict, parts: list[Path], lengths: list[float], work: Path, 
                    title=sb["title"] if FILM else "", title_len=intro_len,
                    headline=sb.get("headline", ""), subline=sb.get("subline", ""))
     music = work / "music.m4a"
-    report["music"] = make_music(sb.get("music_mood", "warm"), total, music)
+    cues = [(t, s.get("music", "")) for s, t in zip(sb["scenes"], scene_starts)]  # the score follows the scenes
+    report["music"] = make_music(sb.get("music_mood", "warm"), total, music, cues,
+                                 seed=sum(map(ord, sb.get("title", ""))) or 1)
     if voice:  # the first scene starts where the film's title card ends
         mixed = work / "audio.m4a"
         mix_voice(voice, music, scene_starts[0] + VOICE_LEAD, total, mixed)
