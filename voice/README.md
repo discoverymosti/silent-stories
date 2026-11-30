@@ -31,6 +31,11 @@ To give a character a voice of your choice, put a 15-30 second clip in `voice/ch
 the kind, e.g. `voice/characters/woman.mp3` or `old_man.mp3`. Only use clips of people who agreed to it
 (yourself acting a voice works well). `CHARACTER_VOICES=off` goes back to the narrator alone.
 
+## Speaking pace
+`pace.txt` in this folder is written by the pipeline: the words per second your cloned voice really speaks,
+measured on each narrated video. The next script is written with as many words as fit the planned length
+at that pace. You never need to edit it; delete it to start measuring afresh.
+
 ## Settings (repository variables)
 - `NARRATION`: `clone` (default, as above) · `record` (you record every video yourself: the pipeline
   writes `voice/<story>/script.md`, you upload your recording into that folder, and the video is built
