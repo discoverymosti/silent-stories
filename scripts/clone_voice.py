@@ -32,9 +32,11 @@ WORDS_PER_SECOND = 2.4
 
 def tail_cut(y, sr: int, expected: float) -> int:
     """Where a short acted line really ends. The voice model sometimes keeps going after the last word of
-    a short line (a breath, a hum, a burst of noise): if the take runs clearly longer than the words need,
-    it is cut at the first pause that comes once the words should be over. Returns the number of samples
-    to keep (all of them when the take is fine or no such pause exists)."""
+    a short line (a breath, a hum, a burst of noise). If the take runs clearly longer than the words need:
+    1. it is cut at the first pause that comes once the words should be over; or, with no pause,
+    2. at the deepest dip in loudness around the time the words should end, when what follows is clearly
+       quieter than the speech (the usual shape of a breath or hiss stuck onto the last word).
+    Returns the number of samples to keep (all of them when the take is fine or no such point exists)."""
     import numpy as np
     n = len(y)
     if n / sr <= 1.2 * expected + 0.3:
@@ -42,13 +44,31 @@ def tail_cut(y, sr: int, expected: float) -> int:
     hop = int(sr * 0.02)
     frames = n // hop
     rms = np.sqrt(np.mean(np.asarray(y[:frames * hop], dtype="float32").reshape(frames, hop) ** 2, axis=1))
-    quiet = rms < max(float(rms.max()) * 0.12, 1e-4)
+    rms = np.convolve(rms, np.ones(3) / 3, mode="same")  # 60 ms smoothing
+    peak = float(rms.max())
+    quiet = rms < max(peak * 0.12, 1e-4)
     first, need, run = int(0.85 * expected / 0.02), 9, 0  # a pause of 0.18 s or more, after 85% of the expected time
     for i in range(frames):
         run = run + 1 if quiet[i] else 0
         if run >= need and i - run + 1 >= first:
-            return min(n, (i - run + 1) * hop + int(sr * 0.06))  # keep a short tail so the word isn't clipped
+            return min(n, (i - run + 1) * hop + int(sr * 0.04))  # a short tail so the word isn't clipped
+    last = min(frames - 5, int(1.3 * expected / 0.02))
+    if last > first:
+        speech = float(np.median(rms[rms > peak * 0.12]))
+        dip = first + int(np.argmin(rms[first:last]))
+        if rms[dip] < 0.4 * speech and float(np.mean(rms[dip:])) < 0.6 * speech:
+            return min(n, dip * hop + int(sr * 0.02))
     return n
+
+
+def fade_out(wav, sr: int, seconds: float = 0.06):
+    """A short fade at the very end, so a take never stops with a click."""
+    import torch
+    k = min(wav.numel(), int(sr * seconds))
+    if k > 1:
+        wav = wav.clone()
+        wav[-k:] *= torch.linspace(1.0, 0.0, k)
+    return wav
 
 
 def main() -> int:
@@ -148,6 +168,7 @@ def main() -> int:
                     if keep < wav.numel():
                         print(f"  {name}: {(wav.numel() - keep) / model.sr:.1f} s of sound after the last word removed")
                         wav = wav[:keep]
+                    wav = fade_out(wav, model.sr)
                 seconds = wav.numel() / model.sr
                 longest = (1.2 * expected + 0.3) if character else (3 * expected + 2)
                 if 0.3 * expected <= seconds <= longest:
