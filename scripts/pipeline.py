@@ -781,7 +781,22 @@ SCENES_OK, TOTAL_OK, CAPTION_WORDS = ((16, 26), (150.0, 190.0), 8) if FILM else 
 # narrated videos: how long the voice track may be (a Short then ends at about 50 s with its closing
 # line), and the words that fit into it at a storytelling pace
 VOICE_SECONDS = 172.0 if FILM else 46.0
-NARRATION_WORDS = (int(VOICE_SECONDS * 1.9), int(VOICE_SECONDS * 2.2))
+
+
+def voice_pace() -> float:
+    """Words per second the cloned voice really speaks, measured on this channel's own videos
+    (voice/pace.txt, updated after every narrated video). Before the first measurement: what the
+    voice tests showed for Hindi, and a calmer guess for other languages."""
+    try:
+        return max(2.0, min(4.2, float((VOICE_DIR / "pace.txt").read_text(encoding="utf-8").split()[0])))
+    except (OSError, ValueError, IndexError):
+        return 3.0 if NARRATION_LANGUAGE.lower() == "hindi" else 2.6
+
+
+# the words that fill the voice track: its length, less the short gaps between lines, at the voice's real pace
+PACE = voice_pace()
+_ROOM = (VOICE_SECONDS - (8.0 if FILM else 3.5)) * PACE
+NARRATION_WORDS = (int(_ROOM * 0.86), int(_ROOM * 0.97))
 
 SCREENPLAY_FIX_PROMPT = """You are the script editor of "{channel}", a channel of SILENT videos (no voice;
 pictures, very short captions and music). Rewrite the scenes of this screenplay so that every
@@ -1100,6 +1115,10 @@ def screenplay_problems(sb: dict) -> list[str]:
     if len(same) > (1 if FILM else 0) + len(scenes) // 6:  # a couple are fine, a row of them is a slideshow
         out.append(f"scenes {', '.join(same)} share the same shot size and location; vary the shots")
     spoken = sum(len(f"{s.get('narration') or ''} {s.get('dialogue') or ''}".split()) for s in scenes) if VOICED else 0
+    if VOICED and NARRATION == "clone" and 0 < spoken < NARRATION_WORDS[0] * 0.85:
+        out.append(f"the narration has only {spoken} words, so the video would end well before "
+                   f"{'three minutes' if FILM else '50 seconds'}; write {NARRATION_WORDS[0]}-{NARRATION_WORDS[1]} words "
+                   "in all by giving each scene a fuller line (more story, not padding)")
     if spoken > NARRATION_WORDS[1] * 1.1:
         out.append(f"the narration has {spoken} words, too long to say in {VOICE_SECONDS:.0f} seconds; "
                    f"cut it to {NARRATION_WORDS[0]}-{NARRATION_WORDS[1]} words in all, keeping every scene's line")
@@ -1364,7 +1383,8 @@ def storyboard(genre: str, idea: str) -> dict:
     if VOICED:
         lo, hi = TOTAL_OK
         prompt = narrated(prompt).replace("VISUAL RULES", NARRATION_RULES.format(
-            lang=NARRATION_LANGUAGE, per_scene="10-22" if FILM else "7-13", wps=WORDS_PER_SECOND,
+            lang=NARRATION_LANGUAGE, wps=f"{PACE:.1f}",
+            per_scene=f"{max(6, NARRATION_WORDS[0] // (22 if FILM else 11))}-{NARRATION_WORDS[1] // (17 if FILM else 8)}",
             total=f"{NARRATION_WORDS[0]}-{NARRATION_WORDS[1]} (never more: the video must stay "
                   f"{'under ' + str(int(hi)) if FILM else 'around 50'} seconds)",
             piece="explanation" if TECH else "story") + "\nVISUAL RULES", 1).replace(
@@ -2291,7 +2311,7 @@ def speak_lines(lines: list, sample: Path, out: Path) -> None:
     # (VOICE_CFG, VOICE_EXAGGERATION and VOICE_TEMPERATURE reach the script through the environment)
 
 
-def cloned_voice(sb: dict, sample: Path, work: Path) -> Path:
+def cloned_voice(sb: dict, sample: Path, work: Path, calibrate: bool = True) -> Path:
     """The narration spoken in the owner's cloned voice, one take per scene, and every scene timed to
     its own line: the picture changes exactly when the next sentence starts. Raises ValueError /
     CalledProcessError when the voice can't be made."""
@@ -2341,6 +2361,18 @@ def cloned_voice(sb: dict, sample: Path, work: Path) -> Path:
                     report_voices.append(kind)
                 except (ValueError, subprocess.SubprocessError) as e:
                     print(f"  character line of scene {i + 1} left out ({str(e)[:80]})")
+    said = sum(narr.values())
+    words = sum(len(scenes[i]["narration"].split()) for i in narr)
+    if calibrate and words >= 40 and said > 5:  # remember how fast this voice really speaks, for the next script
+        measured = words / said
+        try:
+            VOICE_DIR.mkdir(parents=True, exist_ok=True)
+            pace_file = VOICE_DIR / "pace.txt"
+            new = (PACE + measured) / 2 if pace_file.exists() else measured  # settle gently, video by video
+            pace_file.write_text(f"{max(2.0, min(4.2, new)):.2f}\n", encoding="utf-8")
+            print(f"  voice pace: {measured:.2f} words a second in this video; the next script is written for {new:.2f}")
+        except OSError as e:
+            print(f"  voice pace not saved ({e})")
     # fit the narration into the planned running time: a slightly brisker delivery (same pitch) when
     # the takes run long, never more than 7% faster (more than that stops sounding like the owner)
     raw = sum(audio_seconds(t) + pre + post for t in takes.values()) + 2.5 * (len(scenes) - len(takes))
@@ -2905,7 +2937,7 @@ def voice_test(dest: Path) -> int:
     else:  # a second narrator line, so the owner hears their voice in two moods
         sb["scenes"].append({"narration": line, "seconds": 4, "dialogue": "", "dialogue_voice": ""})
     work = OUT / "voice-test"
-    cloned_voice(sb, sample, work)
+    cloned_voice(sb, sample, work, calibrate=False)  # test sentences are too short to measure the pace on
     dest.mkdir(parents=True, exist_ok=True)
     ff("-i", str(work / "voice" / "take_00.wav"), str(dest / "0-narrator-your-voice.wav"))
     if not CHARACTERS:
