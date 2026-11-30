@@ -30,6 +30,27 @@ LANGS = {"arabic": "ar", "danish": "da", "german": "de", "greek": "el", "english
 WORDS_PER_SECOND = 2.4
 
 
+def tail_cut(y, sr: int, expected: float) -> int:
+    """Where a short acted line really ends. The voice model sometimes keeps going after the last word of
+    a short line (a breath, a hum, a burst of noise): if the take runs clearly longer than the words need,
+    it is cut at the first pause that comes once the words should be over. Returns the number of samples
+    to keep (all of them when the take is fine or no such pause exists)."""
+    import numpy as np
+    n = len(y)
+    if n / sr <= 1.2 * expected + 0.3:
+        return n
+    hop = int(sr * 0.02)
+    frames = n // hop
+    rms = np.sqrt(np.mean(np.asarray(y[:frames * hop], dtype="float32").reshape(frames, hop) ** 2, axis=1))
+    quiet = rms < max(float(rms.max()) * 0.12, 1e-4)
+    first, need, run = int(0.85 * expected / 0.02), 9, 0  # a pause of 0.18 s or more, after 85% of the expected time
+    for i in range(frames):
+        run = run + 1 if quiet[i] else 0
+        if run >= need and i - run + 1 >= first:
+            return min(n, (i - run + 1) * hop + int(sr * 0.06))  # keep a short tail so the word isn't clipped
+    return n
+
+
 def main() -> int:
     # the workflow passes HF_TOKEN even when that secret is not set: an empty token makes the model
     # download send an invalid "Bearer " header and fail. The model is public; no token is needed.
@@ -112,21 +133,32 @@ def main() -> int:
                     voices[key] = builtin or voices["narrator"]
             model.conds = voices[key if character else "narrator"]
             expected = len(text.split()) / WORDS_PER_SECOND
+            best = None
             for attempt in range(3):  # a take that is far too long or short is a slip of the model: take it again
                 t1 = time.time()
-                if character:  # characters act: a little livelier than the narrator
-                    kw = {"exaggeration": min(1.0, exaggeration + 0.1) if item.get("own") else 0.8,
-                          "cfg_weight": cfg if item.get("own") else 0.4, "temperature": 0.9}
+                if character:  # a character line: the owner's own settings, a little steadier, so short lines end cleanly
+                    kw = {"exaggeration": exaggeration if item.get("own") else 0.8,
+                          "cfg_weight": cfg if item.get("own") else 0.4, "temperature": 0.7}
                     wav = (model.generate(text, **kw) if code == "en" else model.generate(text, language_id=code, **kw))
                 else:
                     wav = speak(text)
                 wav = wav.squeeze().detach().cpu()
+                if character:  # no sound after the last word
+                    keep = tail_cut(wav.numpy(), model.sr, expected)
+                    if keep < wav.numel():
+                        print(f"  {name}: {(wav.numel() - keep) / model.sr:.1f} s of sound after the last word removed")
+                        wav = wav[:keep]
                 seconds = wav.numel() / model.sr
-                if 0.3 * expected <= seconds <= 3 * expected + 2:
+                longest = (1.25 * expected + 0.5) if character else (3 * expected + 2)
+                if 0.3 * expected <= seconds <= longest:
                     break
+                if character and seconds >= 0.3 * expected and (best is None or wav.numel() < best.numel()):
+                    best = wav  # if every take runs long, the shortest one is used
                 print(f"  {name}: take {attempt + 1} is {seconds:.1f} s for a {expected:.1f} s line, again")
             else:
-                raise RuntimeError("could not be spoken properly after 3 takes")
+                if best is None:
+                    raise RuntimeError("could not be spoken properly after 3 takes")
+                wav, seconds = best, best.numel() / model.sr
         except Exception as e:  # noqa: BLE001
             if not character:
                 sys.exit(f"Line {n + 1} failed ({str(e)[:200]}): {text!r}")
