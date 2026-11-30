@@ -5,7 +5,6 @@
 # A line that starts with @jasoos or @guddu after the genre is an episode of that series in series.json.
 # The top line is published next. Mix genres to find what your audience likes.
 
-relatable | The one cousin at every wedding who is told to guard the shoes, falls asleep, and wakes up to find he has become the most important person in the bargaining.
 mystery | @jasoos The case of the laddoos that vanish from the sweet shop every noon: Golgappa suspects the new postman, while a trail of sugar leads to the schoolmaster's parrot.
 comedy | @jasoos The case of the missing temple bell: Golgappa questions everyone in the lane except the goat that is wearing it.
 emotional | A small boy trades his new pencil box, one pencil a day, for a classmate's stale lunch, until his mother finds out why his friend's box is always empty and packs two lunches the next morning.
