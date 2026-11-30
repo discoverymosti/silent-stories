@@ -7,9 +7,10 @@ service, and the sample never leaves the runner. Only ever use a sample of your 
   python scripts/clone_voice.py SAMPLE.wav LINES.json OUT_DIR [language]
 
 LINES.json is a list; line N is written to OUT_DIR/line_NN.wav (empty lines are skipped). An item is
-the text to speak in the owner's voice, or {"text", "file", "voice", "ref"} for a CHARACTER line: any
-"voice" other than "narrator" is spoken in the model's own built-in voice (not a clone of anyone), or
-in the voice of the clip "ref" when the owner provided one for that character. The pitch of every
+the text to speak in the owner's voice, or {"text", "file", "voice", "ref", "own"} for a CHARACTER
+line (any "voice" other than "narrator"): with "own" it is spoken in the owner's own cloned voice, acted
+a little livelier; otherwise in the model's built-in stock voice; a clip "ref" the owner provided for
+that character is used when there is one. The pitch of every
 take is written to OUT_DIR/pitch.json, so the pipeline can tune character voices.
 Called by pipeline.py; needs requirements-voice.txt.
 """
@@ -105,14 +106,17 @@ def main() -> int:
                 if ref:  # a clip the owner provided for this kind of character
                     model.prepare_conditionals(ref, exaggeration=0.8)
                     voices[key] = model.conds
+                elif item.get("own"):  # the owner's own voice plays the character
+                    voices[key] = voices["narrator"]
                 else:
                     voices[key] = builtin or voices["narrator"]
             model.conds = voices[key if character else "narrator"]
             expected = len(text.split()) / WORDS_PER_SECOND
             for attempt in range(3):  # a take that is far too long or short is a slip of the model: take it again
                 t1 = time.time()
-                if character:  # characters act: livelier than the narrator
-                    kw = {"exaggeration": 0.8, "cfg_weight": 0.4, "temperature": 0.9}
+                if character:  # characters act: a little livelier than the narrator
+                    kw = {"exaggeration": min(1.0, exaggeration + 0.1) if item.get("own") else 0.8,
+                          "cfg_weight": cfg if item.get("own") else 0.4, "temperature": 0.9}
                     wav = (model.generate(text, **kw) if code == "en" else model.generate(text, language_id=code, **kw))
                 else:
                     wav = speak(text)
