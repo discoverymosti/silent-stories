@@ -30,7 +30,7 @@ LANGS = {"arabic": "ar", "danish": "da", "german": "de", "greek": "el", "english
 WORDS_PER_SECOND = 2.4
 
 
-def tail_cut(y, sr: int, expected: float) -> int:
+def tail_cut(y, sr: int, expected: float, over: tuple = (1.2, 0.3), after: float = 0.85, dip_ok: bool = True) -> int:
     """Where a short acted line really ends. The voice model sometimes keeps going after the last word of
     a short line (a breath, a hum, a burst of noise). If the take runs clearly longer than the words need:
     1. it is cut at the first pause that comes once the words should be over; or, with no pause,
@@ -39,7 +39,7 @@ def tail_cut(y, sr: int, expected: float) -> int:
     Returns the number of samples to keep (all of them when the take is fine or no such point exists)."""
     import numpy as np
     n = len(y)
-    if n / sr <= 1.2 * expected + 0.3:
+    if n / sr <= over[0] * expected + over[1]:  # not clearly longer than the words need: leave it alone
         return n
     hop = int(sr * 0.02)
     frames = n // hop
@@ -47,13 +47,13 @@ def tail_cut(y, sr: int, expected: float) -> int:
     rms = np.convolve(rms, np.ones(3) / 3, mode="same")  # 60 ms smoothing
     peak = float(rms.max())
     quiet = rms < max(peak * 0.12, 1e-4)
-    first, need, run = int(0.85 * expected / 0.02), 9, 0  # a pause of 0.18 s or more, after 85% of the expected time
+    first, need, run = int(after * expected / 0.02), 9, 0  # a pause of 0.18 s or more, once the words should be over
     for i in range(frames):
         run = run + 1 if quiet[i] else 0
         if run >= need and i - run + 1 >= first:
             return min(n, (i - run + 1) * hop + int(sr * 0.04))  # a short tail so the word isn't clipped
     last = min(frames - 5, int(1.3 * expected / 0.02))
-    if last > first:
+    if dip_ok and last > first:
         speech = float(np.median(rms[rms > peak * 0.12]))
         dip = first + int(np.argmin(rms[first:last]))
         if rms[dip] < 0.4 * speech and float(np.mean(rms[dip:])) < 0.6 * speech:
@@ -163,17 +163,20 @@ def main() -> int:
                 else:
                     wav = speak(text)
                 wav = wav.squeeze().detach().cpu()
-                if character:  # no sound after the last word
-                    keep = tail_cut(wav.numpy(), model.sr, expected)
-                    if keep < wav.numel():
-                        print(f"  {name}: {(wav.numel() - keep) / model.sr:.1f} s of sound after the last word removed")
-                        wav = wav[:keep]
-                    wav = fade_out(wav, model.sr)
+                # no sound after the last word. A character's short line is checked closely; a narration line
+                # is longer and has its own pauses, so it is only cut when it runs far past its words, and only
+                # at a real pause near the time the words should be over (never at a mere dip in loudness).
+                keep = (tail_cut(wav.numpy(), model.sr, expected) if character else
+                        tail_cut(wav.numpy(), model.sr, expected, over=(1.35, 0.5), dip_ok=False))
+                if keep < wav.numel():
+                    print(f"  {name}: {(wav.numel() - keep) / model.sr:.1f} s of sound after the last word removed")
+                    wav = wav[:keep]
+                wav = fade_out(wav, model.sr)
                 seconds = wav.numel() / model.sr
-                longest = (1.2 * expected + 0.3) if character else (3 * expected + 2)
+                longest = (1.2 * expected + 0.3) if character else (1.6 * expected + 0.8)
                 if 0.3 * expected <= seconds <= longest:
                     break
-                if character and seconds >= 0.3 * expected and (best is None or wav.numel() < best.numel()):
+                if seconds >= 0.3 * expected and (best is None or wav.numel() < best.numel()):
                     best = wav  # if every take runs long, the shortest one is used
                 print(f"  {name}: take {attempt + 1} is {seconds:.1f} s for a {expected:.1f} s line, again")
             else:
