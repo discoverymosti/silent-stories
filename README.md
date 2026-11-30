@@ -75,12 +75,12 @@ Run one now: **Actions → Silent Stories - Publish Short → Run workflow → f
 3. **One colour grade per film** (warm, cool, teal-orange, golden, muted or noir) is applied to every shot so they cut together.
 
 ## Cartoon / animation look
-Every video is animation, never real or photorealistic people. One look is used for the whole channel so viewers recognise it:
+Every video is animation, never real or photorealistic people. One look is used for the whole channel so viewers recognise it. **The entertainment channel is drawn in `2d`** (the `relatable` genre and the Guddu series use a bolder, more exaggerated 2D variant); the TECH channel uses `cartoon`.
 
 | `VISUAL_STYLE` variable | Look |
 |---|---|
-| `cartoon` *(default)* | 3D animated family-film cartoon: big expressive eyes, rounded shapes, vivid colours |
-| `2d` | flat 2D cartoon with bold outlines |
+| `2d` *(entertainment channel)* | flat 2D hand-drawn cartoon with bold outlines |
+| `cartoon` *(TECH channel)* | 3D animated family-film cartoon: big expressive eyes, rounded shapes, vivid colours |
 | `anime` | anime line art and cel shading |
 | `storybook` | watercolour children's-book illustration |
 | `clay` | stop-motion claymation |
@@ -93,7 +93,7 @@ What the cartoon mode changes:
 - **Built to hold attention:** every shot must show one big, readable emotion or action, something visibly changes in each scene, scene 1 opens mid-action, and there is a surprise in the middle and a bigger one at the end.
 - **Edit:** clean saturated colours (no film grain or vignette), stronger camera moves with a gentle float so stills feel alive, slide and circle transitions on Shorts, captions that pop in with a bounce.
 - **No real people as a fallback either:** if AI images fail, only Pixabay *animation* clips are used (Pexels is skipped, it has no animation filter).
-- The TECH channel follows the same variable; set `TECH_VISUAL_STYLE` to give it a different look.
+- The TECH channel has its own variable, `TECH_VISUAL_STYLE` (default `cartoon`).
 
 ## Narration in your own voice
 YouTube's *reused content* review looks for original commentary, so videos are no longer silent: each one has a narration written as storytelling (not a description of the pictures) and spoken in **your voice**.
@@ -163,8 +163,8 @@ Silent tech Shorts (AI visuals, captions, original music, no voice), 2 a day, fr
 | `YT_PRIVACY` | `public` (`private` = upload for review, publish in YouTube Studio) |
 | `GEMINI_MODEL` | auto (newest Gemini Flash) |
 | `GEMINI_IMAGE_MODEL` | auto (newest Gemini image model) |
-| `VISUAL_STYLE` | `cartoon` (see [Cartoon / animation look](#cartoon--animation-look)); `real` = live-action look |
-| `TECH_VISUAL_STYLE` | same as `VISUAL_STYLE` (look of the TECH channel) |
+| `VISUAL_STYLE` | look of the entertainment channel: `2d` (see [Cartoon / animation look](#cartoon--animation-look)); `real` = live-action look |
+| `TECH_VISUAL_STYLE` | look of the TECH channel: `cartoon` |
 | `VISUAL_MODE` | `ai` (original AI images) or `stock` (Pixabay/Pexels) |
 | `CHANNEL_NAME` | `DiscoveryMosti` (shown on end card) |
 | `CHANNEL_HASHTAG` | `#DiscoveryMosti` |
