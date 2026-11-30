@@ -149,7 +149,7 @@ def main() -> int:
                         print(f"  {name}: {(wav.numel() - keep) / model.sr:.1f} s of sound after the last word removed")
                         wav = wav[:keep]
                 seconds = wav.numel() / model.sr
-                longest = (1.25 * expected + 0.5) if character else (3 * expected + 2)
+                longest = (1.2 * expected + 0.3) if character else (3 * expected + 2)
                 if 0.3 * expected <= seconds <= longest:
                     break
                 if character and seconds >= 0.3 * expected and (best is None or wav.numel() < best.numel()):
