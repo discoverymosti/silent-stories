@@ -106,11 +106,11 @@ VOICED = NARRATION != "off" and not TEASER
 RECORDED = VOICED and NARRATION != "clone"
 NARRATION_LANGUAGE = (os.getenv("NARRATION_LANGUAGE") or "English").strip()
 VOICE_DIR = CH_DIR / "voice"
-# Character voices (entertainment channel, cloned narration only): a few short lines per video are spoken
-# by the characters themselves in other AI voices, human or cartoon-like; the owner stays the narrator.
-#   CHARACTER_VOICES=off turns them off. A clip in voice/characters/<kind>.mp3 (e.g. woman.mp3) is used as
+# Character voices: OFF by default, at the owner's request every word is spoken in their own voice.
+# CHARACTER_VOICES=on (entertainment channel, cloned narration only) lets a few short lines per video be
+# spoken by the characters themselves in other AI voices, human or cartoon-like, with the owner as narrator. A clip in voice/characters/<kind>.mp3 (e.g. woman.mp3) is used as
 #   that character's voice; without one the model's own stock voice is tuned to the pitch below (Hz).
-CHARACTERS = VOICED and NARRATION == "clone" and not TECH and (os.getenv("CHARACTER_VOICES") or "on").strip().lower() != "off"
+CHARACTERS = VOICED and NARRATION == "clone" and not TECH and (os.getenv("CHARACTER_VOICES") or "off").strip().lower() == "on"
 # Spoken-word subtitles: the narration appears on screen a few words at a time, in step with the voice
 # (the usual look of tech Shorts). On for the TECH channel; SUBTITLES=on/off overrides. The main channel
 # narrates in Hindi, which needs a Devanagari caption font the workflow does not install yet.
@@ -1253,8 +1253,7 @@ SERIES RULES (this video is an episode of our recurring series "{title}")
 - Use these saved characters EXACTLY as written, with the same ids, in "cast" (you may add one or two
   episode characters with other ids):
 {cast}
-- When a series character speaks, "dialogue_voice" is: {voices}.
-- The title starts with "{title}:" and then names this episode's case.
+{voice_line}- The title starts with "{title}:" and then names this episode's case.
 - The episode must be understandable to someone who has never seen the series.
 """
 
@@ -1340,7 +1339,8 @@ def storyboard(genre: str, idea: str) -> dict:
         prompt += SERIES_RULES.format(
             title=series["title"], pitch=series.get("pitch", ""), rules=series.get("rules", ""),
             cast="\n".join(f'  {{"id": "{c["id"]}", "name": "{c["name"]}", "look": "{c["look"]}"}}' for c in series["cast"]),
-            voices=", ".join(f'{c["name"]} = {c.get("voice", "man")}' for c in series["cast"]))
+            voice_line=('- When a series character speaks, "dialogue_voice" is: ' + ", ".join(
+                f'{c["name"]} = {c.get("voice", "man")}' for c in series["cast"]) + ".\n") if CHARACTERS else "")
     projects = github_alternatives() if TECH and genre == "repos" else []
     if TECH and genre == "repos":
         if len(projects) < 6:
@@ -2886,12 +2886,17 @@ def voice_test(dest: Path) -> int:
             "Nobody ever asked why he couldn't sleep. And just like that, he had a home.")
     line = "अरे रुको! मुझे भी साथ ले चलो!" if hindi else "Hey, wait! Take me with you!"
     sb = {"scenes": [{"narration": narr, "seconds": 5, "dialogue": "", "dialogue_voice": ""}]}
-    sb["scenes"] += [{"narration": "फिर एक आवाज़ आई।" if hindi else "Then a voice called out.", "seconds": 4,
-                      "dialogue": line, "dialogue_voice": k} for k in CHARACTER_PITCH]
+    if CHARACTERS:  # only when character voices are switched on
+        sb["scenes"] += [{"narration": "फिर एक आवाज़ आई।" if hindi else "Then a voice called out.", "seconds": 4,
+                          "dialogue": line, "dialogue_voice": k} for k in CHARACTER_PITCH]
+    else:  # a second narrator line, so the owner hears their voice in two moods
+        sb["scenes"].append({"narration": line, "seconds": 4, "dialogue": "", "dialogue_voice": ""})
     work = OUT / "voice-test"
     cloned_voice(sb, sample, work)
     dest.mkdir(parents=True, exist_ok=True)
     ff("-i", str(work / "voice" / "take_00.wav"), str(dest / "0-narrator-your-voice.wav"))
+    if not CHARACTERS:
+        ff("-i", str(work / "voice" / "take_01.wav"), str(dest / "1-narrator-your-voice-excited.wav"))
     for n, k in enumerate(CHARACTER_PITCH, 1):
         said = work / "voice" / f"said_{n:02d}.wav"
         if said.exists():

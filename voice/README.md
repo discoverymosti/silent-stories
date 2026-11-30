@@ -16,8 +16,10 @@ Until a sample is here, no video is published (never a silent one). Only ever us
 Privacy: if this repository is public, anyone can download the sample. Your narrated videos are
 public too, but a clean sample is easier to misuse; make the repository private if that worries you.
 
-## Character voices
-On the entertainment channel two or three short lines per story are spoken by the characters themselves
+## Character voices (switched off)
+Every word in every video is spoken in your own cloned voice. Character voices are off by default; setting
+the repository variable `CHARACTER_VOICES` to `on` brings them back as described here.
+When on, on the entertainment channel two or three short lines per story are spoken by the characters themselves
 (man, woman, boy, girl, old man, old woman, creature, giant) in other AI voices; you stay the narrator.
 These are the voice model's own stock voice, tuned in pitch for each kind of character: nobody's voice is
 cloned. The **Test my cloned voice** workflow lets you hear every one of them.

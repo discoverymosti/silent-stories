@@ -49,8 +49,7 @@ jobs:
           SAMPLE=$(ls voice/sample.* 2>/dev/null | head -1)
           if [ -z "$SAMPLE" ]; then echo "::error::No voice sample yet: upload a 15-30 s clip of your voice as voice/sample.mp3"; exit 1; fi
           mkdir -p out
-          # your narrator voice plus one short line in every character voice (man, woman, boy, girl,
-          # old man, old woman, creature, giant): listen and say which ones to keep or change
+          # your cloned narrator voice in two moods (plus the character voices, if those are switched on)
           VOICE_TEST_DIR=voices NARRATION_LANGUAGE="$LANGUAGE" NARRATION=clone python scripts/pipeline.py
       - uses: actions/upload-artifact@v7
         with:
