@@ -107,10 +107,19 @@ RECORDED = VOICED and NARRATION != "clone"
 NARRATION_LANGUAGE = (os.getenv("NARRATION_LANGUAGE") or "English").strip()
 VOICE_DIR = CH_DIR / "voice"
 # Character voices (entertainment channel, cloned narration only): a few short lines per video are spoken
-# by the characters themselves in other AI voices, human or cartoon-like; the owner stays the narrator.
-#   CHARACTER_VOICES=off turns them off. A clip in voice/characters/<kind>.mp3 (e.g. woman.mp3) is used as
+# by the characters. Every voice is the OWNER'S OWN cloned voice; CHARACTER_VOICES says how characters sound:
+#   own   - (default) the owner's voice, acted a little livelier and shifted only slightly in pitch per kind
+#           of character, so it is clearly still them: one voice, many characters.
+#   stock - the voice model's own stock voice, moved all the way to each character's pitch (not the owner).
+#   off   - no character lines at all; the narrator tells everything. A clip in voice/characters/<kind>.mp3 (e.g. woman.mp3) is used as
 #   that character's voice; without one the model's own stock voice is tuned to the pitch below (Hz).
-CHARACTERS = VOICED and NARRATION == "clone" and not TECH and (os.getenv("CHARACTER_VOICES") or "on").strip().lower() != "off"
+CHARACTER_MODE = (os.getenv("CHARACTER_VOICES") or "own").strip().lower()
+CHARACTER_MODE = {"on": "own"}.get(CHARACTER_MODE, CHARACTER_MODE) if CHARACTER_MODE in ("own", "on", "stock") else "off"
+CHARACTERS = VOICED and NARRATION == "clone" and not TECH and CHARACTER_MODE != "off"
+# "own" mode: how far the owner's voice is moved for each kind of character (1.0 = untouched). Small on
+# purpose: a hint of higher or lower, never a different person.
+OWN_VOICE_SHIFT = {"man": 0.95, "woman": 1.07, "boy": 1.10, "girl": 1.13, "old_man": 0.93, "old_woman": 1.04,
+                   "creature": 1.15, "giant": 0.89}
 # Spoken-word subtitles: the narration appears on screen a few words at a time, in step with the voice
 # (the usual look of tech Shorts). On for the TECH channel; SUBTITLES=on/off overrides. The main channel
 # narrates in Hindi, which needs a Devanagari caption font the workflow does not install yet.
@@ -1253,8 +1262,7 @@ SERIES RULES (this video is an episode of our recurring series "{title}")
 - Use these saved characters EXACTLY as written, with the same ids, in "cast" (you may add one or two
   episode characters with other ids):
 {cast}
-- When a series character speaks, "dialogue_voice" is: {voices}.
-- The title starts with "{title}:" and then names this episode's case.
+{voice_line}- The title starts with "{title}:" and then names this episode's case.
 - The episode must be understandable to someone who has never seen the series.
 """
 
@@ -1340,7 +1348,8 @@ def storyboard(genre: str, idea: str) -> dict:
         prompt += SERIES_RULES.format(
             title=series["title"], pitch=series.get("pitch", ""), rules=series.get("rules", ""),
             cast="\n".join(f'  {{"id": "{c["id"]}", "name": "{c["name"]}", "look": "{c["look"]}"}}' for c in series["cast"]),
-            voices=", ".join(f'{c["name"]} = {c.get("voice", "man")}' for c in series["cast"]))
+            voice_line=('- When a series character speaks, "dialogue_voice" is: ' + ", ".join(
+                f'{c["name"]} = {c.get("voice", "man")}' for c in series["cast"]) + ".\n") if CHARACTERS else "")
     projects = github_alternatives() if TECH and genre == "repos" else []
     if TECH and genre == "repos":
         if len(projects) < 6:
@@ -2264,7 +2273,9 @@ def character_take(raw: Path, kind: str, pitch: float | None, ref: str, dest: Pa
     """A character's line, cleaned like the narrator's; the stock voice is moved to the pitch of the
     kind of character (higher and smaller for a child or creature, lower and bigger for a giant)."""
     factor = 1.0
-    if not ref and pitch:
+    if not ref and CHARACTER_MODE == "own":
+        factor = OWN_VOICE_SHIFT.get(kind, 1.0)  # the owner's own voice, nudged a little
+    elif not ref and pitch:
         factor = max(0.72, min(1.7, CHARACTER_PITCH[kind] / pitch))
     shift = f"asetrate={44100 * factor:.0f},aresample=44100,atempo={1 / factor:.4f}," if abs(factor - 1) > 0.04 else ""
     ff("-i", str(raw), "-af", f"aresample=44100,{shift}highpass=f=60,{trim},areverse,{trim},areverse",
@@ -2298,7 +2309,7 @@ def cloned_voice(sb: dict, sample: Path, work: Path) -> Path:
     says = {i: s for i, s in enumerate(scenes) if s.get("dialogue")}
     speak_lines([s["narration"] for s in scenes] + [
         {"text": s["dialogue"], "file": f"say_{i:02d}.wav", "voice": s["dialogue_voice"],
-         "ref": character_ref(s["dialogue_voice"])} for i, s in says.items()], clean, out)
+         "ref": character_ref(s["dialogue_voice"]), "own": CHARACTER_MODE == "own"} for i, s in says.items()], clean, out)
     try:
         pitches = json.loads((out / "pitch.json").read_text(encoding="utf-8"))
     except (OSError, ValueError):
@@ -2358,7 +2369,9 @@ def cloned_voice(sb: dict, sample: Path, work: Path) -> Path:
        "loudnorm=I=-16:TP=-1.5:LRA=11", "-ar", "44100", "-ac", "2", str(voice))
     if report_voices:
         print(f"  character voices: {', '.join(report_voices)}")
-        sb["voice"] = sb.get("voice", "owner's cloned voice") + f"; character lines in AI voices ({', '.join(report_voices)})"
+        sb["voice"] = sb.get("voice", "owner's cloned voice") + (
+            f"; character lines in the owner's voice, lightly shifted ({', '.join(report_voices)})"
+            if CHARACTER_MODE == "own" else f"; character lines in AI voices ({', '.join(report_voices)})")
     print(f"  voice: {sum(1 for s in scenes if s['narration'])} lines in your cloned voice, "
           f"{audio_seconds(voice):.1f} s (sample: {sample.name})")
     return voice
@@ -2886,12 +2899,17 @@ def voice_test(dest: Path) -> int:
             "Nobody ever asked why he couldn't sleep. And just like that, he had a home.")
     line = "अरे रुको! मुझे भी साथ ले चलो!" if hindi else "Hey, wait! Take me with you!"
     sb = {"scenes": [{"narration": narr, "seconds": 5, "dialogue": "", "dialogue_voice": ""}]}
-    sb["scenes"] += [{"narration": "फिर एक आवाज़ आई।" if hindi else "Then a voice called out.", "seconds": 4,
-                      "dialogue": line, "dialogue_voice": k} for k in CHARACTER_PITCH]
+    if CHARACTERS:  # only when character voices are switched on
+        sb["scenes"] += [{"narration": "फिर एक आवाज़ आई।" if hindi else "Then a voice called out.", "seconds": 4,
+                          "dialogue": line, "dialogue_voice": k} for k in CHARACTER_PITCH]
+    else:  # a second narrator line, so the owner hears their voice in two moods
+        sb["scenes"].append({"narration": line, "seconds": 4, "dialogue": "", "dialogue_voice": ""})
     work = OUT / "voice-test"
     cloned_voice(sb, sample, work)
     dest.mkdir(parents=True, exist_ok=True)
     ff("-i", str(work / "voice" / "take_00.wav"), str(dest / "0-narrator-your-voice.wav"))
+    if not CHARACTERS:
+        ff("-i", str(work / "voice" / "take_01.wav"), str(dest / "1-narrator-your-voice-excited.wav"))
     for n, k in enumerate(CHARACTER_PITCH, 1):
         said = work / "voice" / f"said_{n:02d}.wav"
         if said.exists():
