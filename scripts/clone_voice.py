@@ -30,6 +30,73 @@ LANGS = {"arabic": "ar", "danish": "da", "german": "de", "greek": "el", "english
 WORDS_PER_SECOND = 2.4
 
 
+def tail_cut(y, sr: int, expected: float, over: tuple = (1.2, 0.3), after: float = 0.85, dip_ok: bool = True) -> int:
+    """Where a short acted line really ends. The voice model sometimes keeps going after the last word of
+    a short line (a breath, a hum, a burst of noise). If the take runs clearly longer than the words need:
+    1. it is cut at the first pause that comes once the words should be over; or, with no pause,
+    2. at the deepest dip in loudness around the time the words should end, when what follows is clearly
+       quieter than the speech (the usual shape of a breath or hiss stuck onto the last word).
+    Returns the number of samples to keep (all of them when the take is fine or no such point exists)."""
+    import numpy as np
+    n = len(y)
+    if n / sr <= over[0] * expected + over[1]:  # not clearly longer than the words need: leave it alone
+        return n
+    hop = int(sr * 0.02)
+    frames = n // hop
+    rms = np.sqrt(np.mean(np.asarray(y[:frames * hop], dtype="float32").reshape(frames, hop) ** 2, axis=1))
+    rms = np.convolve(rms, np.ones(3) / 3, mode="same")  # 60 ms smoothing
+    peak = float(rms.max())
+    quiet = rms < max(peak * 0.12, 1e-4)
+    first, need, run = int(after * expected / 0.02), 9, 0  # a pause of 0.18 s or more, once the words should be over
+    for i in range(frames):
+        run = run + 1 if quiet[i] else 0
+        if run >= need and i - run + 1 >= first:
+            return min(n, (i - run + 1) * hop + int(sr * 0.04))  # a short tail so the word isn't clipped
+    last = min(frames - 5, int(1.3 * expected / 0.02))
+    if dip_ok and last > first:
+        speech = float(np.median(rms[rms > peak * 0.12]))
+        dip = first + int(np.argmin(rms[first:last]))
+        if rms[dip] < 0.4 * speech and float(np.mean(rms[dip:])) < 0.6 * speech:
+            return min(n, dip * hop + int(sr * 0.02))
+    return n
+
+
+def voiced_end(y, sr: int) -> int:
+    """Where the voice itself stops. Speech is mostly voiced (it has a pitch); a breath, a hiss or a burst
+    of noise after the last word has none. Returns the number of samples up to the last voiced moment plus
+    a short allowance for a final consonant, so whatever unvoiced sound trails after the speech is dropped,
+    however long or loud it is. All samples are kept when no voice is found at all."""
+    import numpy as np
+    y = np.asarray(y, dtype="float32")
+    win, hop = int(sr * 0.04), int(sr * 0.01)
+    if len(y) < 2 * win:
+        return len(y)
+    lo, hi = int(sr / 400), int(sr / 70)  # pitch between 70 and 400 Hz
+    peak = float(np.sqrt(np.mean(y ** 2)) + 1e-9)
+    last = -1
+    for start in range(len(y) - win, -1, -hop):  # from the end backwards: stop at the first voiced frame
+        frame = y[start:start + win]
+        energy = float(np.dot(frame, frame))
+        if energy / win < (0.25 * peak) ** 2:
+            continue  # too quiet to be a word
+        frame = frame - frame.mean()
+        ac = np.correlate(frame, frame, mode="full")[win - 1:]
+        if ac[0] > 0 and float(ac[lo:hi].max()) / float(ac[0]) > 0.55:
+            last = start + win
+            break
+    return len(y) if last < 0 else min(len(y), last + int(sr * 0.12))
+
+
+def fade_out(wav, sr: int, seconds: float = 0.06):
+    """A short fade at the very end, so a take never stops with a click."""
+    import torch
+    k = min(wav.numel(), int(sr * seconds))
+    if k > 1:
+        wav = wav.clone()
+        wav[-k:] *= torch.linspace(1.0, 0.0, k)
+    return wav
+
+
 def main() -> int:
     # the workflow passes HF_TOKEN even when that secret is not set: an empty token makes the model
     # download send an invalid "Bearer " header and fail. The model is public; no token is needed.
@@ -112,21 +179,36 @@ def main() -> int:
                     voices[key] = builtin or voices["narrator"]
             model.conds = voices[key if character else "narrator"]
             expected = len(text.split()) / WORDS_PER_SECOND
+            best = None
             for attempt in range(3):  # a take that is far too long or short is a slip of the model: take it again
                 t1 = time.time()
-                if character:  # characters act: a little livelier than the narrator
-                    kw = {"exaggeration": min(1.0, exaggeration + 0.1) if item.get("own") else 0.8,
-                          "cfg_weight": cfg if item.get("own") else 0.4, "temperature": 0.9}
+                if character:  # a character line: the owner's own settings, a little steadier, so short lines end cleanly
+                    kw = {"exaggeration": exaggeration if item.get("own") else 0.8,
+                          "cfg_weight": cfg if item.get("own") else 0.4, "temperature": 0.7}
                     wav = (model.generate(text, **kw) if code == "en" else model.generate(text, language_id=code, **kw))
                 else:
                     wav = speak(text)
                 wav = wav.squeeze().detach().cpu()
+                # no sound after the last word. A character's short line is checked closely; a narration line
+                # is longer and has its own pauses, so it is only cut when it runs far past its words, and only
+                # at a real pause near the time the words should be over (never at a mere dip in loudness).
+                keep = (tail_cut(wav.numpy(), model.sr, expected) if character else
+                        tail_cut(wav.numpy(), model.sr, expected, over=(1.35, 0.5), dip_ok=False))
+                keep = min(keep, voiced_end(wav.numpy()[:keep], model.sr))  # and nothing unvoiced trailing after the voice
+                if wav.numel() - keep > int(model.sr * 0.15):
+                    print(f"  {name}: {(wav.numel() - keep) / model.sr:.1f} s of sound after the last word removed")
+                wav = fade_out(wav[:keep], model.sr)
                 seconds = wav.numel() / model.sr
-                if 0.3 * expected <= seconds <= 3 * expected + 2:
+                longest = (1.2 * expected + 0.3) if character else (1.6 * expected + 0.8)
+                if 0.3 * expected <= seconds <= longest:
                     break
+                if seconds >= 0.3 * expected and (best is None or wav.numel() < best.numel()):
+                    best = wav  # if every take runs long, the shortest one is used
                 print(f"  {name}: take {attempt + 1} is {seconds:.1f} s for a {expected:.1f} s line, again")
             else:
-                raise RuntimeError("could not be spoken properly after 3 takes")
+                if best is None:
+                    raise RuntimeError("could not be spoken properly after 3 takes")
+                wav, seconds = best, best.numel() / model.sr
         except Exception as e:  # noqa: BLE001
             if not character:
                 sys.exit(f"Line {n + 1} failed ({str(e)[:200]}): {text!r}")
