@@ -125,7 +125,8 @@ jobs:
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
           GEMINI_IMAGE_MODEL: ${{ vars.GEMINI_IMAGE_MODEL }}
           VISUAL_MODE: ${{ vars.VISUAL_MODE || 'ai' }}
-          VISUAL_STYLE: ${{ vars.VISUAL_STYLE || 'cartoon' }}
+          # the entertainment channel is drawn in 2D for every video (a series or genre may refine the 2D look)
+          VISUAL_STYLE: ${{ vars.VISUAL_STYLE || '2d' }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
