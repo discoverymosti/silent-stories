@@ -3,7 +3,6 @@
 # motivational, emotional.
 # Give each film a character with a goal, an obstacle, a turning point and a payoff. The top line is made next.
 
-comedy | A shy clerk keeps getting phone calls meant for a stranger whose number differs by one digit (a tailor's customer, a bride's father, an angry landlord) and decides to answer as that stranger for one whole day, until the real man calls him to say thank you.
 emotional | A little girl finds her lunch box half empty every afternoon, and instead of telling the teacher she starts packing a second roti and leaving it where the quiet new boy at the back of the class can find it.
 suspense | A feared food critic is invited to a remote home kitchen for the best meal of his life, and with every course he recognises a little more of the cook: the young chef whose restaurant his cruellest review closed ten years ago.
 romance | Every year on the same date an old man sits on the same railway bench with two cups of tea, and the young ticket clerk who finally asks who the second cup is for ends up helping him deliver it.
