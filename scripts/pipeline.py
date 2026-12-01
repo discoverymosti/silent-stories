@@ -814,11 +814,16 @@ RULES
   over-the-shoulder; avoid the same shot and location twice in a row.
 - No readable text, letters, logos, brands or real people in any picture.
 - "query": a 2-4 word stock-video search for the same picture.
+- "move": CHARACTER MOVEMENT. For the {moves} scenes whose line describes the clearest action or change
+  (a jump, a fall, a turn of the head, a hand reaching, a face changing from calm to shocked, a switch
+  flipped and the light coming on), write the SAME picture one moment later: the same characters in
+  the same place and framing, in their next pose, with what has visibly changed. "image_prompt" is
+  then the pose before, "move" the pose after. All other scenes: "".
 
 SCENES
 {scenes}
 
-Return ONLY JSON: {{"scenes": [{{"image_prompt": str, "cast": [str], "location": str, "shot": str, "query": str}}]}}"""
+Return ONLY JSON: {{"scenes": [{{"image_prompt": str, "cast": [str], "location": str, "shot": str, "query": str, "move": str}}]}}"""
 
 # what the code checks after the AI answers (same numbers as the rules in the prompts)
 SCENES_OK, TOTAL_OK, CAPTION_WORDS = ((16, 26), (150.0, 190.0), 8) if FILM else ((8, 12), (45.0, 55.0), 7)
@@ -1233,7 +1238,7 @@ def match_pictures(sb: dict, idea: str) -> None:
     keys = ("narration", "dialogue", "caption", "image_prompt", "cast", "location", "shot")
     try:
         fix = json.loads(_strip_fences(ask_ai(PICTURE_MATCH_PROMPT.format(
-            channel=CHANNEL_NAME, idea=idea,
+            channel=CHANNEL_NAME, idea=idea, moves="5 or 6" if FILM else "3",
             cast=json.dumps([{k: c.get(k) for k in ("id", "name")} for c in sb.get("cast") or []
                              if isinstance(c, dict)], ensure_ascii=False),
             locations=json.dumps([{k: l.get(k) for k in ("id", "look")} for l in sb.get("locations") or []
@@ -1250,6 +1255,8 @@ def match_pictures(sb: dict, idea: str) -> None:
         prompt = " ".join(str((f or {}).get("image_prompt") or "").split()) if isinstance(f, dict) else ""
         if len(prompt) < 12:
             continue
+        move = " ".join(str(f.get("move") or "").split())
+        s["move"] = move if len(move) >= 12 else ""
         if prompt != " ".join(str(s.get("image_prompt") or "").split()):
             changed += 1
             s["image_prompt"] = prompt
@@ -1655,7 +1662,7 @@ CF_IMAGE_MODEL = os.getenv("CF_IMAGE_MODEL", "@cf/black-forest-labs/flux-2-klein
 CF_BEST_MODEL = os.getenv("CF_BEST_MODEL", "@cf/black-forest-labs/flux-2-klein-9b")
 
 
-def gen_image_cloudflare(prompt: str, dest: Path, seed: int, best: bool = False) -> bool:
+def gen_image_cloudflare(prompt: str, dest: Path, seed: int, best: bool = False, ref: bytes | None = None) -> bool:
     """Cloudflare Workers AI (free daily allowance): FLUX.2 [klein] 4B at the true frame shape
     (9B first when best=True), falling back to FLUX.1 [schnell] (square, cropped by the edit)
     if klein refuses a prompt."""
@@ -1669,9 +1676,13 @@ def gen_image_cloudflare(prompt: str, dest: Path, seed: int, best: bool = False)
     for model in dict.fromkeys(([CF_BEST_MODEL] if best else []) + [CF_IMAGE_MODEL]):
         if "flux-2" in model:  # FLUX.2 models take multipart form fields, steps fixed at 4
             attempts.append((model, {"files": {"prompt": (None, prompt[:2048]),
-                                               "width": (None, str(w)), "height": (None, str(h))}}))
-    attempts.append(("@cf/black-forest-labs/flux-1-schnell", {"json": {
-        "prompt": f"{prompt} Centered composition, subject in the middle third."[:2048], "steps": 4}}))
+                                               "width": (None, str(w)), "height": (None, str(h)),
+                                               # a reference picture (under 512x512): the same characters and
+                                               # place are drawn again, in the new pose the prompt describes
+                                               **({"input_image_0": ("ref.jpg", ref, "image/jpeg")} if ref else {})}}))
+    if not ref:  # schnell cannot look at a reference, and a redrawn pose without one is a different character
+        attempts.append(("@cf/black-forest-labs/flux-1-schnell", {"json": {
+            "prompt": f"{prompt} Centered composition, subject in the middle third."[:2048], "steps": 4}}))
     for model, body in attempts:
         try:
             # klein sometimes needs more than 2 minutes when Cloudflare is busy (4 of 11 timed out at 120 s)
@@ -2037,17 +2048,51 @@ def reframe_scene(img: Path, seconds: float, idx: int, dest: Path) -> None:
 SECOND_LOOK = 6.0 if FILM else 4.8
 
 
-def two_looks(img: Path, seconds: float, motion: str, idx: int, dest: Path) -> None:
-    """One picture, two shots: the whole frame first, then a cut closer on its middle with another
-    camera move. The picture stays the one the voice is talking about; only the framing changes."""
-    first = round(seconds * 0.55 * FPS) / FPS
+def two_looks(img: Path, seconds: float, motion: str, idx: int, dest: Path, moved: Path | None = None) -> None:
+    """One scene, two shots. With `moved` (the same picture a moment later, the character in its next
+    pose) the scene plays as two key poses, the way limited animation moves a character. Without it:
+    the whole frame first, then a cut closer on its middle. Either way the picture stays the one the
+    voice is talking about."""
+    first = round(seconds * (0.5 if moved else 0.55) * FPS) / FPS
     a, b, crop = dest.with_name(dest.stem + "_a.mp4"), dest.with_name(dest.stem + "_b.mp4"), dest.with_suffix(".png")
     kenburns(img, first, motion, a)
-    x, y = [("iw*0.13", "ih*0.08"), ("iw*0.08", "ih*0.12"), ("iw*0.18", "ih*0.12")][idx % 3]
-    ff("-i", str(img), "-vf", f"crop=iw*0.74:ih*0.74:{x}:{y}", str(crop))
-    kenburns(crop, seconds - first, "zoom_out" if motion == "zoom_in" else "zoom_in", b)
+    if moved:
+        kenburns(moved, seconds - first, motion, b)
+    else:
+        x, y = [("iw*0.13", "ih*0.08"), ("iw*0.08", "ih*0.12"), ("iw*0.18", "ih*0.12")][idx % 3]
+        ff("-i", str(img), "-vf", f"crop=iw*0.74:ih*0.74:{x}:{y}", str(crop))
+        kenburns(crop, seconds - first, "zoom_out" if motion == "zoom_in" else "zoom_in", b)
     ff("-i", str(a), "-i", str(b), "-filter_complex", "[0:v][1:v]concat=n=2:v=1:a=0[v]", "-map", "[v]",
        *ENC, str(dest))
+
+
+# how many scenes of a video get a second pose drawn (each costs one more picture of the free daily allowance)
+MOTION_SHOTS = int(os.getenv("MOTION_SHOTS") or (6 if FILM else 3))
+
+
+def second_poses(sb: dict, imgs: list[Path], sources: dict, seed: int) -> dict[int, Path]:
+    """Character movement from still pictures: for the few scenes where something moves, the same
+    picture is drawn once more a moment later (the next pose), from the first picture as reference so
+    the character, place and drawing stay the same. Best effort: a scene without one keeps one picture."""
+    out: dict[int, Path] = {}
+    wanted = [i for i, s in enumerate(sb["scenes"]) if s.get("move") and sources.get(i) and imgs[i].exists()]
+    wanted.sort(key=lambda i: -sb["scenes"][i]["seconds"])  # the longest-held pictures gain the most
+    for i in sorted(wanted[:max(0, MOTION_SHOTS)]):
+        s, small, dest = sb["scenes"][i], imgs[i].with_name(f"ref_{i:02d}.jpg"), imgs[i].with_name(f"move_{i:02d}.png")
+        try:
+            ff("-i", str(imgs[i]), "-vf", "scale=496:496:force_original_aspect_ratio=decrease", "-q:v", "3", str(small))
+        except subprocess.CalledProcessError:
+            continue
+        prompt = ("The same scene as the reference image, one moment later: the same characters with the same faces, "
+                  "bodies, clothes and colours, the same place, the same drawing style and framing. Only the pose "
+                  "and expression change. " + full_prompt(sb, dict(s, image_prompt=s["move"])))
+        if gen_image_cloudflare(prompt, dest, seed + 500 + i, ref=small.read_bytes()):
+            out[i] = dest
+        elif not _cf_ok:  # today's free allowance is used up: the remaining scenes keep one picture
+            break
+    if wanted:
+        print(f"  second poses: {len(out)} of {min(len(wanted), MOTION_SHOTS)} drawn (character movement)")
+    return out
 
 
 def gradient_scene(seconds: float, dest: Path, idx: int) -> None:
@@ -2759,6 +2804,7 @@ def build_video(sb: dict, work: Path, recording: Path | None = None,
                        imgs[k] if k != "thumb" else thumb_img) for k, v in sources.items() if not v}
         for k in horde_batch(missing, minutes=80 if FILM else 45):
             sources[k] = "ai-horde"
+    moves = second_poses(sb, imgs, sources, base_seed) if VISUAL_MODE == "ai" and voice else {}
     hold = 0.0 if FILM else 2.8  # Shorts hold the last image for the closing line instead of a black card
     for i, s in enumerate(scenes):
         L = s["seconds"] + XF  # extra overlap for crossfade
@@ -2768,7 +2814,10 @@ def build_video(sb: dict, work: Path, recording: Path | None = None,
         raw = work / f"raw_{i:02d}.mp4"
         src = sources.get(i)
         if src:
-            if voice and s["seconds"] >= SECOND_LOOK:
+            if i in moves:
+                two_looks(imgs[i], L, s["camera"], i, part, moves[i])
+                src += " +pose"
+            elif voice and s["seconds"] >= SECOND_LOOK:
                 two_looks(imgs[i], L, s["camera"], i, part)
                 src += " x2"
             else:
