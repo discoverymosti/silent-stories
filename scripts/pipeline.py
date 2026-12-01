@@ -505,6 +505,96 @@ def channel_performance(limit: int = 50) -> list[tuple[str, int]]:
     return sorted(rows, key=lambda r: -r[1])
 
 
+LESSONS = CH_DIR / "lessons.json"
+LESSONS_PROMPT = """You are the growth analyst of the YouTube channel "{channel}". Below are its own videos that have
+been public for at least three days, with their views. Compare the most watched with the least watched and
+write what future scripts should learn from it.
+
+MOST WATCHED
+{best}
+
+LEAST WATCHED
+{worst}
+
+RULES
+- "lessons": 3 to 5 short instructions for the script writer (max 22 words each), each starting with "Do" or
+  "Avoid", about topic choice, the opening line, the title or the kind of story. Only what this data really
+  shows: if best and worst do not differ in a clear way, return fewer lessons, or none.
+- "openings": 2 to 4 PATTERNS of opening that the most watched videos share (max 14 words each, e.g. "a
+  question about something the viewer does every day"). Describe the pattern; never quote a title.
+- No lesson may tell the writer to exaggerate, mislead or promise something the video does not deliver.
+
+Return ONLY JSON: {{"lessons": [str], "openings": [str]}}"""
+
+
+def channel_results(limit: int = 50) -> list[dict]:
+    """Our recent uploads with views, age in days and the hook line of their description; [] if unavailable."""
+    if not (DONE.exists() and os.getenv("YT_CLIENT_ID")):
+        return []
+    ids = re.findall(r"(?:shorts/|youtu\.be/|watch\?v=)([\w-]{11})", DONE.read_text(encoding="utf-8"))[-limit:]
+    if not ids:
+        return []
+    try:
+        items = youtube_client().videos().list(part="snippet,statistics", id=",".join(ids),
+                                               maxResults=50).execute().get("items", [])
+    except (SystemExit, Exception) as e:  # stats are a bonus, never a reason to fail
+        print(f"  channel stats unavailable: {e}")
+        return []
+    now, out = datetime.now(timezone.utc), []
+    for i in items:
+        try:
+            age = (now - datetime.fromisoformat(i["snippet"]["publishedAt"].replace("Z", "+00:00"))).total_seconds() / 86400
+        except (KeyError, ValueError):
+            continue
+        out.append({"title": i["snippet"].get("title", ""), "views": int(i.get("statistics", {}).get("viewCount", 0)),
+                    "days": age, "hook": (i["snippet"].get("description") or "").strip().split("\n")[0][:110]})
+    return out
+
+
+def learn_lessons() -> dict:
+    """The channel learns from itself: every three days the videos that have had three days to be found are
+    compared, best against worst, and the difference is written down as a few lessons and opening
+    patterns for the next scripts (lessons.json). Best effort; an old or missing file is never an error."""
+    try:
+        saved = json.loads(LESSONS.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        saved = {}
+    today = datetime.now(timezone.utc).date()
+    try:
+        fresh = (today - datetime.fromisoformat(saved["date"]).date()).days < 3
+    except (KeyError, ValueError, TypeError):
+        fresh = False
+    if fresh:
+        return saved
+    rows = sorted((r for r in channel_results() if r["days"] >= 3), key=lambda r: -r["views"])
+    if len(rows) < 8 or rows[0]["views"] < 20:  # too little to learn from: a handful of views is noise
+        return saved
+    k = min(6, len(rows) // 2)
+    show = lambda rs: "\n".join(f'- {r["views"]} views | {r["title"]} | {r["hook"]}' for r in rs)  # noqa: E731
+    try:
+        ans = json.loads(_strip_fences(ask_ai(LESSONS_PROMPT.format(
+            channel=CHANNEL_NAME, best=show(rows[:k]), worst=show(rows[-k:])))))
+    except (SystemExit, Exception) as e:  # noqa: BLE001 - learning is a bonus
+        print(f"  lessons not updated ({str(e)[:100]})")
+        return saved
+    clean = lambda xs, n: [" ".join(str(x).split())[:180] for x in (xs if isinstance(xs, list) else []) if str(x).strip()][:n]  # noqa: E731
+    saved = {"date": today.isoformat(), "videos": len(rows),
+             "lessons": clean(ans.get("lessons"), 5), "openings": clean(ans.get("openings"), 4)}
+    LESSONS.write_text(json.dumps(saved, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(f"  lessons from {len(rows)} of our videos: " + "; ".join(saved["lessons"])[:300])
+    return saved
+
+
+def lessons_text() -> str:
+    got = learn_lessons()
+    if not (got.get("lessons") or got.get("openings")):
+        return ""
+    return ("\nLESSONS FROM OUR OWN CHANNEL (what our viewers really watched; follow them where they fit this idea)\n"
+            + "".join(f"- {x}\n" for x in got.get("lessons", []))
+            + ("Openings that worked for us (use the pattern, with new words):\n"
+               + "".join(f"- {x}\n" for x in got["openings"]) if got.get("openings") else ""))
+
+
 # ================================================================ AI tier (free now, paid once the channel earns)
 
 def month_spend() -> float:
@@ -1269,6 +1359,63 @@ def fix_screenplay(sb: dict, idea: str) -> None:
         print("  the rewrite was no better; keeping the first draft")
 
 
+FACT_CHECK_PROMPT = """You are the fact checker of "{channel}", a channel that explains technology. Below is the
+script of a video about: {idea}
+
+Check every factual claim in the narration and captions: numbers, dates, names, what a product or
+technology does, how it works, comparisons, "always/never/the first/the fastest".
+
+RULES
+- Keep every claim you are confident is true and widely documented, word for word.
+- A claim that is wrong: correct it. A claim you cannot be sure of (an exact number, a date, a ranking, a
+  quote, a price, anything about a recent launch): rewrite the line so it stays true without it ("about",
+  "many", "one of the", or simply say what it does). Never invent a new number or source.
+- Advice that could damage a device, lose data or weaken security is removed or given with its warning.
+- Same number of scenes, same order, same language and script, about the same length per line (it is
+  spoken aloud and timed). Captions stay at most {words} words. A line with nothing to fix is returned unchanged.
+- Names of the open-source projects in the script are not yours to change.
+- "flags": one short English line for each thing you changed and why; [] if the script was clean.
+
+SCRIPT
+{scenes}
+
+Return ONLY JSON: {{"flags": [str], "scenes": [{{"narration": str, "caption": str}}]}}"""
+
+
+def fact_check(sb: dict, idea: str) -> None:
+    """Tech videos: one more reader goes through every claim before anything is drawn or spoken. Wrong
+    facts are corrected, uncertain ones are said in a way that stays true. Best effort."""
+    scenes = sb["scenes"]
+    try:
+        ans = json.loads(_strip_fences(ask_ai(FACT_CHECK_PROMPT.format(
+            channel=CHANNEL_NAME, idea=idea, words=CAPTION_WORDS,
+            scenes=json.dumps([{"narration": s.get("narration", ""), "caption": s.get("caption", "")} for s in scenes],
+                              ensure_ascii=False, indent=1)))))
+        fixed = ans["scenes"]
+        if not isinstance(fixed, list) or len(fixed) != len(scenes):
+            raise ValueError("the scenes came back incomplete")
+    except (SystemExit, Exception) as e:  # noqa: BLE001 - the first draft is still a usable video
+        print(f"  fact check skipped ({str(e)[:100]})")
+        return
+    changed = 0
+    for s, f in zip(scenes, fixed):
+        if not isinstance(f, dict):
+            continue
+        line, cap = " ".join(str(f.get("narration") or "").split()), " ".join(str(f.get("caption") or "").split())
+        old = s.get("narration", "")
+        # a correction, not a rewrite: a line that came back much shorter or longer would break the timing
+        if VOICED and line and line != old and 0.6 <= len(line.split()) / max(1, len(old.split())) <= 1.4:
+            s["narration"] = line
+            changed += 1
+        if cap and cap != s.get("caption") and s.get("caption") and len(cap.split()) <= CAPTION_WORDS \
+                and not re.match(r"#\s*\d", s["caption"]):
+            s["caption"] = cap
+            changed += 1
+    flags = [" ".join(str(x).split())[:140] for x in ans.get("flags") or [] if str(x).strip()][:8]
+    print(f"  fact check: {changed} lines corrected" + ("".join(f"\n    - {x}" for x in flags) if flags else " (script was clean)"))
+    sb["fact_flags"] = flags
+
+
 def match_pictures(sb: dict, idea: str) -> None:
     """Narrated videos: every picture shows what its line says. The storyboard is asked for that, but
     the free models drift (the voice talks about one thing, the picture shows another), so one more
@@ -1527,6 +1674,7 @@ def storyboard(genre: str, idea: str) -> dict:
         if CHARACTERS:
             prompt = prompt.replace("VISUAL RULES", DIALOGUE_RULES.format(
                 lang=NARRATION_LANGUAGE, count="5 to 7" if FILM else "2 or 3") + "\nVISUAL RULES", 1)
+    prompt += lessons_text()
     for attempt in range(2):  # an incomplete storyboard gets one fresh try
         try:
             sb = json.loads(_strip_fences(ask_ai(prompt)))
@@ -1558,6 +1706,8 @@ def storyboard(genre: str, idea: str) -> dict:
             sb["hashtags"] = [series["hashtag"]] + [h for h in sb.get("hashtags") or [] if isinstance(h, str)]
     sb["locations"] = [l for l in sb.get("locations") or [] if isinstance(l, dict) and l.get("look")]
     fix_screenplay(sb, plot)
+    if TECH:
+        fact_check(sb, plot)
     if VOICED:
         match_pictures(sb, plot)
     for s in sb["scenes"]:
@@ -2105,6 +2255,68 @@ def two_looks(img: Path, seconds: float, motion: str, idx: int, dest: Path, move
         kenburns(crop, seconds - first, "zoom_out" if motion == "zoom_in" else "zoom_in", b)
     ff("-i", str(a), "-i", str(b), "-filter_complex", "[0:v][1:v]concat=n=2:v=1:a=0[v]", "-map", "[v]",
        *ENC, str(dest))
+
+
+FRAME_CHECK_PROMPT = """You are the quality checker of an animated video. Each picture below was drawn by an AI from the
+description given before it. Report only pictures that are clearly BROKEN and would look like a mistake
+to a viewer:
+- readable or garbled text, letters, numbers, watermarks or logos drawn into the picture;
+- a deformed body: extra or missing limbs, two heads, a melted or doubled face, fused characters;
+- the main subject of the description is not in the picture at all;
+- a real photograph of a person instead of a drawing.
+Small differences from the description, an odd background or a slightly different pose are FINE: do not
+report them. When in doubt, the picture is fine.
+
+Return ONLY JSON: {"bad": [{"n": int, "why": str}]}  ("n" = the picture's number; [] if all are fine)"""
+FRAME_REDRAWS = int(os.getenv("FRAME_REDRAWS") or 2)  # each redraw costs one picture of the free allowance
+
+
+def frame_check(sb: dict, imgs: list[Path], sources: dict, seed: int) -> None:
+    """Looks at the finished pictures before the video is cut: a clearly broken one (garbled text, a
+    deformed body, the subject missing) is drawn again, at most FRAME_REDRAWS per video. Needs a model
+    that can see (the free Gemini models can); without one, or on any doubt, the pictures stay."""
+    idx = [i for i in range(len(sb["scenes"])) if sources.get(i) and imgs[i].exists()]
+    if not (idx and FRAME_REDRAWS > 0 and os.getenv("GEMINI_API_KEY")):
+        return
+    parts = [{"text": FRAME_CHECK_PROMPT}]
+    try:
+        for i in idx:
+            small = imgs[i].with_name(f"look_{i:02d}.jpg")
+            ff("-i", str(imgs[i]), "-vf", "scale=448:448:force_original_aspect_ratio=decrease", "-q:v", "5", str(small))
+            parts += [{"text": f"Picture {i + 1} should show: {sb['scenes'][i]['image_prompt'][:300]}"},
+                      {"inline_data": {"mime_type": "image/jpeg", "data": base64.b64encode(small.read_bytes()).decode()}}]
+    except (subprocess.CalledProcessError, OSError):
+        return
+    bad = None
+    for model in [m for m in gemini_candidates("text") if not m.startswith("gemma")][:3]:
+        try:
+            r = requests.post(f"{GEMINI_BASE}/models/{model}:generateContent", timeout=180,
+                              headers={"x-goog-api-key": os.environ["GEMINI_API_KEY"], "Content-Type": "application/json"},
+                              json={"contents": [{"role": "user", "parts": parts}],
+                                    "generationConfig": {"temperature": 0.1, "responseMimeType": "application/json"}})
+            if r.status_code != 200:
+                print(f"    frame check {model} -> {r.status_code}")
+                continue
+            text = "".join(p.get("text", "") for p in r.json()["candidates"][0]["content"]["parts"] if not p.get("thought"))
+            bad = json.loads(_strip_fences(text)).get("bad")
+            break
+        except (requests.RequestException, KeyError, IndexError, ValueError, AttributeError) as e:
+            print(f"    frame check {model}: {str(e)[:80]}")
+    if not isinstance(bad, list):
+        print("  frame check skipped (no model that can see answered)")
+        return
+    found = [(int(b["n"]) - 1, " ".join(str(b.get("why") or "").split())[:90]) for b in bad
+             if isinstance(b, dict) and str(b.get("n", "")).isdigit() and int(b["n"]) - 1 in idx]
+    redrawn = 0
+    for i, why in found[:FRAME_REDRAWS]:
+        fresh = imgs[i].with_name(f"redo_{i:02d}.png")
+        src = gen_image(full_prompt(sb, sb["scenes"][i]), fresh, seed + 7000 + i)
+        if src and fresh.exists():  # the old picture goes only when the new one is really there
+            fresh.replace(imgs[i])
+            sources[i] = src
+            redrawn += 1
+        print(f"    picture {i + 1}: {why} -> {'drawn again' if src else 'kept (no picture service free)'}")
+    print(f"  frame check: {len(idx)} pictures looked at, {len(found)} broken, {redrawn} drawn again")
 
 
 # how many scenes of a video get a second pose drawn (each costs one more picture of the free daily allowance)
@@ -2845,6 +3057,8 @@ def build_video(sb: dict, work: Path, recording: Path | None = None,
                        imgs[k] if k != "thumb" else thumb_img) for k, v in sources.items() if not v}
         for k in horde_batch(missing, minutes=80 if FILM else 45):
             sources[k] = "ai-horde"
+    if VISUAL_MODE == "ai":
+        frame_check(sb, imgs, sources, base_seed)
     moves = second_poses(sb, imgs, sources, base_seed) if VISUAL_MODE == "ai" and voice else {}
     hold = 0.0 if FILM else 2.8  # Shorts hold the last image for the closing line instead of a black card
     for i, s in enumerate(scenes):
