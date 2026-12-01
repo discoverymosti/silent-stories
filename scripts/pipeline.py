@@ -1019,8 +1019,10 @@ OLLAMA_PREFER = ("gpt-oss:120b", "qwen3", "deepseek", "glm", "kimi", "gemma", "g
 
 # OpenRouter's free list changes every few weeks: of the ":free" models offered today, big general
 # models that write good multilingual JSON come first; tiny ones are left out
-OPENROUTER_PREFER = ("gemma-4-31b", "nemotron-3-ultra", "llama-3.3-70b", "deepseek", "qwen", "gemma-4", "ernie",
-                     "mistral", "nemotron-3.5-super")
+# (Gemma comes last: Google's own free Gemma is already tried through the Gemini key, and it is
+# usually rate-limited here at the same moments)
+OPENROUTER_PREFER = ("nemotron-3-ultra", "llama-3.3-70b", "deepseek", "qwen", "mistral", "ernie",
+                     "nemotron-3.5-super", "gemma-4-31b", "gemma-4")
 
 
 def openrouter_models(key: str, listed: list[str]) -> list[str]:
