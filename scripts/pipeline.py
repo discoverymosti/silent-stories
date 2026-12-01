@@ -770,8 +770,16 @@ NARRATION_RULES = """NARRATION RULES (the channel's owner reads the narration al
   really speak, not formal or bookish language), 1-2 short spoken sentences ({per_scene} words). All scenes together: {total} words.
 - It is one continuous piece of storytelling by a warm, personal narrator: it flows from scene to
   scene, and read aloud on its own it is a complete, satisfying {piece}.
-- It adds what pictures cannot: what the character thinks or fears, why something matters, the
-  narrator's own reflection or a little humour. Never a description of the picture ("we see a dog").
+- VOICE AND PICTURE ARE ONE. A viewer hears the line while looking at that scene's picture, so both are
+  about the same thing at the same moment. Write the scene's narration first; then its "image_prompt"
+  shows exactly who and what that line talks about: the person, animal or thing the line names, doing
+  what the line says, with the object and place it mentions. A line about the rooster on the roof has
+  the rooster on the roof in the picture, never the farmer in the kitchen. A line about a thought, a
+  fear or a reason shows the character visibly having it, with the thing it is about in the same picture.
+  One line = one picture: a line never talks about two different moments or places.
+- On top of what is seen, the narration adds what the character thinks or fears, why it matters, the
+  narrator's own reflection or a little humour. It never just lists what is visible ("we see a dog").
+- A scene with a "dialogue" shows the speaker in the picture, mouth open, clearly saying it.
 - Scene 1's narration is the hook: a line that makes a listener stop scrolling. The last scene's
   narration lands the meaning and is the line people remember.
 - Spoken language: short words, natural rhythm, contractions, no lists, no brackets, no stage
@@ -779,6 +787,38 @@ NARRATION_RULES = """NARRATION RULES (the channel's owner reads the narration al
 - "seconds" of each scene = its narration's word count / {wps} + 0.5.
 - The on-screen captions stay as short as before; they highlight, they do not repeat the narration.
 """
+
+PICTURE_MATCH_PROMPT = """You are the film editor of "{channel}". The narration below is final: it is spoken aloud,
+and each scene's picture is on screen exactly while its line is heard. Viewers complain when the
+picture shows something other than what the voice is talking about. For every scene, write the
+picture that shows what its line says at that moment.
+
+Idea: {idea}
+Characters (use only these ids in "cast"): {cast}
+Locations (use only these ids in "location"): {locations}
+
+RULES
+- One entry per scene, same order, same count. The narration, dialogue and captions are not yours to change.
+- "image_prompt" (in English): the person, animal or thing the line NAMES, doing the action the line
+  says, with the object and place it mentions. Refer to characters by their id. Subject and action
+  only, concrete and drawable, one single moment.
+- A line about a thought, a feeling or a reason: show the character visibly having it, and put the
+  thing it is about in the same picture.
+- A line about a number, a comparison or an invisible idea: show it as one simple concrete picture
+  (two piles of different size, a cutaway, a before/after), never a generic person or device.
+- A scene with a "dialogue": the speaker is in the picture, mouth open, clearly saying it.
+- The picture never shows a different subject, place or moment than the line. If the existing
+  "image_prompt" already shows what the line says, return it unchanged.
+- "cast": the ids of every character the picture shows (each character the line names is there).
+  "location": the place the line happens in. "shot": wide, medium, close-up, extreme close-up or
+  over-the-shoulder; avoid the same shot and location twice in a row.
+- No readable text, letters, logos, brands or real people in any picture.
+- "query": a 2-4 word stock-video search for the same picture.
+
+SCENES
+{scenes}
+
+Return ONLY JSON: {{"scenes": [{{"image_prompt": str, "cast": [str], "location": str, "shot": str, "query": str}}]}}"""
 
 # what the code checks after the AI answers (same numbers as the rules in the prompts)
 SCENES_OK, TOTAL_OK, CAPTION_WORDS = ((16, 26), (150.0, 190.0), 8) if FILM else ((8, 12), (45.0, 55.0), 7)
@@ -1183,6 +1223,48 @@ def fix_screenplay(sb: dict, idea: str) -> None:
         print("  the rewrite was no better; keeping the first draft")
 
 
+def match_pictures(sb: dict, idea: str) -> None:
+    """Narrated videos: every picture shows what its line says. The storyboard is asked for that, but
+    the free models drift (the voice talks about one thing, the picture shows another), so one more
+    pass rewrites only the pictures against the finished narration. Best effort: any doubt keeps the draft."""
+    scenes = sb["scenes"]
+    cast = {c.get("id") for c in sb.get("cast") or [] if isinstance(c, dict)}
+    places = {l.get("id") for l in sb.get("locations") or [] if isinstance(l, dict)}
+    keys = ("narration", "dialogue", "caption", "image_prompt", "cast", "location", "shot")
+    try:
+        fix = json.loads(_strip_fences(ask_ai(PICTURE_MATCH_PROMPT.format(
+            channel=CHANNEL_NAME, idea=idea,
+            cast=json.dumps([{k: c.get(k) for k in ("id", "name")} for c in sb.get("cast") or []
+                             if isinstance(c, dict)], ensure_ascii=False),
+            locations=json.dumps([{k: l.get(k) for k in ("id", "look")} for l in sb.get("locations") or []
+                                  if isinstance(l, dict)], ensure_ascii=False),
+            scenes=json.dumps([{k: s.get(k) for k in keys if s.get(k)} for s in scenes],
+                              ensure_ascii=False, indent=1)))))["scenes"]
+        if not isinstance(fix, list) or len(fix) != len(scenes):
+            raise ValueError(f"{len(fix) if isinstance(fix, list) else 'no'} scenes came back for {len(scenes)}")
+    except (SystemExit, Exception) as e:  # noqa: BLE001 - the first draft is still a usable video
+        print(f"  picture check skipped ({str(e)[:100]}); keeping the pictures as written")
+        return
+    changed = 0
+    for s, f in zip(scenes, fix):
+        prompt = " ".join(str((f or {}).get("image_prompt") or "").split()) if isinstance(f, dict) else ""
+        if len(prompt) < 12:
+            continue
+        if prompt != " ".join(str(s.get("image_prompt") or "").split()):
+            changed += 1
+            s["image_prompt"] = prompt
+            if isinstance(f.get("query"), str) and f["query"].strip():
+                s["query"] = f["query"].strip()
+        ids = f.get("cast")
+        if isinstance(ids, list) and all(isinstance(i, str) and i in cast for i in ids):
+            s["cast"] = ids
+        if isinstance(f.get("location"), str) and f["location"] in places:
+            s["location"] = f["location"]
+        if isinstance(f.get("shot"), str) and f["shot"].strip():
+            s["shot"] = f["shot"].strip()
+    print(f"  picture check: {changed} of {len(scenes)} pictures redrawn to show what the voice says")
+
+
 def time_screenplay(scenes: list[dict]) -> None:
     """Scene lengths the edit can rely on: the whole video inside the planned running time, and every
     caption on screen long enough to be read."""
@@ -1428,6 +1510,8 @@ def storyboard(genre: str, idea: str) -> dict:
             sb["hashtags"] = [series["hashtag"]] + [h for h in sb.get("hashtags") or [] if isinstance(h, str)]
     sb["locations"] = [l for l in sb.get("locations") or [] if isinstance(l, dict) and l.get("look")]
     fix_screenplay(sb, plot)
+    if VOICED:
+        match_pictures(sb, plot)
     for s in sb["scenes"]:
         try:
             secs = float(s.get("seconds", 4.5))
