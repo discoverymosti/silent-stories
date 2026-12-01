@@ -1017,6 +1017,26 @@ FREE_TEXT_PROVIDERS = [
 OLLAMA_PREFER = ("gpt-oss:120b", "qwen3", "deepseek", "glm", "kimi", "gemma", "gpt-oss")
 
 
+# OpenRouter's free list changes every few weeks: of the ":free" models offered today, big general
+# models that write good multilingual JSON come first; tiny ones are left out
+# (Gemma comes last: Google's own free Gemma is already tried through the Gemini key, and it is
+# usually rate-limited here at the same moments)
+OPENROUTER_PREFER = ("nemotron-3-ultra", "llama-3.3-70b", "deepseek", "qwen", "mistral", "ernie",
+                     "nemotron-3.5-super", "gemma-4-31b", "gemma-4")
+
+
+def openrouter_models(key: str, listed: list[str]) -> list[str]:
+    """The free OpenRouter models to try, best first: what is really free now, else the listed ones."""
+    try:
+        r = requests.get("https://openrouter.ai/api/v1/models", headers={"Authorization": f"Bearer {key}"}, timeout=30)
+        ids = [str(m.get("id") or "") for m in r.json().get("data") or []]
+    except (requests.RequestException, ValueError, AttributeError):
+        return listed
+    ids = [i for i in ids if i.endswith(":free") and not re.search(r"nano|lightning|embed|coder|-1?[0-9](\.[0-9]+)?b\b", i)]
+    ranked = sorted(ids, key=lambda i: next((n for n, fam in enumerate(OPENROUTER_PREFER) if fam in i), 99))
+    return ranked[:4] or listed
+
+
 def ollama_models(key: str, listed: list[str]) -> list[str]:
     """The hosted Ollama models to try, best first: what the account really offers now, else the listed ones."""
     try:
@@ -1036,7 +1056,8 @@ def _strip_fences(text: str) -> str:
 
 def text_providers() -> list[tuple[str, str, str, list[str]]]:
     """(name, url, key, models) of the free text backups usable in this run, in the order tried."""
-    out = [(name, url, os.environ[env], ollama_models(os.environ[env], models) if name == "ollama" else models)
+    out = [(name, url, os.environ[env], ollama_models(os.environ[env], models) if name == "ollama" else
+            openrouter_models(os.environ[env], models) if name == "openrouter" else models)
            for name, url, env, models in FREE_TEXT_PROVIDERS if os.getenv(env)]
     # Pollinations: works without a key (a free token from auth.pollinations.ai raises its limits)
     out.append(("pollinations", "https://text.pollinations.ai/openai", os.getenv("POLLINATIONS_TOKEN", ""),
@@ -1069,8 +1090,8 @@ def ask_openai_compatible(name: str, url: str, key: str, models: list[str], prom
             continue
         if r.status_code != 200:
             print(f"  {name}/{model} -> {r.status_code}: {r.text[:150]}")
-            if r.status_code in (401, 403):
-                return None  # bad/missing permission: skip this provider
+            if r.status_code in (401, 402, 403):
+                return None  # bad/missing permission, or the account must pay: skip this provider
             continue
         if "json" not in r.headers.get("content-type", ""):
             print(f"  {name} answered {r.headers.get('content-type')} {r.text[:60]!r}, not an API reply; skipping")

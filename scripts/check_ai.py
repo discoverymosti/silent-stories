@@ -59,7 +59,9 @@ if os.getenv("GEMINI_API_KEY"):
             ask = "Compose 10 seconds of calm solo piano." if n in music else "Reply with the word OK."
             r = requests.post(f"{p.GEMINI_BASE}/models/{n}:generateContent", headers=gk, timeout=180,
                               json={"contents": [{"role": "user", "parts": [{"text": ask}]}]})
-            status = "OK (free)" if r.status_code == 200 else f"{r.status_code}: {r.text[:200]}"
+            # these are probes of models the videos do not depend on: say what the answer means, not an error dump
+            status = {200: "OK (free)", 429: "paid only: not used", 404: "retired: not used",
+                      503: "busy right now (temporary)"}.get(r.status_code) or f"{r.status_code}: {r.text[:200]}"
             rows.append(("music" if n in music else "text", n, " ".join(status.split())[:110]))
     except Exception as e:  # noqa: BLE001 - a probe must never fail the check
         print(f"Gemini model listing failed: {e}")
@@ -67,7 +69,26 @@ else:
     rows.append(("text", "gemini", "no key"))
 rows += [("text", name, f"no key ({env})") for name, _, env, _ in p.FREE_TEXT_PROVIDERS if not os.getenv(env)]
 for name, url, key, models in p.text_providers():
-    if name not in ("groq", "openrouter", "ollama"):
+    if name == "ollama":  # every hosted model the key lists: which ones answer without paid credits?
+        try:
+            ids = sorted(m.get("id", "") for m in requests.get(
+                "https://ollama.com/v1/models", headers={"Authorization": f"Bearer {key}"}, timeout=60).json().get("data") or [])
+        except Exception as e:  # noqa: BLE001 - a probe must never fail the check
+            ids = []
+            print(f"ollama model listing failed: {e}")
+        codes = {}
+        for m in ids:
+            try:
+                codes[m] = requests.post(url, headers={"Authorization": f"Bearer {key}"}, timeout=120, json={
+                    "model": m, "max_tokens": 20, "messages": [{"role": "user", "content": "Reply with the word OK."}]}).status_code
+            except requests.RequestException:
+                codes[m] = 0
+        free = [m for m, code in codes.items() if code == 200]
+        print(f"\nollama answers: {codes}\n")
+        rows.append(("text", "ollama", f"OK, free models: {', '.join(free)}" if free else
+                     f"not free: none of the {len(ids)} hosted models answers without paid credits (not used)" if ids
+                     and any(code == 402 for code in codes.values()) else "FAIL (see log above)"))
+    elif name not in ("groq", "openrouter"):
         ok = p.ask_openai_compatible(name, url, key, models, PROMPT)
         rows.append(("text", name, "OK" if ok else "FAIL (see log above)"))
     else:  # these retire models often: test each listed model, then show what the key offers now
@@ -129,15 +150,6 @@ if acct and token:
                 img = base64.b64encode(r.content).decode()
             rows.append(("image", m, f"OK ({len(base64.b64decode(img)) // 1024} KB, {w}x{h} asked)" if img
                          else f"FAIL {r.status_code}: {r.text[:120]}"))
-        # models listed at $0: do they work even when the daily allowance is used up?
-        for m in ("@cf/bytedance/stable-diffusion-xl-lightning", "@cf/lykon/dreamshaper-8-lcm"):
-            if not check_images:
-                continue
-            w, h = p._gen_size()
-            r = requests.post(f"{base}/run/{m}", headers=auth, timeout=180,
-                              json={"prompt": prompt, "width": w, "height": h, "num_steps": 8})
-            ok = r.status_code == 200 and r.headers.get("content-type", "").startswith("image")
-            rows.append(("image", m, f"OK ({len(r.content) // 1024} KB)" if ok else f"FAIL {r.status_code}: {r.text[:120]}"))
     except Exception as e:  # noqa: BLE001 - a probe must never fail the check
         print(f"Cloudflare model listing failed: {e}")
 
