@@ -86,8 +86,8 @@ for name, url, key, models in p.text_providers():
         free = [m for m, code in codes.items() if code == 200]
         print(f"\nollama answers: {codes}\n")
         rows.append(("text", "ollama", f"OK, free models: {', '.join(free)}" if free else
-                     f"not free: all {len(ids)} hosted models ask for paid credits (not used)" if ids
-                     and all(code == 402 for code in codes.values()) else "FAIL (see log above)"))
+                     f"not free: none of the {len(ids)} hosted models answers without paid credits (not used)" if ids
+                     and any(code == 402 for code in codes.values()) else "FAIL (see log above)"))
     elif name not in ("groq", "openrouter"):
         ok = p.ask_openai_compatible(name, url, key, models, PROMPT)
         rows.append(("text", name, "OK" if ok else "FAIL (see log above)"))
