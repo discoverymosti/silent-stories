@@ -67,7 +67,7 @@ else:
     rows.append(("text", "gemini", "no key"))
 rows += [("text", name, f"no key ({env})") for name, _, env, _ in p.FREE_TEXT_PROVIDERS if not os.getenv(env)]
 for name, url, key, models in p.text_providers():
-    if name not in ("groq", "openrouter"):
+    if name not in ("groq", "openrouter", "ollama"):
         ok = p.ask_openai_compatible(name, url, key, models, PROMPT)
         rows.append(("text", name, "OK" if ok else "FAIL (see log above)"))
     else:  # these retire models often: test each listed model, then show what the key offers now
