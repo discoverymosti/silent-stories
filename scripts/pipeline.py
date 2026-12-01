@@ -1069,8 +1069,8 @@ def ask_openai_compatible(name: str, url: str, key: str, models: list[str], prom
             continue
         if r.status_code != 200:
             print(f"  {name}/{model} -> {r.status_code}: {r.text[:150]}")
-            if r.status_code in (401, 403):
-                return None  # bad/missing permission: skip this provider
+            if r.status_code in (401, 402, 403):
+                return None  # bad/missing permission, or the account must pay: skip this provider
             continue
         if "json" not in r.headers.get("content-type", ""):
             print(f"  {name} answered {r.headers.get('content-type')} {r.text[:60]!r}, not an API reply; skipping")
