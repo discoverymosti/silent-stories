@@ -139,6 +139,9 @@ if acct and token:
             w, h = p._gen_size()
             r = requests.post(f"{base}/run/{m}", headers=auth, timeout=180,
                               files={"prompt": (None, prompt), "width": (None, str(w)), "height": (None, str(h))})
+            if r.status_code == 429:  # not broken: the shared free allowance is spent until midnight UTC
+                rows.append(("image", m, "today's free Cloudflare allowance is used up (back at midnight UTC)"))
+                continue
             if r.status_code != 200:  # some models take JSON instead of multipart
                 print(f"  {m} multipart -> {r.status_code}: {r.text[:200]}")
                 r = requests.post(f"{base}/run/{m}", headers=auth, timeout=180,
