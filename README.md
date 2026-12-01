@@ -200,6 +200,7 @@ If the main provider is busy or out of free quota, the next one takes over autom
 |---|---|---|
 | `GROQ_API_KEY` | story text backup (fast GPT-OSS 120B / Qwen) | console.groq.com → API Keys |
 | `OPENROUTER_API_KEY` | story text (only `:free` models) | openrouter.ai → Keys |
+| `OLLAMA_API_KEY` | story text backup (Ollama's hosted open models: GPT-OSS, Qwen, DeepSeek; the best ones the account offers are picked automatically) | ollama.com → sign in → Settings → Keys |
 | `HF_TOKEN` | images (FLUX, small monthly free credits) | huggingface.co → Settings → Access Tokens (Read) |
 | `TOGETHER_API_KEY` | images (`FLUX.1-schnell-Free`) | api.together.ai → API Keys |
 | `POLLINATIONS_TOKEN` | images and text (daily free allowance; without a token only ~1 image) | pollinations.ai → sign in → API token |
@@ -207,7 +208,7 @@ If the main provider is busy or out of free quota, the next one takes over autom
 
 Built in, no signup: **Pollinations** text and images, and **Cloudflare text models** (reuse your Cloudflare key, last resort because they share the image allowance). Gemini tries the newest Flash models (the smartest free ones), then Flash-Lite and Gemma 4, each with its own free quota; Gemini 3.1 Pro and Gemini 4 are paid-only, so they are never called.
 
-Order: text = Gemini → Groq → OpenRouter → Pollinations → Cloudflare; images = Cloudflare **FLUX.2 [klein] 4B** (true 9:16 / 16:9 frames; FLUX.1 [schnell] if klein refuses a prompt; the thumbnail, which decides clicks, gets the bigger **FLUX.2 [klein] 9B** - about 1,360 of the 10,000 free daily neurons, versus ~100-160 per 4B scene) → Hugging Face → Together → Pollinations → **AI Horde** (free volunteer GPUs, no signup; every image still missing is sent at once and they run in parallel, Z-Image-Turbo / FLUX.1-schnell / SDXL, commercial-use licences only) → (stock footage if `PIXABAY_API_KEY`/`PEXELS_API_KEY`). Run **Actions → Check free AI providers** to see which ones work.
+Order: text = Gemini → Groq → OpenRouter → Ollama → Pollinations → Cloudflare; images = Cloudflare **FLUX.2 [klein] 4B** (true 9:16 / 16:9 frames; FLUX.1 [schnell] if klein refuses a prompt; the thumbnail, which decides clicks, gets the bigger **FLUX.2 [klein] 9B** - about 1,360 of the 10,000 free daily neurons, versus ~100-160 per 4B scene) → Hugging Face → Together → Pollinations → **AI Horde** (free volunteer GPUs, no signup; every image still missing is sent at once and they run in parallel, Z-Image-Turbo / FLUX.1-schnell / SDXL, commercial-use licences only) → (stock footage if `PIXABAY_API_KEY`/`PEXELS_API_KEY`). Run **Actions → Check free AI providers** to see which ones work.
 
 **Free models only, until the channel earns.** The only paths here that can bill are Claude (writing) and Gemini pictures, and both stay off until the [paid tier](#paid-ai-later-switches-on-by-itself-once-the-channel-earns) switches on, which also needs a paid key or billing that only you can add. Cloudflare's free plan simply stops for the day at its limit (the video waits for tomorrow, nothing is charged), and GitHub, YouTube and Google sign-in are free.
 

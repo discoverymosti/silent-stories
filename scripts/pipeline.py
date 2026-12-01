@@ -1002,12 +1002,31 @@ def ask_gemini(prompt: str, models: list[str] | None = None, patient: bool = Fal
 #   Groq:          GROQ_API_KEY       (console.groq.com, free plan, no card; run the AI check to
 #                                     see its current models - Groq retires them often)
 #   OpenRouter:    OPENROUTER_API_KEY (openrouter.ai, only ":free" models are requested)
+#   Ollama:        OLLAMA_API_KEY (ollama.com -> Settings -> Keys; its hosted open models)
 FREE_TEXT_PROVIDERS = [
     ("groq", "https://api.groq.com/openai/v1/chat/completions", "GROQ_API_KEY",
      ["openai/gpt-oss-120b", "qwen/qwen3.8-27b", "openai/gpt-oss-20b"]),  # each has its own free daily limit
     ("openrouter", "https://openrouter.ai/api/v1/chat/completions", "OPENROUTER_API_KEY",
      ["meta-llama/llama-3.3-70b-instruct:free", "deepseek/deepseek-chat-v3-0324:free"]),
+    # Ollama's hosted models (ollama.com, free account): the big open models, no computer of your own needed
+    ("ollama", "https://ollama.com/v1/chat/completions", "OLLAMA_API_KEY",
+     ["gpt-oss:120b", "qwen3-coder:480b", "deepseek-v3.1:671b", "gpt-oss:20b"]),
 ]
+# Ollama adds and retires hosted models often: of what the key offers today, the families that write
+# good multilingual JSON come first
+OLLAMA_PREFER = ("gpt-oss:120b", "qwen3", "deepseek", "glm", "kimi", "gemma", "gpt-oss")
+
+
+def ollama_models(key: str, listed: list[str]) -> list[str]:
+    """The hosted Ollama models to try, best first: what the account really offers now, else the listed ones."""
+    try:
+        r = requests.get("https://ollama.com/v1/models", headers={"Authorization": f"Bearer {key}"}, timeout=30)
+        ids = [str(m.get("id") or "") for m in r.json().get("data") or []]
+    except (requests.RequestException, ValueError, AttributeError):
+        return listed
+    ids = [i for i in ids if i and not re.search(r"embed|vision|coder|code", i)] or [i for i in ids if i]
+    ranked = sorted(ids, key=lambda i: next((n for n, fam in enumerate(OLLAMA_PREFER) if fam in i), 99))
+    return ranked[:4] or listed
 
 
 def _strip_fences(text: str) -> str:
@@ -1017,7 +1036,8 @@ def _strip_fences(text: str) -> str:
 
 def text_providers() -> list[tuple[str, str, str, list[str]]]:
     """(name, url, key, models) of the free text backups usable in this run, in the order tried."""
-    out = [(name, url, os.environ[env], models) for name, url, env, models in FREE_TEXT_PROVIDERS if os.getenv(env)]
+    out = [(name, url, os.environ[env], ollama_models(os.environ[env], models) if name == "ollama" else models)
+           for name, url, env, models in FREE_TEXT_PROVIDERS if os.getenv(env)]
     # Pollinations: works without a key (a free token from auth.pollinations.ai raises its limits)
     out.append(("pollinations", "https://text.pollinations.ai/openai", os.getenv("POLLINATIONS_TOKEN", ""),
                 ["openai", "mistral"]))
