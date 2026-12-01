@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       images:
-        description: "Also test image providers (uses 1 free image each)"
+        description: "Also test image providers (spends about a quarter of the day's free pictures: leave off on upload days)"
         type: boolean
-        default: true
+        default: false
 
 permissions:
   contents: read
