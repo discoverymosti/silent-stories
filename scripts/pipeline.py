@@ -2032,6 +2032,24 @@ def reframe_scene(img: Path, seconds: float, idx: int, dest: Path) -> None:
     kenburns(crop, seconds, CAMERA_MOVES[(idx + 2) % len(CAMERA_MOVES)], dest)
 
 
+# a still picture held longer than this gets a second look (a cut closer), so something on screen
+# changes every few seconds while the voice goes on: the pacing narrated Shorts are edited with
+SECOND_LOOK = 6.0 if FILM else 4.8
+
+
+def two_looks(img: Path, seconds: float, motion: str, idx: int, dest: Path) -> None:
+    """One picture, two shots: the whole frame first, then a cut closer on its middle with another
+    camera move. The picture stays the one the voice is talking about; only the framing changes."""
+    first = round(seconds * 0.55 * FPS) / FPS
+    a, b, crop = dest.with_name(dest.stem + "_a.mp4"), dest.with_name(dest.stem + "_b.mp4"), dest.with_suffix(".png")
+    kenburns(img, first, motion, a)
+    x, y = [("iw*0.13", "ih*0.08"), ("iw*0.08", "ih*0.12"), ("iw*0.18", "ih*0.12")][idx % 3]
+    ff("-i", str(img), "-vf", f"crop=iw*0.74:ih*0.74:{x}:{y}", str(crop))
+    kenburns(crop, seconds - first, "zoom_out" if motion == "zoom_in" else "zoom_in", b)
+    ff("-i", str(a), "-i", str(b), "-filter_complex", "[0:v][1:v]concat=n=2:v=1:a=0[v]", "-map", "[v]",
+       *ENC, str(dest))
+
+
 def gradient_scene(seconds: float, dest: Path, idx: int) -> None:
     hue = (idx * 37) % 360
     vf = (f"geq=r='40+30*sin(2*PI*(X/W+T/8))':g='30+20*sin(2*PI*(Y/H+T/9))':b='60+40*cos(2*PI*(X/W-T/7))',"
@@ -2750,7 +2768,11 @@ def build_video(sb: dict, work: Path, recording: Path | None = None,
         raw = work / f"raw_{i:02d}.mp4"
         src = sources.get(i)
         if src:
-            kenburns(imgs[i], L, s["camera"], part)
+            if voice and s["seconds"] >= SECOND_LOOK:
+                two_looks(imgs[i], L, s["camera"], i, part)
+                src += " x2"
+            else:
+                kenburns(imgs[i], L, s["camera"], part)
             report["ai"] += 1
         elif fetch_clip(s.get("query") or s["image_prompt"][:40], raw, used):
             clip_scene(raw, L, part)
