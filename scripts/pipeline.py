@@ -517,12 +517,18 @@ LEAST WATCHED
 {worst}
 
 RULES
+- The channel's topics and genres are chosen by its owner and are not yours to change. The lessons are
+  about HOW a video is told and packaged, so they must work for any topic and any genre: the wording
+  of the title, the first spoken line, how concrete or vague things are named, how the payoff is set up.
+  Never a lesson that says which topics or genres to make or to drop.
 - "lessons": 3 to 5 short instructions for the script writer (max 22 words each), each starting with "Do" or
-  "Avoid", about topic choice, the opening line, the title or the kind of story. Only what this data really
-  shows: if best and worst do not differ in a clear way, return fewer lessons, or none.
-- "openings": 2 to 4 PATTERNS of opening that the most watched videos share (max 14 words each, e.g. "a
-  question about something the viewer does every day"). Describe the pattern; never quote a title.
-- No lesson may tell the writer to exaggerate, mislead or promise something the video does not deliver.
+  "Avoid". Only what this data really shows: if best and worst do not differ in a clear way, return fewer
+  lessons, or none.
+- "openings": 2 to 4 FORMS of opening that the most watched videos share (max 14 words each), free of any
+  topic, e.g. "a question about something the viewer does every day", "a number that sounds impossible",
+  "the middle of the action". Describe the form; never quote a title.
+- No lesson may tell the writer to exaggerate, make big claims, mislead or promise something the video does
+  not deliver.
 
 Return ONLY JSON: {{"lessons": [str], "openings": [str]}}"""
 
@@ -564,7 +570,7 @@ def learn_lessons() -> dict:
         fresh = (today - datetime.fromisoformat(saved["date"]).date()).days < 3
     except (KeyError, ValueError, TypeError):
         fresh = False
-    if fresh:
+    if fresh and saved.get("v") == 2:
         return saved
     rows = sorted((r for r in channel_results() if r["days"] >= 3), key=lambda r: -r["views"])
     if len(rows) < 8 or rows[0]["views"] < 20:  # too little to learn from: a handful of views is noise
@@ -578,7 +584,7 @@ def learn_lessons() -> dict:
         print(f"  lessons not updated ({str(e)[:100]})")
         return saved
     clean = lambda xs, n: [" ".join(str(x).split())[:180] for x in (xs if isinstance(xs, list) else []) if str(x).strip()][:n]  # noqa: E731
-    saved = {"date": today.isoformat(), "videos": len(rows),
+    saved = {"v": 2, "date": today.isoformat(), "videos": len(rows),
              "lessons": clean(ans.get("lessons"), 5), "openings": clean(ans.get("openings"), 4)}
     LESSONS.write_text(json.dumps(saved, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"  lessons from {len(rows)} of our videos: " + "; ".join(saved["lessons"])[:300])
@@ -587,9 +593,10 @@ def learn_lessons() -> dict:
 
 def lessons_text() -> str:
     got = learn_lessons()
-    if not (got.get("lessons") or got.get("openings")):
+    if got.get("v") != 2 or not (got.get("lessons") or got.get("openings")):
         return ""
-    return ("\nLESSONS FROM OUR OWN CHANNEL (what our viewers really watched; follow them where they fit this idea)\n"
+    return ("\nLESSONS FROM OUR OWN CHANNEL (how our most watched videos were told. The idea and its genre above "
+            "are fixed: use these only for the title, the first line and the telling, and never to exaggerate)\n"
             + "".join(f"- {x}\n" for x in got.get("lessons", []))
             + ("Openings that worked for us (use the pattern, with new words):\n"
                + "".join(f"- {x}\n" for x in got["openings"]) if got.get("openings") else ""))
@@ -1391,7 +1398,8 @@ def fact_check(sb: dict, idea: str) -> None:
             channel=CHANNEL_NAME, idea=idea, words=CAPTION_WORDS,
             scenes=json.dumps([{"narration": s.get("narration", ""), "caption": s.get("caption", "")} for s in scenes],
                               ensure_ascii=False, indent=1)))))
-        fixed = ans["scenes"]
+        ans = ans if isinstance(ans, dict) else {"scenes": ans}
+        fixed = ans.get("scenes")
         if not isinstance(fixed, list) or len(fixed) != len(scenes):
             raise ValueError("the scenes came back incomplete")
     except (SystemExit, Exception) as e:  # noqa: BLE001 - the first draft is still a usable video
@@ -1432,7 +1440,8 @@ def match_pictures(sb: dict, idea: str) -> None:
             locations=json.dumps([{k: l.get(k) for k in ("id", "look")} for l in sb.get("locations") or []
                                   if isinstance(l, dict)], ensure_ascii=False),
             scenes=json.dumps([{k: s.get(k) for k in keys if s.get(k)} for s in scenes],
-                              ensure_ascii=False, indent=1)))))["scenes"]
+                              ensure_ascii=False, indent=1)))))
+        fix = fix.get("scenes") if isinstance(fix, dict) else fix  # some models answer with the bare list
         if not isinstance(fix, list) or len(fix) != len(scenes):
             raise ValueError(f"{len(fix) if isinstance(fix, list) else 'no'} scenes came back for {len(scenes)}")
     except (SystemExit, Exception) as e:  # noqa: BLE001 - the first draft is still a usable video
@@ -2288,12 +2297,15 @@ def frame_check(sb: dict, imgs: list[Path], sources: dict, seed: int) -> None:
     except (subprocess.CalledProcessError, OSError):
         return
     bad = None
-    for model in [m for m in gemini_candidates("text") if not m.startswith("gemma")][:3]:
+    # every free model has its own quota: when the Flash models are used up or busy, Flash-Lite and Gemma
+    # (which can see too) still answer
+    for model in gemini_candidates("text")[:6]:
         try:
             r = requests.post(f"{GEMINI_BASE}/models/{model}:generateContent", timeout=180,
                               headers={"x-goog-api-key": os.environ["GEMINI_API_KEY"], "Content-Type": "application/json"},
                               json={"contents": [{"role": "user", "parts": parts}],
-                                    "generationConfig": {"temperature": 0.1, "responseMimeType": "application/json"}})
+                                    "generationConfig": {"temperature": 0.1} | ({} if model.startswith("gemma") else
+                                                                               {"responseMimeType": "application/json"})})
             if r.status_code != 200:
                 print(f"    frame check {model} -> {r.status_code}")
                 continue
