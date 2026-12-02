@@ -1,14 +1,15 @@
 {
+ "v": 2,
  "date": "2026-12-02",
- "videos": 45,
+ "videos": 44,
  "lessons": [
-  "Do focus on real-world nature phenomena, crafting processes, and genuine emotional animal or human stories.",
-  "Avoid overly fictional mystery narratives or niche dramatic fiction that fail to attract organic search interest.",
-  "Do use clear, descriptive titles that directly state the fascinating process or question being explored."
+  "Do state a clear factual mystery or visual transformation immediately in the title.",
+  "Avoid vague narrative setups that hide the core premise of the story.",
+  "Do focus the packaging on tangible, real-world processes rather than abstract emotional scenarios."
  ],
  "openings": [
-  "a direct question about a fascinating natural phenomenon",
-  "a clear reveal of an intricate manufacturing or craft process",
-  "a touching setup of an everyday street encounter with an animal"
+  "a direct question about a hidden natural geometry",
+  "a statement revealing a detailed physical process",
+  "an observational hook about an animal routine"
  ]
 }
