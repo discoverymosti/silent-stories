@@ -22,6 +22,21 @@ X keys are GitHub Actions secrets. No personal data is collected, sold or shared
 
 **Revoking access.** Access can be revoked at any time at https://myaccount.google.com/permissions.
 
+## Data deletion
+
+The tool stores no data about any user other than its owner. To delete everything it holds:
+
+1. **Facebook and Instagram:** remove the app at Facebook → Settings & privacy → Settings →
+   **Business integrations** (or **Apps and websites**) → select the app → **Remove**. This revokes the
+   Page token at once; the encrypted copy in the repository (`meta_token.enc`) can then no longer be
+   used, and the owner deletes the file.
+2. **Google / YouTube:** remove the app at https://myaccount.google.com/permissions and delete
+   `yt_token.enc` from the repository.
+3. **X:** revoke the app at X → Settings → Security and account access → Apps and sessions.
+
+Posts already published stay on the owner's own accounts until the owner deletes them there.
+Questions: open an issue at https://github.com/discoverymosti/silent-stories/issues.
+
 **Google API Services.** Use of information received from Google APIs adheres to the
 [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy),
 including the Limited Use requirements. This tool uses YouTube API Services; see the
