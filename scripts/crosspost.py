@@ -27,6 +27,7 @@ import requests
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "out"
+CHANNEL = os.getenv("CHANNEL", "main").strip().lower()
 GRAPH = f"https://graph.facebook.com/{os.getenv('META_GRAPH_VERSION', 'v23.0')}"
 RUPLOAD = "https://rupload.facebook.com"
 
@@ -38,7 +39,7 @@ def caption(meta: dict, limit: int) -> str:
 
 
 def meta_credentials() -> dict | None:
-    enc = ROOT / "meta_token.enc"
+    enc = ROOT / "meta_token.enc" if CHANNEL == "main" else ROOT / "channels" / CHANNEL / "meta_token.enc"
     if not (enc.exists() and os.getenv("META_APP_SECRET")):
         return None
     out = subprocess.run(["openssl", "enc", "-d", "-aes-256-cbc", "-pbkdf2", "-a",
