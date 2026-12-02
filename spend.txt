@@ -1,2 +1,6 @@
 # Paid AI spend log, written by the pipeline: time (UTC) | model | estimated USD.
 # Free models are never logged. Monthly cap: PAID_BUDGET_USD (README: Paid AI later).
+2026-12-02T16:23Z | claude claude-opus-5-5 | 0.0211
+2026-12-02T16:25Z | claude claude-opus-5-5 | 0.2888
+2026-12-02T16:25Z | claude claude-opus-5-5 | 0.0271
+2026-12-02T16:26Z | claude claude-opus-5-5 | 0.0599

@@ -1,14 +1,18 @@
 {
- "date": "2026-12-01",
+ "v": 3,
+ "date": "2026-12-02",
  "videos": 44,
  "lessons": [
-  "Do focus on groundbreaking math breakthroughs, popular consumer hardware physics, and major aerospace milestones rather than routine software or corporate news.",
-  "Avoid dry bureaucratic or administrative updates like tax codes and corporate CEO transitions which fail to drive viewer curiosity.",
-  "Do craft titles highlighting monumental claims or fascinating technology mechanics that directly impact futuristic tech innovation."
+  "Do name a concrete result something achieves in the title, not an abstract announcement or status change.",
+  "Avoid vague abstract nouns like transition, upgrade, transparency or 'what it means'; say exactly what changed and what it does.",
+  "Do open with one tangible thing the viewer can picture and the surprising effect it produces.",
+  "Do set up the payoff as how something works, then deliver the mechanism step by step.",
+  "Avoid making an organization or institution the subject of the first line; lead with the thing itself."
  ],
  "openings": [
-  "a dramatic announcement about solving a historically famous complex mathematical problem",
-  "an explanation of physical science principles behind popular everyday consumer tech devices",
-  "a bold statement regarding a revolutionary aerospace engineering achievement changing history"
+  "A familiar thing doing something that seems impossible",
+  "The striking outcome stated first, with the explanation promised next",
+  "A promise to show how something works using simple principles",
+  "An extreme but accurate result stated plainly in one sentence"
  ]
 }
