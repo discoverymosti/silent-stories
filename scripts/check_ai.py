@@ -32,6 +32,16 @@ if p.PAID and os.getenv("ANTHROPIC_API_KEY"):
         rows.append(("text", "claude", "OK (paid)"))
     except Exception as e:  # noqa: BLE001
         rows.append(("text", "claude", f"FAIL {str(e)[:80]}"))
+elif os.getenv("ANTHROPIC_API_KEY"):  # paid tier off: one tiny call (well under a cent) just to prove the key works
+    try:
+        import anthropic
+        m = anthropic.Anthropic().messages.create(model=p.CLAUDE_MODEL, max_tokens=300,
+                                                  messages=[{"role": "user", "content": "Reply with the word OK."}])
+        inp, out = p.CLAUDE_PRICES.get(m.model, (10.0, 50.0))
+        p.log_spend(f"claude key test {m.model}", (m.usage.input_tokens * inp + m.usage.output_tokens * out) / 1e6)
+        rows.append(("text", "claude", f"key works ({m.model}); used only when AI_TIER=paid"))
+    except Exception as e:  # noqa: BLE001 - a probe must never fail the check
+        rows.append(("text", "claude", f"FAIL {' '.join(str(e).split())[:120]}"))
 
 if os.getenv("GEMINI_API_KEY"):
     try:

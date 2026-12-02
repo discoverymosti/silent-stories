@@ -145,6 +145,7 @@ jobs:
           VIDEO_FORMAT: ${{ steps.due.outputs.format }}
           WATERMARK: ${{ vars.WATERMARK || 'DiscoveryMosti' }}
           AI_TIER: ${{ vars.AI_TIER || 'auto' }}
+          PAID_UNTIL: ${{ vars.PAID_UNTIL }}
           PAID_MIN_REVENUE_USD: ${{ vars.PAID_MIN_REVENUE_USD }}
           PAID_BUDGET_USD: ${{ vars.PAID_BUDGET_USD }}
           CLAUDE_MODEL: ${{ vars.CLAUDE_MODEL }}
