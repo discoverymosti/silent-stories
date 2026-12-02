@@ -2,6 +2,12 @@ name: Connect Facebook & Instagram
 
 on:
   workflow_dispatch:
+    inputs:
+      channel:
+        description: "Which YouTube channel posts to this Facebook Page + Instagram"
+        type: choice
+        options: [main, tech]
+        default: main
 
 permissions:
   contents: write
@@ -22,7 +28,8 @@ jobs:
           META_APP_ID: ${{ secrets.META_APP_ID }}
           META_APP_SECRET: ${{ secrets.META_APP_SECRET }}
           META_USER_TOKEN: ${{ secrets.META_USER_TOKEN }}
-          META_PAGE_NAME: ${{ vars.META_PAGE_NAME }}
+          META_PAGE_NAME: ${{ inputs.channel == 'tech' && vars.TECH_META_PAGE_NAME || vars.META_PAGE_NAME }}
+          CHANNEL: ${{ inputs.channel }}
         run: |
           pip install -q requests
           python scripts/connect_meta.py
@@ -31,6 +38,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add meta_token.enc
-          git diff --cached --quiet || git commit -m "chore: connect Facebook & Instagram [skip ci]"
+          if [ "${{ inputs.channel }}" = tech ]; then git add channels/tech/meta_token.enc; else git add meta_token.enc; fi
+          git diff --cached --quiet || git commit -m "chore: connect Facebook & Instagram (${{ inputs.channel }}) [skip ci]"
           git pull --rebase -q && git push

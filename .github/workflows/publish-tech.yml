@@ -173,6 +173,15 @@ jobs:
           SKIP_UPLOAD: ${{ github.event_name == 'workflow_dispatch' && !inputs.only_if_due && inputs.skip_upload || 'false' }}
         run: python scripts/pipeline.py
 
+      - name: Cross-post to Instagram and Facebook
+        if: success() && steps.due.outputs.go == 'true' && !(github.event_name == 'workflow_dispatch' && inputs.skip_upload && !inputs.only_if_due)
+        continue-on-error: true
+        env:
+          CHANNEL: tech
+          YT_PRIVACY: ${{ vars.YT_PRIVACY || 'public' }}
+          META_APP_SECRET: ${{ secrets.META_APP_SECRET }}
+        run: python scripts/crosspost.py
+
       - name: Keep video as downloadable artifact
         if: always() && steps.due.outputs.go == 'true'
         uses: actions/upload-artifact@v7

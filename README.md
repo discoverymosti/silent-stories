@@ -57,7 +57,7 @@ Nothing is cross-posted while the YouTube video is private (`YT_PRIVACY` = `priv
 3. App settings → Basic: copy **App ID** and **App secret**. Add the privacy policy URL `https://github.com/discoverymosti/silent-stories/blob/main/PRIVACY.md`.
 4. **Tools → Graph API Explorer:** choose your app, *Get User Access Token* with `pages_show_list, pages_read_engagement, pages_manage_posts, instagram_basic, instagram_content_publish, business_management`, then **Generate Access Token** and approve your Page + Instagram.
 5. GitHub secrets: `META_APP_ID`, `META_APP_SECRET`, `META_USER_TOKEN` (the token from step 4). Optional variable `META_PAGE_NAME` if you manage several Pages.
-6. **Actions → Connect Facebook & Instagram → Run workflow.** The log shows the Page and @instagram it connected. It saves a non-expiring Page token encrypted as `meta_token.enc`; you can then delete `META_USER_TOKEN`.
+6. **Actions → Connect Facebook & Instagram → Run workflow**, channel `main` (the Entertainment channel) or `tech` (the Tech channel; its Page is chosen with the variable `TECH_META_PAGE_NAME`). Each channel can have its own Page and Instagram; connect each one once. The log shows the Page and @instagram it connected. It saves a non-expiring Page token encrypted as `meta_token.enc`; you can then delete `META_USER_TOKEN`.
 7. Switch the app to **Live** (top bar) so posts are public.
 
 **X (one-time, ~10 min):**

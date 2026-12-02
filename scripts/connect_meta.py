@@ -22,6 +22,9 @@ from pathlib import Path
 import requests
 
 ROOT = Path(__file__).resolve().parent.parent
+CHANNEL = os.getenv("CHANNEL", "main").strip().lower()
+# each YouTube channel can post to its own Facebook Page + Instagram: the Tech channel's are kept apart
+TOKEN_FILE = ROOT / "meta_token.enc" if CHANNEL == "main" else ROOT / "channels" / CHANNEL / "meta_token.enc"
 GRAPH = f"https://graph.facebook.com/{os.getenv('META_GRAPH_VERSION', 'v23.0')}"
 
 
@@ -56,8 +59,10 @@ def main() -> int:
                        "page_token": page["access_token"], "ig_id": ig.get("id")}).encode()
     enc = subprocess.run(["openssl", "enc", "-aes-256-cbc", "-pbkdf2", "-salt", "-a",
                           "-pass", "env:META_APP_SECRET"], input=data, capture_output=True, check=True).stdout
-    (ROOT / "meta_token.enc").write_bytes(enc)
-    print("Saved encrypted credentials to meta_token.enc. You can now delete the META_USER_TOKEN secret.")
+    TOKEN_FILE.parent.mkdir(parents=True, exist_ok=True)
+    TOKEN_FILE.write_bytes(enc)
+    print(f"Saved encrypted credentials for the {CHANNEL} channel to {TOKEN_FILE.relative_to(ROOT)}. "
+          "You can now delete the META_USER_TOKEN secret.")
     return 0
 
 
