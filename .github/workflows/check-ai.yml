@@ -39,6 +39,7 @@ jobs:
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           AI_TIER: ${{ vars.AI_TIER || 'auto' }}
+          PAID_UNTIL: ${{ vars.PAID_UNTIL }}
           PAID_MIN_REVENUE_USD: ${{ vars.PAID_MIN_REVENUE_USD }}
           PAID_BUDGET_USD: ${{ vars.PAID_BUDGET_USD }}
           CLAUDE_MODEL: ${{ vars.CLAUDE_MODEL }}

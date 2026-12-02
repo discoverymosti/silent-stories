@@ -82,6 +82,18 @@ AI_TIER = "free" if _FREE_ONLY == "true" else (
     os.getenv("AI_TIER") or ("paid" if _FREE_ONLY == "false" else "auto")).strip().lower()
 PAID_MIN_REVENUE = float(os.getenv("PAID_MIN_REVENUE_USD") or 20)
 PAID_BUDGET = float(os.getenv("PAID_BUDGET_USD") or 10)
+# last day (UTC, YYYY-MM-DD) paid models may be used, e.g. the day before promotional API credits expire:
+# from the next day on the run is free again by itself, so nothing is ever billed to a card afterwards
+PAID_UNTIL = (os.getenv("PAID_UNTIL") or "").strip()
+
+
+def paid_period_over() -> bool:
+    if not PAID_UNTIL:
+        return False
+    try:
+        return datetime.now(timezone.utc).date() > datetime.strptime(PAID_UNTIL, "%Y-%m-%d").date()
+    except ValueError:
+        return True  # a date that can't be read: be safe, no paid models
 SPEND = ROOT / "spend.txt"
 PAID = False  # decided once per run by decide_tier()
 # $ per million input / output tokens, for the spend log (an unknown model is costed as the dearest)
@@ -627,6 +639,9 @@ def log_spend(what: str, usd: float) -> None:
 def paid_ok(cost: float = 0.0) -> bool:
     """Paid models allowed for a call that may cost `cost`: paid tier on and the budget not reached."""
     global PAID
+    if PAID and paid_period_over():
+        print(f"  the paid period ended ({PAID_UNTIL}): free models only from here")
+        PAID = False
     if PAID and month_spend() + cost > PAID_BUDGET:
         print(f"  this month's paid AI budget (${PAID_BUDGET:g}) is reached: free models only from here")
         PAID = False
@@ -690,10 +705,12 @@ def decide_tier() -> None:
     PAID = False
     if AI_TIER == "free":
         why = "AI_TIER=free"
+    elif paid_period_over():
+        why = f"the paid period ended (PAID_UNTIL={PAID_UNTIL})"
     elif month_spend() >= PAID_BUDGET:
         why = f"this month's paid AI budget (${PAID_BUDGET:g}) is used up"
     elif AI_TIER == "paid":
-        PAID, why = True, "AI_TIER=paid"
+        PAID, why = True, "AI_TIER=paid" + (f" until {PAID_UNTIL}" if PAID_UNTIL else "")
     elif AI_TIER == "auto":
         earning = channel_monetized() if os.getenv("YT_CLIENT_ID") else None
         PAID = earning is True
