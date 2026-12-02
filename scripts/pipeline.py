@@ -538,7 +538,8 @@ RULES
   lessons, or none.
 - "openings": 2 to 4 FORMS of opening that the most watched videos share (max 14 words each), free of any
   topic, e.g. "a question about something the viewer does every day", "a number that sounds impossible",
-  "the middle of the action". Describe the form; never quote a title.
+  "the middle of the action". Describe the form; never quote a title. Test each line: if it names a
+  subject (nature, animals, machines, crafts, emotions, mysteries, a place), rewrite it without one.
 - No lesson may tell the writer to exaggerate, make big claims, mislead or promise something the video does
   not deliver.
 
@@ -582,7 +583,7 @@ def learn_lessons() -> dict:
         fresh = (today - datetime.fromisoformat(saved["date"]).date()).days < 3
     except (KeyError, ValueError, TypeError):
         fresh = False
-    if fresh and saved.get("v") == 2:
+    if fresh and saved.get("v") == 3:
         return saved
     rows = sorted((r for r in channel_results() if r["days"] >= 3), key=lambda r: -r["views"])
     if len(rows) < 8 or rows[0]["views"] < 20:  # too little to learn from: a handful of views is noise
@@ -596,7 +597,7 @@ def learn_lessons() -> dict:
         print(f"  lessons not updated ({str(e)[:100]})")
         return saved
     clean = lambda xs, n: [" ".join(str(x).split())[:180] for x in (xs if isinstance(xs, list) else []) if str(x).strip()][:n]  # noqa: E731
-    saved = {"v": 2, "date": today.isoformat(), "videos": len(rows),
+    saved = {"v": 3, "date": today.isoformat(), "videos": len(rows),
              "lessons": clean(ans.get("lessons"), 5), "openings": clean(ans.get("openings"), 4)}
     LESSONS.write_text(json.dumps(saved, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"  lessons from {len(rows)} of our videos: " + "; ".join(saved["lessons"])[:300])
@@ -605,7 +606,7 @@ def learn_lessons() -> dict:
 
 def lessons_text() -> str:
     got = learn_lessons()
-    if got.get("v") != 2 or not (got.get("lessons") or got.get("openings")):
+    if got.get("v") != 3 or not (got.get("lessons") or got.get("openings")):
         return ""
     return ("\nLESSONS FROM OUR OWN CHANNEL (how our most watched videos were told. The idea and its genre above "
             "are fixed: use these only for the title, the first line and the telling, and never to exaggerate)\n"
