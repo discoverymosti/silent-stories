@@ -1,15 +1,17 @@
 {
- "v": 2,
- "date": "2026-12-02",
+ "v": 3,
+ "date": "2026-12-03",
  "videos": 44,
  "lessons": [
-  "Do state a clear factual mystery or visual transformation immediately in the title.",
-  "Avoid vague narrative setups that hide the core premise of the story.",
-  "Do focus the packaging on tangible, real-world processes rather than abstract emotional scenarios."
+  "Do build the title around one central subject doing one simple action, not a chain of stacked roles and descriptors.",
+  "Do phrase a question title about something real the viewer can observe, not a first-person puzzle about the narrator.",
+  "Avoid titles that reveal the outcome or resolution; name the situation and let the video deliver the payoff.",
+  "Do anchor the setup with one concrete place or time detail instead of dramatic verbs like fights, saves, transforms."
  ],
  "openings": [
-  "a direct question about a hidden natural geometry",
-  "a statement revealing a detailed physical process",
-  "an observational hook about an animal routine"
+  "a 'why' question about a pattern anyone can see",
+  "a promise to show, step by step, how something gets made",
+  "one figure in a single quiet moment, with place and time named",
+  "a small repeated act of kindness, introduced before its consequence"
  ]
 }
