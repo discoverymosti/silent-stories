@@ -136,13 +136,21 @@ def main() -> int:
         cred = meta_credentials()
     except Exception as e:  # noqa: BLE001
         print(f"Meta credentials unreadable: {e}")
-    if cred and cred.get("ig_id") and not film:  # Reels are vertical; films stay on YouTube/Facebook
-        jobs.append(("Instagram Reel", lambda: instagram_reel(cred, video, text)))
-    if cred and cred.get("page_id"):
+    only = os.getenv("SHARE_TO", "all").strip().lower()  # all | instagram | facebook
+    if cred and cred.get("ig_id") and not film and only in ("all", "instagram"):  # Reels are vertical; films stay on YouTube/Facebook
+        def ig_job():
+            try:
+                return instagram_reel(cred, video, text)
+            except RuntimeError as e:
+                print(f"Instagram Reel: first try failed ({str(e)[:160]}); trying again in 60 s")
+                time.sleep(60)
+                return instagram_reel(cred, video, text)
+        jobs.append(("Instagram Reel", ig_job))
+    if cred and cred.get("page_id") and only in ("all", "facebook"):
         jobs.append(("Facebook Page " + ("video" if film else "Reel"),
                      (lambda: facebook_video(cred, video, meta["title"], text)) if film
                      else (lambda: facebook_reel(cred, video, text))))
-    if all(os.getenv(k) for k in ("X_API_KEY", "X_API_SECRET", "X_ACCESS_TOKEN", "X_ACCESS_SECRET")):
+    if only == "all" and all(os.getenv(k) for k in ("X_API_KEY", "X_API_SECRET", "X_ACCESS_TOKEN", "X_ACCESS_SECRET")):
         jobs.append(("X post", lambda: x_post(meta)))
     if not jobs:
         print("No social accounts connected - skipping cross-posting.")
