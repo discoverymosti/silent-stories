@@ -61,6 +61,39 @@ def diagnose(app_id: str, secret: str, user: str) -> None:
               "(if it was reset, the old one stops working).")
 
 
+NEEDED = ["pages_show_list", "pages_read_engagement", "pages_manage_posts",
+          "instagram_basic", "instagram_content_publish", "business_management"]
+
+
+def check_permissions(token: str, app_id: str, secret: str, page: dict, ig_id: str | None) -> bool:
+    """Say plainly which permissions the token has, for this Page and Instagram account."""
+    perms = get("me/permissions", access_token=token).get("data", [])
+    granted = {p["permission"] for p in perms if p.get("status") == "granted"}
+    declined = {p["permission"] for p in perms if p.get("status") == "declined"}
+    # a permission can be granted for some Pages/Instagram accounts and not others
+    dbg = get("debug_token", input_token=token, access_token=f"{app_id}|{secret}").get("data", {})
+    targets = {g["scope"]: set(g.get("target_ids") or []) for g in dbg.get("granular_scopes", [])}
+    ok = True
+    print("Permissions on this token:")
+    for name in NEEDED:
+        if name in granted:
+            ids = targets.get(name)
+            target = ig_id if name.startswith("instagram") else page["id"]
+            if ids and target and target not in ids and name != "business_management":
+                what = "Instagram account" if name.startswith("instagram") else f"Page {page['name']}"
+                print(f"  {name}: given, but NOT for the {what} - in the pop-up after "
+                      "'Generate Access Token' choose 'Edit previous settings' and tick it")
+                ok = False
+            else:
+                print(f"  {name}: OK")
+        else:
+            ok = False
+            print(f"  {name}: MISSING" + (" (switched off in the pop-up)" if name in declined else
+                  " (not on the token: add it in the Graph API Explorer; if it is not offered there, "
+                  "add the use case to AUTOFYT first)"))
+    return ok
+
+
 def main() -> int:
     # pasted secrets often carry a stray space or line break: drop it
     app_id, secret = os.environ["META_APP_ID"].strip(), os.environ["META_APP_SECRET"].strip()
@@ -81,12 +114,20 @@ def main() -> int:
     wanted = os.getenv("META_PAGE_NAME", "").strip().lower()
     page = next((p for p in pages if p["name"].lower() == wanted), pages[0])
     print("Pages you manage: " + ", ".join(p["name"] for p in pages))
-    ig = get(page["id"], fields="instagram_business_account{id,username}",
-             access_token=page["access_token"]).get("instagram_business_account") or {}
+    r = requests.get(f"{GRAPH}/{page['id']}", timeout=30, params={
+        "fields": "instagram_business_account{id,username}", "access_token": page["access_token"]})
+    if r.status_code >= 400:
+        print(f"Could not read Page {page['name']}: {r.json().get('error', {}).get('message', '')[:200]}")
+        check_permissions(long_user, app_id, secret, page, None)
+        sys.exit("Not connected: see the permissions above.")
+    ig = r.json().get("instagram_business_account") or {}
     print(f"Connected Facebook Page: {page['name']} (id {page['id']})")
     print(f"Connected Instagram: @{ig['username']}" if ig else
           "No Instagram professional account is linked to this Page: Facebook only. "
           "Link one in Instagram -> Settings -> Account type and tools / Accounts Center.")
+    if not check_permissions(long_user, app_id, secret, page, ig.get("id")):
+        sys.exit("Not connected: the token lacks permissions listed above. Make a new META_USER_TOKEN "
+                 "on graph.facebook.com with all six, then connect again.")
     data = json.dumps({"page_id": page["id"], "page_name": page["name"],
                        "page_token": page["access_token"], "ig_id": ig.get("id")}).encode()
     enc = subprocess.run(["openssl", "enc", "-aes-256-cbc", "-pbkdf2", "-salt", "-a",
