@@ -60,12 +60,14 @@ def _rupload(url: str, token: str, video: Path) -> None:
         "Authorization": f"OAuth {token}", "offset": "0", "file_size": str(len(data))}), "upload")
 
 
-def instagram_reel(cred: dict, video: Path, text: str) -> str:
+def instagram_reel(cred: dict, video: Path, text: str, video_url: str | None = None) -> str:
+    """Post a Reel. With video_url, Instagram fetches the file itself instead of us uploading it."""
     ig, token = cred["ig_id"], cred["page_token"]
-    c = _ok(requests.post(f"{GRAPH}/{ig}/media", timeout=60, data={
-        "media_type": "REELS", "upload_type": "resumable", "caption": text,
-        "share_to_feed": "true", "access_token": token}), "IG container")
-    _rupload(c.get("uri") or f"{RUPLOAD}/ig-api-upload/{GRAPH.rsplit('/', 1)[-1]}/{c['id']}", token, video)
+    fields = {"media_type": "REELS", "caption": text, "share_to_feed": "true", "access_token": token}
+    fields.update({"video_url": video_url} if video_url else {"upload_type": "resumable"})
+    c = _ok(requests.post(f"{GRAPH}/{ig}/media", timeout=60, data=fields), "IG container")
+    if not video_url:
+        _rupload(c.get("uri") or f"{RUPLOAD}/ig-api-upload/{GRAPH.rsplit('/', 1)[-1]}/{c['id']}", token, video)
     for _ in range(60):  # Instagram transcodes before it can publish
         st = _ok(requests.get(f"{GRAPH}/{c['id']}", timeout=30, params={
             "fields": "status_code,status", "access_token": token}), "IG status")
@@ -91,6 +93,24 @@ def facebook_reel(cred: dict, video: Path, text: str) -> str:
         "upload_phase": "finish", "video_id": vid, "video_state": "PUBLISHED",
         "description": text, "access_token": token}), "FB reel finish")
     return vid
+
+
+def facebook_source(cred: dict, title: str, fb_id: str | None) -> str | None:
+    """Download link of the same video already on the Facebook Page (found by id, else by title)."""
+    token = cred["page_token"]
+    if not fb_id:
+        vids = requests.get(f"{GRAPH}/{cred['page_id']}/videos", timeout=30, params={
+            "fields": "id,description", "limit": 50, "access_token": token}).json().get("data", [])
+        fb_id = next((v["id"] for v in vids if (v.get("description") or "").startswith(title)), None)
+    if not fb_id:
+        return None
+    for _ in range(30):  # a just-posted Reel gets its link once Facebook has processed it
+        src = requests.get(f"{GRAPH}/{fb_id}", timeout=30, params={
+            "fields": "source", "access_token": token}).json().get("source")
+        if src:
+            return src
+        time.sleep(10)
+    return None
 
 
 def facebook_video(cred: dict, video: Path, title: str, text: str) -> str:
@@ -136,13 +156,28 @@ def main() -> int:
         cred = meta_credentials()
     except Exception as e:  # noqa: BLE001
         print(f"Meta credentials unreadable: {e}")
-    if cred and cred.get("ig_id") and not film:  # Reels are vertical; films stay on YouTube/Facebook
-        jobs.append(("Instagram Reel", lambda: instagram_reel(cred, video, text)))
-    if cred and cred.get("page_id"):
-        jobs.append(("Facebook Page " + ("video" if film else "Reel"),
-                     (lambda: facebook_video(cred, video, meta["title"], text)) if film
-                     else (lambda: facebook_reel(cred, video, text))))
-    if all(os.getenv(k) for k in ("X_API_KEY", "X_API_SECRET", "X_ACCESS_TOKEN", "X_ACCESS_SECRET")):
+    only = os.getenv("SHARE_TO", "all").strip().lower()  # all | instagram | facebook
+    posted: dict[str, str] = {}
+    if cred and cred.get("page_id") and only in ("all", "facebook"):
+        def fb_job():
+            posted["fb"] = (facebook_video(cred, video, meta["title"], text) if film
+                            else facebook_reel(cred, video, text))
+            return posted["fb"]
+        jobs.append(("Facebook Page " + ("video" if film else "Reel"), fb_job))
+    if cred and cred.get("ig_id") and not film and only in ("all", "instagram"):  # Reels are vertical; films stay on YouTube/Facebook
+        def ig_job():
+            try:
+                return instagram_reel(cred, video, text)
+            except RuntimeError as e:
+                # Instagram's upload server refuses some files that Facebook takes: let Instagram
+                # fetch the copy already on the Facebook Page instead
+                print(f"Instagram Reel: direct upload failed ({str(e)[:160]}); using the Facebook copy")
+                src = facebook_source(cred, meta["title"], posted.get("fb"))
+                if not src:
+                    raise
+                return instagram_reel(cred, video, text, video_url=src)
+        jobs.append(("Instagram Reel", ig_job))
+    if only == "all" and all(os.getenv(k) for k in ("X_API_KEY", "X_API_SECRET", "X_ACCESS_TOKEN", "X_ACCESS_SECRET")):
         jobs.append(("X post", lambda: x_post(meta)))
     if not jobs:
         print("No social accounts connected - skipping cross-posting.")

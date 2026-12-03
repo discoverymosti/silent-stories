@@ -16,6 +16,11 @@ on:
         description: "How many of the newest videos to share (oldest first)"
         type: number
         default: 1
+      to:
+        description: "Where to share"
+        type: choice
+        options: [both, instagram, facebook]
+        default: both
 
 permissions:
   contents: read
@@ -38,6 +43,7 @@ jobs:
           META_APP_SECRET: ${{ secrets.META_APP_SECRET }}
           CHANNEL: ${{ inputs.channel }}
           COUNT: ${{ inputs.videos }}
+          SHARE_TO: ${{ inputs.to == 'both' && 'all' || inputs.to }}
           REPO: ${{ github.repository }}
         run: |
           pip install -q requests
@@ -50,5 +56,6 @@ jobs:
             echo "=== $name"
             rm -rf out && mkdir out
             if ! gh run download "$run" -R "$REPO" -n "$name" -D out; then echo "download failed"; continue; fi
+            echo "video size: $(du -h out/short.mp4 | cut -f1)"
             python scripts/crosspost.py
           done < list.txt
