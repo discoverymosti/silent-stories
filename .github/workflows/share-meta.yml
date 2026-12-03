@@ -1,0 +1,54 @@
+name: Share to Facebook & Instagram
+
+# Shares videos that are already on YouTube to the channel's Facebook Page and Instagram,
+# using the copies each upload run keeps for 14 days. Use it after (re)connecting, or when
+# an upload's own sharing step failed. X is not posted to from here.
+
+on:
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: "Which channel's videos to share"
+        type: choice
+        options: [main, tech]
+        default: main
+      videos:
+        description: "How many of the newest videos to share (oldest first)"
+        type: number
+        default: 1
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  share:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Share
+        env:
+          GH_TOKEN: ${{ github.token }}
+          META_APP_SECRET: ${{ secrets.META_APP_SECRET }}
+          CHANNEL: ${{ inputs.channel }}
+          COUNT: ${{ inputs.videos }}
+          REPO: ${{ github.repository }}
+        run: |
+          pip install -q requests
+          if [ "$CHANNEL" = tech ]; then PREFIX=tech-short-; else PREFIX=short-; fi
+          gh api "repos/$REPO/actions/artifacts?per_page=100" \
+            --jq ".artifacts[] | select(.expired | not) | select(.name | startswith(\"$PREFIX\")) | \"\(.workflow_run.id) \(.name)\"" \
+            | head -n "$COUNT" | tac > list.txt
+          if [ ! -s list.txt ]; then echo "No saved videos found for $CHANNEL."; exit 0; fi
+          while read -r run name; do
+            echo "=== $name"
+            rm -rf out && mkdir out
+            if ! gh run download "$run" -R "$REPO" -n "$name" -D out; then echo "download failed"; continue; fi
+            python scripts/crosspost.py
+          done < list.txt
