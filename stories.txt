@@ -5,7 +5,6 @@
 # A line that starts with @jasoos or @guddu after the genre is an episode of that series in series.json.
 # The top line is published next. Mix genres to find what your audience likes.
 
-drama | A proud father who sold his fields to pay for his son's studies pretends on every phone call that the harvest is fine, until the son comes home unannounced and finds him working another man's land.
 sci-fi | A small delivery robot whose battery is almost empty has to cross a flooded futuristic city to bring one birthday cake to a little girl before midnight.
 moral | A greedy shopkeeper who secretly files down his weights is handed a magic scale that weighs honesty instead of grain, and watches his own gold coins turn as light as feathers.
 thriller | A night-train driver sees the bridge signal fail in a storm and has ninety seconds, one lantern and a red scarf to stop the express coming the other way.
