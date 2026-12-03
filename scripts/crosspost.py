@@ -61,7 +61,7 @@ def _rupload(url: str, token: str, video: Path) -> None:
 
 
 def instagram_copy(video: Path) -> Path:
-    """A smaller copy in Instagram's preferred Reels format (H.264 High, 30 fps, about 3.5 Mbps,
+    """A smaller copy in Instagram's preferred Reels format (H.264 High, 30 fps, about 1.5 Mbps,
     AAC 48 kHz, BT.709 SDR). Instagram's upload server refuses some of our full-quality files."""
     dest = video.with_name("instagram.mp4")
     if dest.exists():
@@ -70,7 +70,7 @@ def instagram_copy(video: Path) -> Path:
            "-vf", "scale=1080:1920:force_original_aspect_ratio=decrease,"
                   "pad=1080:1920:(ow-iw)/2:(oh-ih)/2,fps=30,format=yuv420p",
            "-c:v", "libx264", "-profile:v", "high", "-level", "4.1", "-preset", "medium",
-           "-b:v", "3500k", "-maxrate", "4500k", "-bufsize", "9000k", "-g", "60",
+           "-b:v", "1500k", "-maxrate", "2000k", "-bufsize", "4000k", "-g", "60",
            "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
            "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-ac", "2",
            "-movflags", "+faststart", str(dest)]
