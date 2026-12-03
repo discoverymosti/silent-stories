@@ -35,11 +35,43 @@ def get(path: str, **params) -> dict:
     return r.json()
 
 
+def diagnose(app_id: str, secret: str, user: str) -> None:
+    """Explain a failed token exchange without printing any secret."""
+    print("Checking the three Meta secrets (no values are shown):")
+    print(f"  META_APP_ID: {app_id if app_id.isdigit() else 'not a number: copy the App ID again'}")
+    hexy = len(secret) == 32 and all(c in "0123456789abcdef" for c in secret.lower())
+    print(f"  META_APP_SECRET: {len(secret)} characters, "
+          + ("looks like an App Secret" if hexy else
+             "does NOT look like an App Secret (it should be 32 letters/digits from "
+             "App settings -> Basic -> App Secret -> Show)"))
+    r = requests.get(f"{GRAPH}/app", params={"access_token": user}, timeout=30)
+    if r.status_code >= 400:
+        print(f"  META_USER_TOKEN: not accepted by Facebook ({r.json().get('error', {}).get('message', r.text[:120])})."
+              " Make a fresh one in the Graph API Explorer.")
+        return
+    tok_app = r.json()
+    same = str(tok_app.get("id")) == app_id
+    print(f"  META_USER_TOKEN: made for app '{tok_app.get('name')}' (id {tok_app.get('id')}): "
+          + ("same app as META_APP_ID" if same else
+             "a DIFFERENT app from META_APP_ID: in the Graph API Explorer pick AUTOFYT under "
+             "'Meta App' before generating the token, or fix META_APP_ID"))
+    if same and hexy:
+        print("  App ID and token match, so the App Secret is the wrong one: on AUTOFYT's "
+              "App settings -> Basic page click Show next to App Secret and copy it again "
+              "(if it was reset, the old one stops working).")
+
+
 def main() -> int:
-    app_id, secret = os.environ["META_APP_ID"], os.environ["META_APP_SECRET"]
+    # pasted secrets often carry a stray space or line break: drop it
+    app_id, secret = os.environ["META_APP_ID"].strip(), os.environ["META_APP_SECRET"].strip()
     user = os.environ["META_USER_TOKEN"].strip()
-    long_user = get("oauth/access_token", grant_type="fb_exchange_token", client_id=app_id,
-                    client_secret=secret, fb_exchange_token=user)["access_token"]
+    r = requests.get(f"{GRAPH}/oauth/access_token", timeout=30,
+                     params=dict(grant_type="fb_exchange_token", client_id=app_id,
+                                 client_secret=secret, fb_exchange_token=user))
+    if r.status_code >= 400:
+        diagnose(app_id, secret, user)
+        sys.exit(f"Meta API oauth/access_token -> {r.status_code}: {r.text[:300]}")
+    long_user = r.json()["access_token"]
     print(f"::add-mask::{long_user}")
     pages = get("me/accounts", access_token=long_user, fields="id,name,access_token").get("data", [])
     for p in pages:
