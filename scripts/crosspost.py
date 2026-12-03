@@ -60,6 +60,29 @@ def _rupload(url: str, token: str, video: Path) -> None:
         "Authorization": f"OAuth {token}", "offset": "0", "file_size": str(len(data))}), "upload")
 
 
+def instagram_copy(video: Path) -> Path:
+    """A smaller copy in Instagram's preferred Reels format (H.264 High, 30 fps, about 3.5 Mbps,
+    AAC 48 kHz, BT.709 SDR). Instagram's upload server refuses some of our full-quality files."""
+    dest = video.with_name("instagram.mp4")
+    if dest.exists():
+        return dest
+    cmd = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", str(video),
+           "-vf", "scale=1080:1920:force_original_aspect_ratio=decrease,"
+                  "pad=1080:1920:(ow-iw)/2:(oh-ih)/2,fps=30,format=yuv420p",
+           "-c:v", "libx264", "-profile:v", "high", "-level", "4.1", "-preset", "medium",
+           "-b:v", "3500k", "-maxrate", "4500k", "-bufsize", "9000k", "-g", "60",
+           "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
+           "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-ac", "2",
+           "-movflags", "+faststart", str(dest)]
+    try:
+        subprocess.run(cmd, check=True, capture_output=True, timeout=600)
+    except (OSError, subprocess.SubprocessError) as e:
+        print(f"Instagram copy could not be made ({e}); sending the original")
+        return video
+    print(f"Instagram copy: {video.stat().st_size / 1e6:.1f} MB -> {dest.stat().st_size / 1e6:.1f} MB")
+    return dest
+
+
 def instagram_reel(cred: dict, video: Path, text: str, video_url: str | None = None) -> str:
     """Post a Reel. With video_url, Instagram fetches the file itself instead of us uploading it."""
     ig, token = cred["ig_id"], cred["page_token"]
@@ -166,8 +189,9 @@ def main() -> int:
         jobs.append(("Facebook Page " + ("video" if film else "Reel"), fb_job))
     if cred and cred.get("ig_id") and not film and only in ("all", "instagram"):  # Reels are vertical; films stay on YouTube/Facebook
         def ig_job():
+            small = instagram_copy(video)
             try:
-                return instagram_reel(cred, video, text)
+                return instagram_reel(cred, small, text)
             except RuntimeError as e:
                 # Instagram's upload server refuses some files that Facebook takes: let Instagram
                 # fetch the copy already on the Facebook Page instead
