@@ -4,6 +4,8 @@ name: Preview frames
 # to the branch this was run from, under previews/, so the pictures can be reviewed.
 
 on:
+  push:
+    paths: [previews/request.txt]   # "<channel> <count>" lines, e.g. "main 2"
   workflow_dispatch:
     inputs:
       channel:
@@ -31,12 +33,16 @@ jobs:
           CHANNEL: ${{ inputs.channel }}
           COUNT: ${{ inputs.videos }}
         run: |
+          if [ -z "$CHANNEL" ]; then REQ=$(cat previews/request.txt); else REQ="$CHANNEL $COUNT"; fi
           command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null; }
-          if [ "$CHANNEL" = tech ]; then PREFIX=tech-short-; else PREFIX=short-; fi
-          mkdir -p previews
-          gh api "repos/$REPO/actions/artifacts?per_page=100" \
-            --jq ".artifacts[] | select(.expired | not) | select(.name | startswith(\"$PREFIX\")) | \"\(.workflow_run.id) \(.name)\"" \
-            | head -n "$COUNT" > list.txt
+          mkdir -p previews; : > list.txt
+          echo "$REQ" | while read -r CHANNEL COUNT; do
+            [ -n "$CHANNEL" ] || continue
+            if [ "$CHANNEL" = tech ]; then PREFIX=tech-short-; else PREFIX=short-; fi
+            gh api "repos/$REPO/actions/artifacts?per_page=100" \
+              --jq ".artifacts[] | select(.expired | not) | select(.name | startswith(\"$PREFIX\")) | \"\(.workflow_run.id) \(.name)\"" \
+              | head -n "$COUNT" >> list.txt
+          done
           while read -r run name; do
             rm -rf v && mkdir v
             gh run download "$run" -R "$REPO" -n "$name" -D v || continue
@@ -46,4 +52,4 @@ jobs:
           done < list.txt
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add previews && git commit -qm "preview frames [skip ci]" && git push -q || echo "nothing new"
+          git add previews && git commit -qm "preview frames [skip ci]" && git pull -q --rebase && git push -q || echo "nothing new"
