@@ -60,6 +60,32 @@ def _rupload(url: str, token: str, video: Path) -> None:
         "Authorization": f"OAuth {token}", "offset": "0", "file_size": str(len(data))}), "upload")
 
 
+def instagram_copy(video: Path) -> Path:
+    """Instagram refuses API Reels longer than IG_MAX_SECONDS on these accounts: send a copy cut
+    to that length, with the sound faded out over the last second."""
+    limit = float(os.getenv("IG_MAX_SECONDS") or 0)
+    if not limit:
+        return video
+    try:
+        dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration",
+                                    "-of", "csv=p=0", str(video)], capture_output=True, text=True,
+                                   check=True).stdout.strip())
+        if dur <= limit:
+            return video
+        dest = video.with_name("instagram.mp4")
+        subprocess.run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", str(video),
+                        "-t", f"{limit:.2f}", "-af", f"afade=t=out:st={limit - 1:.2f}:d=1",
+                        "-vf", f"fade=t=out:st={limit - 0.5:.2f}:d=0.5",
+                        "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p",
+                        "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", str(dest)],
+                       check=True, capture_output=True, timeout=600)
+    except (OSError, ValueError, subprocess.SubprocessError) as e:
+        print(f"Instagram copy could not be made ({e}); sending the original")
+        return video
+    print(f"Instagram copy: {dur:.1f} s cut to {limit:.0f} s")
+    return dest
+
+
 def instagram_reel(cred: dict, video: Path, text: str, video_url: str | None = None) -> str:
     """Post a Reel. With video_url, Instagram fetches the file itself instead of us uploading it."""
     ig, token = cred["ig_id"], cred["page_token"]
@@ -166,14 +192,15 @@ def main() -> int:
         jobs.append(("Facebook Page " + ("video" if film else "Reel"), fb_job))
     if cred and cred.get("ig_id") and not film and only in ("all", "instagram"):  # Reels are vertical; films stay on YouTube/Facebook
         def ig_job():
+            small = instagram_copy(video)
             try:
-                return instagram_reel(cred, video, text)
+                return instagram_reel(cred, small, text)
             except RuntimeError as e:
                 # Instagram's upload server refuses some files that Facebook takes: let Instagram
                 # fetch the copy already on the Facebook Page instead
                 print(f"Instagram Reel: direct upload failed ({str(e)[:160]}); using the Facebook copy")
                 src = facebook_source(cred, meta["title"], posted.get("fb"))
-                if not src:
+                if not src or small != video:
                     raise
                 return instagram_reel(cred, video, text, video_url=src)
         jobs.append(("Instagram Reel", ig_job))
