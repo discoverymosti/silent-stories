@@ -78,6 +78,8 @@ def instagram_reel(cred: dict, video: Path, text: str, video_url: str | None = N
         time.sleep(10)
     else:
         raise RuntimeError("IG processing timed out")
+    if os.getenv("IG_PROBE"):
+        return "accepted by Instagram (test only, not published)"
     pub = _ok(requests.post(f"{GRAPH}/{ig}/media_publish", timeout=60, data={
         "creation_id": c["id"], "access_token": token}), "IG publish")
     return pub["id"]
@@ -133,6 +135,27 @@ def x_post(meta: dict) -> str:
     return _ok(r, "X post")["data"]["id"]
 
 
+def probe(cred: dict, video: Path, text: str) -> None:
+    """Upload variants without publishing, to find what Instagram objects to."""
+    variants = {"original": video}
+    for name, args in (("no sound", ["-an"]), ("sound only, plain picture",
+                       ["-filter_complex", "color=c=gray:s=1080x1920:r=30[v]", "-map", "[v]", "-map", "0:a",
+                        "-shortest"])):
+        dest = video.with_name(name.replace(" ", "_").replace(",", "") + ".mp4")
+        cmd = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", str(video), *args]
+        if name == "no sound":
+            cmd += ["-c:v", "copy"]
+        else:
+            cmd += ["-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "copy"]
+        subprocess.run(cmd + ["-movflags", "+faststart", str(dest)], check=True, capture_output=True)
+        variants[name] = dest
+    for name, path in variants.items():
+        try:
+            print(f"  test '{name}': {instagram_reel(cred, path, text)}")
+        except Exception as e:  # noqa: BLE001
+            print(f"  test '{name}': REFUSED - {str(e)[:200]}")
+
+
 def main() -> int:
     meta_file = OUT / "metadata.json"
     if not meta_file.exists():
@@ -156,6 +179,9 @@ def main() -> int:
         cred = meta_credentials()
     except Exception as e:  # noqa: BLE001
         print(f"Meta credentials unreadable: {e}")
+    if os.getenv("IG_PROBE") and cred and cred.get("ig_id"):
+        probe(cred, video, text)
+        return 0
     only = os.getenv("SHARE_TO", "all").strip().lower()  # all | instagram | facebook
     posted: dict[str, str] = {}
     if cred and cred.get("page_id") and only in ("all", "facebook"):
