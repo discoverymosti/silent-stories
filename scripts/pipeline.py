@@ -53,7 +53,12 @@ OUT = ROOT / "out"
 
 W, H, FPS = (1920, 1080, 30) if FILM else (1080, 1920, 30)
 XF = 0.5  # crossfade seconds
-FONT = os.getenv("CAPTION_FONT", "Noto Sans")
+# letter spacing on screen text; Devanagari letters only join up with none (libass stops shaping otherwise)
+SP1, SP2 = (0, 0) if "devanagari" in (os.getenv("CAPTION_FONT") or "").lower() or \
+    (not os.getenv("CAPTION_FONT") and (os.getenv("NARRATION_LANGUAGE") or "").strip().lower() == "hindi") else (1, 2)
+FONT = os.getenv("CAPTION_FONT") or ("Noto Sans Devanagari"  # Hindi captions; it has Latin letters too
+                                     if (os.getenv("NARRATION_LANGUAGE") or "").strip().lower() == "hindi"
+                                     else "Noto Sans")
 FONTS_DIR = os.getenv("FONTS_DIR", "")  # extra fonts folder (static ffmpeg can't rely on system fontconfig)
 CLAUDE_MODEL = os.getenv("CLAUDE_MODEL") or "claude-opus-5-5"
 GEMINI_MODEL = os.getenv("GEMINI_MODEL", "")  # empty = auto-pick newest
@@ -134,7 +139,7 @@ OWN_VOICE_SHIFT = {"man": 0.95, "woman": 1.07, "boy": 1.10, "girl": 1.13, "old_m
                    "creature": 1.15, "giant": 0.89}
 # Spoken-word subtitles: the narration appears on screen a few words at a time, in step with the voice
 # (the usual look of tech Shorts). On for the TECH channel; SUBTITLES=on/off overrides. The main channel
-# narrates in Hindi, which needs a Devanagari caption font the workflow does not install yet.
+# narrates in Hindi: its captions use the Noto Sans Devanagari font the workflow installs.
 SUBTITLES = VOICED and NARRATION == "clone" and (os.getenv("SUBTITLES") or ("on" if TECH else "off")).strip().lower() == "on"
 CHARACTER_PITCH = {"man": 115, "woman": 205, "boy": 255, "girl": 285, "old_man": 100, "old_woman": 185,
                    "creature": 330, "giant": 82}
@@ -142,7 +147,8 @@ VOICE_AHEAD = max(1, int(os.getenv("VOICE_AHEAD") or 3))  # scripts kept ready, 
 VOICE_LEAD = 0.3  # seconds of picture before the first word
 WORDS_PER_SECOND = 2.4  # calm storytelling pace
 
-NO_TEXT = ("No text, no letters, no captions, no logos, no watermark, no brand names, "
+NO_TEXT = ("No text, no letters, no captions, no speech bubbles, no signs or papers with writing, "
+           "no logos, no watermark, no brand names, "
            "no real celebrities, no copyrighted characters.")
 
 # One animated look for the whole channel: every video is a cartoon, never real or photorealistic people.
@@ -901,6 +907,8 @@ NARRATION_RULES = """NARRATION RULES (the channel's owner reads the narration al
   directions, no hashtags. Numbers written as words.
 - "seconds" of each scene = its narration's word count / {wps} + 0.5.
 - The on-screen captions stay as short as before; they highlight, they do not repeat the narration.
+  Captions, the title card and the ending line are written in {lang} too, in the same script as the
+  narration, so a viewer never sees one language and hears another.
 """
 
 PICTURE_MATCH_PROMPT = """You are the film editor of "{channel}". The narration below is final: it is spoken aloud,
@@ -2290,7 +2298,12 @@ to a viewer:
 - readable or garbled text, letters, numbers, watermarks or logos drawn into the picture;
 - a deformed body: extra or missing limbs, two heads, a melted or doubled face, fused characters;
 - the main subject of the description is not in the picture at all;
-- a real photograph of a person instead of a drawing.
+- a real photograph of a person instead of a drawing;
+- a named character drawn wrong: wearing another character's clothes, turban or hair, or looking like a
+  different person than the character list below says (a wrong age, beard, skin or outfit);
+- a stray person in a clearly different drawing style from the rest (realistic, a different cartoon
+  style) or someone who does not belong to the scene at all;
+- speech bubbles, signs, screens or papers covered in scribbles or fake writing.
 Small differences from the description, an odd background or a slightly different pose are FINE: do not
 report them. When in doubt, the picture is fine.
 
@@ -2305,12 +2318,16 @@ def frame_check(sb: dict, imgs: list[Path], sources: dict, seed: int) -> None:
     idx = [i for i in range(len(sb["scenes"])) if sources.get(i) and imgs[i].exists()]
     if not (idx and FRAME_REDRAWS > 0 and os.getenv("GEMINI_API_KEY")):
         return
-    parts = [{"text": FRAME_CHECK_PROMPT}]
+    cast = {c.get("id"): c for c in sb.get("cast") or [] if isinstance(c, dict)}
+    roster = "; ".join(f"{c.get('name', k)}: {c.get('look', '')}" for k, c in cast.items())
+    parts = [{"text": FRAME_CHECK_PROMPT + (f"\n\nCharacter list: {roster}" if roster else "")}]
     try:
         for i in idx:
             small = imgs[i].with_name(f"look_{i:02d}.jpg")
             ff("-i", str(imgs[i]), "-vf", "scale=448:448:force_original_aspect_ratio=decrease", "-q:v", "5", str(small))
-            parts += [{"text": f"Picture {i + 1} should show: {sb['scenes'][i]['image_prompt'][:300]}"},
+            who = ", ".join(cast[c].get("name", c) for c in sb["scenes"][i].get("cast") or [] if c in cast)
+            parts += [{"text": f"Picture {i + 1} should show: {sb['scenes'][i]['image_prompt'][:300]}"
+                               + (f" (characters in it: {who})" if who else "")},
                       {"inline_data": {"mime_type": "image/jpeg", "data": base64.b64encode(small.read_bytes()).decode()}}]
     except (subprocess.CalledProcessError, OSError):
         return
@@ -2438,13 +2455,13 @@ WrapStyle: 0
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Cap,{FONT},{64 if FILM else 78},&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,1,0,1,5,3,2,90,90,{90 if FILM else 520},1
-Style: End,{FONT},92,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,1,0,1,6,2,5,110,110,0,1
-Style: Title,{FONT},96,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,-1,0,0,0,100,100,2,0,1,0,0,5,160,160,0,1
-Style: Pill,{FONT},{58 if FILM else 68},&H00141414,&H00141414,&H0033D6FF,&H0033D6FF,-1,0,0,0,100,100,1,0,3,14,0,2,90,90,{90 if FILM else 520},1
+Style: Cap,{FONT},{64 if FILM else 78},&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,{SP1},0,1,5,3,2,90,90,{90 if FILM else 520},1
+Style: End,{FONT},92,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,{SP1},0,1,6,2,5,110,110,0,1
+Style: Title,{FONT},96,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,-1,0,0,0,100,100,{SP2},0,1,0,0,5,160,160,0,1
+Style: Pill,{FONT},{58 if FILM else 68},&H00141414,&H00141414,&H0033D6FF,&H0033D6FF,-1,0,0,0,100,100,{SP1},0,3,14,0,2,90,90,{90 if FILM else 520},1
 Style: Sub,{FONT},{70 if FILM else 92},&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,-1,-1,0,0,100,100,0,0,1,7,3,2,80,80,{90 if FILM else 520},1
-Style: PillTop,{FONT},{54 if FILM else 62},&H00141414,&H00141414,&H0033D6FF,&H0033D6FF,-1,0,0,0,100,100,1,0,3,12,0,8,90,90,{190 if FILM else 400},1
-Style: Head,{FONT},{60 if FILM else 74},&H00FFFFFF,&H00FFFFFF,&H1E101010,&H1E101010,-1,0,0,0,100,100,1,0,3,18,0,8,80,80,{60 if FILM else 190},1
+Style: PillTop,{FONT},{54 if FILM else 62},&H00141414,&H00141414,&H0033D6FF,&H0033D6FF,-1,0,0,0,100,100,{SP1},0,3,12,0,8,90,90,{190 if FILM else 400},1
+Style: Head,{FONT},{60 if FILM else 74},&H00FFFFFF,&H00FFFFFF,&H1E101010,&H1E101010,-1,0,0,0,100,100,{SP1},0,3,18,0,8,80,80,{60 if FILM else 190},1
 Style: Tag,{FONT},44,&H00B4B4B4,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,4,0,1,3,0,2,90,90,{220 if FILM else 300},1
 
 [Events]
