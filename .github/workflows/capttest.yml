@@ -17,4 +17,6 @@ jobs:
           for f in Regular Bold; do curl -fsSL -o fonts/NotoSansDevanagari-$f.ttf "https://raw.githubusercontent.com/notofonts/notofonts.github.io/main/fonts/NotoSansDevanagari/hinted/ttf/NotoSansDevanagari-$f.ttf"; done
           "$HOME/ffmpeg/bin/ffmpeg" -y -loglevel error -f lavfi -i color=c=0x996633:s=1080x1920:d=1 -vf "ass=previews/capttest.ass:fontsdir=fonts" -frames:v 1 previews/capttest.png
           git config user.name "github-actions[bot]"; git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add previews/capttest.png && git commit -qm "caption test [skip ci]" && git pull -q --rebase && git push -q
+          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null
+          /usr/bin/ffmpeg -y -loglevel error -f lavfi -i color=c=0x996633:s=1080x1920:d=1 -vf "ass=previews/capttest.ass:fontsdir=fonts" -frames:v 1 previews/capttest_apt.png
+          git add previews/capttest.png previews/capttest_apt.png && git commit -qm "caption test [skip ci]" && git pull -q --rebase && git push -q
