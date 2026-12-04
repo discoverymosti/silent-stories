@@ -1,0 +1,20 @@
+name: Caption font test
+on:
+  push:
+    paths: [previews/capttest.ass]
+permissions:
+  contents: write
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - name: Render a Hindi caption with the upload ffmpeg
+        run: |
+          mkdir -p "$HOME/ffmpeg" fonts
+          curl -fsSL https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-linux64-gpl.tar.xz | tar -xJ --strip-components=1 -C "$HOME/ffmpeg"
+          for f in Regular Bold; do curl -fsSL -o fonts/NotoSansDevanagari-$f.ttf "https://raw.githubusercontent.com/notofonts/notofonts.github.io/main/fonts/NotoSansDevanagari/hinted/ttf/NotoSansDevanagari-$f.ttf"; done
+          "$HOME/ffmpeg/bin/ffmpeg" -y -loglevel error -f lavfi -i color=c=0x996633:s=1080x1920:d=1 -vf "ass=previews/capttest.ass:fontsdir=fonts" -frames:v 1 previews/capttest.png
+          git config user.name "github-actions[bot]"; git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add previews/capttest.png && git commit -qm "caption test [skip ci]" && git pull -q --rebase && git push -q
