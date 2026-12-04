@@ -1,0 +1,245 @@
+{
+  "logline": "A dishonest grain merchant secretly cheats his customers with shaved weights, until an old wanderer brings a mystical scale that transforms his hoarded gold into weightless feathers.",
+  "beats": [
+    "At dawn in a quiet bazaar stall, a greedy shopkeeper secretly files down his brass weights to cheat his buyers.",
+    "So throughout the busy morning, he easily tricks honest villagers and stockpiles bags of gold coins.",
+    "But a serene old traveler arrives at the stall and gently places an antique balance scale on the counter.",
+    "So the traveler challenges the boastful shopkeeper to weigh his life's earnings against one single grain of wheat.",
+    "But the shopkeeper scoffs arrogantly and slams his heaviest sack of gold coins onto the pan.",
+    "So the magical balance glows with bright golden light, judging truth and purity instead of metal.",
+    "But to the merchant's shock, his shiny gold coins dissolve into soft, floating feathers right on the pan.",
+    "So the tiny grain of wheat sinks down heavily, completely tipping the scale against his empty wealth.",
+    "But seeing his ruined fortune, the shopkeeper collapses in tears, crushed by the realization of his guilt.",
+    "So the next morning at sunrise, he carefully casts true, honest weights to begin his life anew."
+  ],
+  "title": "A bazaar merchant tests an ancient scale",
+  "description": "A bazaar merchant tests an ancient scale in this timeless moral fable.\nEvery day he cheated his customers, believing his secret gold brought him safety and respect.\nWhen an old stranger challenges his wealth with a single grain of wheat, the truth reveals its real weight.\nSubscribe to DiscoveryMosti for meaningful moral stories and animated folktales every week.",
+  "hashtags": [
+    "#MoralStory",
+    "#AnimatedFable",
+    "#DiscoveryMosti",
+    "#LifeLessons"
+  ],
+  "tags": [
+    "bazaar merchant",
+    "ancient scale story",
+    "moral story in hindi",
+    "animated bedtime fable",
+    "fable about honesty",
+    "greedy shopkeeper story",
+    "discoverymosti animation",
+    "short moral tales",
+    "cartoon moral stories",
+    "hindi kahaniya",
+    "folktales with lessons",
+    "wisdom stories animated",
+    "hand drawn cartoon fable"
+  ],
+  "social_caption": "True wealth cannot be weighed in gold coins or stolen grain. A dishonest merchant learns what truly carries weight in this world.\n\n#MoralStory #AnimatedFable #DiscoveryMosti #WisdomTale #FolkStory #LifeLesson #ShortAnimation #CartoonStories",
+  "thumbnail_prompt": "A looking in pure shock with wide eyes and open jaw as glowing gold coins turn into soft floating feathers above an ornate brass scale, clean vibrant background, golden light, vertical cartoon animation",
+  "thumbnail_text": "FEATHER WEIGHT",
+  "style": "2D hand-drawn cartoon illustration, bold clean black outlines, flat cel-shaded colours, bright saturated palette, simple expressive characters with big eyes, flat hand-drawn animated TV series look",
+  "grade": "golden",
+  "music_mood": "warm",
+  "ending": "A clean heart weighs the most.",
+  "cast": [
+    {
+      "id": "A",
+      "name": "shopkeeper",
+      "look": "stout middle-aged merchant with olive skin, curved sly eyebrows, pencil mustache, wearing an emerald green vest over an ochre tunic and an ochre cloth turban"
+    },
+    {
+      "id": "B",
+      "name": "wise traveler",
+      "look": "elderly man with dark brown skin, kind smiling eyes, long flowy white beard, wearing a dusty indigo robe and holding a polished wooden walking stick"
+    }
+  ],
+  "locations": [
+    {
+      "id": "L1",
+      "look": "traditional open-air bazaar shop with wooden counters, clay jars overflowing with grains, hanging brass lamps, warm clay walls, golden morning ambiance"
+    }
+  ],
+  "scenes": [
+    {
+      "shot": "close-up",
+      "image_prompt": "A squinting slyly while scraping a metal file across a small brass weight behind a wooden counter, fine brass dust falling onto the table beside a clay jar of grain",
+      "cast": [
+        "A"
+      ],
+      "location": "L1",
+      "lighting": "warm morning sunlight slicing through shop slats, glowing brass highlights",
+      "camera": "zoom_in",
+      "music": "calm",
+      "query": "filing brass weight",
+      "caption": "He steals secretly every sunrise.",
+      "narration": "हर सुबह यह दुकानदार अपने बाट घिसकर हल्का करता था, ताकि लोगों को कम अनाज मिले।",
+      "dialogue": "",
+      "dialogue_voice": "",
+      "seconds": 4.8,
+      "move": ""
+    },
+    {
+      "shot": "medium",
+      "image_prompt": "A smirking greedily as he pours a fistful of glittering gold coins into a heavy iron-bound strongbox already brimming with gold, behind stacked grain sacks",
+      "cast": [
+        "A"
+      ],
+      "location": "L1",
+      "lighting": "rich amber light reflecting off shiny metal coins",
+      "camera": "pan_right",
+      "music": "build",
+      "query": "gold coins chest",
+      "caption": "Cheating brought him easy gold.",
+      "narration": "भोली जनता को ठगकर उसने तिजोरी में सोने के चमकते सिक्के भर लिए थे।",
+      "dialogue": "",
+      "dialogue_voice": "",
+      "seconds": 4.2,
+      "move": ""
+    },
+    {
+      "shot": "wide",
+      "image_prompt": "B, a robed wandering mystic, standing at the shop counter and placing a small glowing ornate pointer onto the shopkeeper's brass balance scale while a startled A watches",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "location": "L1",
+      "lighting": "soft diffused golden sunlight bathing the market stall",
+      "camera": "zoom_out",
+      "music": "build",
+      "query": "mystic at market stall",
+      "caption": "A quiet stranger arrives.",
+      "narration": "तभी एक फकीर आया और उसने तराजू पर एक चमत्कारी कांटा रख दिया।",
+      "dialogue": "",
+      "dialogue_voice": "",
+      "seconds": 4.2,
+      "move": ""
+    },
+    {
+      "shot": "medium",
+      "image_prompt": "B smiling serenely, mouth open as he speaks, gently pointing at the empty brass pans of the glowing balance scale on the counter",
+      "cast": [
+        "B"
+      ],
+      "location": "L1",
+      "lighting": "bright warm frontal light highlighting calm eyes and white beard",
+      "camera": "zoom_in",
+      "music": "tension",
+      "query": "old sage pointing scale",
+      "caption": "",
+      "narration": "फकीर ने मुस्कुराकर कहा कि आज सच्चाई का असली वजन देखा जाएगा।",
+      "dialogue": "जरा अपनी कमाई तो तौलो!",
+      "dialogue_voice": "old_man",
+      "seconds": 5.1,
+      "move": ""
+    },
+    {
+      "shot": "over-the-shoulder",
+      "image_prompt": "Over B's shoulder, A laughing haughtily with mouth wide open, slamming a bulging bag of gold coins onto one brass pan of the scale",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "location": "L1",
+      "lighting": "dramatic warm side lighting, sharp shadows across the counter",
+      "camera": "pan_left",
+      "music": "tension",
+      "query": "merchant laughing coins",
+      "caption": "He mocks the old man.",
+      "narration": "घमंड में चूर व्यापारी हंसा और उसने अपनी भारी सोने की थैली रख दी।",
+      "dialogue": "मेरा सोना सबसे भारी है!",
+      "dialogue_voice": "man",
+      "seconds": 5.6,
+      "move": ""
+    },
+    {
+      "shot": "extreme close-up",
+      "image_prompt": "The brass balance scale emitting a mysterious golden glow, a beam of light passing straight through the bag of gold coins on its pan",
+      "cast": [],
+      "location": "L1",
+      "lighting": "intense magical golden glow illuminating brass engravings",
+      "camera": "zoom_in",
+      "music": "peak",
+      "query": "glowing magic scale",
+      "caption": "",
+      "narration": "तराजू से रहस्यमयी रोशनी निकली, जो धातु नहीं, बल्कि नीयत को तौल रही थी।",
+      "dialogue": "",
+      "dialogue_voice": "",
+      "seconds": 4.2,
+      "move": ""
+    },
+    {
+      "shot": "close-up",
+      "image_prompt": "Heavy gold coins spilling from the bag on the brass scale pan, their edges beginning to shimmer and soften",
+      "cast": [],
+      "location": "L1",
+      "lighting": "glimmering warm particles swirling through dusty sunlight",
+      "camera": "pan_up",
+      "music": "peak",
+      "query": "gold coins transforming",
+      "caption": "His gold turns to feathers.",
+      "narration": "अचानक भारी सिक्के पंखों में बदल गए और हवा में उड़ने लगे!",
+      "dialogue": "",
+      "dialogue_voice": "",
+      "seconds": 3.85,
+      "move": "The same scale pan, the coins now turned into light golden feathers drifting up and floating through the air above the counter"
+    },
+    {
+      "shot": "medium",
+      "image_prompt": "The brass balance scale held level, one pan holding a single tiny grain of wheat, the other pan piled with golden feathers",
+      "cast": [],
+      "location": "L1",
+      "lighting": "clear balanced warm morning illumination",
+      "camera": "zoom_out",
+      "music": "release",
+      "query": "balance scale tipping",
+      "caption": "One grain outweighs his wealth.",
+      "narration": "दूसरी तरफ गेहूं का एक छोटा सा दाना सोने से भी भारी निकला।",
+      "dialogue": "",
+      "dialogue_voice": "",
+      "seconds": 4.2,
+      "move": "The same scale, the pan with the single wheat grain sunk heavily down to the counter while the feather pan swings high up"
+    },
+    {
+      "shot": "close-up",
+      "image_prompt": "A staring in shock at his empty open palms held before him, eyes welling with tears, golden feathers drifting past",
+      "cast": [
+        "A"
+      ],
+      "location": "L1",
+      "lighting": "soft muted golden rim light, deep emotional shadows",
+      "camera": "zoom_in",
+      "music": "release",
+      "query": "man crying empty hands",
+      "caption": "Greed leaves him with nothing.",
+      "narration": "व्यापारी अपनी खाली हथेलियां देखकर रो पड़ा, उसकी बेईमानी ने सब छीन लिया था।",
+      "dialogue": "मैंने यह क्या कर दिया!",
+      "dialogue_voice": "man",
+      "seconds": 5.6,
+      "move": "The same framing, A's face crumpled as he weeps, tears streaming down his cheeks, mouth open crying out over his empty palms"
+    },
+    {
+      "shot": "medium",
+      "image_prompt": "A with a humble, peaceful face at sunrise, setting a row of new, solid, full-sized brass weights beside the balance scale on his counter",
+      "cast": [
+        "A"
+      ],
+      "location": "L1",
+      "lighting": "bright warm morning dawn breaking across the wooden stall",
+      "camera": "zoom_out",
+      "music": "calm",
+      "query": "brass weights scale sunrise",
+      "caption": "Honesty is the real wealth.",
+      "narration": "अगली सुबह उसने सच्चे बाट बनाए, क्योंकि ईमानदारी ही इंसान की असली दौलत है।",
+      "dialogue": "",
+      "dialogue_voice": "",
+      "seconds": 4.2,
+      "move": ""
+    }
+  ],
+  "characters": "",
+  "genre": "moral",
+  "headline": "",
+  "subline": ""
+}
