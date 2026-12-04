@@ -5,7 +5,6 @@
 # A line that starts with @jasoos or @guddu after the genre is an episode of that series in series.json.
 # The top line is published next. Mix genres to find what your audience likes.
 
-sci-fi | A small delivery robot whose battery is almost empty has to cross a flooded futuristic city to bring one birthday cake to a little girl before midnight.
 moral | A greedy shopkeeper who secretly files down his weights is handed a magic scale that weighs honesty instead of grain, and watches his own gold coins turn as light as feathers.
 thriller | A night-train driver sees the bridge signal fail in a storm and has ninety seconds, one lantern and a red scarf to stop the express coming the other way.
 fantasy | A boy who is afraid of the dark finds a tired firefly spirit in his cupboard and has to carry it back to the forest of lights before sunrise.
