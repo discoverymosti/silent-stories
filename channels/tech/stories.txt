@@ -1,7 +1,16 @@
 # Discovery Mosti TECH idea queue: one per line, "genre | idea" (explainer, tip, product, list, myths, hacks, versus, repos, news).
 # The top line is used next. When fewer than 5 are left the AI adds more, and one fresh tech news
 # story (Hacker News front page) is put on top at most once a day.
-tip | Turning off browser hardware acceleration frees up gigabytes of computer memory and stops cooling fans from spinning up during basic web browsing.
 list | 5 free open-source media utilities—VLC, HandBrake, Audacity, Blender, and OBS Studio—that replace thousands of dollars in commercial video, audio, and 3D creation software.
 list | 4 built-in desktop features—clipboard history logs, system-wide speech dictation, native file taggers, and virtual desktops—that save hours of repetitive daily work without downloading extra apps.
 product | Ultrasonic fingerprint scanners unlock phone displays through wet glass by emitting high-frequency acoustic sound waves to create a true 3D topographic map of skin ridges.
+explainer | How a QR code still scans when part of it is torn or covered: built-in Reed-Solomon error correction stores spare data, so up to about 30% can be missing and the phone rebuilds the message.
+explainer | How a microwave oven heats food from the inside out: invisible waves flip water molecules back and forth about 2.45 billion times per second, and that jostling friction becomes heat.
+explainer | How song-recognition apps like Shazam name a tune in seconds: your phone turns the sound into a starfield of loudest-frequency peaks and matches that pattern against millions of song fingerprints.
+explainer | How streaming video squeezes a whole movie through your internet: most frames save only the pixels that changed since the last picture instead of redrawing the entire image.
+tip | Copy text straight out of any photo or screenshot with your phone's built-in text recognition (Live Text on iPhone, Google Lens on Android), no typing needed.
+list | 5 free tools already hidden in your phone that replace paid apps: document scanner, measuring tape, magnifier, QR reader and voice recorder, with the money each one saves.
+myths | 4 tech myths busted: incognito mode does not make you anonymous online, full Wi-Fi bars do not guarantee fast internet, Macs can get malware, and fridge magnets cannot wipe a modern phone's memory.
+hacks | 3 quick Windows tricks anyone can try: Windows+V opens your clipboard history, Windows+Shift+S snips any part of the screen, and Windows+period opens an emoji panel in any text box.
+versus | 2.4 GHz versus 5 GHz Wi-Fi: the slower band slips through walls and reaches farther, while the faster band carries more data but fades quickly across rooms.
+repos | Free open-source projects on GitHub that replace paid apps

@@ -66,3 +66,5 @@ x86 versus ARM processors: why the chip design from phones is moving into laptop
 Tech news: Amazon Ergo: A fast, cost-effective open-weights model (source: https://www.aboutamazon.com/amazon-ergo) | https://youtube.com/shorts/NO1ve49shPk | 2026-12-01T23:38Z | short
 Holding down the spacebar on mobile virtual keyboards instantly turns the whole key grid into a precise trackpad for fast text editing. | https://youtube.com/shorts/CbKto3XKRSk | 2026-12-02T16:41Z | short
 Tech news: Post Quantum WireGuard, WireGuard v2, ongoing AI discoveries, and so forth (source: https://lists.zx2c4.com/pipermail/wireguard/2026-December/009817.html) | https://youtube.com/shorts/I9diAGUjNx0 | 2026-12-02T23:40Z | short
+Turning off browser hardware acceleration frees up gigabytes of computer memory and stops cooling fans from spinning up during basic web browsing. | https://youtube.com/shorts/OUpk6eepcDU | 2026-12-03T16:39Z | short
+Tech news: Prelude 9B open European model (source: https://openeurollm.eu/blog/prelude-announcement) | https://youtube.com/shorts/x9xy05HMeZU | 2026-12-03T23:36Z | short
