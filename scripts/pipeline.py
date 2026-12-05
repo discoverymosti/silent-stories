@@ -1310,6 +1310,11 @@ def ask_ai(prompt: str, creative: bool = True) -> str:
     """Text from the best provider that answers with valid JSON: the strongest free Gemini model is
     retried patiently for creative text before a weaker one is used. In the paid tier Claude writes
     the creative text (ideas, stories) first; translations always use the free models."""
+    if creative and CODING_KEY and not _coding_off:
+        try:
+            return ask_coding_plan(prompt)
+        except Exception as e:  # noqa: BLE001 - prepaid plan used up or down: the next provider takes over
+            print(f"  Coding Plan unavailable ({str(e)[:150]}); trying the next provider")
     if creative and os.getenv("ANTHROPIC_API_KEY") and paid_ok():
         try:
             return ask_claude(prompt)
@@ -1326,6 +1331,36 @@ def ask_ai(prompt: str, creative: bool = True) -> str:
             return text
     raise SystemExit("No AI text provider answered (all busy or out of free quota). Add a free "
                      "GROQ_API_KEY backup, or wait for the daily reset.")
+
+
+# AIReiter Coding Plan (prepaid monthly plan with a weekly and monthly quota): Claude through its
+# Anthropic-compatible endpoint, tried first for the creative text; once it refuses (quota used up,
+# key wrong) it is skipped for the rest of the run and the official Claude key takes over.
+CODING_KEY = os.getenv("AIREITER_CODING_KEY", "").strip()
+CODING_MODEL = os.getenv("CODING_MODEL") or "claude-sonnet-5-5"
+CODING_URL = os.getenv("CODING_URL") or "https://aireiter.com/api/coding"
+_coding_off = False
+
+
+def ask_coding_plan(prompt: str) -> str:
+    global _coding_off
+    import anthropic
+    client = anthropic.Anthropic(api_key=CODING_KEY, base_url=CODING_URL, max_retries=1, timeout=300,
+                                 default_headers={"Authorization": f"Bearer {CODING_KEY}"})
+    try:
+        msg = client.messages.create(model=CODING_MODEL, max_tokens=16000,
+                                     system="Reply with valid JSON only, no other text.",
+                                     messages=[{"role": "user", "content": prompt}])
+    except anthropic.APIStatusError as e:
+        if e.status_code in (401, 402, 403, 429):
+            _coding_off = True
+        raise
+    if msg.stop_reason == "refusal":
+        raise RuntimeError("declined this prompt")
+    text = next((b.text for b in msg.content if b.type == "text"), "")
+    json.loads(_strip_fences(text))
+    print(f"  answer by Coding Plan {CODING_MODEL}")
+    return text
 
 
 def ask_claude(prompt: str) -> str:

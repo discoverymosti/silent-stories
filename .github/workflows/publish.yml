@@ -141,6 +141,7 @@ jobs:
           STYLE_TEST: ${{ vars.STYLE_TEST || 'semi_real' }}
           STYLE_TEST_UNTIL: ${{ vars.STYLE_TEST_UNTIL || '2026-12-12' }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          AIREITER_CODING_KEY: ${{ secrets.AIREITER_CODING_KEY || secrets.VIDU_API_KEY }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
