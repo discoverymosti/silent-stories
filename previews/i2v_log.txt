@@ -39,8 +39,14 @@ khuramullah/LTX2.3-10Eros-image-to-video                     likes=3 stage=None 
 Warumauchimmer/uncensored-image-to-video-alchemist           likes=3 stage=None hw=None
 naicoi/ltx25-image-audio-to-video                            likes=3 stage=None hw=None
 
-## zerogpu-aoti/wan2-2-fp8da-aoti-faster: no client (Client.__init__() got an unexpected keyword argument 'hf_token')
+## zerogpu-aoti/wan2-2-fp8da-aoti-faster
+  /generate_video: [["input_image", "dict(path: str | None (Path to a local file), url: str | None (Publicly available url or base64 encoded image), size: int | None (Size of image in bytes), orig_name: str | None (Original filename), mime_type: str | None (mime type of image), is_stream: bool (Can always be set to False), meta: dict(str, Any))", null], ["prompt", "str", "make this image come alive, cinematic motion, smooth animation"], ["steps", "float", 6], ["negative_prompt", "str", "\u8272\u8c03\u8273\u4e3d, \u8fc7\u66dd, \u9759\u6001, \u7ec6\u8282\u6a21\u7cca\u4e0d\u6e05, \u5b57\u5e55, \u98ce\u683c, \u4f5c\u54c1, \u753b\u4f5c, \u753b\u9762, \u9759\u6b62, \u6574\u4f53\u53d1\u7070, \u6700\u5dee\u8d28\u91cf,
+  TRY /generate_video: OK in 36s -> ('/tmp/gradio/300a75520e1cd9d2dc36a8bf88817def9316a7fa2ee98659bdeca4ffe77d3d15/tmpp5wpmgi1.mp4', 2067057870)
 
-## Lightricks/ltx-video-distilled: no client (Client.__init__() got an unexpected keyword argument 'hf_token')
+## Lightricks/ltx-video-distilled
+  /handle_image_upload_for_dims: [["image_filepath", "dict(path: str | None (Path to a local file), url: str | None (Publicly available url or base64 encoded image), size: int | None (Size of image in bytes), orig_name: str | None (Original filename), mime_type: str | None (mime type of image), is_stream: bool (Can always be set to False), meta: dict(str, Any))", null], ["current_h", "float", 512], ["current_w", "float", 704]]
+  TRY /handle_image_upload_for_dims: OK in 1s -> ({'value': 1280, '__type__': 'update'}, {'value': 768, '__type__': 'update'})
 
-## multimodalart/wan2-1-fast: no client (Client.__init__() got an unexpected keyword argument 'hf_token')
+## multimodalart/wan2-1-fast
+  /handle_image_upload_for_dims_wan: [["uploaded_pil_image", "dict(path: str | None (Path to a local file), url: str | None (Publicly available url or base64 encoded image), size: int | None (Size of image in bytes), orig_name: str | None (Original filename), mime_type: str | None (mime type of image), is_stream: bool (Can always be set to False), meta: dict(str, Any))", null], ["current_h_val", "float", 512], ["current_w_val", "float", 896]]
+  TRY /handle_image_upload_for_dims_wan: OK in 0s -> ({'value': 832, '__type__': 'update'}, {'value': 480, '__type__': 'update'})
