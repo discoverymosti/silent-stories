@@ -1,5 +1,0 @@
- 
- https://aireiter.com/sitemap/blog-1.xml 
- https://aireiter.com/sitemap/landing-1.xml 
- https://aireiter.com/sitemap-0.xml 
- 
