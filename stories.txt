@@ -5,7 +5,6 @@
 # A line that starts with @jasoos or @guddu after the genre is an episode of that series in series.json.
 # The top line is published next. Mix genres to find what your audience likes.
 
-fantasy | A boy who is afraid of the dark finds a tired firefly spirit in his cupboard and has to carry it back to the forest of lights before sunrise.
 horror | A night watchman in an old clock museum notices one grandfather clock ticking backwards, and each backward chime brings a faded portrait on the wall a little more to life.
 motivational | A girl with a patched-up bicycle loses the village race year after year, trains every dawn on the steepest hill, and finally crosses the line first with a broken chain in her hand.
 adventure | Two siblings follow a map drawn on the back of their grandfather's old kite across a river, a market and a monkey-filled temple ruin to find what he hid as a boy.
