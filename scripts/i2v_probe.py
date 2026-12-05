@@ -1,14 +1,14 @@
-"""Temporary: is the 403 about the key or about GitHub's network?"""
-import os, requests
-k = os.environ.get("VIDU_API_KEY", "").strip()
-print("key shape:", k[:3] + "..." if False else "", "len", len(k), "chars:", "".join(sorted(set("a" if c.isalpha() else "9" if c.isdigit() else c for c in k))))
-for url, h in [("https://api.vidu.com/ent/v2/tasks/1/creations", {}),
-               ("https://api.vidu.com/ent/v2/tasks/1/creations", {"Authorization": "Token wrongkey123"}),
-               ("https://api.vidu.com/ent/v2/tasks/1/creations", {"Authorization": f"Token {k}"}),
-               ("https://api.vidu.com/", {}), ("https://www.vidu.com/", {})]:
-    try:
-        r = requests.get(url, headers=h, timeout=30)
-        print(url, list(h.values())[:1] and list(h.values())[0][:10], r.status_code, r.headers.get("content-type", ""), r.text[:200].replace("\n", " "))
-    except requests.RequestException as e:
-        print(url, "error", str(e)[:150])
-print("runner ip:", requests.get("https://api.ipify.org", timeout=20).text)
+"""Temporary: run the pipeline's Vidu step on a real picture."""
+import importlib.util
+from pathlib import Path
+spec = importlib.util.spec_from_file_location("pl", "scripts/pipeline.py")
+m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+print("key set:", bool(m.VIDU_KEY), "model:", m.VIDU_MODEL)
+img = Path("previews/i2v_input.jpg")
+sb = {"scenes": [{"move": "the merchant lifts the golden scale and shakes it, surprised", "seconds": 5.0}]}
+clips = m.vidu_clips(sb, [img], [0])
+print(clips)
+for i, c in clips.items():
+    Path(c).rename(f"previews/vidu_raw_{i}.mp4")
+    m.action_scene(Path(f"previews/vidu_raw_{i}.mp4"), 5.4, Path(f"previews/vidu_scene_{i}.mp4"))
+    print("scene made")
