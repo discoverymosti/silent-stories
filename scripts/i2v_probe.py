@@ -8,7 +8,7 @@ for url, h in [("https://api.vidu.com/ent/v2/tasks/1/creations", {}),
                ("https://api.vidu.com/", {}), ("https://www.vidu.com/", {})]:
     try:
         r = requests.get(url, headers=h, timeout=30)
-        print(url, list(h.values())[:1] and list(h.values())[0][:10], r.status_code, dict(r.headers)["Content-Type"] if "Content-Type" in r.headers else "", r.text[:200].replace("\n", " "))
+        print(url, list(h.values())[:1] and list(h.values())[0][:10], r.status_code, r.headers.get("content-type", ""), r.text[:200].replace("\n", " "))
     except requests.RequestException as e:
         print(url, "error", str(e)[:150])
 print("runner ip:", requests.get("https://api.ipify.org", timeout=20).text)
