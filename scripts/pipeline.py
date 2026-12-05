@@ -2450,12 +2450,13 @@ def frame_check(sb: dict, imgs: list[Path], sources: dict, seed: int) -> None:
 MOTION_SHOTS = int(os.getenv("MOTION_SHOTS") or (6 if FILM else 3))
 
 
-def second_poses(sb: dict, imgs: list[Path], sources: dict, seed: int) -> dict[int, Path]:
+def second_poses(sb: dict, imgs: list[Path], sources: dict, seed: int, skip: set | None = None) -> dict[int, Path]:
     """Character movement from still pictures: for the few scenes where something moves, the same
     picture is drawn once more a moment later (the next pose), from the first picture as reference so
     the character, place and drawing stay the same. Best effort: a scene without one keeps one picture."""
     out: dict[int, Path] = {}
-    wanted = [i for i, s in enumerate(sb["scenes"]) if s.get("move") and sources.get(i) and imgs[i].exists()]
+    wanted = [i for i, s in enumerate(sb["scenes"]) if s.get("move") and sources.get(i) and imgs[i].exists()
+              and i not in (skip or set())]
     wanted.sort(key=lambda i: -sb["scenes"][i]["seconds"])  # the longest-held pictures gain the most
     for i in sorted(wanted[:max(0, MOTION_SHOTS)]):
         s, small, dest = sb["scenes"][i], imgs[i].with_name(f"ref_{i:02d}.jpg"), imgs[i].with_name(f"move_{i:02d}.png")
@@ -2473,6 +2474,78 @@ def second_poses(sb: dict, imgs: list[Path], sources: dict, seed: int) -> dict[i
     if wanted:
         print(f"  second poses: {len(out)} of {min(len(wanted), MOTION_SHOTS)} drawn (character movement)")
     return out
+
+
+# Real motion from a free AI video model (image -> 3-4 s clip) for the action scenes. Free Hugging Face
+# Spaces with a small daily GPU allowance: best effort, a scene without a clip keeps its picture/poses.
+ACTION_CLIPS = int(os.getenv("ACTION_CLIPS") or (4 if FILM else 3))
+I2V_SPACES = [x.strip() for x in (os.getenv("I2V_SPACES") or "zerogpu-aoti/wan2-2-fp8da-aoti-faster").split(",")
+              if x.strip()]
+
+
+def action_clips(sb: dict, imgs: list[Path], sources: dict) -> dict[int, Path]:
+    out: dict[int, Path] = {}
+    wanted = [i for i, s in enumerate(sb["scenes"]) if s.get("move") and sources.get(i) and imgs[i].exists()]
+    wanted.sort(key=lambda i: -sb["scenes"][i]["seconds"])
+    wanted = sorted(wanted[:max(0, ACTION_CLIPS)])
+    if not (wanted and I2V_SPACES):
+        return out
+    try:
+        from gradio_client import Client, handle_file
+    except ImportError:
+        print("  action clips: gradio_client not installed")
+        return out
+    client = None
+    for space in I2V_SPACES:
+        try:
+            try:
+                client = Client(space, token=os.getenv("HF_TOKEN") or None, verbose=False)
+            except TypeError:  # older gradio_client
+                client = Client(space, verbose=False)
+            break
+        except Exception as e:  # noqa: BLE001 - a sleeping or missing Space: try the next
+            print(f"  action clips: {space} unavailable ({str(e)[:100]})")
+    if client is None:
+        return out
+    started = time.time()
+    for i in wanted:
+        if time.time() - started > 900:  # never hold a video up for more than 15 minutes
+            break
+        s = sb["scenes"][i]
+        prompt = (f"{s['move']}. Smooth, natural animation of this exact picture: the same characters, faces, "
+                  "clothes, colours, place and drawing style; only the movement is new; steady gentle camera.")
+        try:
+            job = client.submit(input_image=handle_file(str(imgs[i])), prompt=prompt, api_name="/generate_video")
+            res = job.result(timeout=300)
+            path = res[0] if isinstance(res, (list, tuple)) else res
+            if isinstance(path, dict):
+                path = path.get("video") or path.get("path")
+            if path and Path(str(path)).exists():
+                dest = imgs[i].with_name(f"action_{i:02d}.mp4")
+                shutil.copy(str(path), dest)
+                out[i] = dest
+        except Exception as e:  # noqa: BLE001
+            msg = str(e)
+            print(f"    action clip {i + 1}: not made ({msg[:120]})")
+            if "quota" in msg.lower() or "exceeded" in msg.lower():
+                break  # today's free GPU time is used up
+    print(f"  action clips: {len(out)} of {len(wanted)} made with free AI video ({time.time() - started:.0f} s)")
+    return out
+
+
+def action_scene(clip: Path, seconds: float, dest: Path) -> None:
+    """A short AI clip as a full scene: filled to the frame, slowed a little if the scene is longer,
+    then held on its last frame."""
+    try:
+        d = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
+                                  str(clip)], capture_output=True, text=True, check=True).stdout.strip())
+    except (subprocess.CalledProcessError, ValueError):
+        d = 3.5
+    stretch = max(1.0, min(1.4, seconds / max(d, 0.5)))
+    vf = (f"setpts={stretch:.3f}*PTS,fps={FPS},scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,"
+          f"crop={W}:{H},tpad=stop_mode=clone:stop_duration={max(0.0, seconds - d * stretch) + 0.2:.2f},"
+          f"{LOOK if ANIMATED else 'null'},format=yuv420p")
+    ff("-i", str(clip), "-t", f"{seconds:.2f}", "-an", "-vf", vf, *ENC, str(dest))
 
 
 def gradient_scene(seconds: float, dest: Path, idx: int) -> None:
@@ -3186,7 +3259,8 @@ def build_video(sb: dict, work: Path, recording: Path | None = None,
             sources[k] = "ai-horde"
     if VISUAL_MODE == "ai":
         frame_check(sb, imgs, sources, base_seed)
-    moves = second_poses(sb, imgs, sources, base_seed) if VISUAL_MODE == "ai" and voice else {}
+    clips = action_clips(sb, imgs, sources) if VISUAL_MODE == "ai" and voice else {}
+    moves = second_poses(sb, imgs, sources, base_seed, skip=set(clips)) if VISUAL_MODE == "ai" and voice else {}
     hold = 0.0 if FILM else 2.8  # Shorts hold the last image for the closing line instead of a black card
     for i, s in enumerate(scenes):
         L = s["seconds"] + XF  # extra overlap for crossfade
@@ -3196,7 +3270,13 @@ def build_video(sb: dict, work: Path, recording: Path | None = None,
         raw = work / f"raw_{i:02d}.mp4"
         src = sources.get(i)
         if src:
-            if i in moves:
+            if i in clips:
+                try:
+                    action_scene(clips[i], L, part)
+                    src += " +video"
+                except subprocess.CalledProcessError:
+                    kenburns(imgs[i], L, s["camera"], part)
+            elif i in moves:
                 two_looks(imgs[i], L, s["camera"], i, part, moves[i])
                 src += " +pose"
             elif voice and s["seconds"] >= SECOND_LOOK:
