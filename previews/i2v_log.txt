@@ -1,5 +1,6 @@
-key length: 55 starts vda_: False has spaces/newlines: False
-https://api.vidu.com/ent/v2 Token 403 {'server': None, 'content-type': None, 'cf-ray': None} 
-https://api.vidu.com/ent/v2 Bearer 403 {'server': None, 'content-type': None, 'cf-ray': None} 
-https://api.vidu.cn/ent/v2 Token 403 {'server': None, 'content-type': None, 'cf-ray': None} 
-https://api.vidu.cn/ent/v2 Bearer 403 {'server': None, 'content-type': None, 'cf-ray': None} 
+key shape:  len 55 chars: -9a
+Traceback (most recent call last):
+  File "/home/runner/work/silent-stories/silent-stories/scripts/i2v_probe.py", line 11, in <module>
+    print(url, list(h.values())[:1] and list(h.values())[0][:10], r.status_code, dict(r.headers)["Content-Type"] if "Content-Type" in r.headers else "", r.text[:200].replace("\n", " "))
+                                                                                 ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+KeyError: 'Content-Type'
