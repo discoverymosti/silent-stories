@@ -1,15 +1,5 @@
-key set: True starts mhk_: True
-default 480p 4s -> 200 {"estimated_credits":96}
-ltx-2.5 480p 4s -> 200 {"estimated_credits":96}
-ltx-2.5 480p 3s -> 200 {"estimated_credits":72}
-wan-2.2 480p 4s -> 200 {"estimated_credits":96}
-wan-2.2 480p 3s -> 200 {"estimated_credits":72}
-wan-3.0 480p 4s -> 200 {"estimated_credits":192}
-seedance-2.0-mini 480p 4s -> 200 {"estimated_credits":192}
-seedance-2.0-fast 480p 4s -> 200 {"estimated_credits":336}
-seedance-1.5 480p 4s -> 200 {"estimated_credits":120}
-minimax-h3 480p 4s -> 200 {"estimated_credits":96}
-ltx-2.5 720p 4s -> 200 {"estimated_credits":192}
-wan-2.2 720p 4s -> 200 {"estimated_credits":192}
-seedance-2.0-mini 720p 4s -> 200 {"estimated_credits":480}
-kling-3.0 720p 5s -> 200 {"estimated_credits":300}
+key set: True model: minimax-h3 480p
+    Magic Hour clip 1: started (96 credits)
+  Magic Hour (minimax-h3): 1 of 1 action clips made (269 s)
+{0: PosixPath('previews/action_00.mp4')}
+scene made
