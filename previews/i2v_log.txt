@@ -1,0 +1,4 @@
+key set: True model: viduq2-pro-fast
+    Vidu clip 1: refused (403 )
+  Vidu: 0 of 1 action clips made (0 s)
+{}
