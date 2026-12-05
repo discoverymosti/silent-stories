@@ -1,3 +1,0 @@
-  action clips: 1 of 1 made with free AI video (39 s)
-{0: PosixPath('previews/action_00.mp4')}
-scene made

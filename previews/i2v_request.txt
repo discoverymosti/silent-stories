@@ -1,5 +1,0 @@
-zerogpu-aoti/wan2-2-fp8da-aoti-faster
-Lightricks/ltx-video-distilled
-multimodalart/wan2-1-fast
-# retry 1796491752
-# real 1796491879
