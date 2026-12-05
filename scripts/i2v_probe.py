@@ -1,15 +1,12 @@
-"""Temporary: fetch Magic Hour API docs (markdown) for the video step."""
-import re, requests
-from pathlib import Path
-out = Path("previews/docs"); out.mkdir(parents=True, exist_ok=True)
-for u in ["https://docs.magichour.ai/llms.txt", "https://docs.magichour.ai/llms-full.txt"]:
-    r = requests.get(u, timeout=30); print(r.status_code, u, len(r.text))
-    if r.status_code == 200:
-        (out / u.rsplit("/", 1)[1]).write_text(r.text[:400000])
-idx = (out / "llms.txt").read_text() if (out / "llms.txt").exists() else ""
-for link in re.findall(r"\((https://docs\.magichour\.ai/[^)\s]+)\)", idx):
-    if re.search(r"image-to-video|video-projects|upload|files|credit|quick|authent|pricing|introduction", link, re.I):
-        r = requests.get(link if link.endswith(".md") else link + ".md", timeout=30)
-        print(r.status_code, link, len(r.text))
-        if r.status_code == 200:
-            (out / re.sub(r"[^a-z0-9]+", "_", link.split(".ai/", 1)[1].lower())[:90]).with_suffix(".md").write_text(r.text[:60000])
+"""Temporary: price Magic Hour image-to-video models (free call, spends nothing)."""
+import os, requests
+h = {"Authorization": f"Bearer {os.getenv('I2V_API_KEY', '').strip()}"}
+print("key set:", bool(os.getenv("I2V_API_KEY")), "starts mhk_:", os.getenv("I2V_API_KEY", "").strip().startswith("mhk_"))
+for model, res, secs in [("default", "480p", 4), ("ltx-2.5", "480p", 4), ("ltx-2.5", "480p", 3), ("wan-2.2", "480p", 4),
+                         ("wan-2.2", "480p", 3), ("wan-3.0", "480p", 4), ("seedance-2.0-mini", "480p", 4),
+                         ("seedance-2.0-fast", "480p", 4), ("seedance-1.5", "480p", 4), ("minimax-h3", "480p", 4),
+                         ("ltx-2.5", "720p", 4), ("wan-2.2", "720p", 4), ("seedance-2.0-mini", "720p", 4),
+                         ("kling-3.0", "720p", 5)]:
+    r = requests.get("https://api.magichour.ai/v1/estimate/video", headers=h, timeout=30,
+                     params={"tool": "image-to-video", "end_seconds": secs, "model": model, "resolution": res})
+    print(model, res, f"{secs}s ->", r.status_code, r.text[:160])
