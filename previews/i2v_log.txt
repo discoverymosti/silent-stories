@@ -1,6 +1,7 @@
 key shape:  len 55 chars: -9a
-Traceback (most recent call last):
-  File "/home/runner/work/silent-stories/silent-stories/scripts/i2v_probe.py", line 11, in <module>
-    print(url, list(h.values())[:1] and list(h.values())[0][:10], r.status_code, dict(r.headers)["Content-Type"] if "Content-Type" in r.headers else "", r.text[:200].replace("\n", " "))
-                                                                                 ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
-KeyError: 'Content-Type'
+https://api.vidu.com/ent/v2/tasks/1/creations [] 401 application/json {"code":401, "reason":"Unauthorized", "message":"unauthorized", "metadata":{"trace_id":"23aa23081cf37275d6a42b54ea8c8940"}}
+https://api.vidu.com/ent/v2/tasks/1/creations Token wron 403  
+https://api.vidu.com/ent/v2/tasks/1/creations Token sk-b 403  
+https://api.vidu.com/ [] 404  
+https://www.vidu.com/ [] 200 text/html; charset=utf-8 <!DOCTYPE html><html lang="en"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/><link rel="style
+runner ip: 172.214.102.246
