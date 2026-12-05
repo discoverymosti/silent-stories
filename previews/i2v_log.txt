@@ -1,5 +1,0 @@
-key set: True model: minimax-h3 480p
-    Magic Hour clip 1: started (96 credits)
-  Magic Hour (minimax-h3): 1 of 1 action clips made (269 s)
-{0: PosixPath('previews/action_00.mp4')}
-scene made

@@ -125,7 +125,7 @@ jobs:
           OLLAMA_API_KEY: ${{ secrets.OLLAMA_API_KEY }}
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
           VIDU_API_KEY: ${{ secrets.VIDU_API_KEY }}
-          I2V_API_KEY: ${{ secrets.I2V_API_KEY }}
+          I2V_API_KEY: ${{ vars.I2V_ON == '1' && secrets.I2V_API_KEY || '' }}  # free plan adds a watermark: on only with I2V_ON=1
           I2V_MODEL: ${{ vars.I2V_MODEL }}
           VIDU_BUDGET_USD: ${{ vars.VIDU_BUDGET_USD || '25' }}
           VIDU_MODEL: ${{ vars.VIDU_MODEL }}
