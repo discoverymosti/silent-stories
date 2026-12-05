@@ -1,6 +1,4 @@
-200 https://docs.aireiter.com/en/api-reference/videos/seedance2_mini/generation.md 13022
-200 https://docs.aireiter.com/en/api-reference/videos/vidu-q4/generation.md 21111
-200 https://docs.aireiter.com/en/api-reference/videos/seedance2_fast/generation.md 13506
-200 https://docs.aireiter.com/en/api-reference/tasks/status.md 12520
-200 https://docs.aireiter.com/en/api-reference/tasks/balance.md 5897
-200 https://docs.aireiter.com/en/api-reference/videos/grok-imagine-1-5/generation.md 14925
+key set: True model: seedance2_mini 480p
+    paid clip 1: refused (401 {"statusCode":401,"message":"Invalid API Key.","ok":false})
+  paid video (seedance2_mini): 0 of 1 action clips made (0 s)
+{}
