@@ -2484,13 +2484,16 @@ I2V_SPACES = [x.strip() for x in (os.getenv("I2V_SPACES") or "zerogpu-aoti/wan2-
               if x.strip()]
 
 
-# Paid clips from Vidu first (when VIDU_API_KEY is set), within their own monthly budget shared by both
-# channels (logged in video_spend.txt); any scene Vidu does not make goes to the free model.
+# Paid clips first (when VIDU_API_KEY holds an AIReiter key), within their own monthly budget shared by
+# both channels (logged in video_spend.txt); any scene the paid model does not make goes to the free model.
+# AIReiter fetches the first frame from a public address, so the pictures are pushed to a small branch of
+# this (public) repository and passed as raw.githubusercontent.com links.
 VIDU_KEY = os.getenv("VIDU_API_KEY", "").strip()
-VIDU_MODEL = os.getenv("VIDU_MODEL") or "viduq2-pro-fast"
-VIDU_API = (os.getenv("VIDU_API") or "https://api.vidu.com/ent/v2").rstrip("/")
+VIDU_MODEL = os.getenv("VIDU_MODEL") or "seedance2_mini"
+VIDU_RES = os.getenv("VIDU_RESOLUTION") or "480p"
+VIDU_API = (os.getenv("VIDU_API") or "https://aireiter.com/api/openapi").rstrip("/")
 VIDU_BUDGET = float(os.getenv("VIDU_BUDGET_USD") or 25)
-VIDU_CLIP_USD = float(os.getenv("VIDU_CLIP_USD") or 0.07)  # estimate per 5 s 720p clip, for the budget
+VIDU_SEC_USD = float(os.getenv("VIDU_SEC_USD") or 0.025)  # estimate per second of clip, for the budget
 VIDEO_SPEND = ROOT / "video_spend.txt"
 
 
@@ -2499,60 +2502,110 @@ def _action_prompt(s: dict) -> str:
             "clothes, colours, place and drawing style; only the movement is new; steady gentle camera.")
 
 
+def _public_frames(paths: dict[int, Path]) -> dict[int, str]:
+    """Push the first frames to branch i2v-frames-<channel> (one commit, replaced each time) and return
+    their raw links. Uses the checkout's own push rights; the working tree is not touched."""
+    def git(*a: str, inp: bytes | None = None) -> str:
+        return subprocess.run(["git", *a], cwd=ROOT, input=inp, capture_output=True, check=True).stdout.decode().strip()
+    repo = os.getenv("GITHUB_REPOSITORY", "")
+    if not repo:
+        return {}
+    entries = []
+    for i, path in paths.items():
+        blob = git("hash-object", "-w", str(path))
+        entries.append(f"100644 blob {blob}\t{i:02d}.jpg")
+    tree = git("mktree", inp=("\n".join(entries) + "\n").encode())
+    env = {**os.environ, "GIT_AUTHOR_NAME": "github-actions[bot]", "GIT_COMMITTER_NAME": "github-actions[bot]",
+           "GIT_AUTHOR_EMAIL": "41898283+github-actions[bot]@users.noreply.github.com",
+           "GIT_COMMITTER_EMAIL": "41898283+github-actions[bot]@users.noreply.github.com"}
+    commit = subprocess.run(["git", "commit-tree", tree, "-m", "first frames for AI video [skip ci]"], cwd=ROOT,
+                            env=env, capture_output=True, check=True).stdout.decode().strip()
+    branch = f"i2v-frames-{'tech' if TECH else 'main'}"
+    git("push", "-q", "--force", "origin", f"{commit}:refs/heads/{branch}")
+    return {i: f"https://raw.githubusercontent.com/{repo}/{commit}/{i:02d}.jpg" for i in paths}
+
+
 def vidu_clips(sb: dict, imgs: list[Path], wanted: list[int]) -> dict[int, Path]:
-    """Start one Vidu image-to-video task per scene, then collect them (at most 10 minutes in all)."""
+    """Start one paid image-to-video task per scene on AIReiter, then collect them (at most 10 minutes)."""
     out: dict[int, Path] = {}
     if not (VIDU_KEY and wanted):
         return out
-    head = {"Authorization": f"Token {VIDU_KEY}", "Content-Type": "application/json"}
-    tasks: dict[int, str] = {}
+    head = {"Authorization": f"Bearer {VIDU_KEY}", "Content-Type": "application/json"}
+    lengths = {i: max(4, min(6, round(sb["scenes"][i]["seconds"]))) for i in wanted}
+    spent = month_spend(VIDEO_SPEND)
+    chosen = []
     for i in wanted:
-        if month_spend(VIDEO_SPEND) + VIDU_CLIP_USD > VIDU_BUDGET:
-            print(f"  Vidu: this month's video budget (${VIDU_BUDGET:g}) is reached: free model from here")
+        if spent + lengths[i] * VIDU_SEC_USD > VIDU_BUDGET:
+            print(f"  paid video: this month's budget (${VIDU_BUDGET:g}) is reached: free model from here")
             break
+        spent += lengths[i] * VIDU_SEC_USD
+        chosen.append(i)
+    if not chosen:
+        return out
+    try:
+        small = {}
+        for i in chosen:
+            small[i] = imgs[i].with_name(f"vidu_in_{i:02d}.jpg")
+            ff("-i", str(imgs[i]), "-vf", "scale='min(1080,iw)':-2", "-q:v", "3", str(small[i]))
+        urls = _public_frames(small)
+    except (subprocess.CalledProcessError, OSError) as e:
+        print(f"  paid video: could not publish the first frames ({str(e)[:150]})")
+        return out
+    stamp = time.strftime("%Y%m%d%H%M%S")
+    aspect = "9:16" if H > W else "16:9"
+    tasks: dict[int, str] = {}
+    for i in chosen:
+        if i not in urls:
+            continue
+        tid = f"dm-{'tech' if TECH else 'main'}-{stamp}-{i:02d}"
+        body = {"model": VIDU_MODEL, "out_task_id": tid,
+                "params": {"prompt": _action_prompt(sb["scenes"][i])[:1500], "type": "first_last_frame",
+                           "image_url": [urls[i]], "aspect_ratio": aspect, "resolution": VIDU_RES,
+                           "video_length": str(lengths[i]), "generate_audio": False}}
+        if VIDU_MODEL.startswith("vidu"):  # Vidu Q4: first-frame mode, aspect taken from the picture
+            body["params"].update({"type": "frame", "image_url": urls[i], "duration": lengths[i]})
+            for k in ("aspect_ratio", "video_length", "generate_audio"):
+                body["params"].pop(k, None)
         try:
-            small = imgs[i].with_name(f"vidu_in_{i:02d}.jpg")
-            ff("-i", str(imgs[i]), "-vf", "scale='min(1080,iw)':-2", "-q:v", "3", str(small))
-            uri = "data:image/jpeg;base64," + base64.b64encode(small.read_bytes()).decode()
-            body = {"model": VIDU_MODEL, "images": [uri], "prompt": _action_prompt(sb["scenes"][i])[:1500],
-                    "duration": 5, "resolution": "720p", "movement_amplitude": "auto"}
-            r = requests.post(f"{VIDU_API}/img2video", headers=head, json=body, timeout=60)
-            j = r.json() if r.headers.get("content-type", "").startswith("application/json") else {}
-            if r.status_code >= 300 or not j.get("task_id"):
-                print(f"    Vidu clip {i + 1}: refused ({r.status_code} {r.text[:200]})")
-                if r.status_code in (401, 403) or "credit" in r.text.lower():
-                    break  # bad key or no credit left: no point trying the rest
-                continue
-            tasks[i] = j["task_id"]
-            log_spend(f"vidu {VIDU_MODEL} clip", VIDU_CLIP_USD, VIDEO_SPEND)
-            if j.get("credits") is not None:
-                print(f"    Vidu clip {i + 1}: started ({j.get('credits')} credits)")
-        except (requests.RequestException, ValueError, subprocess.CalledProcessError) as e:
-            print(f"    Vidu clip {i + 1}: not started ({str(e)[:150]})")
+            r = requests.post(f"{VIDU_API}/submit", headers=head, json=body, timeout=60)
+            j = r.json() if "json" in r.headers.get("content-type", "") else {}
+        except (requests.RequestException, ValueError) as e:
+            print(f"    paid clip {i + 1}: not started ({str(e)[:150]})")
+            continue
+        d = j.get("data") if isinstance(j.get("data"), dict) else j
+        if r.status_code >= 300 or (j.get("statusCode") not in (None, 200)) or not d.get("out_task_id"):
+            print(f"    paid clip {i + 1}: refused ({r.status_code} {r.text[:300]})")
+            if r.status_code in (401, 403) or "credit" in r.text.lower() or "balance" in r.text.lower():
+                break  # bad key or no credit left: no point trying the rest
+            continue
+        tasks[i] = d["out_task_id"]
+        log_spend(f"{VIDU_MODEL} clip {lengths[i]}s", lengths[i] * VIDU_SEC_USD, VIDEO_SPEND)
+        print(f"    paid clip {i + 1}: started ({d.get('estimated_credits')} credits)")
     started = time.time()
     while tasks and time.time() - started < 600:
         time.sleep(10)
         for i, tid in list(tasks.items()):
             try:
-                j = requests.get(f"{VIDU_API}/tasks/{tid}/creations", headers=head, timeout=30).json()
+                j = requests.post(f"{VIDU_API}/query", headers=head, json={"out_task_id": tid}, timeout=30).json()
             except (requests.RequestException, ValueError):
                 continue
-            state = str(j.get("state", "")).lower()
-            if state == "success" and j.get("creations"):
-                url = j["creations"][0].get("url")
+            d = j.get("data") if isinstance(j.get("data"), dict) else j
+            state = str(d.get("status", "")).lower()
+            if state == "completed" and d.get("output"):
                 try:
                     dest = imgs[i].with_name(f"action_{i:02d}.mp4")
-                    dest.write_bytes(requests.get(url, timeout=120).content)
+                    dest.write_bytes(requests.get(d["output"][0]["url"], timeout=120).content)
                     out[i] = dest
-                except requests.RequestException as e:
-                    print(f"    Vidu clip {i + 1}: download failed ({str(e)[:100]})")
+                    print(f"    paid clip {i + 1}: done ({d.get('credits_used')} credits)")
+                except (requests.RequestException, KeyError, IndexError, TypeError) as e:
+                    print(f"    paid clip {i + 1}: download failed ({str(e)[:100]})")
                 del tasks[i]
             elif state == "failed":
-                print(f"    Vidu clip {i + 1}: failed ({j.get('err_code')})")
+                print(f"    paid clip {i + 1}: failed ({str(d.get('error'))[:200]})")
                 del tasks[i]
     for i in tasks:
-        print(f"    Vidu clip {i + 1}: not ready in time")
-    print(f"  Vidu: {len(out)} of {len(wanted)} action clips made ({time.time() - started:.0f} s)")
+        print(f"    paid clip {i + 1}: not ready in time")
+    print(f"  paid video ({VIDU_MODEL}): {len(out)} of {len(wanted)} action clips made ({time.time() - started:.0f} s)")
     return out
 
 
