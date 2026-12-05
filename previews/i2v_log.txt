@@ -1,4 +1,4 @@
-key set: True model: seedance2_mini 480p
-    paid clip 1: refused (401 {"statusCode":401,"message":"Invalid API Key.","ok":false})
-  paid video (seedance2_mini): 0 of 1 action clips made (0 s)
-{}
+coding key set: True model: claude-sonnet-5-5
+  answer by Coding Plan claude-sonnet-5-5
+{"title": "चतुर सियार और बूढ़ा बरगद", "ok": true}
+6 s
