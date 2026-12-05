@@ -167,12 +167,41 @@ STYLES = {
     "clay": "stop-motion claymation, handmade clay characters with simple faces, miniature handcrafted sets, "
             "soft studio lighting",
     "comic": "comic book illustration, bold ink outlines, halftone shading, dynamic poses, punchy flat colours",
+    # semi-realistic, but still painted: natural faces and proportions, never a photo of a real person
+    "semi_real": "semi-realistic cinematic digital painting, natural human proportions and believable faces, "
+                 "detailed fabric and skin textures, soft painterly brushwork, warm film-like lighting, "
+                 "high-end animated feature concept art look",
 }
 VISUAL_STYLE = " ".join((os.getenv("VISUAL_STYLE") or "cartoon").split())
+# Style test: until STYLE_TEST_UNTIL, every other Short of this channel uses STYLE_TEST instead, and
+# style_test.txt records which video had which look so their views can be compared (style_report()).
+STYLE_TEST = (os.getenv("STYLE_TEST") or "").strip()
+STYLE_TEST_LOG = CH_DIR / "style_test.txt"
+
+
+def _style_test_turn() -> bool:
+    until = (os.getenv("STYLE_TEST_UNTIL") or "").strip()
+    if not STYLE_TEST or os.getenv("VIDEO_FORMAT", "short") != "short":
+        return False
+    try:
+        if until and datetime.now(timezone.utc).date() > datetime.strptime(until, "%Y-%m-%d").date():
+            return False
+    except ValueError:
+        return False
+    done = len(STYLE_TEST_LOG.read_text(encoding="utf-8").splitlines()) if STYLE_TEST_LOG.exists() else 0
+    return done % 2 == 1  # first test video is the normal look, then they alternate
+
+
+STYLE_TEST_ON = _style_test_turn()
+if STYLE_TEST_ON:
+    BASE_STYLE, VISUAL_STYLE = VISUAL_STYLE, STYLE_TEST
 ANIMATED = VISUAL_STYLE.lower() != "real"
 STYLE = STYLES.get(VISUAL_STYLE.lower(), VISUAL_STYLE) if ANIMATED else ""
 TOON_ONLY = ("Fully animated artwork: every person, animal and object is drawn as a stylized cartoon character, "
              "nothing looks like a photo or live-action footage.")
+if STYLE_TEST_ON and VISUAL_STYLE == "semi_real":
+    TOON_ONLY = ("Painted artwork: every person, animal and object is painted, semi-realistic, "
+                 "nothing looks like a photo or live-action footage.")
 
 
 # ================================================================ queue
@@ -210,6 +239,9 @@ def mark_done(idea: str, video_id: str | None) -> None:
         base = "https://youtu.be/" if FILM else "https://youtube.com/shorts/"
         stamp = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
         f.write(f"{idea} | {(base + video_id) if video_id else 'not uploaded'} | {stamp} | {FORMAT}\n")
+    if video_id and STYLE_TEST and FORMAT == "short":
+        with STYLE_TEST_LOG.open("a", encoding="utf-8") as f:
+            f.write(f"{video_id} | {VISUAL_STYLE.split()[0][:30]} | {stamp}\n")
 
 
 def uploaded_within(hours: float) -> bool:
@@ -576,6 +608,30 @@ def channel_results(limit: int = 50) -> list[dict]:
     return out
 
 
+def style_report() -> None:
+    """Style test: average views of each look, for videos at least two days old."""
+    if not (STYLE_TEST and STYLE_TEST_LOG.exists() and os.getenv("YT_CLIENT_ID")):
+        return
+    rows = [l.split("|") for l in STYLE_TEST_LOG.read_text(encoding="utf-8").splitlines() if l.count("|") >= 2]
+    look = {r[0].strip(): r[1].strip() for r in rows}
+    if not look:
+        return
+    try:
+        items = youtube_client().videos().list(part="snippet,statistics", id=",".join(list(look)[-50:]),
+                                               maxResults=50).execute().get("items", [])
+    except (SystemExit, Exception) as e:  # noqa: BLE001
+        print(f"  style test: stats unavailable ({e})")
+        return
+    now, per = datetime.now(timezone.utc), {}
+    for i in items:
+        age = (now - datetime.fromisoformat(i["snippet"]["publishedAt"].replace("Z", "+00:00"))).total_seconds() / 86400
+        if age >= 2:
+            per.setdefault(look[i["id"]], []).append(int(i.get("statistics", {}).get("viewCount", 0)))
+    for name, v in sorted(per.items()):
+        print(f"  style test: {name}: {len(v)} videos, average {sum(v) / len(v):.0f} views, views {sorted(v)}")
+    print(f"  style test: this video uses {VISUAL_STYLE.split()[0][:30]}")
+
+
 def learn_lessons() -> dict:
     """The channel learns from itself: every three days the videos that have had three days to be found are
     compared, best against worst, and the difference is written down as a few lessons and opening
@@ -611,6 +667,7 @@ def learn_lessons() -> dict:
 
 
 def lessons_text() -> str:
+    style_report()
     got = learn_lessons()
     if got.get("v") != 3 or not (got.get("lessons") or got.get("openings")):
         return ""
@@ -1640,7 +1697,8 @@ def storyboard(genre: str, idea: str) -> dict:
     prompt = STORYBOARD_PROMPT.format(
         genre=genre, idea=plot, channel=CHANNEL_NAME,
         images="cartoon animation images" if ANIMATED else "cinematic images",
-        style_rule=STYLE_RULE_TOON.format(style=(series or {}).get("style") or GENRE_STYLE.get(genre) or STYLE)
+        style_rule=STYLE_RULE_TOON.format(style=STYLE if STYLE_TEST_ON else
+                                          ((series or {}).get("style") or GENRE_STYLE.get(genre) or STYLE))
         if ANIMATED else STYLE_RULE_REAL,
         cast_rule=(CAST_RULE_TOON if ANIMATED else CAST_RULE_REAL).format(),
         engage_rules=(ENGAGE_RULES_TECH if TECH else ENGAGE_RULES_TOON) if ANIMATED else "")
@@ -1772,7 +1830,7 @@ def storyboard(genre: str, idea: str) -> dict:
     sb.setdefault("style", "cinematic film still, soft natural light, 35mm, shallow depth of field")
     if ANIMATED:
         # one look per video, whatever the storyboard answered: the series' or genre's own, else the channel's
-        sb["style"] = (series or {}).get("style") or GENRE_STYLE.get(genre) or STYLE
+        sb["style"] = STYLE if STYLE_TEST_ON else ((series or {}).get("style") or GENRE_STYLE.get(genre) or STYLE)
     sb.setdefault("characters", "")
     sb["genre"] = GENRE_ALIASES.get(genre, genre)  # the music is chosen to suit the kind of story
     if sb.get("grade") not in GRADES:
