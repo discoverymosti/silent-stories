@@ -1,32 +1,15 @@
-200 https://docs.magichour.ai/llms.txt 32379
-200 https://docs.magichour.ai/llms-full.txt 777692
-200 https://docs.magichour.ai/introduction.md 6678
-200 https://docs.magichour.ai/get-started/quick-start.md 43704
-200 https://docs.magichour.ai/get-started/authentication.md 8361
-200 https://docs.magichour.ai/billing/subscription-pricing.md 10109
-200 https://docs.magichour.ai/tools/video/image-to-video.md 10046
-200 https://docs.magichour.ai/api-reference/files/list-saved-items.md 13178
-200 https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls.md 20827
-200 https://docs.magichour.ai/api-reference/files/get-face-detection-details.md 16608
-200 https://docs.magichour.ai/api-reference/files/face-detection.md 17181
-200 https://docs.magichour.ai/api-reference/video-projects/get-video-details.md 19392
-200 https://docs.magichour.ai/api-reference/video-projects/delete-video.md 12473
-200 https://docs.magichour.ai/api-reference/video-projects/estimate-video-credits.md 12723
-200 https://docs.magichour.ai/api-reference/video-projects/ai-talking-photo.md 24036
-200 https://docs.magichour.ai/api-reference/video-projects/ai-ugc-ad-generator.md 21237
-200 https://docs.magichour.ai/api-reference/video-projects/ai-video-editor.md 25204
-200 https://docs.magichour.ai/api-reference/video-projects/ai-video-translator.md 22258
-200 https://docs.magichour.ai/api-reference/video-projects/ai-video-upscaler.md 21543
-200 https://docs.magichour.ai/api-reference/video-projects/animation.md 31493
-200 https://docs.magichour.ai/api-reference/video-projects/audio-to-video.md 23799
-200 https://docs.magichour.ai/api-reference/video-projects/auto-subtitle-generator.md 25425
-200 https://docs.magichour.ai/api-reference/video-projects/get-video-details 19392
-200 https://docs.magichour.ai/api-reference/video-projects/character-replace.md 29384
-200 https://docs.magichour.ai/api-reference/video-projects/face-swap-video.md 27025
-200 https://docs.magichour.ai/api-reference/video-projects/image-to-video.md 32533
-200 https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls 20827
-200 https://docs.magichour.ai/api-reference/video-projects/lip-sync.md 24694
-200 https://docs.magichour.ai/api-reference/video-projects/text-to-video.md 33091
-200 https://docs.magichour.ai/api-reference/video-projects/video-to-video.md 47781
-200 https://docs.magichour.ai/api-reference/image-projects/estimate-image-credits.md 11749
-200 https://docs.magichour.ai/api-reference/audio-projects/estimate-audio-credits.md 10433
+key set: True starts mhk_: True
+default 480p 4s -> 200 {"estimated_credits":96}
+ltx-2.5 480p 4s -> 200 {"estimated_credits":96}
+ltx-2.5 480p 3s -> 200 {"estimated_credits":72}
+wan-2.2 480p 4s -> 200 {"estimated_credits":96}
+wan-2.2 480p 3s -> 200 {"estimated_credits":72}
+wan-3.0 480p 4s -> 200 {"estimated_credits":192}
+seedance-2.0-mini 480p 4s -> 200 {"estimated_credits":192}
+seedance-2.0-fast 480p 4s -> 200 {"estimated_credits":336}
+seedance-1.5 480p 4s -> 200 {"estimated_credits":120}
+minimax-h3 480p 4s -> 200 {"estimated_credits":96}
+ltx-2.5 720p 4s -> 200 {"estimated_credits":192}
+wan-2.2 720p 4s -> 200 {"estimated_credits":192}
+seedance-2.0-mini 720p 4s -> 200 {"estimated_credits":480}
+kling-3.0 720p 5s -> 200 {"estimated_credits":300}
