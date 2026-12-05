@@ -1,18 +1,17 @@
 {
  "v": 3,
- "date": "2026-12-02",
+ "date": "2026-12-05",
  "videos": 44,
  "lessons": [
-  "Do name a concrete result something achieves in the title, not an abstract announcement or status change.",
-  "Avoid vague abstract nouns like transition, upgrade, transparency or 'what it means'; say exactly what changed and what it does.",
-  "Do open with one tangible thing the viewer can picture and the surprising effect it produces.",
-  "Do set up the payoff as how something works, then deliver the mechanism step by step.",
-  "Avoid making an organization or institution the subject of the first line; lead with the thing itself."
+  "Do put a widely recognized name or familiar object first in the title; avoid leading with obscure acronyms or little-known product names.",
+  "Do name the specific, vivid result the video explains, such as a visible effect, instead of a generic benefit like 'keeps you safe'.",
+  "Avoid question titles that make viewers guess; state clearly in the title and first line what happened or how it works.",
+  "Do focus each script on one clear idea; avoid packing several loosely related subpoints into one video."
  ],
  "openings": [
-  "A familiar thing doing something that seems impossible",
-  "The striking outcome stated first, with the explanation promised next",
-  "A promise to show how something works using simple principles",
-  "An extreme but accurate result stated plainly in one sentence"
+  "a plain statement that something long considered unsolved has just been done",
+  "a familiar everyday thing paired with the surprising effect it produces",
+  "a well-known name followed immediately by one concrete outcome",
+  "a small exact number promising quick, usable tips"
  ]
 }

@@ -70,3 +70,4 @@ Turning off browser hardware acceleration frees up gigabytes of computer memory 
 Tech news: Prelude 9B open European model (source: https://openeurollm.eu/blog/prelude-announcement) | https://youtube.com/shorts/x9xy05HMeZU | 2026-12-03T23:36Z | short
 5 free open-source media utilities—VLC, HandBrake, Audacity, Blender, and OBS Studio—that replace thousands of dollars in commercial video, audio, and 3D creation software. | https://youtube.com/shorts/8Joj30l2DL4 | 2026-12-04T16:46Z | short
 Tech news: Did AI rediscover a cryptographic attack NSA had known since 2015? (source: https://an.dywa.ng/ecc.html) | https://youtube.com/shorts/BObxQWPHiyI | 2026-12-04T23:40Z | short
+4 built-in desktop features—clipboard history logs, system-wide speech dictation, native file taggers, and virtual desktops—that save hours of repetitive daily work without downloading extra apps. | https://youtube.com/shorts/C9jLWpLJWxI | 2026-12-05T16:42Z | short
