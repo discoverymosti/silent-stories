@@ -140,7 +140,11 @@ def main() -> int:
         speak = lambda text: model.generate(text, language_id=code, exaggeration=exaggeration,  # noqa: E731
                                             cfg_weight=cfg, temperature=temperature)
     builtin = model.conds  # the model's own stock voice: what characters speak in
-    model.prepare_conditionals(str(sample), exaggeration=exaggeration)  # the owner's voice, read from the sample once
+    if os.environ.get("NARRATOR_VOICE", "own").strip().lower() == "stock" and code == "en":
+        # the model's own voice, a natural American accent, instead of the owner's (NARRATOR_VOICE=stock)
+        print("  narrator: the model's own American English voice")
+    else:
+        model.prepare_conditionals(str(sample), exaggeration=exaggeration)  # the owner's voice, read from the sample once
     voices = {"narrator": model.conds}
     print(f"  voice model ready in {time.time() - t0:.0f} s")
 

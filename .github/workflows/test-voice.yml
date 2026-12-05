@@ -45,6 +45,7 @@ jobs:
       - name: Speak
         env:
           LANGUAGE: ${{ inputs.language }}
+          NARRATOR_VOICE: ${{ inputs.language == 'English' && (vars.TECH_NARRATOR_VOICE || 'stock') || 'own' }}
         run: |
           SAMPLE=$(ls voice/sample.* 2>/dev/null | head -1)
           if [ -z "$SAMPLE" ]; then echo "::error::No voice sample yet: upload a 15-30 s clip of your voice as voice/sample.mp3"; exit 1; fi
