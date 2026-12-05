@@ -1,4 +1,5 @@
-key set: True model: viduq2-pro-fast
-    Vidu clip 1: refused (403 )
-  Vidu: 0 of 1 action clips made (0 s)
-{}
+key length: 55 starts vda_: False has spaces/newlines: False
+https://api.vidu.com/ent/v2 Token 403 {'server': None, 'content-type': None, 'cf-ray': None} 
+https://api.vidu.com/ent/v2 Bearer 403 {'server': None, 'content-type': None, 'cf-ray': None} 
+https://api.vidu.cn/ent/v2 Token 403 {'server': None, 'content-type': None, 'cf-ray': None} 
+https://api.vidu.cn/ent/v2 Bearer 403 {'server': None, 'content-type': None, 'cf-ray': None} 
