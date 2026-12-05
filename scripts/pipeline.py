@@ -693,12 +693,13 @@ def lessons_text() -> str:
 
 # ================================================================ AI tier (free now, paid once the channel earns)
 
-def month_spend() -> float:
+def month_spend(log: Path | None = None) -> float:
     """Estimated paid AI cost logged this calendar month (spend.txt lines: time | what | usd)."""
-    if not SPEND.exists():
+    log = log or SPEND
+    if not log.exists():
         return 0.0
     month, total = datetime.now(timezone.utc).strftime("%Y-%m"), 0.0
-    for line in SPEND.read_text(encoding="utf-8").splitlines():
+    for line in log.read_text(encoding="utf-8").splitlines():
         parts = [x.strip() for x in line.split("|")]
         if len(parts) == 3 and parts[0].startswith(month):
             try:
@@ -708,8 +709,8 @@ def month_spend() -> float:
     return total
 
 
-def log_spend(what: str, usd: float) -> None:
-    with SPEND.open("a", encoding="utf-8") as f:
+def log_spend(what: str, usd: float, log: Path | None = None) -> None:
+    with (log or SPEND).open("a", encoding="utf-8") as f:
         f.write(f"{datetime.now(timezone.utc):%Y-%m-%dT%H:%MZ} | {what} | {usd:.4f}\n")
 
 
@@ -1309,6 +1310,11 @@ def ask_ai(prompt: str, creative: bool = True) -> str:
     """Text from the best provider that answers with valid JSON: the strongest free Gemini model is
     retried patiently for creative text before a weaker one is used. In the paid tier Claude writes
     the creative text (ideas, stories) first; translations always use the free models."""
+    if creative and CODING_KEY and not _coding_off:
+        try:
+            return ask_coding_plan(prompt)
+        except Exception as e:  # noqa: BLE001 - prepaid plan used up or down: the next provider takes over
+            print(f"  Coding Plan unavailable ({str(e)[:150]}); trying the next provider")
     if creative and os.getenv("ANTHROPIC_API_KEY") and paid_ok():
         try:
             return ask_claude(prompt)
@@ -1325,6 +1331,36 @@ def ask_ai(prompt: str, creative: bool = True) -> str:
             return text
     raise SystemExit("No AI text provider answered (all busy or out of free quota). Add a free "
                      "GROQ_API_KEY backup, or wait for the daily reset.")
+
+
+# AIReiter Coding Plan (prepaid monthly plan with a weekly and monthly quota): Claude through its
+# Anthropic-compatible endpoint, tried first for the creative text; once it refuses (quota used up,
+# key wrong) it is skipped for the rest of the run and the official Claude key takes over.
+CODING_KEY = os.getenv("AIREITER_CODING_KEY", "").strip()
+CODING_MODEL = os.getenv("CODING_MODEL") or "claude-sonnet-5-5"
+CODING_URL = os.getenv("CODING_URL") or "https://aireiter.com/api/coding"
+_coding_off = False
+
+
+def ask_coding_plan(prompt: str) -> str:
+    global _coding_off
+    import anthropic
+    client = anthropic.Anthropic(api_key=CODING_KEY, base_url=CODING_URL, max_retries=1, timeout=300,
+                                 default_headers={"Authorization": f"Bearer {CODING_KEY}"})
+    try:
+        msg = client.messages.create(model=CODING_MODEL, max_tokens=16000,
+                                     system="Reply with valid JSON only, no other text.",
+                                     messages=[{"role": "user", "content": prompt}])
+    except anthropic.APIStatusError as e:
+        if e.status_code in (401, 402, 403, 429):
+            _coding_off = True
+        raise
+    if msg.stop_reason == "refusal":
+        raise RuntimeError("declined this prompt")
+    text = next((b.text for b in msg.content if b.type == "text"), "")
+    json.loads(_strip_fences(text))
+    print(f"  answer by Coding Plan {CODING_MODEL}")
+    return text
 
 
 def ask_claude(prompt: str) -> str:
@@ -2483,11 +2519,137 @@ I2V_SPACES = [x.strip() for x in (os.getenv("I2V_SPACES") or "zerogpu-aoti/wan2-
               if x.strip()]
 
 
-def action_clips(sb: dict, imgs: list[Path], sources: dict) -> dict[int, Path]:
+# Paid clips first (when VIDU_API_KEY holds an AIReiter key), within their own monthly budget shared by
+# both channels (logged in video_spend.txt); any scene the paid model does not make goes to the free model.
+# AIReiter fetches the first frame from a public address, so the pictures are pushed to a small branch of
+# this (public) repository and passed as raw.githubusercontent.com links.
+VIDU_KEY = os.getenv("VIDU_API_KEY", "").strip()
+VIDU_MODEL = os.getenv("VIDU_MODEL") or "seedance2_mini"
+VIDU_RES = os.getenv("VIDU_RESOLUTION") or "480p"
+VIDU_API = (os.getenv("VIDU_API") or "https://aireiter.com/api/openapi").rstrip("/")
+VIDU_BUDGET = float(os.getenv("VIDU_BUDGET_USD") or 25)
+VIDU_SEC_USD = float(os.getenv("VIDU_SEC_USD") or 0.025)  # estimate per second of clip, for the budget
+VIDEO_SPEND = ROOT / "video_spend.txt"
+
+
+def _action_prompt(s: dict) -> str:
+    return (f"{s['move']}. Smooth, natural animation of this exact picture: the same characters, faces, "
+            "clothes, colours, place and drawing style; only the movement is new; steady gentle camera.")
+
+
+def _public_frames(paths: dict[int, Path]) -> dict[int, str]:
+    """Push the first frames to branch i2v-frames-<channel> (one commit, replaced each time) and return
+    their raw links. Uses the checkout's own push rights; the working tree is not touched."""
+    def git(*a: str, inp: bytes | None = None) -> str:
+        return subprocess.run(["git", *a], cwd=ROOT, input=inp, capture_output=True, check=True).stdout.decode().strip()
+    repo = os.getenv("GITHUB_REPOSITORY", "")
+    if not repo:
+        return {}
+    entries = []
+    for i, path in paths.items():
+        blob = git("hash-object", "-w", str(path))
+        entries.append(f"100644 blob {blob}\t{i:02d}.jpg")
+    tree = git("mktree", inp=("\n".join(entries) + "\n").encode())
+    env = {**os.environ, "GIT_AUTHOR_NAME": "github-actions[bot]", "GIT_COMMITTER_NAME": "github-actions[bot]",
+           "GIT_AUTHOR_EMAIL": "41898283+github-actions[bot]@users.noreply.github.com",
+           "GIT_COMMITTER_EMAIL": "41898283+github-actions[bot]@users.noreply.github.com"}
+    commit = subprocess.run(["git", "commit-tree", tree, "-m", "first frames for AI video [skip ci]"], cwd=ROOT,
+                            env=env, capture_output=True, check=True).stdout.decode().strip()
+    branch = f"i2v-frames-{'tech' if TECH else 'main'}"
+    git("push", "-q", "--force", "origin", f"{commit}:refs/heads/{branch}")
+    return {i: f"https://raw.githubusercontent.com/{repo}/{commit}/{i:02d}.jpg" for i in paths}
+
+
+def vidu_clips(sb: dict, imgs: list[Path], wanted: list[int]) -> dict[int, Path]:
+    """Start one paid image-to-video task per scene on AIReiter, then collect them (at most 10 minutes)."""
     out: dict[int, Path] = {}
+    if not (VIDU_KEY and wanted):
+        return out
+    head = {"Authorization": f"Bearer {VIDU_KEY}", "Content-Type": "application/json"}
+    lengths = {i: max(4, min(6, round(sb["scenes"][i]["seconds"]))) for i in wanted}
+    spent = month_spend(VIDEO_SPEND)
+    chosen = []
+    for i in wanted:
+        if spent + lengths[i] * VIDU_SEC_USD > VIDU_BUDGET:
+            print(f"  paid video: this month's budget (${VIDU_BUDGET:g}) is reached: free model from here")
+            break
+        spent += lengths[i] * VIDU_SEC_USD
+        chosen.append(i)
+    if not chosen:
+        return out
+    try:
+        small = {}
+        for i in chosen:
+            small[i] = imgs[i].with_name(f"vidu_in_{i:02d}.jpg")
+            ff("-i", str(imgs[i]), "-vf", "scale='min(1080,iw)':-2", "-q:v", "3", str(small[i]))
+        urls = _public_frames(small)
+    except (subprocess.CalledProcessError, OSError) as e:
+        print(f"  paid video: could not publish the first frames ({str(e)[:150]})")
+        return out
+    stamp = time.strftime("%Y%m%d%H%M%S")
+    aspect = "9:16" if H > W else "16:9"
+    tasks: dict[int, str] = {}
+    for i in chosen:
+        if i not in urls:
+            continue
+        tid = f"dm-{'tech' if TECH else 'main'}-{stamp}-{i:02d}"
+        body = {"model": VIDU_MODEL, "out_task_id": tid,
+                "params": {"prompt": _action_prompt(sb["scenes"][i])[:1500], "type": "first_last_frame",
+                           "image_url": [urls[i]], "aspect_ratio": aspect, "resolution": VIDU_RES,
+                           "video_length": str(lengths[i]), "generate_audio": False}}
+        if VIDU_MODEL.startswith("vidu"):  # Vidu Q4: first-frame mode, aspect taken from the picture
+            body["params"].update({"type": "frame", "image_url": urls[i], "duration": lengths[i]})
+            for k in ("aspect_ratio", "video_length", "generate_audio"):
+                body["params"].pop(k, None)
+        try:
+            r = requests.post(f"{VIDU_API}/submit", headers=head, json=body, timeout=60)
+            j = r.json() if "json" in r.headers.get("content-type", "") else {}
+        except (requests.RequestException, ValueError) as e:
+            print(f"    paid clip {i + 1}: not started ({str(e)[:150]})")
+            continue
+        d = j.get("data") if isinstance(j.get("data"), dict) else j
+        if r.status_code >= 300 or (j.get("statusCode") not in (None, 200)) or not d.get("out_task_id"):
+            print(f"    paid clip {i + 1}: refused ({r.status_code} {r.text[:300]})")
+            if r.status_code in (401, 403) or "credit" in r.text.lower() or "balance" in r.text.lower():
+                break  # bad key or no credit left: no point trying the rest
+            continue
+        tasks[i] = d["out_task_id"]
+        log_spend(f"{VIDU_MODEL} clip {lengths[i]}s", lengths[i] * VIDU_SEC_USD, VIDEO_SPEND)
+        print(f"    paid clip {i + 1}: started ({d.get('estimated_credits')} credits)")
+    started = time.time()
+    while tasks and time.time() - started < 600:
+        time.sleep(10)
+        for i, tid in list(tasks.items()):
+            try:
+                j = requests.post(f"{VIDU_API}/query", headers=head, json={"out_task_id": tid}, timeout=30).json()
+            except (requests.RequestException, ValueError):
+                continue
+            d = j.get("data") if isinstance(j.get("data"), dict) else j
+            state = str(d.get("status", "")).lower()
+            if state == "completed" and d.get("output"):
+                try:
+                    dest = imgs[i].with_name(f"action_{i:02d}.mp4")
+                    dest.write_bytes(requests.get(d["output"][0]["url"], timeout=120).content)
+                    out[i] = dest
+                    print(f"    paid clip {i + 1}: done ({d.get('credits_used')} credits)")
+                except (requests.RequestException, KeyError, IndexError, TypeError) as e:
+                    print(f"    paid clip {i + 1}: download failed ({str(e)[:100]})")
+                del tasks[i]
+            elif state == "failed":
+                print(f"    paid clip {i + 1}: failed ({str(d.get('error'))[:200]})")
+                del tasks[i]
+    for i in tasks:
+        print(f"    paid clip {i + 1}: not ready in time")
+    print(f"  paid video ({VIDU_MODEL}): {len(out)} of {len(wanted)} action clips made ({time.time() - started:.0f} s)")
+    return out
+
+
+def action_clips(sb: dict, imgs: list[Path], sources: dict) -> dict[int, Path]:
     wanted = [i for i, s in enumerate(sb["scenes"]) if s.get("move") and sources.get(i) and imgs[i].exists()]
     wanted.sort(key=lambda i: -sb["scenes"][i]["seconds"])
     wanted = sorted(wanted[:max(0, ACTION_CLIPS)])
+    out = vidu_clips(sb, imgs, wanted)
+    wanted = [i for i in wanted if i not in out]
     if not (wanted and I2V_SPACES):
         return out
     try:
@@ -2511,9 +2673,7 @@ def action_clips(sb: dict, imgs: list[Path], sources: dict) -> dict[int, Path]:
     for i in wanted:
         if time.time() - started > 900:  # never hold a video up for more than 15 minutes
             break
-        s = sb["scenes"][i]
-        prompt = (f"{s['move']}. Smooth, natural animation of this exact picture: the same characters, faces, "
-                  "clothes, colours, place and drawing style; only the movement is new; steady gentle camera.")
+        prompt = _action_prompt(sb["scenes"][i])
         try:
             job = client.submit(input_image=handle_file(str(imgs[i])), prompt=prompt, api_name="/generate_video")
             res = job.result(timeout=300)
@@ -2529,7 +2689,8 @@ def action_clips(sb: dict, imgs: list[Path], sources: dict) -> dict[int, Path]:
             print(f"    action clip {i + 1}: not made ({msg[:120]})")
             if "quota" in msg.lower() or "exceeded" in msg.lower():
                 break  # today's free GPU time is used up
-    print(f"  action clips: {len(out)} of {len(wanted)} made with free AI video ({time.time() - started:.0f} s)")
+    made = sum(1 for i in wanted if i in out)
+    print(f"  action clips: {made} of {len(wanted)} made with free AI video ({time.time() - started:.0f} s)")
     return out
 
 
