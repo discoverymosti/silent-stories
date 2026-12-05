@@ -1,0 +1,23 @@
+name: Video AI probe (temporary)
+on:
+  push:
+    paths: [previews/i2v_request.txt]
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - name: Probe
+        env:
+          VIDU_API_KEY: ${{ secrets.VIDU_API_KEY }}
+        run: |
+          sudo apt-get install -y -qq ffmpeg >/dev/null; pip install -q -r requirements.txt
+          python scripts/i2v_probe.py 2>&1 | tee previews/i2v_log.txt
+          rm -f video_spend.txt previews/vidu_in_*.jpg
+          git config user.name "github-actions[bot]"; git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add previews && git commit -qm "vidu probe [skip ci]" && git pull -q --rebase && git push -q

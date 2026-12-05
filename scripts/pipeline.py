@@ -693,12 +693,13 @@ def lessons_text() -> str:
 
 # ================================================================ AI tier (free now, paid once the channel earns)
 
-def month_spend() -> float:
+def month_spend(log: Path | None = None) -> float:
     """Estimated paid AI cost logged this calendar month (spend.txt lines: time | what | usd)."""
-    if not SPEND.exists():
+    log = log or SPEND
+    if not log.exists():
         return 0.0
     month, total = datetime.now(timezone.utc).strftime("%Y-%m"), 0.0
-    for line in SPEND.read_text(encoding="utf-8").splitlines():
+    for line in log.read_text(encoding="utf-8").splitlines():
         parts = [x.strip() for x in line.split("|")]
         if len(parts) == 3 and parts[0].startswith(month):
             try:
@@ -708,8 +709,8 @@ def month_spend() -> float:
     return total
 
 
-def log_spend(what: str, usd: float) -> None:
-    with SPEND.open("a", encoding="utf-8") as f:
+def log_spend(what: str, usd: float, log: Path | None = None) -> None:
+    with (log or SPEND).open("a", encoding="utf-8") as f:
         f.write(f"{datetime.now(timezone.utc):%Y-%m-%dT%H:%MZ} | {what} | {usd:.4f}\n")
 
 
@@ -2483,11 +2484,84 @@ I2V_SPACES = [x.strip() for x in (os.getenv("I2V_SPACES") or "zerogpu-aoti/wan2-
               if x.strip()]
 
 
-def action_clips(sb: dict, imgs: list[Path], sources: dict) -> dict[int, Path]:
+# Paid clips from Vidu first (when VIDU_API_KEY is set), within their own monthly budget shared by both
+# channels (logged in video_spend.txt); any scene Vidu does not make goes to the free model.
+VIDU_KEY = os.getenv("VIDU_API_KEY", "").strip()
+VIDU_MODEL = os.getenv("VIDU_MODEL") or "viduq2-pro-fast"
+VIDU_API = (os.getenv("VIDU_API") or "https://api.vidu.com/ent/v2").rstrip("/")
+VIDU_BUDGET = float(os.getenv("VIDU_BUDGET_USD") or 25)
+VIDU_CLIP_USD = float(os.getenv("VIDU_CLIP_USD") or 0.07)  # estimate per 5 s 720p clip, for the budget
+VIDEO_SPEND = ROOT / "video_spend.txt"
+
+
+def _action_prompt(s: dict) -> str:
+    return (f"{s['move']}. Smooth, natural animation of this exact picture: the same characters, faces, "
+            "clothes, colours, place and drawing style; only the movement is new; steady gentle camera.")
+
+
+def vidu_clips(sb: dict, imgs: list[Path], wanted: list[int]) -> dict[int, Path]:
+    """Start one Vidu image-to-video task per scene, then collect them (at most 10 minutes in all)."""
     out: dict[int, Path] = {}
+    if not (VIDU_KEY and wanted):
+        return out
+    head = {"Authorization": f"Token {VIDU_KEY}", "Content-Type": "application/json"}
+    tasks: dict[int, str] = {}
+    for i in wanted:
+        if month_spend(VIDEO_SPEND) + VIDU_CLIP_USD > VIDU_BUDGET:
+            print(f"  Vidu: this month's video budget (${VIDU_BUDGET:g}) is reached: free model from here")
+            break
+        try:
+            small = imgs[i].with_name(f"vidu_in_{i:02d}.jpg")
+            ff("-i", str(imgs[i]), "-vf", "scale='min(1080,iw)':-2", "-q:v", "3", str(small))
+            uri = "data:image/jpeg;base64," + base64.b64encode(small.read_bytes()).decode()
+            body = {"model": VIDU_MODEL, "images": [uri], "prompt": _action_prompt(sb["scenes"][i])[:1500],
+                    "duration": 5, "resolution": "720p", "movement_amplitude": "auto"}
+            r = requests.post(f"{VIDU_API}/img2video", headers=head, json=body, timeout=60)
+            j = r.json() if r.headers.get("content-type", "").startswith("application/json") else {}
+            if r.status_code >= 300 or not j.get("task_id"):
+                print(f"    Vidu clip {i + 1}: refused ({r.status_code} {r.text[:200]})")
+                if r.status_code in (401, 403) or "credit" in r.text.lower():
+                    break  # bad key or no credit left: no point trying the rest
+                continue
+            tasks[i] = j["task_id"]
+            log_spend(f"vidu {VIDU_MODEL} clip", VIDU_CLIP_USD, VIDEO_SPEND)
+            if j.get("credits") is not None:
+                print(f"    Vidu clip {i + 1}: started ({j.get('credits')} credits)")
+        except (requests.RequestException, ValueError, subprocess.CalledProcessError) as e:
+            print(f"    Vidu clip {i + 1}: not started ({str(e)[:150]})")
+    started = time.time()
+    while tasks and time.time() - started < 600:
+        time.sleep(10)
+        for i, tid in list(tasks.items()):
+            try:
+                j = requests.get(f"{VIDU_API}/tasks/{tid}/creations", headers=head, timeout=30).json()
+            except (requests.RequestException, ValueError):
+                continue
+            state = str(j.get("state", "")).lower()
+            if state == "success" and j.get("creations"):
+                url = j["creations"][0].get("url")
+                try:
+                    dest = imgs[i].with_name(f"action_{i:02d}.mp4")
+                    dest.write_bytes(requests.get(url, timeout=120).content)
+                    out[i] = dest
+                except requests.RequestException as e:
+                    print(f"    Vidu clip {i + 1}: download failed ({str(e)[:100]})")
+                del tasks[i]
+            elif state == "failed":
+                print(f"    Vidu clip {i + 1}: failed ({j.get('err_code')})")
+                del tasks[i]
+    for i in tasks:
+        print(f"    Vidu clip {i + 1}: not ready in time")
+    print(f"  Vidu: {len(out)} of {len(wanted)} action clips made ({time.time() - started:.0f} s)")
+    return out
+
+
+def action_clips(sb: dict, imgs: list[Path], sources: dict) -> dict[int, Path]:
     wanted = [i for i, s in enumerate(sb["scenes"]) if s.get("move") and sources.get(i) and imgs[i].exists()]
     wanted.sort(key=lambda i: -sb["scenes"][i]["seconds"])
     wanted = sorted(wanted[:max(0, ACTION_CLIPS)])
+    out = vidu_clips(sb, imgs, wanted)
+    wanted = [i for i in wanted if i not in out]
     if not (wanted and I2V_SPACES):
         return out
     try:
@@ -2511,9 +2585,7 @@ def action_clips(sb: dict, imgs: list[Path], sources: dict) -> dict[int, Path]:
     for i in wanted:
         if time.time() - started > 900:  # never hold a video up for more than 15 minutes
             break
-        s = sb["scenes"][i]
-        prompt = (f"{s['move']}. Smooth, natural animation of this exact picture: the same characters, faces, "
-                  "clothes, colours, place and drawing style; only the movement is new; steady gentle camera.")
+        prompt = _action_prompt(sb["scenes"][i])
         try:
             job = client.submit(input_image=handle_file(str(imgs[i])), prompt=prompt, api_name="/generate_video")
             res = job.result(timeout=300)
@@ -2529,7 +2601,8 @@ def action_clips(sb: dict, imgs: list[Path], sources: dict) -> dict[int, Path]:
             print(f"    action clip {i + 1}: not made ({msg[:120]})")
             if "quota" in msg.lower() or "exceeded" in msg.lower():
                 break  # today's free GPU time is used up
-    print(f"  action clips: {len(out)} of {len(wanted)} made with free AI video ({time.time() - started:.0f} s)")
+    made = sum(1 for i in wanted if i in out)
+    print(f"  action clips: {made} of {len(wanted)} made with free AI video ({time.time() - started:.0f} s)")
     return out
 
 
