@@ -1,0 +1,173 @@
+# Magic Hour API Docs
+
+> Easily generate videos, images, and audio using Magic Hour's API. Follow our documentation to seamlessly integrate AI content creation into your applications.
+
+- [Magic Hour API Documentation](https://docs.magichour.ai/introduction.md): Generate and edit images and video, and create speech and music with the Magic Hour API.
+- [Magic Hour API Quickstart](https://docs.magichour.ai/get-started/quick-start.md): Generate and download your first Magic Hour image in the browser, from your terminal, or in code.
+- [Authentication](https://docs.magichour.ai/get-started/authentication.md): Create and manage API keys to authenticate your requests to the Magic Hour API.
+- [Magic Hour MCP](https://docs.magichour.ai/integration/model-context-protocol.md): Connect an AI assistant to Magic Hour to create and edit images and video, and generate speech and music.
+- [API Cookbook - Google Colab](https://docs.magichour.ai/get-started/cookbook.md): Try the Magic Hour APIs with ready-to-run sample code.
+- [Product Video and Lip-Sync Recipes](https://docs.magichour.ai/get-started/starter-recipes.md): Turn a product photo into a video, budget a catalog workflow, or sync a video to a voiceover with the Magic Hour Python SDK.
+- [Bulk Face Swap API: Safe Batch Processing](https://docs.magichour.ai/get-started/bulk-face-swap.md): Process photo face swaps in a bounded batch with Python, JavaScript, or Bash while preserving project IDs and avoiding duplicate charges.
+- [Integration Overview](https://docs.magichour.ai/integration/overview.md): Understand how the Magic Hour API works and how to integrate it into your application.
+- [Creating Your First Integration](https://docs.magichour.ai/integration/first-integration.md): Build a complete Magic Hour integration from scratch in this hands-on tutorial.
+- [Handling Inputs and Outputs](https://docs.magichour.ai/integration/inputs-and-outputs.md): Complete guide to uploading input files and downloading generated results from Magic Hour API.
+- [Adding API to Your App](https://docs.magichour.ai/integration/adding-api-to-your-app.md): Complete guide to integrating Magic Hour APIs into your production application.
+- [Development and Testing](https://docs.magichour.ai/integration/development-and-testing.md): Best practices for developing and testing your Magic Hour API integration without consuming credits.
+- [Postman Collection](https://docs.magichour.ai/integration/postman.md): Import ready-to-run Magic Hour API flows for generation, polling, uploads, and downloads.
+- [API Docs MCP](https://docs.magichour.ai/integration/api-docs-mcp.md): Let an AI coding assistant search Magic Hour's API documentation.
+- [Webhook Quickstart](https://docs.magichour.ai/integration/webhook/overview.md): Set up webhooks and test them end-to-end in under 10 minutes
+- [Create a Webhook](https://docs.magichour.ai/integration/webhook/create-webhook.md): Set up and test your first webhook end-to-end to receive real-time notifications from Magic Hour.
+- [Securing Your Webhook Handler](https://docs.magichour.ai/integration/webhook/secure-handler.md): Verify webhook authenticity with HMAC-SHA256 signature validation to prevent malicious requests.
+- [Production Webhook Handler](https://docs.magichour.ai/integration/webhook/create-handler.md): Deploy robust webhook handlers for production use
+- [Webhook Event Types](https://docs.magichour.ai/integration/webhook/event-types.md): Complete reference of all webhook events, payloads, and when they're triggered.
+- [Choose a Commercial AI Media Workflow](https://docs.magichour.ai/integration/commercial-media-workflows.md): Match product ads, localization, portrait videos and application integrations to the right Magic Hour workflow, inputs and evaluation criteria.
+- [Compare AI Media APIs on Your Workload](https://docs.magichour.ai/integration/evaluating-media-apis.md): Compare image, video, and lip-sync APIs using matched inputs, accepted-output cost, completion time, and integration requirements.
+- [Media workflow starters](https://docs.magichour.ai/integration/distribution-workflows.md): Generate, edit, animate and lip sync with a small HTTP adapter and resumable project receipts.
+- [Evaluate Lip Sync for Agency and Localization Work](https://docs.magichour.ai/integration/agency-lip-sync.md): Test existing speaker footage with approved voiceovers, record quality and accepted-output cost, and prepare a repeatable client delivery workflow.
+- [BeeAI Framework](https://docs.magichour.ai/integration/beeai.md): Create a Magic Hour image once, save its project ID, and recover it through BeeAI Framework.
+- [CrewAI](https://docs.magichour.ai/integration/crewai.md): Retrieve saved Magic Hour image status with native CrewAI MCP tools or a read-only local Crew.
+- [DSPy](https://docs.magichour.ai/integration/dspy.md): Check an existing Magic Hour image project with DSPy's native MCP tools, without a language-model call or another generation.
+- [Eino](https://docs.magichour.ai/integration/eino.md): Recover a saved Magic Hour image project through Eino's native MCP tools without a language model.
+- [Fast Agent](https://docs.magichour.ai/integration/fast-agent.md): Create an image and recover its saved project with Fast Agent's native MCP client.
+- [Genkit](https://docs.magichour.ai/integration/genkit.md): Retrieve an existing Magic Hour image with Genkit's official native MCP client, without a model call or another generation.
+- [Google ADK](https://docs.magichour.ai/integration/google-adk.md): Connect Google ADK's native MCP toolset to Magic Hour and check an existing image project without another generation.
+- [Haystack](https://docs.magichour.ai/integration/haystack.md): Create an image once, then recover and download it with native Haystack Pipeline components.
+- [LangChain and LangGraph](https://docs.magichour.ai/integration/langchain.md): Generate, edit, and animate media through Magic Hour MCP with durable job recovery.
+- [LangChain4j](https://docs.magichour.ai/integration/langchain4j.md): Check Magic Hour API access and recover a saved image through LangChain4j's native Java MCP client.
+- [LiteLLM](https://docs.magichour.ai/integration/litellm.md): Generate images with Magic Hour through LiteLLM's SDK and authenticated OpenAI-compatible proxy.
+- [LlamaIndex](https://docs.magichour.ai/integration/llamaindex.md): Connect LlamaIndex tools to Magic Hour MCP and recover an existing image without another generation.
+- [Mastra](https://docs.magichour.ai/integration/mastra.md): Connect Mastra to Magic Hour MCP and recover a saved image project without another generation.
+- [mcp-agent](https://docs.magichour.ai/integration/mcp-agent.md): Create a Magic Hour image once, save its project ID, and recover it through mcp-agent.
+- [Microsoft Agent Framework](https://docs.magichour.ai/integration/microsoft-agent-framework.md): Connect Microsoft Agent Framework's native MCP tools to Magic Hour and recover an existing image project's status.
+- [Mirascope](https://docs.magichour.ai/integration/mirascope.md): Create one Magic Hour image and recover it using Mirascope's native tools.
+- [OpenAI Agents SDK](https://docs.magichour.ai/integration/openai-agents-sdk.md): Connect the Python Agents SDK to Magic Hour MCP and recover an existing image without another generation.
+- [PraisonAI](https://docs.magichour.ai/integration/praisonai.md): Create one Magic Hour image and recover it using PraisonAI's native tools.
+- [PydanticAI](https://docs.magichour.ai/integration/pydantic-ai.md): Connect PydanticAI to Magic Hour MCP and recover an existing image without another generation.
+- [smolagents](https://docs.magichour.ai/integration/smolagents.md): Connect smolagents to Magic Hour MCP and retrieve an accepted image project without another generation.
+- [Spring AI](https://docs.magichour.ai/integration/spring-ai.md): Connect Spring AI ToolCallbacks to Magic Hour MCP and recover a saved image project's status.
+- [Strands Agents](https://docs.magichour.ai/integration/strands-agents.md): Generate and retrieve images with Strands Agents' native MCP client and Magic Hour.
+- [Vercel AI SDK](https://docs.magichour.ai/integration/vercel-ai-sdk.md): Generate images and videos with the Magic Hour provider for Vercel AI SDK.
+- [VoltAgent](https://docs.magichour.ai/integration/voltagent.md): Recover an existing Magic Hour image with VoltAgent's native MCP client, without a model call or another generation.
+- [AnythingLLM](https://docs.magichour.ai/integration/anythingllm.md): Connect self-hosted AnythingLLM to Magic Hour MCP and retrieve a saved image project's status.
+- [Goose](https://docs.magichour.ai/integration/goose.md): Connect Goose CLI to Magic Hour MCP and retrieve an existing image project's status.
+- [LobeHub](https://docs.magichour.ai/integration/lobehub.md): Connect LobeHub to Magic Hour's hosted MCP server with native Streamable HTTP and API Key authentication.
+- [Open WebUI](https://docs.magichour.ai/integration/open-webui.md): Connect Open WebUI to Magic Hour's hosted MCP server with its native Streamable HTTP integration.
+- [Cloudflare Workflows](https://docs.magichour.ai/integration/cloudflare-workflows.md): Run Magic Hour image and video jobs with Cloudflare Workflows, retaining accepted project IDs for read-only recovery.
+- [Dagster](https://docs.magichour.ai/integration/dagster.md): Materialize saved Magic Hour image status with a native Dagster asset, without creating another image.
+- [Inngest](https://docs.magichour.ai/integration/inngest.md): Create Magic Hour images and image-to-video jobs with separate durable retrieval workflows in Inngest.
+- [Langflow](https://docs.magichour.ai/integration/langflow.md): Add Magic Hour image, video, and audio tools to Langflow with the hosted MCP server.
+- [Node-RED](https://docs.magichour.ai/integration/node-red.md): Generate and recover Magic Hour images with Node-RED's built-in HTTP Request and file nodes.
+- [Prefect](https://docs.magichour.ai/integration/prefect.md): Recover an existing Magic Hour image project's status through a native Prefect flow and task without a language model.
+- [Windmill](https://docs.magichour.ai/integration/windmill.md): Create and recover Magic Hour images with separate native Windmill REST actions and an encrypted secret reference.
+- [Adobe Express add-on](https://docs.magichour.ai/integration/adobe-express.md): Animate an image or an explicitly exported page with Magic Hour and add the result to Adobe Express.
+- [Canva app](https://docs.magichour.ai/integration/canva.md): Animate an image with Magic Hour and insert the completed video into a Canva design.
+- [Figma plugin](https://docs.magichour.ai/integration/figma.md): Generate or edit images with Magic Hour and insert the results into a Figma Design canvas.
+- [Framer plugin](https://docs.magichour.ai/integration/framer.md): Generate a short video with Magic Hour and add it as a native Framer video component.
+- [Webflow extension](https://docs.magichour.ai/integration/webflow.md): Generate an animated GIF with Magic Hour and add it to your Webflow site as a native image asset.
+- [Magic Hour API Pricing](https://docs.magichour.ai/billing/overview.md): Understand API credits and choose a subscription or one-time credit packs with optional Auto Reload.
+- [Subscription Pricing](https://docs.magichour.ai/billing/subscription-pricing.md): Get credits upfront with predictable monthly or yearly billing and discounted annual plans.
+- [Resolution Limits](https://docs.magichour.ai/billing/resolution-limits.md): How plan tier and per-request resolution work across Magic Hour APIs.
+- [Video APIs](https://docs.magichour.ai/tools/video-tools.md): Find the Magic Hour API for text-to-video, image-to-video, video editing, lip sync, subtitles, translation, or upscaling.
+- [Image to Video API](https://docs.magichour.ai/tools/video/image-to-video.md): Convert static images into dynamic video content with AI-generated motion.
+- [Text to Video API](https://docs.magichour.ai/tools/video/text-to-video.md): Generate and download a video from a text prompt using the Magic Hour API. Get Python and Node.js examples, credit costs, and download recovery steps.
+- [Face Swap Video API](https://docs.magichour.ai/tools/video/face-swap-video.md): Replace faces in videos with frame-by-frame precision and temporal consistency.
+- [AI Talking Photo API](https://docs.magichour.ai/tools/video/talking-photo.md): Animate static photos to speak with realistic lip-sync and facial movements.
+- [Lip Sync API](https://docs.magichour.ai/tools/video/lip-sync.md): Synchronize lip movements in videos with new audio tracks.
+- [Character Replace API](https://docs.magichour.ai/tools/video/character-replace.md): Replace a person in a video with a character from a reference image.
+- [Video to Video API](https://docs.magichour.ai/tools/video/video-to-video.md): Transform existing videos by applying new styles, effects, and visual treatments.
+- [AI Video Editor API](https://docs.magichour.ai/tools/video/video-editor.md): Edit existing videos with natural-language prompts.
+- [Audio to Video API](https://docs.magichour.ai/tools/video/audio-to-video.md): Generate a video from audio, an optional image, and a text prompt.
+- [Auto Subtitle Generator API](https://docs.magichour.ai/tools/video/auto-subtitle-generator.md): Automatically generate and embed subtitles in videos with AI-powered transcription.
+- [Animation API](https://docs.magichour.ai/tools/video/animation.md): Transform static images into dynamic animated videos with smooth motion.
+- [Image APIs](https://docs.magichour.ai/tools/image-tools.md): Choose the Magic Hour API for generating images, editing photos, removing backgrounds, or swapping faces.
+- [AI Image Editor API](https://docs.magichour.ai/tools/image/image-editor.md): Edit an image with a text prompt using the Magic Hour API. Send an image, wait for the job, and save the edited result.
+- [AI Image Generator API](https://docs.magichour.ai/tools/image/image-generator.md): Create high-quality images from text descriptions using AI.
+- [Face Swap Photo API](https://docs.magichour.ai/tools/image/face-swap-photo.md): Replace faces in photos with realistic precision and natural blending.
+- [Image Background Remover API](https://docs.magichour.ai/tools/image/background-remover.md): Automatically remove backgrounds from images with precision edge detection.
+- [AI Image Upscaler API](https://docs.magichour.ai/tools/image/image-upscaler.md): Enhance image resolution and quality using AI-powered upscaling.
+- [Head Swap API](https://docs.magichour.ai/tools/image/head-swap.md): Replace an entire head in a photo while retaining the body and scene.
+- [AI Clothes Changer API](https://docs.magichour.ai/tools/image/clothes-changer.md): Virtually try on different clothing items with realistic results.
+- [AI Face Editor API](https://docs.magichour.ai/tools/image/face-editor.md): Edit and enhance facial features with AI-powered precision and natural results.
+- [Body Swap API](https://docs.magichour.ai/tools/image/body-swap.md): Place a person into a new scene with AI body replacement.
+- [Photo Colorizer API](https://docs.magichour.ai/tools/image/photo-colorizer.md): Colorize black and white photos with AI-powered realistic color restoration.
+- [AI GIF Generator API](https://docs.magichour.ai/tools/image/gif-generator.md): Generate animated GIFs from text prompts with the Magic Hour API. Includes Python and Node.js examples, output formats, and credit costs.
+- [AI Meme Generator API](https://docs.magichour.ai/tools/image/meme-generator.md): Create AI-generated memes using popular templates and custom topics.
+- [AI QR Code Generator API](https://docs.magichour.ai/tools/image/qr-code-generator.md): Create visually appealing, artistic QR codes that maintain functionality.
+- [AI Headshot Generator API](https://docs.magichour.ai/tools/image/headshot-generator.md): Generate professional-quality headshots from a single photo.
+- [Audio Tools](https://docs.magichour.ai/tools/audio-tools.md): Explore music generation, voice generation, and voice cloning APIs.
+- [AI Voice Generator API](https://docs.magichour.ai/tools/audio/voice-generator.md): Generate realistic speech audio from text using celebrity and character voices.
+- [AI Voice Cloner API](https://docs.magichour.ai/tools/audio/voice-cloner.md): Generate speech from text with a voice recording you have permission to use.
+- [API Reference](https://docs.magichour.ai/api-reference/overview.md): Find Magic Hour API endpoints for media creation, project status, uploads, and credit estimates.
+- [Models and Credit Costs](https://docs.magichour.ai/api-reference/models.md): Every model available through the API, what it supports, and what it costs in credits.
+- [API Processing Times](https://docs.magichour.ai/api-reference/processing-times.md): See the median time from project creation to completion for Magic Hour image, video, and audio jobs.
+- [Get account details](https://docs.magichour.ai/api-reference/account/get-account-details.md): Get the current credit balance and subscription details of the account that owns the API key.
+- [List saved items](https://docs.magichour.ai/api-reference/files/list-saved-items.md): Returns active saved items owned by the authenticated account, newest first. Each item includes every saved asset with a durable file_path for reuse in compatible generation APIs and a temporary signed URL for previewing or downloading. Filter by type to find characters, references, voices, moodboar…
+- [Generate asset upload urls](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls.md): Generates a list of pre-signed upload URLs for the assets required. This API is only necessary if you want to upload to Magic Hour's storage. Refer to the [Input Files Guide](https://docs.magichour.ai/integration/inputs-and-outputs) for more details.
+- [Get face detection details](https://docs.magichour.ai/api-reference/files/get-face-detection-details.md): Get the details of a face detection task.
+- [Face Detection](https://docs.magichour.ai/api-reference/files/face-detection.md): Detect faces in an image or video.         Use this API to get the list of faces detected in the image or video to use in the [face swap photo](https://docs.magichour.ai/api-reference/image-projects/face-swap-photo) or [face swap video](https://docs.magichour.ai/api-reference/video-projects/face-swa…
+- [Get video details](https://docs.magichour.ai/api-reference/video-projects/get-video-details.md): Check the progress of a video project. The `downloads` field is populated after a successful render.    **Statuses** - `queued` — waiting to start - `rendering` — in progress - `complete` — ready; see `downloads` - `error` — a failure occurred (see `error`) - `canceled` — user canceled - `draft` — n…
+- [Delete video](https://docs.magichour.ai/api-reference/video-projects/delete-video.md): Permanently delete the rendered video. This action is not reversible, please be sure before deleting.
+- [Estimate video credits](https://docs.magichour.ai/api-reference/video-projects/estimate-video-credits.md): Get the credits a video create request charges when it is submitted. Pass `tool`, then the fields below that the tool's create request uses, with the same values. Tools billed per frame charge an estimate at submission, assuming 30 fps for an uploaded video, and settle to the frames that render. Doe…
+- [AI Talking Photo](https://docs.magichour.ai/api-reference/video-projects/ai-talking-photo.md): Animate a still portrait to speak an existing recording. Supply assets.image_file_path, assets.audio_file_path and the audio interval in start_seconds/end_seconds. Reuse the portrait's likeness and supplied audio performance; review both in the finished video. This API requires audio and does not sy…
+- [AI UGC Ad Generator](https://docs.magichour.ai/api-reference/video-projects/ai-ugc-ad-generator.md): Create a spoken presenter or ad video from a prepared image, approved script and end_seconds. Supply the image in assets.image_file_path. Synthesized dialogue is included; separate speech generation and lip sync are unnecessary for the same operation. Reuse an approved image directly; use Image Edit…
+- [AI Video Editor](https://docs.magichour.ai/api-reference/video-projects/ai-video-editor.md): Edit an existing video with a text prompt.
+- [AI Video Translator](https://docs.magichour.ai/api-reference/video-projects/ai-video-translator.md): Dub a source video's speech into a supported target language while preserving the speaker's voice and synchronizing lip movements. Supply assets.video_file_path, target_language and end_seconds; start_seconds selects the segment's start. Translation, voice preservation and lip sync are included in o…
+- [AI Video Upscaler](https://docs.magichour.ai/api-reference/video-projects/ai-video-upscaler.md): **What this API does**
+- [Animation](https://docs.magichour.ai/api-reference/video-projects/animation.md): Create a Animation video. The estimated frame cost is calculated based on the `fps` and `end_seconds` input.
+- [Audio-to-Video](https://docs.magichour.ai/api-reference/video-projects/audio-to-video.md): **What this API does**
+- [Auto Subtitle Generator](https://docs.magichour.ai/api-reference/video-projects/auto-subtitle-generator.md): Generate an MP4 with burned-in captions in the video’s spoken language. Use the returned project ID with [Get video details](https://docs.magichour.ai/api-reference/video-projects/get-video-details). When the status is `complete`, download the video from `downloads[].url`. The API offers no SRT or V…
+- [Character Replace](https://docs.magichour.ai/api-reference/video-projects/character-replace.md): Recast a subject in existing footage or transfer its motion onto a reference character. Supply assets.video_file_path, assets.image_file_path and the selected start_seconds/end_seconds interval. style.mode replace substitutes the subject in the source scene; animate transfers the performance onto th…
+- [Face Swap Video](https://docs.magichour.ai/api-reference/video-projects/face-swap-video.md): Replace facial identity in an existing video while retaining the source body, clothing, scene and performance. Supply assets.video_source, the matching video_file_path or youtube_url, and start_seconds/end_seconds. Use a replacement image for all-faces mode, or detected-face mappings for individual-…
+- [Image-to-Video](https://docs.magichour.ai/api-reference/video-projects/image-to-video.md): Animate a starting image. Set `assets.image_file_path` to a direct image file URL or the `file_path` from [Generate Upload URLs](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls). Set `end_seconds` for the clip length and use `style.prompt` to guide the motion. For models tha…
+- [Lip Sync](https://docs.magichour.ai/api-reference/video-projects/lip-sync.md): Match the lip movements in existing speaker footage to supplied replacement audio while retaining the source scene and performance. Supply assets.audio_file_path, assets.video_source, the matching video_file_path or youtube_url, and start_seconds/end_seconds. For a still portrait and recording, use…
+- [Text-to-Video](https://docs.magichour.ai/api-reference/video-projects/text-to-video.md): Generate a video from a text prompt. A prompt-only request needs `style.prompt` and `end_seconds`. Some models also support media `references`.
+- [Video-to-Video](https://docs.magichour.ai/api-reference/video-projects/video-to-video.md): **What this API does**
+- [Get image details](https://docs.magichour.ai/api-reference/image-projects/get-image-details.md): Check the progress of a image project. The `downloads` field is populated after a successful render.    **Statuses** - `queued` — waiting to start - `rendering` — in progress - `complete` — ready; see `downloads` - `error` — a failure occurred (see `error`) - `canceled` — user canceled - `draft` — n…
+- [Delete image](https://docs.magichour.ai/api-reference/image-projects/delete-image.md): Permanently delete the rendered image(s). This action is not reversible, please be sure before deleting.
+- [Estimate image credits](https://docs.magichour.ai/api-reference/image-projects/estimate-image-credits.md): Get the credits an image create request charges. Pass `tool`, then the fields below that the tool's create request uses, with the same values. Does not create a project or spend credits. It prices the fields passed here. It does not check your plan, your balance or the rest of the create request.
+- [AI Clothes Changer](https://docs.magichour.ai/api-reference/image-projects/ai-clothes-changer.md): Change outfits in photos in seconds with just a photo reference. Each photo costs 25 credits.
+- [AI Face Editor](https://docs.magichour.ai/api-reference/image-projects/ai-face-editor.md): Edit facial features of an image using AI. Each edit costs 1 frame. The height/width of the output image depends on your subscription. Please refer to our [pricing](https://magichour.ai/pricing) page for more details
+- [AI GIF Generator](https://docs.magichour.ai/api-reference/image-projects/ai-gif-generator.md): Create an AI GIF. Each GIF costs 50 credits.
+- [AI Image Editor](https://docs.magichour.ai/api-reference/image-projects/ai-image-editor.md): Edit images with AI.
+- [AI Headshot Generator](https://docs.magichour.ai/api-reference/image-projects/ai-headshot-generator.md): Create a 4:5 AI headshot. Each headshot costs 50 credits.
+- [AI Image Generator](https://docs.magichour.ai/api-reference/image-projects/ai-image-generator.md): Create an AI image with advanced model selection and quality controls.
+- [AI Image Upscaler](https://docs.magichour.ai/api-reference/image-projects/ai-image-upscaler.md): Upscale your image using AI. Each 2x upscale costs 50 credits for balanced/creative modes, and 25 credits for preserve. 4x upscale costs 200 and 100 credits respectively.
+- [AI Meme Generator](https://docs.magichour.ai/api-reference/image-projects/ai-meme-generator.md): Create an AI generated meme. Each meme costs 10 credits.
+- [AI QR Code Generator](https://docs.magichour.ai/api-reference/image-projects/ai-qr-code-generator.md): Create an AI QR code. Each QR code costs 0 credits.
+- [Body Swap](https://docs.magichour.ai/api-reference/image-projects/body-swap.md): Swap a person into a scene image using Nano Banana 2 Lite (640px/1k) or Nano Banana 2.1 (2k/4k). Credits depend on `resolution` (from 50 credits at 640px upward).
+- [Face Swap Photo](https://docs.magichour.ai/api-reference/image-projects/face-swap-photo.md): Create a face swap photo. Each photo costs 10 credits. The height/width of the output image depends on your subscription. Please refer to our [pricing](https://magichour.ai/pricing) page for more details
+- [Head Swap](https://docs.magichour.ai/api-reference/image-projects/head-swap.md): Swap a head onto a body image. Each image costs 10 credits. Output resolution depends on your subscription; you may set `max_resolution` lower than your plan maximum if desired.
+- [Image Background Remover](https://docs.magichour.ai/api-reference/image-projects/image-background-remover.md): Remove background from image. Each image costs 5 credits.
+- [Photo Colorizer](https://docs.magichour.ai/api-reference/image-projects/photo-colorizer.md): Colorize image. Each image costs 10 credits.
+- [List voices](https://docs.magichour.ai/api-reference/audio-projects/list-voices.md): List the voices available for text-to-speech. Use a voice's `id` as `style.voice_name` in the AI Voice Generator API. To fetch the next page, pass the response's next_cursor as cursor.
+- [Get audio details](https://docs.magichour.ai/api-reference/audio-projects/get-audio-details.md): Check the progress of a audio project. The `downloads` field is populated after a successful render.    **Statuses** - `queued` — waiting to start - `rendering` — in progress - `complete` — ready; see `downloads` - `error` — a failure occurred (see `error`) - `canceled` — user canceled - `draft` — n…
+- [Delete audio](https://docs.magichour.ai/api-reference/audio-projects/delete-audio.md): Permanently delete the rendered audio file(s). This action is not reversible, please be sure before deleting.
+- [Estimate audio credits](https://docs.magichour.ai/api-reference/audio-projects/estimate-audio-credits.md): Get the credits an audio create request charges. Pass `tool`, then the field below that the tool's create request uses. Does not create a project or spend credits. It prices the fields passed here. It does not check your plan, your balance or the rest of the create request.
+- [AI Music Generator](https://docs.magichour.ai/api-reference/audio-projects/ai-music-generator.md): Generate music from a description, with optional custom lyrics or instrumental-only output. Costs 1 credits per requested second. Returns a project ID; poll GET /v1/audio-projects/{id} for status and downloads.
+- [AI Voice Generator](https://docs.magichour.ai/api-reference/audio-projects/ai-voice-generator.md): Generate speech from text. Each character costs 0.1 credits. The cost is rounded up to the nearest whole number.
+- [AI Voice Cloner](https://docs.magichour.ai/api-reference/audio-projects/ai-voice-cloner.md): Clone a voice from an audio sample and generate speech.  * Each character costs 0.1 credits.  * The cost is rounded up to the nearest whole number
+- [Webhook Reference](https://docs.magichour.ai/webhook-reference/overview.md): Browse every Magic Hour webhook event by project type and status.
+- [Video Started](https://docs.magichour.ai/webhook-reference/video-events/video-started.md): Magic Hour notifies your server when a video project begins processing. Reference signed headers, JSON payload fields, and example body for your webhook handler.
+- [Video Completed](https://docs.magichour.ai/webhook-reference/video-events/video-completed.md): Magic Hour notifies your server when a video project finishes successfully. Payload includes download URLs, dimensions, credits charged, and fields to verify with the Get Video Details API.
+- [Video Errored](https://docs.magichour.ai/webhook-reference/video-events/video-errored.md): Magic Hour notifies your server when a video project fails. Webhook reference for error code, message, project id, and HMAC-signed headers your endpoint should validate.
+- [Image Started](https://docs.magichour.ai/webhook-reference/image-events/image-started.md): Magic Hour notifies your server when an image project begins processing. Document signature headers, JSON schema, and example payload for image-generation webhooks.
+- [Image Completed](https://docs.magichour.ai/webhook-reference/image-events/image-completed.md): Magic Hour notifies your server when an image project completes. Reference download arrays, credits, image count, project type, and verified request shape for integrations.
+- [Image Errored](https://docs.magichour.ai/webhook-reference/image-events/image-errored.md): Magic Hour notifies your server when an image project fails. Use this page for error payload fields, project metadata, and validating signed webhook requests from Magic Hour.
+- [Audio Started](https://docs.magichour.ai/webhook-reference/audio-events/audio-started.md): Magic Hour notifies your server when an audio project begins processing. Webhook reference for timestamp and signature headers plus JSON body for voice and audio jobs.
+- [Audio Completed](https://docs.magichour.ai/webhook-reference/audio-events/audio-completed.md): Magic Hour notifies your server when an audio generation completes successfully. Payload covers downloads, credits, duration, and how to verify the incoming signed request.
+- [Audio Errored](https://docs.magichour.ai/webhook-reference/audio-events/audio-errored.md): Magic Hour notifies your server when an audio project fails. Error-focused webhook reference with request headers, body fields, and examples for your failure-handling logic.
+
+## OpenAPI Specs
+
+- [openapi](/api-reference/openapi.json)
+- [openapi](/webhook-reference/openapi.json)
+
+## Optional
+
+- [Community](https://discord.com/invite/JX5rgsZaJp)
+- [Status](https://status.magichour.ai)
+- [Changelog](https://magichour.ai/changelog)
+
+
+This documentation is built and hosted on [Mintlify](https://mintlify.com), a developer documentation platform.

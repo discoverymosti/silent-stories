@@ -1,0 +1,1111 @@
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.magichour.ai/llms.txt
+> Use this file to discover all available pages before exploring further.
+
+# Magic Hour API Quickstart
+
+> Generate and download your first Magic Hour image in the browser, from your terminal, or in code.
+
+## Choose your path
+
+> [card] [Try the API in your browser](https://magichour.ai/developer?tab=playground\&tool=ai-image-generator\&ref=docs-quickstart-playground\&utm_source=docs\&utm_medium=referral\&utm_campaign=quick-start)
+>
+> Sign in and run an image request in the API Playground.
+
+> [card] [Build with code](#1-create-your-api-key)
+>
+> Create a key and follow the SDK or cURL example below.
+
+> [card] [MCP setup guide](https://docs.magichour.ai/integration/model-context-protocol.md)
+>
+> Use Magic Hour from Claude, ChatGPT, Claude Code, or Codex through MCP.
+
+Prefer your terminal? [Use the CLI](#generate-from-your-terminal) to generate and download an image without writing SDK code.
+
+Before generating, check [model credit costs](https://docs.magichour.ai/api-reference/models.md), your
+[credit balance](https://docs.magichour.ai/api-reference/account/get-account-details.md), and [API billing options](https://docs.magichour.ai/billing/overview.md).
+
+**For the SDK path, you'll:**
+
+1. **Create an API key** - Get credentials to authenticate with our API
+2. **Set up your development environment** - Install SDK and create project files
+3. **Generate your first output** - Make an API call and download the result
+
+> [!NOTE]
+>
+> **Credit Cost:** Pick the example that matches your goal. The image tab costs about 5 credits; the
+> face swap video tab costs about 200 credits for the sample clip. New accounts may receive starter
+> credits and account-specific rewards; check your balance in the web app.
+
+**Want to generate a video first?** Create a free API key below, then use the
+[Text-to-Video example](https://docs.magichour.ai/tools/video/text-to-video.md#basic-text-to-video) if you're starting from a
+prompt or the [Image-to-Video recipe](https://docs.magichour.ai/get-started/starter-recipes.md#choose-a-model-for-product-video)
+if you have a photo. Both examples make a five-second clip with LTX 2.5 at 480p for 120 credits.
+Those settings work on the Free plan when your account has enough credits.
+
+## 1. Create your API key
+
+**Why:** API keys authenticate your requests and track your usage.
+
+1. Open the [API Keys section of the Developer Hub](https://magichour.ai/developer?tab=api-keys\&ref=docs-quickstart\&utm_source=docs\&utm_medium=referral\&utm_campaign=quick-start) and sign in.
+2. Click **Create key**, give it a name (e.g., "My First Project"), and create it.
+3. **Copy the API key immediately** — you won't be able to see it again.
+
+> [card] [Need the full walkthrough?](https://docs.magichour.ai/get-started/authentication.md#creating-your-first-api-key)
+>
+> See screenshots and key-management guidance in the Authentication guide.
+
+Store your API key as an environment variable:
+
+```bash macOS/Linux theme={null}
+export MAGIC_HOUR_API_KEY="your_api_key_here"
+```
+
+```cmd Windows theme={null}
+set MAGIC_HOUR_API_KEY=your_api_key_here
+```
+
+```powershell PowerShell theme={null}
+$env:MAGIC_HOUR_API_KEY = "your_api_key_here"
+```
+
+> [!WARNING]
+>
+> **Never commit API keys to version control.** Always use environment variables or secure
+> credential management. A new key's full secret is shown only when it is created; if you lose it,
+> create another key instead of trying to recover it from the Developer Hub.
+
+## 2. Set up your development environment
+
+**Why:** SDKs handle authentication, polling, and file downloads automatically, reducing boilerplate code.
+
+Using cURL? [Skip to the code examples](#copy-the-code-and-run-it).
+
+### Create your project directory
+
+```bash Python theme={null}
+# Create and navigate to project directory
+mkdir magic-hour-quickstart
+cd magic-hour-quickstart
+```
+
+```bash Node.js theme={null}
+# Create and navigate to project directory
+mkdir magic-hour-quickstart
+cd magic-hour-quickstart
+
+# Initialize npm project
+npm init -y
+
+# Enable ES module support for this example
+npm pkg set type=module
+```
+
+```bash Go theme={null}
+# Create and navigate to project directory
+mkdir magic-hour-quickstart
+cd magic-hour-quickstart
+
+# Initialize Go module
+go mod init magic-hour-quickstart
+```
+
+```bash Rust theme={null}
+# Create new Rust project
+cargo new magic-hour-quickstart
+cd magic-hour-quickstart
+
+# Install the runtime and download dependencies used by the examples below
+cargo add tokio@1 --features macros,rt-multi-thread
+cargo add reqwest@0.12 --features blocking
+```
+
+### Install the SDK
+
+If you already have a Python virtual environment, use its Python to install the SDK and run
+`main.py`. Otherwise, create `.venv` in your project folder.
+
+```bash Python (macOS/Linux) theme={null}
+python3 -m venv .venv
+.venv/bin/python -m pip install --upgrade magic_hour
+```
+
+```powershell Python (Windows) theme={null}
+py -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --upgrade magic_hour
+```
+
+```sh Node SDK theme={null}
+npm install magic-hour
+```
+
+```sh Go SDK theme={null}
+go get -u github.com/magichourhq/magic-hour-go/client
+```
+
+```sh Rust SDK theme={null}
+cargo add magic_hour
+```
+
+**Rust on Linux:** Install OpenSSL development headers and `pkg-config` before building.
+On Ubuntu/Debian, run `sudo apt-get install pkg-config libssl-dev`. See the
+[OpenSSL setup guide](https://docs.rs/openssl/latest/openssl/#automatic) for other Linux distributions.
+
+> [!TIP]
+>
+> Want to test your integration without spending credits? The SDKs include a [mock
+> server](https://docs.magichour.ai/integration/development-and-testing.md#mock-server-recommended-for-development) that returns
+> sample responses instantly.
+
+## 3. Generate your first output
+
+**What we're doing:** Submit a generation job, wait for Magic Hour to render it, then download the
+result. Choose the example that matches what you want to build:
+
+| Example | Best for | Typical cost | Typical wait |
+| :- | :- | :- | :- |
+| **Generate image** | Cheapest first success | 5 credits | 5-30 seconds |
+| **Face swap video** | Our most popular API path | \~200 credits for the sample clip | 2-5 minutes |
+
+Use the [AI Image Generator reference](https://docs.magichour.ai/api-reference/image-projects/ai-image-generator.md) to check
+exact request fields. To get a finished image, follow these three steps:
+
+1. **Request accepted:** Creating an image returns a project ID and `credits_charged`. This is not
+   a completed image yet.
+2. **Queued or rendering:** [Check the image project's status](https://docs.magichour.ai/api-reference/image-projects/get-image-details.md)
+   until it is `complete`, `error`, or `canceled`. The Python and Node.js examples use the SDK
+   to check the project and download the result. The other examples show how to pause between status checks.
+3. **Result ready:** On `complete`, use the returned download URL (or the SDK's downloaded file)
+   and check the charged credits. `error` and `canceled` are terminal states, not download-ready
+   results.
+
+### Copy the code and run it
+
+For cURL, use Bash with cURL 7.76 or later and `jq` installed, and set `MAGIC_HOUR_API_KEY`.
+
+> [!NOTE]
+>
+> **SDK compatibility:** Install or upgrade the current Python or Node.js SDK before running these
+> examples. Older SDKs may provide `generate()` but not support the `model`, aspect ratio, and
+> resolution fields used below. Go and Rust use the manual create/poll/download pattern shown below.
+
+1. **Choose an example tab**, then copy the code from your preferred language tab below.
+
+> [tab] Generate image (\~5 credits)
+>
+> Create an image from a text prompt. This is the cheapest way to verify your setup end to end.
+>
+> See the [image generation guide](https://docs.magichour.ai/tools/image/image-generator.md) for prompt examples and the
+> [Image Generator API reference](https://docs.magichour.ai/api-reference/image-projects/ai-image-generator.md) for every request field.
+>
+> **Why these parameters:**
+>
+> * `image_count: 1` - Generate one image (costs 5 credits)
+> * `model: "z-image-turbo"` - Use a specific model available on Free and paid plans
+> * `aspect_ratio: "16:9"` - Widescreen (landscape) output; also supports `1:1` and `9:16`
+> * `resolution: "640px"` - Use the resolution available on every plan instead of deprecated `auto`
+> * `wait_for_completion: true` - SDK polls until done
+> * `download_outputs: true` - Automatically download to local disk
+> * `download_directory: "."` - Save to the current directory
+>
+> ```python Python SDK theme={null}
+> from magic_hour import Client
+> import os
+>
+> # Use environment variable for security
+> client = Client(token=os.getenv("MAGIC_HOUR_API_KEY"))
+>
+> project_id = os.getenv("MAGIC_HOUR_PROJECT_ID")
+> if not project_id:
+>     project = client.v1.ai_image_generator.create(
+>         image_count=1,
+>         model="z-image-turbo",
+>         aspect_ratio="16:9",
+>         resolution="640px",
+>         style={
+>             "prompt": "Epic anime art of wizard casting a cosmic spell in the sky that says 'Magic Hour'"
+>         },
+>     )
+>     project_id = project.id
+>
+> print(f"Project ID: {project_id}", flush=True)
+>
+> result = client.v1.image_projects.check_result(
+>     id=project_id,
+>     wait_for_completion=True,
+>     download_outputs=True,
+>     download_directory=".",
+>     max_wait_seconds=180,
+> )
+>
+> if result.status != "complete" or not result.downloaded_paths:
+>     raise RuntimeError(
+>         f"Project {project_id} did not save an output (status: {result.status}). "
+>         "Retrieve this project before creating another request."
+>     )
+>
+> print(f"Saved outputs for project {project_id}. This project used {result.credits_charged} credits. Files: {result.downloaded_paths}")
+> ```
+>
+> ```typescript Node SDK theme={null}
+> import { Client } from "magic-hour";
+>
+> // Use environment variable for security
+> const client = new Client({ token: process.env.MAGIC_HOUR_API_KEY });
+>
+> async function main() {
+>   let projectId = process.env.MAGIC_HOUR_PROJECT_ID;
+>   if (!projectId) {
+>     const project = await client.v1.aiImageGenerator.create({
+>       imageCount: 1,
+>       model: "z-image-turbo",
+>       aspectRatio: "16:9",
+>       resolution: "640px",
+>       style: {
+>         prompt: "Epic anime art of wizard casting a cosmic spell in the sky that says 'Magic Hour'",
+>       },
+>     });
+>     projectId = project.id;
+>   }
+>
+>   console.log(`Project ID: ${projectId}`);
+>
+>   const result = await client.v1.imageProjects.checkResult(
+>     { id: projectId },
+>     {
+>       waitForCompletion: true,
+>       downloadOutputs: true,
+>       downloadDirectory: ".",
+>       maxWaitSeconds: 180,
+>     }
+>   );
+>
+>   if (result.status !== "complete" || !result.downloadedPaths?.length) {
+>     throw new Error(
+>       `Project ${projectId} did not save an output (status: ${result.status}). Retrieve this project before creating another request.`
+>     );
+>   }
+>
+>   console.log(
+>     `Saved outputs for project ${projectId}. This project used ${result.creditsCharged} credits. Files: ${result.downloadedPaths}`
+>   );
+> }
+>
+> main();
+> ```
+>
+> ```go Go SDK theme={null}
+> package main
+>
+> import (
+> 	"fmt"
+> 	"io"
+> 	"log"
+> 	"net/http"
+> 	"os"
+> 	"path/filepath"
+> 	"time"
+>
+> 	sdk "github.com/magichourhq/magic-hour-go/client"
+> 	nullable "github.com/magichourhq/magic-hour-go/nullable"
+> 	"github.com/magichourhq/magic-hour-go/resources/v1/ai_image_generator"
+> 	"github.com/magichourhq/magic-hour-go/resources/v1/image_projects"
+> 	"github.com/magichourhq/magic-hour-go/types"
+> )
+>
+> func main() {
+> 	// Use environment variable for security
+> 	client := sdk.NewClient(
+> 		sdk.WithBearerAuth(os.Getenv("MAGIC_HOUR_API_KEY")),
+> 		sdk.WithHTTPClient(&http.Client{Timeout: 30 * time.Second}),
+> 	)
+> 	projectID := os.Getenv("MAGIC_HOUR_PROJECT_ID")
+> 	if projectID == "" {
+> 		createRes, err := client.V1.AiImageGenerator.Create(ai_image_generator.CreateRequest{
+> 			ImageCount:  1,
+> 			Model: nullable.NewValue(types.V1AiImageGeneratorCreateBodyModelEnumZImageTurbo),
+> 			AspectRatio: nullable.NewValue(types.V1AiImageGeneratorCreateBodyAspectRatioEnum169),
+> 			Resolution:  nullable.NewValue(types.V1AiImageGeneratorCreateBodyResolutionEnum640px),
+> 			Style: types.V1AiImageGeneratorCreateBodyStyle{
+> 				Prompt: "Epic anime art of wizard casting a cosmic spell in the sky that says 'Magic Hour'",
+> 			},
+> 		})
+>
+> 		if err != nil {
+> 			log.Fatal(err)
+> 		}
+>
+> 		projectID = createRes.Id
+> 		fmt.Printf("queued image with id %s, spent %d credits\n", createRes.Id, createRes.CreditsCharged)
+> 	} else {
+> 		fmt.Printf("Checking project %s\n", projectID)
+> 	}
+>
+> 	for deadline := time.Now().Add(3 * time.Minute); time.Now().Before(deadline); {
+> 		res, err := client.V1.ImageProjects.Get(image_projects.GetRequest{Id: projectID})
+> 		if err != nil {
+> 			log.Fatal(err)
+> 		}
+> 		if res.Status == "complete" {
+> 			println("render complete!")
+> 			if len(res.Downloads) == 0 || res.Downloads[0].Url == "" {
+> 				log.Fatalf("No download URL for project %s. Retrieve that project again.", projectID)
+> 			}
+> 			url := res.Downloads[0].Url
+> 			outputFile := "output.png"
+>
+> 			resp, err := (&http.Client{Timeout: 120 * time.Second}).Get(url)
+> 			if err != nil {
+> 				log.Fatal(err)
+> 			}
+> 			defer resp.Body.Close()
+>
+> 			if resp.StatusCode < 200 || resp.StatusCode >= 300 {
+> 				log.Fatalf("download failed: HTTP %d; retrieve the same project again for a fresh URL\n", resp.StatusCode)
+> 			}
+>
+> 			out, err := os.CreateTemp(filepath.Dir(outputFile), ".magichour-*.part")
+> 			if err != nil {
+> 				log.Fatal(err)
+> 			}
+>
+> 			_, saveErr := io.Copy(out, resp.Body)
+> 			closeErr := out.Close()
+> 			if saveErr == nil {
+> 				saveErr = closeErr
+> 			}
+> 			if saveErr == nil {
+> 				saveErr = os.Rename(out.Name(), outputFile)
+> 			}
+> 			if saveErr != nil {
+> 				_ = os.Remove(out.Name())
+> 				log.Fatalf("download failed for project %s: %v", projectID, saveErr)
+> 			}
+> 			fmt.Printf("file downloaded successfully to %s\n", outputFile)
+> 			return
+> 		} else if res.Status == "error" || res.Status == "canceled" {
+> 			log.Fatalf("Project %s ended with status %s.", projectID, res.Status)
+> 		} else {
+> 			fmt.Printf("render in progress: %s\n", res.Status)
+> 			time.Sleep(1 * time.Second)
+> 		}
+> 	}
+> 	log.Fatalf("Stopped waiting for project %s. Check its status before submitting another job.", projectID)
+> }
+> ```
+>
+> ```rust Rust SDK theme={null}
+> use magic_hour;
+> use reqwest;
+>
+> #[tokio::main]
+> async fn main() {
+>     // Use environment variable for security
+>     let api_key = std::env::var("MAGIC_HOUR_API_KEY")
+>         .expect("MAGIC_HOUR_API_KEY environment variable not set");
+>     let http_client = reqwest::Client::builder()
+>         .timeout(std::time::Duration::from_secs(30))
+>         .build()
+>         .expect("Build HTTP client");
+>     let mut client = magic_hour::Client::default()
+>         .with_client(http_client)
+>         .with_bearer_auth(&api_key);
+>
+>     let create_res = client
+>         .v1()
+>         .ai_image_generator()
+>         .create(magic_hour::resources::v1::ai_image_generator::CreateRequest {
+>             image_count: 1,
+>             model: Some(magic_hour::models::V1AiImageGeneratorCreateBodyModelEnum::ZImageTurbo),
+>             aspect_ratio: Some(magic_hour::models::V1AiImageGeneratorCreateBodyAspectRatioEnum::Enum169),
+>             resolution: Some(magic_hour::models::V1AiImageGeneratorCreateBodyResolutionEnum::Enum640px),
+>             style: magic_hour::models::V1AiImageGeneratorCreateBodyStyle {
+>                 prompt: "Epic anime art of wizard casting a cosmic spell in the sky that says 'Magic Hour'".to_string(),
+>                 ..Default::default()
+>             },
+>             ..Default::default()
+>         })
+>         .await
+>         .unwrap();
+>     let project_id = create_res.id;
+>     let credits_charged = create_res.credits_charged;
+>     println!("queued image with id {project_id}, spent {credits_charged} credits");
+>     let deadline = std::time::Instant::now() + std::time::Duration::from_secs(180);
+>     while std::time::Instant::now() < deadline {
+>         let res = client
+>             .v1()
+>             .image_projects()
+>             .get(magic_hour::resources::v1::image_projects::GetRequest {
+>                 id: project_id.clone(),
+>             })
+>             .await
+>             .unwrap();
+>         match res.status {
+>             magic_hour::models::V1ImageProjectsGetResponseStatusEnum::Complete => {
+>                 println!("render complete!");
+>                 let url = res.downloads
+>                     .first()
+>                     .expect("Completed project has no download URL. Retrieve the same project again.")
+>                     .url.clone();
+>
+>                 tokio::task::block_in_place(move || {
+>                     let mut response = reqwest::blocking::get(url).unwrap();
+>                     let output_path = "output.png";
+>                     if response.status().is_success() {
+>                         let partial_path = format!("{output_path}.{}.part", std::process::id());
+>                         let mut output_file = std::fs::OpenOptions::new()
+>                             .write(true)
+>                             .create_new(true)
+>                             .open(&partial_path)
+>                             .unwrap();
+>                         let copied = std::io::copy(&mut response, &mut output_file);
+>                         drop(output_file);
+>                         if let Err(error) = copied.and_then(|_| std::fs::rename(&partial_path, output_path)) {
+>                             let _ = std::fs::remove_file(&partial_path);
+>                             panic!("Failed to save {output_path}: {error}");
+>                         }
+>                         println!("file downloaded successfully to {}", output_path);
+>                     } else {
+>                         eprintln!("Failed to download file: {}. Retrieve the same project again.", response.status());
+>                         std::process::exit(1);
+>                     }
+>                 });
+>
+>                 return;
+>             }
+>             magic_hour::models::V1ImageProjectsGetResponseStatusEnum::Error
+>             | magic_hour::models::V1ImageProjectsGetResponseStatusEnum::Canceled => {
+>                 eprintln!("Project {project_id} ended with status {}.", res.status);
+>                 std::process::exit(1);
+>             }
+>             _ => {
+>                 println!("render in progress: {}", res.status);
+>                 std::thread::sleep(std::time::Duration::from_secs(1));
+>             }
+>         }
+>     }
+>     eprintln!("Stopped waiting for project {project_id}. Check its status before submitting another job.");
+>     std::process::exit(1);
+> }
+> ```
+>
+> ```sh cURL theme={null}
+> #!/bin/bash
+> set -e
+>
+> for dependency in curl jq; do
+>     command -v "$dependency" >/dev/null 2>&1 || {
+>         echo "Install $dependency before running this example." >&2
+>         exit 1
+>     }
+> done
+> : "${MAGIC_HOUR_API_KEY:?Set MAGIC_HOUR_API_KEY before running this example.}"
+>
+> URL="https://api.magichour.ai/v1/ai-image-generator"
+> STATUS_URL="https://api.magichour.ai/v1/image-projects"
+> # Use environment variable for security
+> API_KEY="$MAGIC_HOUR_API_KEY"
+> OUTPUT_PATH="output.png"
+>
+> project_id="${MAGIC_HOUR_PROJECT_ID:-}"
+> if [ -z "$project_id" ]; then
+>     create_response=$(curl --fail-with-body -sS --max-time 30 "$URL" \
+>       --request POST \
+>       --header "Content-Type: application/json" \
+>       --header "Authorization: Bearer $API_KEY" \
+>       --data '{
+>         "image_count": 1,
+>         "model": "z-image-turbo",
+>         "aspect_ratio": "16:9",
+>         "resolution": "640px",
+>         "style": {
+>           "prompt": "Epic anime art of wizard casting a cosmic spell in the sky that says \"Magic Hour\""
+>         }
+>       }') || {
+>         printf '%s\n' "$create_response" >&2
+>         exit 1
+>     }
+>
+>     project_id=$(echo "$create_response" | jq -er '.id')
+>     credits_charged=$(echo "$create_response" | jq -r '.credits_charged')
+>
+>     echo "queued image with id $project_id, spent $credits_charged credits"
+> else
+>     echo "Checking project $project_id"
+> fi
+>
+> deadline=$((SECONDS + 180))
+> while (( SECONDS < deadline )); do
+>     status_response=$(curl -fsS --max-time 15 "$STATUS_URL/$project_id" --header "Authorization: Bearer $API_KEY")
+>
+>     status=$(echo "$status_response" | jq -r '.status')
+>
+>     if [ "$status" == "complete" ]; then
+>         download_url=$(jq -er '.downloads[0].url | strings | select(length > 0)' <<< "$status_response") || {
+>             echo "No download URL for project $project_id. Retrieve that project again." >&2
+>             exit 1
+>         }
+>         partial_path="$OUTPUT_PATH.$$.part"
+>         curl -fsS --max-time 60 "$download_url" -o "$partial_path"
+>         mv "$partial_path" "$OUTPUT_PATH"
+>         echo "render complete!"
+>         echo "file downloaded successfully to $OUTPUT_PATH"
+>         exit 0
+>     elif [ "$status" == "error" ] || [ "$status" == "canceled" ]; then
+>         echo "Project $project_id ended with status $status." >&2
+>         exit 1
+>     else
+>         echo "render in progress"
+>         sleep 1
+>     fi
+> done
+> echo "Stopped waiting for project $project_id. Check its status before submitting another job." >&2
+> exit 1
+> ```
+>
+> **Expected output for Python and Node.js:**
+>
+> ```
+> Saved outputs for project clx1234567890. This project used 5 credits. Files: ['./output-0.png']
+> ```
+>
+> **Expected output for Go, Rust, and cURL:**
+>
+> ```
+> queued image with id clx1234567890, spent 5 credits
+> render complete!
+> file downloaded successfully to output.png
+> ```
+
+> [tab] Face swap video (\~200 credits)
+>
+> Swap a face into a video clip. This is our most popular API path. The sample uses a 6.2-second
+> segment (`start_seconds` to `end_seconds`). Video pricing is duration-based, so longer clips cost
+> more.
+>
+> ```python Python SDK theme={null}
+> from magic_hour import Client
+> import os
+>
+> # Use environment variable for security
+> client = Client(token=os.getenv("MAGIC_HOUR_API_KEY"))
+>
+> project_id = os.getenv("MAGIC_HOUR_PROJECT_ID")
+> if not project_id:
+>     project = client.v1.face_swap.create(
+>         name="Swap Tom Cruise into Iron Man scene",
+>         assets={
+>             "image_file_path": "https://videos.magichour.ai/api-assets/sample/tom-cruise.png",
+>             "video_file_path": "https://videos.magichour.ai/api-assets/sample/iron-man.mp4",
+>             "video_source": "file",
+>         },
+>         start_seconds=2.3,
+>         end_seconds=8.5,
+>     )
+>     project_id = project.id
+>
+> print(f"Project ID: {project_id}", flush=True)
+>
+> result = client.v1.video_projects.check_result(
+>     id=project_id,
+>     wait_for_completion=True,
+>     download_outputs=True,
+>     download_directory=".",
+>     max_wait_seconds=600,
+> )
+>
+> if result.status != "complete" or not result.downloaded_paths:
+>     raise RuntimeError(
+>         f"Project {project_id} did not save an output (status: {result.status}). "
+>         "Retrieve this project before creating another request."
+>     )
+>
+> print(f"Saved outputs for project {project_id}. This project used {result.credits_charged} credits. Files: {result.downloaded_paths}")
+> ```
+>
+> ```typescript Node SDK theme={null}
+> import { Client } from "magic-hour";
+>
+> // Use environment variable for security
+> const client = new Client({ token: process.env.MAGIC_HOUR_API_KEY });
+>
+> async function main() {
+>   let projectId = process.env.MAGIC_HOUR_PROJECT_ID;
+>   if (!projectId) {
+>     const project = await client.v1.faceSwap.create({
+>       name: "Swap Tom Cruise into Iron Man scene",
+>       assets: {
+>         imageFilePath: "https://videos.magichour.ai/api-assets/sample/tom-cruise.png",
+>         videoFilePath: "https://videos.magichour.ai/api-assets/sample/iron-man.mp4",
+>         videoSource: "file",
+>       },
+>       startSeconds: 2.3,
+>       endSeconds: 8.5,
+>     });
+>     projectId = project.id;
+>   }
+>
+>   console.log(`Project ID: ${projectId}`);
+>
+>   const result = await client.v1.videoProjects.checkResult(
+>     { id: projectId },
+>     {
+>       waitForCompletion: true,
+>       downloadOutputs: true,
+>       downloadDirectory: ".",
+>       maxWaitSeconds: 600,
+>     }
+>   );
+>
+>   if (result.status !== "complete" || !result.downloadedPaths?.length) {
+>     throw new Error(
+>       `Project ${projectId} did not save an output (status: ${result.status}). Retrieve this project before creating another request.`
+>     );
+>   }
+>
+>   console.log(
+>     `Saved outputs for project ${projectId}. This project used ${result.creditsCharged} credits. Files: ${result.downloadedPaths}`
+>   );
+> }
+>
+> main();
+> ```
+>
+> ```go Go SDK theme={null}
+> package main
+>
+> import (
+> 	"fmt"
+> 	"io"
+> 	"log"
+> 	"net/http"
+> 	"os"
+> 	"path/filepath"
+> 	"time"
+>
+> 	sdk "github.com/magichourhq/magic-hour-go/client"
+> 	nullable "github.com/magichourhq/magic-hour-go/nullable"
+> 	"github.com/magichourhq/magic-hour-go/resources/v1/face_swap"
+> 	"github.com/magichourhq/magic-hour-go/resources/v1/video_projects"
+> 	"github.com/magichourhq/magic-hour-go/types"
+> )
+>
+> func main() {
+> 	// Use environment variable for security
+> 	client := sdk.NewClient(
+> 		sdk.WithBearerAuth(os.Getenv("MAGIC_HOUR_API_KEY")),
+> 		sdk.WithHTTPClient(&http.Client{Timeout: 30 * time.Second}),
+> 	)
+> 	projectID := os.Getenv("MAGIC_HOUR_PROJECT_ID")
+> 	if projectID == "" {
+> 		createRes, err := client.V1.FaceSwap.Create(face_swap.CreateRequest{
+> 			Name: nullable.NewValue("Swap Tom Cruise into Iron Man scene"),
+> 			Assets: types.V1FaceSwapCreateBodyAssets{
+> 				ImageFilePath: nullable.NewValue("https://videos.magichour.ai/api-assets/sample/tom-cruise.png"),
+> 				VideoFilePath: nullable.NewValue("https://videos.magichour.ai/api-assets/sample/iron-man.mp4"),
+> 				VideoSource:   types.V1FaceSwapCreateBodyAssetsVideoSourceEnumFile,
+> 			},
+> 			StartSeconds: 2.3,
+> 			EndSeconds:   8.5,
+> 		})
+> 		if err != nil {
+> 			log.Fatal(err)
+> 		}
+>
+> 		projectID = createRes.Id
+> 		fmt.Printf("queued video with id %s, spent %d estimated credits. The final charge is available after rendering.\n", createRes.Id, createRes.CreditsCharged)
+> 	} else {
+> 		fmt.Printf("Checking project %s\n", projectID)
+> 	}
+>
+> 	for deadline := time.Now().Add(10 * time.Minute); time.Now().Before(deadline); {
+> 		res, err := client.V1.VideoProjects.Get(video_projects.GetRequest{Id: projectID})
+> 		if err != nil {
+> 			log.Fatal(err)
+> 		}
+> 		if res.Status == "complete" {
+> 			fmt.Printf("render complete! Final credits charged is %d, actual fps is %f.\n", res.CreditsCharged, res.Fps)
+> 			if len(res.Downloads) == 0 || res.Downloads[0].Url == "" {
+> 				log.Fatalf("No download URL for project %s. Retrieve that project again.", projectID)
+> 			}
+> 			url := res.Downloads[0].Url
+> 			outputFile := "output.mp4"
+>
+> 			resp, err := (&http.Client{Timeout: 120 * time.Second}).Get(url)
+> 			if err != nil {
+> 				log.Fatal(err)
+> 			}
+> 			defer resp.Body.Close()
+>
+> 			if resp.StatusCode < 200 || resp.StatusCode >= 300 {
+> 				log.Fatalf("download failed: HTTP %d; retrieve the same project again for a fresh URL\n", resp.StatusCode)
+> 			}
+>
+> 			out, err := os.CreateTemp(filepath.Dir(outputFile), ".magichour-*.part")
+> 			if err != nil {
+> 				log.Fatal(err)
+> 			}
+>
+> 			_, saveErr := io.Copy(out, resp.Body)
+> 			closeErr := out.Close()
+> 			if saveErr == nil {
+> 				saveErr = closeErr
+> 			}
+> 			if saveErr == nil {
+> 				saveErr = os.Rename(out.Name(), outputFile)
+> 			}
+> 			if saveErr != nil {
+> 				_ = os.Remove(out.Name())
+> 				log.Fatalf("download failed for project %s: %v", projectID, saveErr)
+> 			}
+> 			fmt.Printf("file downloaded successfully to %s\n", outputFile)
+> 			return
+> 		} else if res.Status == "error" || res.Status == "canceled" {
+> 			log.Fatalf("Project %s ended with status %s.", projectID, res.Status)
+> 		} else {
+> 			fmt.Printf("render in progress: %s\n", res.Status)
+> 			time.Sleep(1 * time.Second)
+> 		}
+> 	}
+> 	log.Fatalf("Stopped waiting for project %s. Check its status before submitting another job.", projectID)
+> }
+> ```
+>
+> ```rust Rust SDK theme={null}
+> use magic_hour;
+> use reqwest;
+>
+> #[tokio::main]
+> async fn main() {
+>     // Use environment variable for security
+>     let api_key = std::env::var("MAGIC_HOUR_API_KEY")
+>         .expect("MAGIC_HOUR_API_KEY environment variable not set");
+>     let http_client = reqwest::Client::builder()
+>         .timeout(std::time::Duration::from_secs(30))
+>         .build()
+>         .expect("Build HTTP client");
+>     let mut client = magic_hour::Client::default()
+>         .with_client(http_client)
+>         .with_bearer_auth(&api_key);
+>
+>     let create_res = client
+>         .v1()
+>         .face_swap()
+>         .create(magic_hour::resources::v1::face_swap::CreateRequest {
+>             name: Some("Swap Tom Cruise into Iron Man scene".to_string()),
+>             assets: magic_hour::models::V1FaceSwapCreateBodyAssets {
+>                 image_file_path: Some(
+>                     "https://videos.magichour.ai/api-assets/sample/tom-cruise.png".to_string(),
+>                 ),
+>                 video_file_path: Some(
+>                     "https://videos.magichour.ai/api-assets/sample/iron-man.mp4".to_string(),
+>                 ),
+>                 video_source: magic_hour::models::V1FaceSwapCreateBodyAssetsVideoSourceEnum::File,
+>                 ..Default::default()
+>             },
+>             start_seconds: 2.3,
+>             end_seconds: 8.5,
+>             ..Default::default()
+>         })
+>         .await
+>         .unwrap();
+>     let project_id = create_res.id;
+>     let credits_charged = create_res.credits_charged;
+>     println!("queued face swap video with id {project_id}, spent {credits_charged} estimated credits. The final charge is available after rendering.");
+>
+>     let deadline = std::time::Instant::now() + std::time::Duration::from_secs(600);
+>     while std::time::Instant::now() < deadline {
+>         let res = client
+>             .v1()
+>             .video_projects()
+>             .get(magic_hour::resources::v1::video_projects::GetRequest {
+>                 id: project_id.clone(),
+>             })
+>             .await
+>             .unwrap();
+>         match res.status {
+>             magic_hour::models::V1VideoProjectsGetResponseStatusEnum::Complete => {
+>                 println!(
+>                     "render complete! Final credit charged is {}, actual fps is {}",
+>                     res.credits_charged, res.fps
+>                 );
+>                 let url = res.downloads
+>                     .first()
+>                     .expect("Completed project has no download URL. Retrieve the same project again.")
+>                     .url.clone();
+>
+>                 tokio::task::block_in_place(move || {
+>                     let mut response = reqwest::blocking::get(url).unwrap();
+>                     let output_path = "output.mp4";
+>                     if response.status().is_success() {
+>                         let partial_path = format!("{output_path}.{}.part", std::process::id());
+>                         let mut output_file = std::fs::OpenOptions::new()
+>                             .write(true)
+>                             .create_new(true)
+>                             .open(&partial_path)
+>                             .unwrap();
+>                         let copied = std::io::copy(&mut response, &mut output_file);
+>                         drop(output_file);
+>                         if let Err(error) = copied.and_then(|_| std::fs::rename(&partial_path, output_path)) {
+>                             let _ = std::fs::remove_file(&partial_path);
+>                             panic!("Failed to save {output_path}: {error}");
+>                         }
+>                         println!("file downloaded successfully to {}", output_path);
+>                     } else {
+>                         eprintln!("Failed to download file: {}. Retrieve the same project again.", response.status());
+>                         std::process::exit(1);
+>                     }
+>                 });
+>
+>                 return;
+>             }
+>             magic_hour::models::V1VideoProjectsGetResponseStatusEnum::Error
+>             | magic_hour::models::V1VideoProjectsGetResponseStatusEnum::Canceled => {
+>                 eprintln!("Project {project_id} ended with status {}.", res.status);
+>                 std::process::exit(1);
+>             }
+>             _ => {
+>                 println!("render in progress: {}", res.status);
+>                 std::thread::sleep(std::time::Duration::from_secs(1));
+>             }
+>         }
+>     }
+>     eprintln!("Stopped waiting for project {project_id}. Check its status before submitting another job.");
+>     std::process::exit(1);
+> }
+> ```
+>
+> ```sh cURL theme={null}
+> #!/bin/bash
+> set -e
+>
+> for dependency in curl jq; do
+>     command -v "$dependency" >/dev/null 2>&1 || {
+>         echo "Install $dependency before running this example." >&2
+>         exit 1
+>     }
+> done
+> : "${MAGIC_HOUR_API_KEY:?Set MAGIC_HOUR_API_KEY before running this example.}"
+>
+> URL="https://api.magichour.ai/v1/face-swap"
+> STATUS_URL="https://api.magichour.ai/v1/video-projects"
+> # Use environment variable for security
+> API_KEY="$MAGIC_HOUR_API_KEY"
+> OUTPUT_PATH="output.mp4"
+>
+> project_id="${MAGIC_HOUR_PROJECT_ID:-}"
+> if [ -z "$project_id" ]; then
+>     create_response=$(curl --fail-with-body -sS --max-time 30 "$URL" \
+>       --request POST \
+>       --header "Content-Type: application/json" \
+>       --header "Authorization: Bearer $API_KEY" \
+>       --data '{
+>         "name": "Swap Tom Cruise into Iron Man scene",
+>         "assets": {
+>             "image_file_path": "https://videos.magichour.ai/api-assets/sample/tom-cruise.png",
+>             "video_file_path": "https://videos.magichour.ai/api-assets/sample/iron-man.mp4",
+>             "video_source": "file"
+>         },
+>         "start_seconds": 2.3,
+>         "end_seconds": 8.5
+>       }') || {
+>         printf '%s\n' "$create_response" >&2
+>         exit 1
+>     }
+>
+>     project_id=$(echo "$create_response" | jq -er '.id')
+>     credits_charged=$(echo "$create_response" | jq -r '.credits_charged')
+>
+>     echo "queued face swap video with id $project_id, spent $credits_charged estimated credits. The final charge is available after rendering."
+> else
+>     echo "Checking project $project_id"
+> fi
+>
+> deadline=$((SECONDS + 600))
+> while (( SECONDS < deadline )); do
+>     status_response=$(curl -fsS --max-time 15 "$STATUS_URL/$project_id" --header "Authorization: Bearer $API_KEY")
+>
+>     status=$(echo "$status_response" | jq -r '.status')
+>
+>     if [ "$status" == "complete" ]; then
+>         credits_charged=$(echo "$status_response" | jq -r '.credits_charged')
+>         fps=$(echo "$status_response" | jq -r '.fps')
+>         download_url=$(jq -er '.downloads[0].url | strings | select(length > 0)' <<< "$status_response") || {
+>             echo "No download URL for project $project_id. Retrieve that project again." >&2
+>             exit 1
+>         }
+>         echo "render complete! Final credit charged is $credits_charged, actual fps is $fps."
+>         partial_path="$OUTPUT_PATH.$$.part"
+>         curl -fsS --max-time 120 "$download_url" -o "$partial_path"
+>         mv "$partial_path" "$OUTPUT_PATH"
+>         echo "Saved $OUTPUT_PATH"
+>         exit 0
+>     elif [ "$status" == "error" ] || [ "$status" == "canceled" ]; then
+>         echo "Project $project_id ended with status $status." >&2
+>         exit 1
+>     else
+>         echo "render in progress: $status"
+>         sleep 3
+>     fi
+> done
+> echo "Stopped waiting for project $project_id. Check its status before submitting another job." >&2
+> exit 1
+> ```
+>
+> **Expected output for Python and Node.js:**
+>
+> ```
+> Saved outputs for project clx1234567890. This project used 186 credits. Files: ['./output.mp4']
+> ```
+
+2. **Save the code.** Use `main.py` for Python, `main.js` for Node.js, `main.go` for Go, or
+   `src/main.rs` for Rust. For cURL, save it as `generate.sh` in your current directory.
+3. **Run the code from that directory.** If you open a new terminal, return to that directory
+   and set `MAGIC_HOUR_API_KEY` there before running the command.
+
+```bash Python (macOS/Linux) theme={null}
+.venv/bin/python main.py
+```
+
+```powershell Python (Windows) theme={null}
+.\.venv\Scripts\python.exe main.py
+```
+
+```bash Node.js theme={null}
+node main.js
+```
+
+```bash Go theme={null}
+go run main.go
+```
+
+```bash Rust theme={null}
+cargo run
+```
+
+```bash cURL theme={null}
+bash generate.sh
+```
+
+If a Python, Node.js, Go, or cURL example stops after printing a project ID, set
+`MAGIC_HOUR_PROJECT_ID` to that ID and run the same example again. It checks the existing project
+and downloads the result when it is ready. Clear the variable before starting a new project.
+
+For Rust, use the printed ID with [Get Image Details](https://docs.magichour.ai/api-reference/image-projects/get-image-details.md)
+or [Get Video Details](https://docs.magichour.ai/api-reference/video-projects/get-video-details.md). If the create request times
+out before it returns an ID, check your [library](https://magichour.ai/my-library). For production integrations,
+[use an idempotency key for safe retries](https://docs.magichour.ai/integration/adding-api-to-your-app.md#safe-retries-with-idempotency-keys)
+when you first submit the request.
+
+## Generate from your terminal
+
+Install `mh` using the [CLI installation instructions](https://github.com/magichourhq/magic-hour-cli#install)
+for macOS, Linux, or Windows. Then sign in through your browser and check your account and credits:
+
+```sh theme={null}
+mh login
+mh whoami
+```
+
+> [!WARNING]
+>
+> Each generation creates a new project and uses credits. The command below requests one
+> `z-image-turbo` image at `640px`, currently 5 credits. Check your balance before running it.
+> Stopping the command does not cancel a submitted project.
+
+```sh theme={null}
+mh image generate --prompt "A mountain landscape at sunrise" --model z-image-turbo --resolution 640px --count 1
+```
+
+The CLI waits for completion, downloads the image into your current directory, and prints its
+path and project ID. No SDK project or manual polling loop is needed.
+
+If waiting or downloading is interrupted, keep the project ID printed by the CLI. Recover the
+same project instead of running the generation command again:
+
+```sh theme={null}
+mh image wait PROJECT_ID
+mh image download PROJECT_ID
+```
+
+Replace `PROJECT_ID` with your existing image project ID. These commands do not create another
+generation. An errored or canceled project cannot be resumed this way. If creation times out
+before returning an ID, check Images in your [Library](https://magichour.ai/my-library) before retrying.
+
+If the download stopped after saving some files, create a new empty directory and run
+`mh image download PROJECT_ID --output RECOVERY_DIR` with that directory's path.
+
+## Troubleshooting
+
+### Common Issues
+
+**FileNotFoundError when using a custom `download_directory`**
+
+The SDK saves outputs into `download_directory` but does **not** create the folder for you. The default (`"."`) always works. If you point it at a folder that doesn't exist yet (e.g. `"outputs"`), create it first:
+
+```bash theme={null}
+mkdir outputs
+```
+
+**Error: MAGIC\_HOUR\_API\_KEY environment variable not set**
+
+**Solution:** Set your API key as an environment variable. See
+[Environment Variables](https://docs.magichour.ai/get-started/authentication.md#environment-variables) in the
+Authentication guide for platform-specific setup steps.
+
+### HTTP Error Codes
+
+If you encounter HTTP errors, here's what they mean:
+
+| Error Code | Meaning | Solution |
+| :- | :- | :- |
+| `400` | Bad Request | The response `message` names the invalid or missing field - fix it and resubmit |
+| `401` | Unauthorized | Verify your API key is correct and sent as `Authorization: Bearer <key>` |
+| `402` | Payment Required | Use the response `code` to add credits, start a subscription, or upgrade the plan |
+| `404` | Not Found | Check the route and project ID |
+| `422` | Unprocessable Entity | Change the request values before retrying |
+| `500` | Internal Server Error | Retry status reads for the same project ID. Before retrying a create request, check whether it was accepted; contact support if uncertain. |
+
+For a `402`, use the response's structured `code` to choose the next step.
+
+* If you get `insufficient_credits`, check `credits_required`, `credits_available`, and
+  `credit_shortfall` when present. On Image-to-Video, `next_action.type` can be `check_balance`
+  while Auto Reload is processing. Wait for [Get account details](https://docs.magichour.ai/api-reference/account/get-account-details.md)
+  to show enough credits before resubmitting. If no refill is pending, follow the reported next
+  action when present, [buy a credit pack](https://magichour.ai/pricing?ref=docs-quickstart-402#credit-pack),
+  or choose a request that fits your balance.
+* If you get `subscription_required`, [choose a subscription](https://magichour.ai/pricing?ref=docs-quickstart-402#plans).
+* If you get `plan_upgrade_required`, choose settings included in your current plan or [switch to a plan that supports your request](https://magichour.ai/pricing?ref=docs-quickstart-402#plans).
+
+Paid-plan models and settings require an eligible subscription. When buying credits or changing plans, sign in to the account that owns your API key. Use [Get account details](https://docs.magichour.ai/api-reference/account/get-account-details.md) to confirm your balance and plan before retrying.
+
+**For persistent errors:** Contact [support@magichour.ai](mailto:support@magichour.ai) with your project ID.
+
+> [!TIP]
+>
+> 🎉 Congratulations! You have successfully created your first Magic Hour project.
+
+## Next Steps
+
+* **Explore the API Reference:** Learn how to generate and edit videos and images programmatically. [API Reference →](https://docs.magichour.ai/api-reference/overview.md)
+
+* **Explore Face Swap Video:** See parameter details, pricing, and production patterns in the
+  [Face Swap Video guide](https://docs.magichour.ai/tools/video/face-swap-video.md).
+
+* **Try All APIs in Google Colab:** [Run our complete cookbook](https://colab.research.google.com/drive/1NTHL_lr_s-qBJ-mSecSXPzRLi9_V5JiU?usp=sharing) with ready-to-run sample code. Just add your API key and start experimenting.
+
+* **Use the Web App:** Try more tools and experiment interactively at [magichour.ai](https://magichour.ai/?utm_source=docs\&utm_medium=referral\&utm_campaign=quick-start).
+
+* **Handle Results at Scale:** Set up [webhooks](https://docs.magichour.ai/integration/webhook/overview.md) to process results async and avoid polling.
+
+* **Join the Community:** Get help, share projects, and see what others are building in [Discord](https://discord.gg/JX5rgsZaJp).
+
+* **Stay Updated:** Check out the [Changelog](https://docs.magichour.ai/changelog) for new products and API updates.
+
+> [!TIP]
+>
+> Prefer fast iteration inside your editor? Install this documentation as an MCP server to get
+> contextual help while integrating the Magic Hour API. [Learn more](https://docs.magichour.ai/integration/api-docs-mcp.md).
+
+
+This documentation is built and hosted on [Mintlify](https://mintlify.com), a developer documentation platform.
