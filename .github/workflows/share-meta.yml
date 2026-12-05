@@ -21,6 +21,10 @@ on:
         type: choice
         options: [both, instagram, facebook]
         default: both
+      test_only:
+        description: "Instagram test only: upload variants without publishing"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -45,8 +49,10 @@ jobs:
           COUNT: ${{ inputs.videos }}
           SHARE_TO: ${{ inputs.to == 'both' && 'all' || inputs.to }}
           REPO: ${{ github.repository }}
+          IG_PROBE: ${{ inputs.test_only && '1' || '' }}
         run: |
           pip install -q requests
+          command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null; }
           if [ "$CHANNEL" = tech ]; then PREFIX=tech-short-; else PREFIX=short-; fi
           gh api "repos/$REPO/actions/artifacts?per_page=100" \
             --jq ".artifacts[] | select(.expired | not) | select(.name | startswith(\"$PREFIX\")) | \"\(.workflow_run.id) \(.name)\"" \

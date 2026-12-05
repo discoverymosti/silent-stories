@@ -88,6 +88,12 @@ jobs:
               "https://raw.githubusercontent.com/notofonts/notofonts.github.io/main/fonts/NotoSans/hinted/ttf/NotoSans-$f.ttf" \
               || rm -f "$FONTS/NotoSans-$f.ttf"
           done
+          # Hindi captions: Noto Sans Devanagari (it has Latin letters too)
+          for f in Regular Bold; do
+            curl -fsSL --retry 3 --max-time 60 -o "$FONTS/NotoSansDevanagari-$f.ttf" \
+              "https://raw.githubusercontent.com/notofonts/notofonts.github.io/main/fonts/NotoSansDevanagari/hinted/ttf/NotoSansDevanagari-$f.ttf" \
+              || rm -f "$FONTS/NotoSansDevanagari-$f.ttf"
+          done
           cp /usr/share/fonts/truetype/dejavu/DejaVuSans*.ttf "$FONTS/" 2>/dev/null || true
           if [ ! -s "$FONTS/NotoSans-Bold.ttf" ]; then
             echo "Noto Sans unavailable, captions use DejaVu Sans"; echo "CAPTION_FONT=DejaVu Sans" >> "$GITHUB_ENV"

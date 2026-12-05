@@ -1,0 +1,55 @@
+name: Preview frames
+
+# Makes a contact sheet (one frame every 2 seconds) of the newest saved videos and commits it
+# to the branch this was run from, under previews/, so the pictures can be reviewed.
+
+on:
+  push:
+    paths: [previews/request.txt]   # "<channel> <count>" lines, e.g. "main 2"
+  workflow_dispatch:
+    inputs:
+      channel:
+        type: choice
+        options: [main, tech]
+        default: main
+      videos:
+        type: number
+        default: 2
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - name: Contact sheets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          CHANNEL: ${{ inputs.channel }}
+          COUNT: ${{ inputs.videos }}
+        run: |
+          if [ -z "$CHANNEL" ]; then REQ=$(cat previews/request.txt); else REQ="$CHANNEL $COUNT"; fi
+          command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null; }
+          mkdir -p previews; : > list.txt
+          echo "$REQ" | while read -r CHANNEL COUNT; do
+            [ -n "$CHANNEL" ] || continue
+            if [ "$CHANNEL" = tech ]; then PREFIX=tech-short-; else PREFIX=short-; fi
+            gh api "repos/$REPO/actions/artifacts?per_page=100" \
+              --jq ".artifacts[] | select(.expired | not) | select(.name | startswith(\"$PREFIX\")) | \"\(.workflow_run.id) \(.name)\"" \
+              | head -n "$COUNT" >> list.txt
+          done
+          while read -r run name; do
+            rm -rf v && mkdir v
+            gh run download "$run" -R "$REPO" -n "$name" -D v || continue
+            ffmpeg -y -loglevel error -i v/short.mp4 -vf "fps=1/2,scale=270:480,tile=6x5:padding=4" \
+              -frames:v 1 -q:v 4 "previews/$name.jpg"
+            cp v/storyboard.json "previews/$name.storyboard.json" 2>/dev/null || true
+          done < list.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add previews && git commit -qm "preview frames [skip ci]" && git pull -q --rebase && git push -q || echo "nothing new"
