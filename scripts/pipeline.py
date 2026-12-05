@@ -71,6 +71,19 @@ CHANNEL_NAME = os.getenv("CHANNEL_NAME", "DiscoveryMosti")
 CAMERA_MOVES = ("zoom_in", "zoom_out", "pan_left", "pan_right", "pan_up")
 # YouTube shows viewers the title/description in their language; the video itself has no speech
 LANGS = [c.strip() for c in os.getenv("YT_LANGUAGES", "es,pt,hi,id,ar,fr,de,ja").split(",") if c.strip()]
+# the Hindi channel writes its title, description and social caption in Hindi: English becomes a translation
+HINDI_META = (os.getenv("NARRATION_LANGUAGE") or "").strip().lower() == "hindi"
+META_LANG = "hi" if HINDI_META else "en"
+if HINDI_META:
+    LANGS = ["en" if c == "hi" else c for c in LANGS]
+HINDI_META_RULE = """
+HINDI CHANNEL: "title", "description" and "social_caption" are written in Hindi, in Devanagari, in the
+everyday Hindi people really speak (simple words, a little Hinglish is fine where people say it that way).
+The title keeps the same rules (max 60 characters, the main subject first). "hashtags" mix Hindi and
+English (e.g. #हिंदीकहानी #HindiStory); "tags" mix Hindi, Hinglish (Hindi in Latin letters, e.g.
+"hindi kahani") and English, since people search all three ways. "thumbnail_text" stays in English
+capital letters.
+"""
 # refuse to upload if more than this many scenes ended up as plain gradient filler
 MAX_FALLBACK = int(os.getenv("MAX_FALLBACK_SCENES", "4" if FILM else "2"))
 WATERMARK = os.getenv("WATERMARK", CHANNEL_NAME)
@@ -1589,11 +1602,12 @@ Current title: {title}
 Current thumbnail text: {thumb}
 Rules: title max 60 characters, the main subject in the first 4 words, honest curiosity, no hashtags,
 no ALL CAPS; thumbnail text 2-4 words, uppercase, adding what the title does not say and sharing no
-word with it. Return ONLY JSON: {{"title": str, "thumbnail_text": str}}"""
+word with it. The title stays in the same language and script as the current title; the thumbnail text
+stays in English capital letters. Return ONLY JSON: {{"title": str, "thumbnail_text": str}}"""
 
 
 def _words(text: str) -> list[str]:
-    return re.findall(r"[a-z0-9']+", text.lower())
+    return re.findall(r"[a-z0-9'\u0900-\u097f]+", text.lower())  # Devanagari letters and signs too
 
 
 def package_problems(title: str, thumb: str) -> list[str]:
@@ -1774,6 +1788,8 @@ def storyboard(genre: str, idea: str) -> dict:
             prompt = prompt.replace("VISUAL RULES", DIALOGUE_RULES.format(
                 lang=NARRATION_LANGUAGE, count="5 to 7" if FILM else "2 or 3") + "\nVISUAL RULES", 1)
     prompt += lessons_text()
+    if HINDI_META and not TECH:
+        prompt += HINDI_META_RULE
     for attempt in range(2):  # an incomplete storyboard gets one fresh try
         try:
             sb = json.loads(_strip_fences(ask_ai(prompt)))
@@ -3340,7 +3356,8 @@ def upload(video: Path, thumb: Path, meta: dict) -> str:
             "description": meta["description"],
             "tags": meta["tags"],
             "categoryId": meta.get("category_id", "24"),  # 24 = Entertainment, 28 = Science & Technology
-            "defaultLanguage": "en",
+            "defaultLanguage": META_LANG,
+            **({"defaultAudioLanguage": "hi" if NARRATION_LANGUAGE.lower() == "hindi" else "en-US"} if VOICED else {}),
         },
         "status": {
             "privacyStatus": PRIVACY,
