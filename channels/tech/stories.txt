@@ -1,7 +1,6 @@
 # Discovery Mosti TECH idea queue: one per line, "genre | idea" (explainer, tip, product, list, myths, hacks, versus, repos, news).
 # The top line is used next. When fewer than 5 are left the AI adds more, and one fresh tech news
 # story (Hacker News front page) is put on top at most once a day.
-list | 5 free open-source media utilities—VLC, HandBrake, Audacity, Blender, and OBS Studio—that replace thousands of dollars in commercial video, audio, and 3D creation software.
 list | 4 built-in desktop features—clipboard history logs, system-wide speech dictation, native file taggers, and virtual desktops—that save hours of repetitive daily work without downloading extra apps.
 product | Ultrasonic fingerprint scanners unlock phone displays through wet glass by emitting high-frequency acoustic sound waves to create a true 3D topographic map of skin ridges.
 explainer | How a QR code still scans when part of it is torn or covered: built-in Reed-Solomon error correction stores spare data, so up to about 30% can be missing and the phone rebuilds the message.
