@@ -942,6 +942,11 @@ DIALOGUE_RULES = """CHARACTER VOICE RULES (the narrator tells the story; now and
 - Dialogue words count toward the narration's total.
 """
 
+US_ENGLISH = """
+- American English for an American audience: US spelling (color, favorite, center, realize, program),
+  US words (cell phone, apartment, vacation, trash, sidewalk, gas, fall, movie), dollars, miles, feet,
+  pounds and Fahrenheit, and a relaxed, conversational American tone. Never British spelling or words."""
+
 NARRATION_RULES = """NARRATION RULES (the channel's owner reads the narration aloud in their own voice; it is the heart of the video)
 - Every scene has a "narration": what the narrator SAYS while that picture is on screen, written in
   {lang} (in that language's own script, e.g. Devanagari for Hindi, in the everyday words people
@@ -962,7 +967,7 @@ NARRATION_RULES = """NARRATION RULES (the channel's owner reads the narration al
   narration lands the meaning and is the line people remember.
 - Spoken language: short words, natural rhythm, contractions, no lists, no brackets, no stage
   directions, no hashtags. Numbers written as words.
-- "seconds" of each scene = its narration's word count / {wps} + 0.5.
+- "seconds" of each scene = its narration's word count / {wps} + 0.5.{dialect}
 - The on-screen captions stay as short as before; they highlight, they do not repeat the narration.
   Captions, the title card and the ending line are written in {lang} too, in the same script as the
   narration, so a viewer never sees one language and hears another.
@@ -1761,7 +1766,8 @@ def storyboard(genre: str, idea: str) -> dict:
             per_scene=f"{max(6, NARRATION_WORDS[0] // (22 if FILM else 11))}-{NARRATION_WORDS[1] // (17 if FILM else 8)}",
             total=f"{NARRATION_WORDS[0]}-{NARRATION_WORDS[1]} (never more: the video must stay "
                   f"{'under ' + str(int(hi)) if FILM else 'around 50'} seconds)",
-            piece="explanation" if TECH else "story") + "\nVISUAL RULES", 1).replace(
+            piece="explanation" if TECH else "story", dialect=US_ENGLISH if NARRATION_LANGUAGE.lower() == "english"
+            else "") + "\nVISUAL RULES", 1).replace(
             '"query": str, "caption": str, "seconds": number}]}', '"query": str, "caption": str, "narration": str, '
             + ('"dialogue": str, "dialogue_voice": str, ' if CHARACTERS else "") + '"seconds": number}]}')
         if CHARACTERS:
@@ -3652,7 +3658,8 @@ def main() -> int:
     print(f"Title: {sb['title']}  ({len(sb['scenes'])} scenes, mood {sb.get('music_mood')})")
 
     if sample:
-        sb["voice"] = "owner's voice, AI-cloned from their own sample"
+        sb["voice"] = ("AI voice (American English)" if os.getenv("NARRATOR_VOICE", "own").strip().lower() == "stock"
+                       and NARRATION_LANGUAGE.lower() == "english" else "owner's voice, AI-cloned from their own sample")
     try:
         video, report = build_video(sb, OUT / "work", recording, sample)
     except (ValueError, subprocess.SubprocessError) as e:  # no voice: nothing is uploaded, the story stays queued
