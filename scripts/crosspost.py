@@ -33,8 +33,8 @@ RUPLOAD = "https://rupload.facebook.com"
 
 
 def caption(meta: dict, limit: int) -> str:
-    text = (f"{meta['title']}\n\n{meta.get('social_caption') or ' '.join(meta['hashtags'])}\n\n"
-            f"▶ Full video on YouTube: {meta['youtube_url']}")
+    # no YouTube link on Facebook and Instagram: the post stands on its own there
+    text = f"{meta['title']}\n\n{meta.get('social_caption') or ' '.join(meta['hashtags'])}"
     return text[:limit]
 
 
