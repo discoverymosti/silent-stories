@@ -2644,11 +2644,88 @@ def vidu_clips(sb: dict, imgs: list[Path], wanted: list[int]) -> dict[int, Path]
     return out
 
 
+# Magic Hour (I2V_API_KEY): tried before the other paid service. Credits are valued at $0.001 each for
+# the shared monthly video budget; a clip is 4 s at 480p (96 credits on the cheapest models).
+MH_KEY = os.getenv("I2V_API_KEY", "").strip()
+MH_MODEL = os.getenv("I2V_MODEL") or "minimax-h3"
+MH_RES = os.getenv("I2V_RESOLUTION") or "480p"
+MH_API = "https://api.magichour.ai/v1"
+MH_CLIP_USD = float(os.getenv("I2V_CLIP_USD") or 0.10)
+
+
+def magichour_clips(sb: dict, imgs: list[Path], wanted: list[int]) -> dict[int, Path]:
+    """One Magic Hour image-to-video job per scene, then collect them (at most 10 minutes in all)."""
+    out: dict[int, Path] = {}
+    if not (MH_KEY and wanted):
+        return out
+    head = {"Authorization": f"Bearer {MH_KEY}", "Content-Type": "application/json"}
+    room = int(max(0.0, VIDU_BUDGET - month_spend(VIDEO_SPEND)) / MH_CLIP_USD)
+    chosen = wanted[:room]
+    if not chosen:
+        print(f"  Magic Hour: this month's video budget (${VIDU_BUDGET:g}) is reached")
+        return out
+    try:
+        small = {}
+        for i in chosen:
+            small[i] = imgs[i].with_name(f"vidu_in_{i:02d}.jpg")
+            ff("-i", str(imgs[i]), "-vf", "scale='min(1080,iw)':-2", "-q:v", "3", str(small[i]))
+        urls = _public_frames(small)
+    except (subprocess.CalledProcessError, OSError) as e:
+        print(f"  Magic Hour: could not publish the first frames ({str(e)[:150]})")
+        return out
+    jobs: dict[int, str] = {}
+    for i in chosen:
+        if i not in urls:
+            continue
+        body = {"name": f"action {i + 1}", "end_seconds": 4, "model": MH_MODEL, "resolution": MH_RES,
+                "audio": False, "style": {"prompt": _action_prompt(sb["scenes"][i])[:2000]},
+                "assets": {"image_file_path": urls[i]}}
+        try:
+            r = requests.post(f"{MH_API}/image-to-video", headers=head, json=body, timeout=60)
+            j = r.json() if "json" in r.headers.get("content-type", "") else {}
+        except (requests.RequestException, ValueError) as e:
+            print(f"    Magic Hour clip {i + 1}: not started ({str(e)[:150]})")
+            continue
+        if r.status_code >= 300 or not j.get("id"):
+            print(f"    Magic Hour clip {i + 1}: refused ({r.status_code} {r.text[:300]})")
+            if r.status_code in (401, 402, 403):
+                break  # bad key or no credits left: the next service takes the rest
+            continue
+        jobs[i] = j["id"]
+        log_spend(f"magichour {MH_MODEL} clip", MH_CLIP_USD, VIDEO_SPEND)
+        print(f"    Magic Hour clip {i + 1}: started ({j.get('credits_charged')} credits)")
+    started = time.time()
+    while jobs and time.time() - started < 600:
+        time.sleep(10)
+        for i, jid in list(jobs.items()):
+            try:
+                d = requests.get(f"{MH_API}/video-projects/{jid}", headers=head, timeout=30).json()
+            except (requests.RequestException, ValueError):
+                continue
+            state = str(d.get("status", "")).lower()
+            if state == "complete" and d.get("downloads"):
+                try:
+                    dest = imgs[i].with_name(f"action_{i:02d}.mp4")
+                    dest.write_bytes(requests.get(d["downloads"][0]["url"], timeout=120).content)
+                    out[i] = dest
+                except (requests.RequestException, KeyError, IndexError, TypeError) as e:
+                    print(f"    Magic Hour clip {i + 1}: download failed ({str(e)[:100]})")
+                del jobs[i]
+            elif state in ("error", "canceled"):
+                print(f"    Magic Hour clip {i + 1}: failed ({str(d.get('error'))[:200]})")
+                del jobs[i]
+    for i in jobs:
+        print(f"    Magic Hour clip {i + 1}: not ready in time")
+    print(f"  Magic Hour ({MH_MODEL}): {len(out)} of {len(wanted)} action clips made ({time.time() - started:.0f} s)")
+    return out
+
+
 def action_clips(sb: dict, imgs: list[Path], sources: dict) -> dict[int, Path]:
     wanted = [i for i, s in enumerate(sb["scenes"]) if s.get("move") and sources.get(i) and imgs[i].exists()]
     wanted.sort(key=lambda i: -sb["scenes"][i]["seconds"])
     wanted = sorted(wanted[:max(0, ACTION_CLIPS)])
-    out = vidu_clips(sb, imgs, wanted)
+    out = magichour_clips(sb, imgs, wanted)
+    out.update(vidu_clips(sb, imgs, [i for i in wanted if i not in out]))
     wanted = [i for i in wanted if i not in out]
     if not (wanted and I2V_SPACES):
         return out
