@@ -172,7 +172,7 @@ jobs:
           # the TECH channel is narrated in English, the main (entertainment) channel in Hindi
           NARRATION_LANGUAGE: ${{ vars.TECH_NARRATION_LANGUAGE || 'English' }}
           # stock = the voice model's own natural American English voice; own = the owner's cloned voice
-          NARRATOR_VOICE: ${{ vars.TECH_NARRATOR_VOICE || 'stock' }}
+          NARRATOR_VOICE: ${{ vars.TECH_NARRATOR_VOICE || 'own' }}
           VOICE_AHEAD: ${{ vars.VOICE_AHEAD || '3' }}
           # how the cloned voice speaks (empty = the owner's chosen 'more expressive' setting); compare by ear with 'Test my cloned voice'
           VOICE_CFG: ${{ vars.VOICE_CFG }}
