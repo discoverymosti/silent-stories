@@ -1,17 +1,18 @@
 {
  "v": 3,
- "date": "2026-12-03",
- "videos": 44,
+ "date": "2026-12-06",
+ "videos": 42,
  "lessons": [
-  "Do build the title around one central subject doing one simple action, not a chain of stacked roles and descriptors.",
-  "Do phrase a question title about something real the viewer can observe, not a first-person puzzle about the narrator.",
-  "Avoid titles that reveal the outcome or resolution; name the situation and let the video deliver the payoff.",
-  "Do anchor the setup with one concrete place or time detail instead of dramatic verbs like fights, saves, transforms."
+  "Do name the specific, concrete thing in the title and description, so the viewer instantly knows what they will see or learn.",
+  "Do write titles as a plain question or a clear statement of what the video shows, instead of a branded or teaser-style name.",
+  "Avoid titles that depend on recurring character names or in-jokes the new viewer cannot yet understand.",
+  "Do state the real payoff in the description in one plain sentence, and make sure the video delivers it.",
+  "Avoid vague, dramatic phrasing in the title or description; say plainly what happens and to whom."
  ],
  "openings": [
-  "a 'why' question about a pattern anyone can see",
-  "a promise to show, step by step, how something gets made",
-  "one figure in a single quiet moment, with place and time named",
-  "a small repeated act of kindness, introduced before its consequence"
+  "A direct question about why or how something familiar works",
+  "A plain statement of exactly what the viewer is about to see",
+  "The middle of the action, with the main subject named immediately",
+  "A concrete detail the viewer can picture in the first sentence"
  ]
 }
