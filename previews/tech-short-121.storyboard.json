@@ -1,0 +1,262 @@
+{
+  "logline": "How can a phone unlock through wet glass? Its ultrasonic scanner sends sound at your finger and builds a 3D map from the echoes.",
+  "beats": [
+    "A wet phone unlocks in a robot's hand, and the question is how.",
+    "Cutaway shows a tiny flat chip hidden under the glass.",
+    "The chip sends out a pulse of ultrasonic sound.",
+    "The sound waves reach a fingertip's ridges and valleys.",
+    "Ridges pass sound into skin while air in valleys echoes it back.",
+    "The chip listens and turns echo strength into a grid of dots.",
+    "Echo timing adds depth, lifting the dots into a 3D ridge landscape.",
+    "Water splashes on the glass but sound passes through and the map stays sharp.",
+    "The phone compares the new map with the saved one and unlocks.",
+    "The aha: it is a 3D echo map, not a picture of the finger.",
+    "The wet phone unlocks again, echoing the first shot and looping the Short."
+  ],
+  "title": "Phone Fingerprint Scanner Unlocks Through Water Using Sound",
+  "description": "Ultrasonic fingerprint scanners unlock your phone even through wet glass.\nA tiny chip under the screen sends out high-frequency sound waves you can't hear.\nThe echoes bounce off the ridges and valleys of your skin and build a 3D map of your fingerprint.\nThat is why wet fingers and splashed screens barely slow it down.\nSubscribe to Discovery Mosti TECH for tech explained simply.",
+  "hashtags": [
+    "#UltrasonicFingerprint",
+    "#FingerprintScanner",
+    "#PhoneTech",
+    "#TechExplained"
+  ],
+  "tags": [
+    "ultrasonic fingerprint scanner",
+    "how fingerprint scanner works",
+    "fingerprint sensor under display",
+    "phone unlock wet fingers",
+    "fingerprint scanner through water",
+    "ultrasonic sensor explained",
+    "3D fingerprint map",
+    "how ultrasound works",
+    "under display fingerprint sensor",
+    "smartphone security",
+    "phone technology explained",
+    "tech explained simply",
+    "biometric authentication",
+    "how phones recognize fingerprints",
+    "sound waves fingerprint"
+  ],
+  "social_caption": "Your phone can unlock through a wet screen by listening to your finger. 🔊\nUltrasonic sound echoes build a 3D map of your skin ridges.\n#ultrasonic #fingerprint #phonetech #techexplained #smartphone #biometrics #gadgets #howitworks #sciencefacts #techtok",
+  "thumbnail_prompt": "Vertical image, clean teal background with empty space at the top. A big chunky unbranded smartphone covered in water droplets, with glowing cyan sound waves rippling from a fingertip pressed on the glass and a glowing 3D ridge map rising from it. Character A, the small curious robot, points at the phone with a delighted look.",
+  "thumbnail_text": "IT HEARS YOUR FINGER",
+  "style": "3D animated cartoon, stylized characters with big expressive eyes and simple rounded shapes, bold readable silhouettes, vibrant saturated colours, soft warm lighting, polished animated family film look",
+  "grade": "teal_orange",
+  "music_mood": "curious",
+  "ending": "Your phone hears fingerprints through water.",
+  "cast": [
+    {
+      "id": "A",
+      "name": "guide robot",
+      "look": "small friendly round robot about knee height, glossy white body with a soft orange belly panel, big round teal eyes, two stubby arms with three-finger hands, a short antenna with a glowing yellow bulb as its signature feature, no clothes"
+    }
+  ],
+  "locations": [
+    {
+      "id": "L1",
+      "look": "bright clean light-wood desk with a plain soft teal wall behind, daytime, chunky generic unbranded smartphone, no logos or text"
+    },
+    {
+      "id": "L2",
+      "look": "cartoon cutaway inside a phone: clear glass layer on top, thin flat sensor chip below with a glowing cyan grid, soft deep-navy background, orange accent glow"
+    },
+    {
+      "id": "L3",
+      "look": "magnified micro world: a giant fingertip with ridges like rolling skin-tone hills pressed against a clear glass sheet, aqua background, glowing cyan sound waves and orange arrows"
+    }
+  ],
+  "scenes": [
+    {
+      "shot": "medium",
+      "image_prompt": "Robot A presses a damp, water-beaded fingertip onto the screen of a chunky generic phone on a light-wood desk, head tilted, mouth open as if asking a question, the screen still dark",
+      "cast": [
+        "A"
+      ],
+      "location": "L1",
+      "lighting": "bright daylight from the left, soft shadows",
+      "camera": "zoom_in",
+      "music": "calm",
+      "query": "wet finger phone unlock",
+      "caption": "Wet finger, still unlocks?",
+      "narration": "Your fingers are a bit wet, yet your phone may still know it's you. How?",
+      "seconds": 4.0,
+      "move": "Same desk and framing: the phone screen now glows green with an unlock light and robot A's eyes are wide and its head pulled back in surprise.",
+      "dialogue": "",
+      "dialogue_voice": ""
+    },
+    {
+      "shot": "wide",
+      "image_prompt": "Cartoon cutaway slice of a chunky phone showing a clear glass layer on top and a thin flat chip with a glowing cyan grid right beneath it, no light beams, deep-navy background",
+      "cast": [],
+      "location": "L2",
+      "lighting": "soft cyan glow from the chip, navy surroundings",
+      "camera": "pan_right",
+      "music": "calm",
+      "query": "phone cutaway sensor chip",
+      "caption": "Not a camera",
+      "narration": "Under the glass hides a tiny chip that uses no light at all.",
+      "seconds": 4.0,
+      "move": "",
+      "dialogue": "",
+      "dialogue_voice": ""
+    },
+    {
+      "shot": "close-up",
+      "image_prompt": "The flat chip sends rings of glowing cyan sound waves upward through the glass layer, with orange accent glow around the chip",
+      "cast": [],
+      "location": "L2",
+      "lighting": "pulsing cyan light, dark navy background",
+      "camera": "zoom_in",
+      "music": "build",
+      "query": "sound waves emitting chip",
+      "caption": "Silent ultrasonic waves",
+      "narration": "It sends out a pulse of sound, far too high to hear.",
+      "seconds": 3.7,
+      "move": "",
+      "dialogue": "",
+      "dialogue_voice": ""
+    },
+    {
+      "shot": "extreme close-up",
+      "image_prompt": "A giant fingertip with hill-like ridges and deep valleys pressed on clear glass, cyan sound waves bouncing back in different directions from the ridge tops and from the valleys",
+      "cast": [],
+      "location": "L3",
+      "lighting": "aqua glow from below, soft highlights on ridges",
+      "camera": "pan_left",
+      "music": "build",
+      "query": "fingertip ridges sound waves",
+      "caption": "",
+      "narration": "Your fingertip has ridges and valleys, and sound bounces back from each differently.",
+      "seconds": 4.0,
+      "move": "",
+      "dialogue": "",
+      "dialogue_voice": ""
+    },
+    {
+      "shot": "close-up",
+      "image_prompt": "Cross-section of a fingertip on glass: ridge tops touch the glass with orange waves sinking into the skin, while tiny air gaps in the valleys bounce bright cyan waves straight back",
+      "cast": [],
+      "location": "L3",
+      "lighting": "split orange and cyan glow, clean background",
+      "camera": "zoom_in",
+      "music": "tension",
+      "query": "skin ridges echo cross-section",
+      "caption": "Skin and air echo differently",
+      "narration": "Ridges touch the glass and pass sound into skin. Air in valleys echoes it back.",
+      "seconds": 4.6,
+      "move": "",
+      "dialogue": "",
+      "dialogue_voice": ""
+    },
+    {
+      "shot": "medium",
+      "image_prompt": "The flat sensor chip receives returning cyan echoes, and each echo turns into a glowing dot, bright for strong and dim for weak, filling a grid on the chip",
+      "cast": [],
+      "location": "L2",
+      "lighting": "cyan dots glowing against dark navy",
+      "camera": "pan_up",
+      "music": "silence",
+      "query": "echo pixels grid sensor",
+      "caption": "Echo strength becomes pixels",
+      "narration": "The chip listens to the echoes, turning strong and weak ones into tiny dots.",
+      "seconds": 4.3,
+      "move": "",
+      "dialogue": "",
+      "dialogue_voice": ""
+    },
+    {
+      "shot": "wide",
+      "image_prompt": "A grid of glowing dots rises into a 3D topographic landscape of fingerprint ridges like tiny hills, with depth lines and small orange arrows showing height",
+      "cast": [],
+      "location": "L3",
+      "lighting": "bright cyan and orange glow, soft haze",
+      "camera": "zoom_out",
+      "music": "peak",
+      "query": "3D topographic fingerprint map",
+      "caption": "",
+      "narration": "Echo timing even adds depth, so the map becomes truly three-dimensional, like tiny hills.",
+      "seconds": 4.3,
+      "move": "",
+      "dialogue": "",
+      "dialogue_voice": ""
+    },
+    {
+      "shot": "close-up",
+      "image_prompt": "Water droplets sit on the glass of a chunky phone while cyan sound waves pass straight through them to a fingertip, and a sharp ridge map glows beneath",
+      "cast": [],
+      "location": "L1",
+      "lighting": "bright daylight with sparkling highlights on droplets",
+      "camera": "zoom_in",
+      "music": "peak",
+      "query": "wet phone screen fingerprint",
+      "caption": "Handles moisture better",
+      "narration": "Now add a little moisture. Sound still passes through, so it copes better than many sensors.",
+      "seconds": 4.6,
+      "move": "",
+      "dialogue": "",
+      "dialogue_voice": ""
+    },
+    {
+      "shot": "medium",
+      "image_prompt": "Robot A watches a chunky phone on the desk display two glowing ridge maps side by side that match, the screen starting to glow green",
+      "cast": [
+        "A"
+      ],
+      "location": "L1",
+      "lighting": "warm daylight with green glow from the screen",
+      "camera": "pan_right",
+      "music": "release",
+      "query": "fingerprint match unlock phone",
+      "caption": "Compare, match, unlock",
+      "narration": "The phone compares the map with the one you saved. A match unlocks it.",
+      "seconds": 4.3,
+      "move": "Same desk and framing: the two ridge maps have merged into one, the phone screen glows fully green as it unlocks, and robot A raises both arms in delight.",
+      "dialogue": "",
+      "dialogue_voice": ""
+    },
+    {
+      "shot": "extreme close-up",
+      "image_prompt": "A glowing cyan 3D echo map of fingerprint ridges floats above a fingertip, built entirely from sound wave rings",
+      "cast": [],
+      "location": "L3",
+      "lighting": "soft cyan glow, clean aqua background",
+      "camera": "zoom_out",
+      "music": "release",
+      "query": "3D echo fingerprint map",
+      "caption": "",
+      "narration": "So it's not a picture of your finger. It's a three-dimensional echo map.",
+      "seconds": 4.0,
+      "move": "",
+      "dialogue": "",
+      "dialogue_voice": ""
+    },
+    {
+      "shot": "medium",
+      "image_prompt": "Robot A smiles and holds up a droplet-covered phone, its screen glowing green as it unlocks, in a calm, thankful pose",
+      "cast": [
+        "A"
+      ],
+      "location": "L1",
+      "lighting": "bright daylight from the left, soft shadows",
+      "camera": "zoom_in",
+      "music": "calm",
+      "query": "robot holding unlocked phone",
+      "caption": "Phones listen to fingers",
+      "narration": "Next time your hands are a little damp, thank the sound you can't hear.",
+      "seconds": 3.7,
+      "move": "Same desk and framing: robot A tilts its head and cups one hand behind its ear as if listening, the phone still glowing green in its other hand.",
+      "dialogue": "",
+      "dialogue_voice": ""
+    }
+  ],
+  "fact_flags": [
+    "Scene 1: soaking-wet screen overclaims; ultrasonic sensors tolerate moisture better than most, but not perfectly, so it now says slightly we",
+    "Scene 8: 'map stays sharp' and 'barely matter' overclaim; water can reduce ridge contrast, so it now says ultrasound copes with moisture bet",
+    "Scene 11: 'hands are wet' softened to 'a little damp' to match the corrected moisture claim."
+  ],
+  "characters": "",
+  "genre": "product",
+  "headline": "",
+  "subline": ""
+}
