@@ -184,6 +184,12 @@ STYLES = {
     "semi_real": "semi-realistic cinematic digital painting, natural human proportions and believable faces, "
                  "detailed fabric and skin textures, soft painterly brushwork, warm film-like lighting, "
                  "high-end animated feature concept art look",
+    # documentary look: everything is cut paper on a desk, people are anonymous cut-outs, never a real face
+    "collage": "vintage paper-collage documentary artwork, torn and layered aged paper in cream, tan and kraft "
+               "brown, cut-out black-and-white halftone photo pieces with white paper edges, old maps and "
+               "blueprint scraps, red string and pins linking the pieces, strips of tape, blank paper labels, "
+               "ink stamps, soft drop shadows under every piece like a scrapbook lit from above, muted archival "
+               "palette with one mustard-yellow or red accent, flat top-down composition",
 }
 VISUAL_STYLE = " ".join((os.getenv("VISUAL_STYLE") or "cartoon").split())
 # Style test: until STYLE_TEST_UNTIL, every other Short of this channel uses STYLE_TEST instead, and
@@ -212,6 +218,9 @@ ANIMATED = VISUAL_STYLE.lower() != "real"
 STYLE = STYLES.get(VISUAL_STYLE.lower(), VISUAL_STYLE) if ANIMATED else ""
 TOON_ONLY = ("Fully animated artwork: every person, animal and object is drawn as a stylized cartoon character, "
              "nothing looks like a photo or live-action footage.")
+if VISUAL_STYLE.lower() == "collage":
+    TOON_ONLY = ("Paper-collage artwork: every person, machine and place is a paper cut-out glued on the page; people "
+                 "are anonymous figures seen small, from behind or in silhouette, never a recognisable face.")
 if STYLE_TEST_ON and VISUAL_STYLE == "semi_real":
     TOON_ONLY = ("Painted artwork: every person, animal and object is painted, semi-realistic, "
                  "nothing looks like a photo or live-action footage.")
@@ -220,6 +229,10 @@ if STYLE_TEST_ON and VISUAL_STYLE == "semi_real":
 # ================================================================ queue
 
 def next_story() -> tuple[str, str] | None:
+    forced = (os.getenv("STORY_OVERRIDE") or "").strip()  # "genre | idea" for a one-off preview
+    if forced:
+        genre, _, idea = forced.partition("|")
+        return (genre.strip().lower(), idea.strip()) if idea else ("story", genre.strip())
     for line in STORIES.read_text(encoding="utf-8").splitlines():
         line = line.strip()
         if not line or line.startswith("#"):
