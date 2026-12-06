@@ -1,0 +1,456 @@
+{
+  "logline": "एक छोटी बच्ची रोज़ अपना आधा टिफिन गायब पाती है, लेकिन शिकायत करने के बजाय वह चुपचाप दूसरी रोटी पैक करके पीछे बैठने वाले भूखे लड़के की मदद करती है।",
+  "beats": [
+    "आन्या दोपहर में अपना टिफिन खोलती है और देखती है कि उसकी आधी रोटी गायब है।",
+    "वह कक्षा में नज़र दौड़ाती है और पीछे अकेले बैठे शांत लड़के कबीर को देखती है।",
+    "कबीर खाली बोतल से पानी पीकर अपनी भूख छिपाने की कोशिश कर रहा होता है।",
+    "आन्या समझ जाती है कि उसकी रोटी कबीर ने ही अपनी लाचारी में ली होगी।",
+    "वह शिक्षिका से शिकायत करने के बजाय उसकी मजबूरी को समझने का फैसला करती है।",
+    "अगली सुबह घर पर आन्या अपनी माँ से टिफिन में एक अतिरिक्त रोटी रखने को कहती है।",
+    "माँ प्यार से मुस्कुराते हुए डिब्बे में दो गर्म और ताज़ा रोटियाँ पैक कर देती है।",
+    "आन्या खुशी-खुशी अपने भारी बस्ते के साथ स्कूल की ओर निकल पड़ती है।",
+    "कक्षा में कबीर भूख से थका हुआ और उदास सिर झुकाए बैठा रहता है।",
+    "लंच की घंटी बजते ही सब बाहर जाते हैं और कबीर डेस्क पर सिर रखकर सो जाता है।",
+    "आन्या दबे पाँव जाकर एक रोटी कबीर के पुराने बस्ते के पास रख आती है।",
+    "कबीर जागता है और अपने सामने रोटी देखकर हैरान रह जाता है।",
+    "कबीर नम आँखों से खुशी-खुशी रोटी खाकर अपनी भूख मिटाता है।",
+    "इसके बाद आन्या रोज़ चुपचाप कबीर के लिए दूसरी रोटी रखने लगती है।",
+    "कुछ दिनों में कबीर का चेहरा खिल उठता है और वह खुश रहने लगता है।",
+    "एक दिन कबीर झिझकते हुए आन्या के पास आता है और एक कागज़ बढ़ाता है।",
+    "वह कागज़ से मुड़ा हुआ एक सुंदर नन्हा खिलौना फूल होता है।",
+    "फूल के साथ एक पर्ची पर दो टिफिन और दो मुस्कुराते बच्चों का चित्र बना होता है।",
+    "आन्या मुस्कुराती है और दोनों साथ बैठकर अपना टिफिन बांटते हैं।",
+    "आन्या समझती है कि खामोश दयालुता किसी की ज़िंदगी में कितना बड़ा बदलाव ला सकती है।"
+  ],
+  "title": "रोज़ आधा टिफिन गायब होता रहा, बच्ची ने क्या किया?",
+  "description": "स्कूल में टिफिन चोरी होने की यह एक बेहद भावुक और सच्ची कहानी है।\nजब एक छोटी बच्ची का आधा खाना रोज़ गायब होने लगा, तो उसने शिकायत करने के बजाय जो किया उसने सबका दिल जीत लिया।\nयह कहानी दोस्ती, दयालुता और बिना कहे किसी की मदद करने के खूबसूरत रिश्ते को दर्शाती है।\nऐसी ही दिल छू लेने वाली कहानियों के लिए हमारे चैनल को सब्सक्राइब ज़रूर करें।",
+  "hashtags": [
+    "#हिंदीकहानी",
+    "#EmotionalStory",
+    "#HindiStories",
+    "#MoralStoryHindi"
+  ],
+  "tags": [
+    "hindi kahani",
+    "emotional story hindi",
+    "school tiffin story",
+    "tiffin chor story",
+    "heart touching story",
+    "kindness story hindi",
+    "moral stories in hindi",
+    "pratidani hindi story",
+    "bachon ki kahani",
+    "school friendship story",
+    "hindi animated story",
+    "discoverymosti stories"
+  ],
+  "social_caption": "शिकायत करने के बजाय उसने किसी की भूख मिटाना चुना। दिल को छू लेने वाली एक छोटी सी कहानी। ❤️\n\n#हिंदीकहानी #EmotionalStory #HeartTouching #SchoolLife #Kindness #DiscoveryMosti",
+  "thumbnail_prompt": "A young 8-year-old girl with twin braids smiling warmly as she shares a fresh roti with a shy 8-year-old boy in a faded school uniform, sitting together on a wooden classroom bench, golden warm sunbeams through window, emotional heartwarming expressions",
+  "thumbnail_text": "SILENT KINDNESS",
+  "style": "2D hand-drawn cartoon illustration, bold clean black outlines, flat cel-shaded colours, bright saturated palette, simple expressive characters with big eyes, flat hand-drawn animated TV series look",
+  "grade": "warm",
+  "music_mood": "warm",
+  "ending": "एक छोटी सी दयालुता किसी की दुनिया बदल सकती है।",
+  "cast": [
+    {
+      "id": "A",
+      "name": "Aanya",
+      "look": "8-year-old girl, round face, big bright brown eyes, twin braids tied with red ribbons, yellow school pinafore dress over white shirt, small green backpack"
+    },
+    {
+      "id": "B",
+      "name": "Kabir",
+      "look": "8-year-old quiet boy, messy black hair, shy big dark eyes, slightly oversized faded blue school shirt, patched canvas satchel, thin build"
+    },
+    {
+      "id": "C",
+      "name": "Mother",
+      "look": "warm gentle 30s woman, soft smile, floral cotton saree, hair tied in a loose bun, silver bangles"
+    }
+  ],
+  "locations": [
+    {
+      "id": "L1",
+      "look": "sunlit elementary school classroom, rows of wooden desks, green chalkboard at front, back corner desk near wooden window, bright walls with kid drawings"
+    },
+    {
+      "id": "L2",
+      "look": "cozy warm home kitchen, brass tawa on stove, steel dabba containers, morning sunlight through small wooden window, rustic shelves"
+    },
+    {
+      "id": "L3",
+      "look": "outdoor school courtyard under a leafy banyan tree, red brick benches, scattered leaves, soft afternoon light"
+    }
+  ],
+  "scenes": [
+    {
+      "shot": "close-up",
+      "image_prompt": "A lifts the lid of her shiny silver lunchbox on a wooden desk in the classroom, leaning in with an eager smile.",
+      "cast": [
+        "A"
+      ],
+      "location": "L1",
+      "lighting": "bright warm classroom daylight from window",
+      "camera": "zoom_in",
+      "music": "calm",
+      "query": "girl opening lunchbox",
+      "caption": "आधा टिफिन रोज़ गायब था।",
+      "narration": "हर दोपहर जब आन्या अपनी चमचमाती टिफिन खोलती, तो उसका आधा खाना गायब मिलता। कोई चुपके से उसकी रोटी का आधा टुकड़ा रोज़ ले जाता था।",
+      "dialogue": "",
+      "dialogue_voice": "",
+      "seconds": 7.8,
+      "move": "Same close-up, the lid fully open: A stares down with shocked wide eyes at only half a rolled roti left inside the lunchbox."
+    },
+    {
+      "shot": "wide",
+      "image_prompt": "A stands beside her front desk looking back toward the rear of the classroom, where B sits alone at a shadowy corner desk with his head lowered.",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "location": "L1",
+      "lighting": "contrasting sunlight in front, softer dim light in back corner",
+      "camera": "pan_right",
+      "music": "calm",
+      "query": "lonely boy classroom back",
+      "caption": "",
+      "narration": "आन्या ने कभी शिकायत नहीं की, बल्कि उसने पूरे कमरे में चुपचाप देखा। सबसे पीछे वाली टूटी बेंच पर कबीर सिर झुकाए बिल्कुल अकेला बैठा था।",
+      "dialogue": "",
+      "dialogue_voice": "",
+      "seconds": 7.8,
+      "move": ""
+    },
+    {
+      "shot": "medium",
+      "image_prompt": "B sits slumped at his classroom desk, holding an empty plastic water bottle to his mouth, with sad sunken eyes and a hand on his hungry belly.",
+      "cast": [
+        "B"
+      ],
+      "location": "L1",
+      "lighting": "soft side light through window panes",
+      "camera": "zoom_in",
+      "music": "calm",
+      "query": "hungry boy empty bottle",
+      "caption": "कबीर के पास टिफिन नहीं था।",
+      "narration": "कबीर हमेशा लंच के समय अपनी खाली पानी की बोतल से पेट भरता था। उसकी सूखी आँखों में छिपा दर्द आन्या के नन्हे दिल को छू गया।",
+      "dialogue": "",
+      "dialogue_voice": "",
+      "seconds": 8.1,
+      "move": ""
+    },
+    {
+      "shot": "close-up",
+      "image_prompt": "A holds the remaining half piece of roti in both hands over her open lunchbox, eyebrows raised in soft realization, mouth open as she asks aloud if someone was very hungry.",
+      "cast": [
+        "A"
+      ],
+      "location": "L1",
+      "lighting": "warm golden daylight on her face",
+      "camera": "zoom_out",
+      "music": "build",
+      "query": "girl holding half roti",
+      "caption": "",
+      "narration": "आन्या अपनी बची हुई आधी रोटी को देखती रही और उसे समझ आ गया कि किसी की भूख उसकी शिकायत से कहीं ज़्यादा बड़ी है।",
+      "dialogue": "क्या कोई बहुत भूखा था?",
+      "dialogue_voice": "girl",
+      "seconds": 9.0,
+      "move": ""
+    },
+    {
+      "shot": "medium",
+      "image_prompt": "A quietly closes her lunchbox lid with her lips pressed shut, not saying a word, while the teacher walks past checking students in the background.",
+      "cast": [
+        "A"
+      ],
+      "location": "L1",
+      "lighting": "gentle sunbeams across classroom floor",
+      "camera": "pan_left",
+      "music": "build",
+      "query": "girl closing lunchbox",
+      "caption": "उसने किसी से शिकायत नहीं की।",
+      "narration": "उसने शिक्षिका से कुछ नहीं कहा, क्योंकि वह जानती थी कि डांट किसी की शर्मिंदगी बढ़ा सकती है, लेकिन किसी भूखे का पेट कभी नहीं भर सकती।",
+      "dialogue": "",
+      "dialogue_voice": "",
+      "seconds": 7.8,
+      "move": ""
+    },
+    {
+      "shot": "medium",
+      "image_prompt": "A stands beside C in the cozy morning kitchen, gently tugging C's saree with a hopeful pleading smile, mouth open as she asks for two rotis in her lunchbox.",
+      "cast": [
+        "A",
+        "C"
+      ],
+      "location": "L2",
+      "lighting": "warm amber morning glow from small kitchen window",
+      "camera": "zoom_in",
+      "music": "build",
+      "query": "child asking mother kitchen",
+      "caption": "",
+      "narration": "अगली सुबह सूरज उगते ही आन्या रसोई में जाकर अपनी माँ के आंचल के पास खड़ी हो गई और बड़े प्यार से एक नई फरमाइश रखी।",
+      "dialogue": "माँ, आज टिफिन में दो रोटी रखना।",
+      "dialogue_voice": "girl",
+      "seconds": 9.3,
+      "move": ""
+    },
+    {
+      "shot": "wide",
+      "image_prompt": "C, mouth open in a warm exclamation, lifts a steaming roti from the brass tawa on the stove while A stands beside her holding an open steel lunchbox.",
+      "cast": [
+        "C",
+        "A"
+      ],
+      "location": "L2",
+      "lighting": "bright warm stove glow and soft morning rays",
+      "camera": "zoom_out",
+      "music": "build",
+      "query": "mother making roti",
+      "caption": "माँ ने दूसरी रोटी रख दी।",
+      "narration": "माँ ने मुस्कुराते हुए गर्म तवे से घी चुपड़ी दूसरी रोटी उतारी और बेटी के सिर पर हाथ फेरते हुए डिब्बे में प्यार से सजा दी।",
+      "dialogue": "अरे वाह, मेरी गुड़िया को भूख लगी!",
+      "dialogue_voice": "woman",
+      "seconds": 9.6,
+      "move": "Same kitchen and framing: C has placed two ghee-rubbed rotis neatly inside A's lunchbox and rests her hand on A's head, both smiling."
+    },
+    {
+      "shot": "wide",
+      "image_prompt": "A skips cheerfully along the school footpath toward the courtyard, her backpack slightly heavy on her shoulders, with a delighted radiant smile that feels light as a feather.",
+      "cast": [
+        "A"
+      ],
+      "location": "L3",
+      "lighting": "crisp morning golden sunlight",
+      "camera": "pan_right",
+      "music": "build",
+      "query": "girl skipping to school",
+      "caption": "",
+      "narration": "स्कूल के रास्ते में आन्या का बस्ता आज थोड़ा भारी था, लेकिन उसका दिल किसी पंख की तरह हल्का और बेहद खुश महसूस कर रहा था।",
+      "dialogue": "",
+      "dialogue_voice": "",
+      "seconds": 7.5,
+      "move": ""
+    },
+    {
+      "shot": "over-the-shoulder",
+      "image_prompt": "Looking over B's shoulder as he stares out the wooden classroom window at other kids playing outside, one hand pressed against his empty stomach with tired posture.",
+      "cast": [
+        "B"
+      ],
+      "location": "L1",
+      "lighting": "soft pale light across empty wooden desks",
+      "camera": "pan_left",
+      "music": "build",
+      "query": "boy looking out window",
+      "caption": "कबीर चुपचाप खिड़की देख रहा था।",
+      "narration": "कक्षा में घंटी बजते ही सब बच्चे अपनी किताबों में खो गए, पर कबीर खिड़की से बाहर देखते हुए अपनी भूख दबाने की कोशिश कर रहा था।",
+      "dialogue": "",
+      "dialogue_voice": "",
+      "seconds": 8.1,
+      "move": ""
+    },
+    {
+      "shot": "wide",
+      "image_prompt": "Children rush out of the classroom door at the lunch bell while A pauses at the doorway looking back at B, who rests his head down on his wooden desk at the back, asleep.",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "location": "L1",
+      "lighting": "receding bright corridor light, quiet classroom shadows",
+      "camera": "zoom_in",
+      "music": "tension",
+      "query": "kids leaving classroom lunch",
+      "caption": "",
+      "narration": "जैसे ही लंच की घंटी बजी, सारे बच्चे मैदान की तरफ भागे। आन्या ने देखा कि कबीर चुपचाप अपनी डेस्क पर अपना सिर टिकाकर सो गया।",
+      "dialogue": "",
+      "dialogue_voice": "",
+      "seconds": 8.1,
+      "move": ""
+    },
+    {
+      "shot": "close-up",
+      "image_prompt": "A's small hands hold a clean paper-wrapped warm roti just above B's old patched canvas satchel on the back desk, tiptoeing quietly.",
+      "cast": [
+        "A"
+      ],
+      "location": "L1",
+      "lighting": "focused golden beam of sunlight highlighting the roti packet",
+      "camera": "pan_up",
+      "music": "tension",
+      "query": "hands placing roti bag",
+      "caption": "चुपके से रोटी रख दी।",
+      "narration": "दबे पाँव चलकर आन्या पीछे गई और साफ कागज में लिपटी एक ताज़ा मीठी रोटी कबीर के पुराने बस्ते के ठीक ऊपर हौसले से रख आई।",
+      "dialogue": "",
+      "dialogue_voice": "",
+      "seconds": 8.1,
+      "move": "Same close-up: A's hands have set the paper-wrapped roti on top of the patched satchel and are pulling away, fingers just leaving it."
+    },
+    {
+      "shot": "medium",
+      "image_prompt": "B lifts his head from his folded arms at his desk, eyes wide in astonishment and mouth open asking who left this, looking at the warm paper-wrapped roti on his satchel.",
+      "cast": [
+        "B"
+      ],
+      "location": "L1",
+      "lighting": "warm bright sunlight directly on Kabir's face",
+      "camera": "zoom_in",
+      "music": "silence",
+      "query": "boy surprised finding food",
+      "caption": "",
+      "narration": "जब कबीर ने आँखें खोलीं, तो सामने खुशबूदार गर्म रोटी देखकर उसकी आँखें फटी की फटी रह गईं, जैसे कोई जादुई फरिश्ता आ गया हो।",
+      "dialogue": "यह मेरे लिए किसने रखी?",
+      "dialogue_voice": "boy",
+      "seconds": 8.7,
+      "move": "Same medium shot: B now holds the warm wrapped roti up in both hands, still staring at it in amazement."
+    },
+    {
+      "shot": "close-up",
+      "image_prompt": "B breaks off a warm piece of roti with trembling fingers, a single shiny teardrop of joy rolling down his smiling cheek.",
+      "cast": [
+        "B"
+      ],
+      "location": "L1",
+      "lighting": "soft tender glowing window light",
+      "camera": "zoom_out",
+      "music": "peak",
+      "query": "boy crying happy eating",
+      "caption": "कबीर की आँखों में नमी थी।",
+      "narration": "कबीर ने कांपते हाथों से रोटी का पहला निवाला तोड़ा। उसकी आँखों से छलके खुशी के आंसू उस सूखी रोटी पर मोती बनकर चमक उठे।",
+      "dialogue": "",
+      "dialogue_voice": "",
+      "seconds": 7.8,
+      "move": ""
+    },
+    {
+      "shot": "medium",
+      "image_prompt": "A smiles as she places a paper-wrapped roti on the sunny back classroom window ledge, her lunchbox with the second roti beside her.",
+      "cast": [
+        "A"
+      ],
+      "location": "L1",
+      "lighting": "warm afternoon sun rays streaming through wooden frame",
+      "camera": "pan_right",
+      "music": "build",
+      "query": "girl leaving food window",
+      "caption": "",
+      "narration": "इसके बाद यह रोज़ का एक खूबसूरत नियम बन गया। आन्या रोज़ दो रोटियाँ लाती और एक चुपके से उस पीछे वाली खिड़की पर रख देती।",
+      "dialogue": "",
+      "dialogue_voice": "",
+      "seconds": 8.1,
+      "move": ""
+    },
+    {
+      "shot": "wide",
+      "image_prompt": "B raises his hand high at his desk in the classroom with a bright energetic grin, looking healthy, vibrant and confident.",
+      "cast": [
+        "B"
+      ],
+      "location": "L1",
+      "lighting": "cheerful bright classroom daylight",
+      "camera": "zoom_in",
+      "music": "build",
+      "query": "happy boy raising hand",
+      "caption": "कबीर का चेहरा खिल उठा।",
+      "narration": "कुछ ही हफ़्तों में कबीर का मुरझाया हुआ चेहरा खिल उठा। अब वह खेल के मैदान में भी दौड़ता और सवालों के सही जवाब भी देता।",
+      "dialogue": "",
+      "dialogue_voice": "",
+      "seconds": 8.1,
+      "move": ""
+    },
+    {
+      "shot": "medium",
+      "image_prompt": "Under a rainy school veranda, B stands facing A, mouth open saying the paper is for her, shyly holding out a small neatly folded paper object in trembling hands.",
+      "cast": [
+        "B",
+        "A"
+      ],
+      "location": "L3",
+      "lighting": "cool rainy day ambiance with warm reflections on wet ground",
+      "camera": "zoom_in",
+      "music": "build",
+      "query": "boy giving gift rain",
+      "caption": "",
+      "narration": "एक दिन बारिश के समय जब सब बरामदे में खड़े थे, कबीर धीरे से आन्या के पास आया और कांपते हाथों से एक कागज़ बढ़ाया।",
+      "dialogue": "यह... यह तुम्हारे लिए है।",
+      "dialogue_voice": "boy",
+      "seconds": 9.0,
+      "move": "Same veranda and framing: A's hands have reached out and taken the folded paper object from B, who smiles nervously."
+    },
+    {
+      "shot": "close-up",
+      "image_prompt": "A's hands hold an intricate origami flower folded from yellow and red lined notebook paper.",
+      "cast": [
+        "A"
+      ],
+      "location": "L3",
+      "lighting": "soft natural overcast lighting making colors stand out",
+      "camera": "zoom_out",
+      "music": "build",
+      "query": "paper flower origami",
+      "caption": "कागज़ का नन्हा सुंदर फूल।",
+      "narration": "वह पीले और लाल कागज़ से मोड़ा गया एक सुंदर नन्हा खिलौना फूल था, जिसे कबीर ने अपनी पुरानी रफ कॉपी के पन्नों से बनाया था।",
+      "dialogue": "",
+      "dialogue_voice": "",
+      "seconds": 8.1,
+      "move": ""
+    },
+    {
+      "shot": "extreme close-up",
+      "image_prompt": "A small slip of notebook paper tucked under the paper flower shows a hand-drawn pencil sketch of two lunchboxes side by side and two smiling children.",
+      "cast": [],
+      "location": "L3",
+      "lighting": "bright warm detailed light on paper drawing",
+      "camera": "zoom_in",
+      "music": "peak",
+      "query": "pencil drawing lunchboxes",
+      "caption": "",
+      "narration": "फूल के नीचे एक छोटी सी पर्ची थी, जिस पर पेंसिल से दो लंच बॉक्स और दो मुस्कुराते हुए बच्चों की प्यारी तस्वीर बनी हुई थी।",
+      "dialogue": "",
+      "dialogue_voice": "",
+      "seconds": 8.1,
+      "move": ""
+    },
+    {
+      "shot": "medium",
+      "image_prompt": "A sits on the red brick bench with teary shining eyes, laughing with mouth open as she holds her open lunchbox out to B and shakes his hand.",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "location": "L3",
+      "lighting": "sun breaking through rain clouds, golden rim lighting",
+      "camera": "pan_left",
+      "music": "peak",
+      "query": "children handshake sharing lunch",
+      "caption": "अब दोनों साथ बैठे थे।",
+      "narration": "आन्या की आँखों में नमी तैर गई और उसने अपनी टिफिन खोलकर कबीर के सामने रखते हुए पहली बार खिलखिलाकर उससे हाथ मिलाया।",
+      "dialogue": "चलो, अब साथ में खाते हैं।",
+      "dialogue_voice": "girl",
+      "seconds": 8.7,
+      "move": "Same bench and framing: A and B each hold a roti from the open lunchbox between them, eating with beaming smiles."
+    },
+    {
+      "shot": "wide",
+      "image_prompt": "A and B eat and laugh happily on the courtyard bench under the grand banyan tree, with children playing peacefully in the blurred background.",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "location": "L3",
+      "lighting": "warm sunset glow showering the whole schoolyard",
+      "camera": "zoom_out",
+      "music": "release",
+      "query": "kids eating together tree",
+      "caption": "दयालुता में बहुत ताकत होती है।",
+      "narration": "कभी-कभी किसी की मदद करने के लिए बड़े शब्दों की नहीं, बस एक रोटी जितनी गर्माहट और चुपचाप की गई दयालुता की ज़रूरत होती है।",
+      "dialogue": "",
+      "dialogue_voice": "",
+      "seconds": 7.8,
+      "move": ""
+    }
+  ],
+  "characters": "",
+  "genre": "emotional",
+  "headline": "",
+  "subline": ""
+}
