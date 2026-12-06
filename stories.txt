@@ -5,7 +5,6 @@
 # A line that starts with @jasoos or @guddu after the genre is an episode of that series in series.json.
 # The top line is published next. Mix genres to find what your audience likes.
 
-motivational | A girl with a patched-up bicycle loses the village race year after year, trains every dawn on the steepest hill, and finally crosses the line first with a broken chain in her hand.
 adventure | Two siblings follow a map drawn on the back of their grandfather's old kite across a river, a market and a monkey-filled temple ruin to find what he hid as a boy.
 story | A stray kitten curls up inside a blind street violinist's open case every night, drawing mesmerized crowds who fill the case with coins to avoid waking the sleeping cat.
 story | A movie projectionist at an open-air cinema notices a stray puppy watching the light from a dark alley, so he angles a small mirror to project a miniature film screen down to the puppy's corner.
