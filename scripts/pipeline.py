@@ -380,6 +380,10 @@ channel wants ONE of them for a 50-second video that explains a technology.
 Pick the first headline that is clearly about technology itself: software, hardware, AI, the internet,
 security, gadgets, engineering or a technical launch, where a video can show HOW something works or what
 changed for users.
+Prefer a headline about something ordinary people use or have heard of (phones, apps, AI tools, the web,
+gadgets, cars, games, online safety) over one only programmers or system administrators would care about
+(a library release, a code commit, a config default, a programming-language feature): skip those unless
+nothing else qualifies.
 Never pick human-interest or personal stories, interviews, politics, crime, lawsuits, executive or
 company drama (hirings, firings, feuds), opinion essays, or headlines too vague to tell what they are about.
 {headlines}
@@ -918,6 +922,9 @@ ENGAGE_RULES_TECH = """
 ANIMATION + ENGAGEMENT RULES (viewers decide in the first second whether to keep watching)
 - The technology carries the video: every shot shows one clear step, part or effect of it that reads with
   the sound off (a cutaway, a signal travelling, a before/after). Never a character just standing or emoting.
+- The picture IS the thing the narration names in that scene: the device, the part inside it, the signal, the
+  map, the before/after. The guide character may appear in at most 3 scenes (the hook, one reaction, the end);
+  every other scene has "cast": [] and shows only the technology, big in the frame.
 - Scene 1 opens on the device or problem itself, big and readable, with a caption that asks the question.
 - Something visibly changes in every scene: a new shot size, a deeper look inside, the next step or a
   reveal. No two scenes in a row may share both shot size and location.
@@ -1459,6 +1466,11 @@ def screenplay_problems(sb: dict) -> list[str]:
     if spoken > NARRATION_WORDS[1] * 1.1:
         out.append(f"the narration has {spoken} words, too long to say in {VOICE_SECONDS:.0f} seconds; "
                    f"cut it to {NARRATION_WORDS[0]}-{NARRATION_WORDS[1]} words in all, keeping every scene's line")
+    with_cast = sum(1 for x in scenes if x.get("cast"))
+    if TECH and with_cast > max(3, len(scenes) // 3):
+        out.append(f"{with_cast} of {len(scenes)} scenes show the guide character; at most {max(3, len(scenes) // 3)} may. "
+                   'The other scenes get "cast": [] and an image_prompt that shows only the technology the '
+                   "narration names (the device, the part inside, the signal, a cutaway), big in the frame")
     if TECH and isinstance(sb.get("repos"), list) and sb["repos"]:  # a countdown with a missing number is broken
         nums = [int(m.group(1)) for c in caps if (m := re.match(r"#\s*(\d+)", c))]
         want = list(range(1, len(sb["repos"]) + 1))
@@ -1617,6 +1629,23 @@ def match_pictures(sb: dict, idea: str) -> None:
         if isinstance(f.get("shot"), str) and f["shot"].strip():
             s["shot"] = f["shot"].strip()
     print(f"  picture check: {changed} of {len(scenes)} pictures redrawn to show what the voice says")
+
+
+SHOT_SIZES = ["wide", "medium", "close-up", "extreme close-up"]
+
+
+def vary_shots(scenes: list[dict]) -> None:
+    """No two scenes in a row with the same framing of the same place: the second gets another shot size."""
+    changed = 0
+    for i in range(1, len(scenes)):
+        a, b = scenes[i - 1], scenes[i]
+        if str(a.get("shot") or "").lower() == str(b.get("shot") or "").lower() and a.get("location") == b.get("location"):
+            nxt = str(scenes[i + 1].get("shot") or "").lower() if i + 1 < len(scenes) else ""
+            cur = str(a.get("shot") or "").lower()
+            b["shot"] = next(x for x in SHOT_SIZES[(i % 3):] + SHOT_SIZES if x not in (cur, nxt))
+            changed += 1
+    if changed:
+        print(f"  shots: {changed} scenes re-framed so no two in a row look the same")
 
 
 def time_screenplay(scenes: list[dict]) -> None:
@@ -1895,6 +1924,7 @@ def storyboard(genre: str, idea: str) -> dict:
             s["cast"] = [s["cast"]]
     for extra in [s for s in sb["scenes"] if s["dialogue"]][7 if FILM else 3:]:  # a few lines, not a radio play
         extra["dialogue"] = extra["dialogue_voice"] = ""
+    vary_shots(sb["scenes"])
     time_screenplay(sb["scenes"])
     if VOICED and sum(1 for s in sb["scenes"] if s["narration"]) < len(sb["scenes"]) * 0.7:
         raise SystemExit("Storyboard has no usable narration (the AI left most scenes without a line).")
@@ -2398,55 +2428,46 @@ def reframe_scene(img: Path, seconds: float, idx: int, dest: Path) -> None:
     kenburns(crop, seconds, CAMERA_MOVES[(idx + 2) % len(CAMERA_MOVES)], dest)
 
 
-# a still picture held longer than this gets a second look (a cut closer), so something on screen
-# changes every few seconds while the voice goes on: the pacing narrated Shorts are edited with
-SECOND_LOOK = 6.0 if FILM else 4.8
+# a still picture held longer than this is cut into several looks (the whole frame, then cuts closer on
+# different parts of it), so something on screen changes about every BEAT seconds while the voice goes on
+SECOND_LOOK = 5.0 if FILM else 3.6
+BEAT = 4.2 if FILM else 3.0
 
 
 def two_looks(img: Path, seconds: float, motion: str, idx: int, dest: Path, moved: Path | None = None) -> None:
-    """One scene, two shots. With `moved` (the same picture a moment later, the character in its next
-    pose) the scene plays as two key poses, the way limited animation moves a character. Without it:
-    the whole frame first, then a cut closer on its middle. Either way the picture stays the one the
-    voice is talking about."""
-    first = round(seconds * (0.5 if moved else 0.55) * FPS) / FPS
-    a, b, crop = dest.with_name(dest.stem + "_a.mp4"), dest.with_name(dest.stem + "_b.mp4"), dest.with_suffix(".png")
-    kenburns(img, first, motion, a)
-    if moved:
-        kenburns(moved, seconds - first, motion, b)
-    else:
-        x, y = [("iw*0.13", "ih*0.08"), ("iw*0.08", "ih*0.12"), ("iw*0.18", "ih*0.12")][idx % 3]
-        ff("-i", str(img), "-vf", f"crop=iw*0.74:ih*0.74:{x}:{y}", str(crop))
-        kenburns(crop, seconds - first, "zoom_out" if motion == "zoom_in" else "zoom_in", b)
-    ff("-i", str(a), "-i", str(b), "-filter_complex", "[0:v][1:v]concat=n=2:v=1:a=0[v]", "-map", "[v]",
-       *ENC, str(dest))
+    """One scene, two or three shots. With `moved` (the same picture a moment later, the character in
+    its next pose) the scene plays as key poses, the way limited animation moves a character. Without
+    it: the whole frame first, then cuts closer on different parts of it. Either way the picture stays
+    the one the voice is talking about."""
+    n = max(2, min(3, round(seconds / BEAT)))
+    each = round(seconds / n * FPS) / FPS
+    crops = [("iw*0.13", "ih*0.08"), ("iw*0.02", "ih*0.2"), ("iw*0.24", "ih*0.04")]
+    back = "zoom_out" if motion == "zoom_in" else "zoom_in"
+    segs = []
+    for k in range(n):
+        seg = dest.with_name(f"{dest.stem}_{'abc'[k]}.mp4")
+        length = each if k < n - 1 else seconds - each * (n - 1)
+        pic = moved if moved and k >= 1 else img
+        if k == 0 or (moved and k == 1):
+            kenburns(pic, length, motion if k == 0 else back, seg)
+        else:
+            x, y = crops[(idx + k) % 3]
+            crop = dest.with_name(f"{dest.stem}_{'abc'[k]}.png")
+            ff("-i", str(pic), "-vf", f"crop=iw*0.74:ih*0.74:{x}:{y}", str(crop))
+            kenburns(crop, length, back if k == 1 else CAMERA_MOVES[(idx + k) % len(CAMERA_MOVES)], seg)
+        segs.append(seg)
+    ff(*[x for seg in segs for x in ("-i", str(seg))], "-filter_complex",
+       "".join(f"[{k}:v]" for k in range(n)) + f"concat=n={n}:v=1:a=0[v]", "-map", "[v]", *ENC, str(dest))
 
 
-FRAME_CHECK_PROMPT = """You are the quality checker of an animated video. Each picture below was drawn by an AI from the
-description given before it. Report only pictures that are clearly BROKEN and would look like a mistake
-to a viewer:
-- readable or garbled text, letters, numbers, watermarks or logos drawn into the picture;
-- a deformed body: extra or missing limbs, two heads, a melted or doubled face, fused characters;
-- the main subject of the description is not in the picture at all;
-- a real photograph of a person instead of a drawing;
-- a named character drawn wrong: wearing another character's clothes, turban or hair, or looking like a
-  different person than the character list below says (a wrong age, beard, skin or outfit);
-- a stray person in a clearly different drawing style from the rest (realistic, a different cartoon
-  style) or someone who does not belong to the scene at all;
-- speech bubbles, signs, screens or papers covered in scribbles or fake writing.
-Small differences from the description, an odd background or a slightly different pose are FINE: do not
-report them. When in doubt, the picture is fine.
-
-Return ONLY JSON: {"bad": [{"n": int, "why": str}]}  ("n" = the picture's number; [] if all are fine)"""
-FRAME_REDRAWS = int(os.getenv("FRAME_REDRAWS") or 2)  # each redraw costs one picture of the free allowance
-
-
-def frame_check(sb: dict, imgs: list[Path], sources: dict, seed: int) -> None:
+def frame_check(sb: dict, imgs: list[Path], sources: dict, seed: int) -> set[int]:
     """Looks at the finished pictures before the video is cut: a clearly broken one (garbled text, a
     deformed body, the subject missing) is drawn again, at most FRAME_REDRAWS per video. Needs a model
-    that can see (the free Gemini models can); without one, or on any doubt, the pictures stay."""
+    that can see (the free Gemini models can); without one, or on any doubt, the pictures stay.
+    Returns the scenes whose picture is still broken."""
     idx = [i for i in range(len(sb["scenes"])) if sources.get(i) and imgs[i].exists()]
     if not (idx and FRAME_REDRAWS > 0 and os.getenv("GEMINI_API_KEY")):
-        return
+        return set()
     cast = {c.get("id"): c for c in sb.get("cast") or [] if isinstance(c, dict)}
     roster = "; ".join(f"{c.get('name', k)}: {c.get('look', '')}" for k, c in cast.items())
     parts = [{"text": FRAME_CHECK_PROMPT + (f"\n\nCharacter list: {roster}" if roster else "")}]
@@ -2459,7 +2480,7 @@ def frame_check(sb: dict, imgs: list[Path], sources: dict, seed: int) -> None:
                                + (f" (characters in it: {who})" if who else "")},
                       {"inline_data": {"mime_type": "image/jpeg", "data": base64.b64encode(small.read_bytes()).decode()}}]
     except (subprocess.CalledProcessError, OSError):
-        return
+        return set()
     bad = None
     # every free model has its own quota: when the Flash models are used up or busy, Flash-Lite and Gemma
     # (which can see too) still answer
@@ -2480,10 +2501,10 @@ def frame_check(sb: dict, imgs: list[Path], sources: dict, seed: int) -> None:
             print(f"    frame check {model}: {str(e)[:80]}")
     if not isinstance(bad, list):
         print("  frame check skipped (no model that can see answered)")
-        return
+        return set()
     found = [(int(b["n"]) - 1, " ".join(str(b.get("why") or "").split())[:90]) for b in bad
              if isinstance(b, dict) and str(b.get("n", "")).isdigit() and int(b["n"]) - 1 in idx]
-    redrawn = 0
+    redrawn, still = 0, {i for i, _ in found}
     for i, why in found[:FRAME_REDRAWS]:
         fresh = imgs[i].with_name(f"redo_{i:02d}.png")
         src = gen_image(full_prompt(sb, sb["scenes"][i]), fresh, seed + 7000 + i)
@@ -2491,8 +2512,10 @@ def frame_check(sb: dict, imgs: list[Path], sources: dict, seed: int) -> None:
             fresh.replace(imgs[i])
             sources[i] = src
             redrawn += 1
+            still.discard(i)
         print(f"    picture {i + 1}: {why} -> {'drawn again' if src else 'kept (no picture service free)'}")
     print(f"  frame check: {len(idx)} pictures looked at, {len(found)} broken, {redrawn} drawn again")
+    return still
 
 
 # how many scenes of a video get a second pose drawn (each costs one more picture of the free daily allowance)
@@ -2859,11 +2882,11 @@ WrapStyle: 0
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Cap,{FONT},{64 if FILM else 78},&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,{SP1},0,1,5,3,2,90,90,{90 if FILM else 520},1
+Style: Cap,{FONT},{72 if FILM else 86},&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,{SP1},0,1,5,3,2,90,90,{90 if FILM else 520},1
 Style: End,{FONT},92,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,{SP1},0,1,6,2,5,110,110,0,1
 Style: Title,{FONT},96,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,-1,0,0,0,100,100,{SP2},0,1,0,0,5,160,160,0,1
 Style: Pill,{FONT},{58 if FILM else 68},&H00141414,&H00141414,&H0033D6FF,&H0033D6FF,-1,0,0,0,100,100,{SP1},0,3,14,0,2,90,90,{90 if FILM else 520},1
-Style: Sub,{FONT},{70 if FILM else 92},&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,-1,-1,0,0,100,100,0,0,1,7,3,2,80,80,{90 if FILM else 520},1
+Style: Sub,{FONT},{76 if FILM else 98},&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,-1,0,0,0,100,100,0,0,1,9,3,2,80,80,{90 if FILM else 430},1
 Style: PillTop,{FONT},{54 if FILM else 62},&H00141414,&H00141414,&H0033D6FF,&H0033D6FF,-1,0,0,0,100,100,{SP1},0,3,12,0,8,90,90,{190 if FILM else 400},1
 Style: Head,{FONT},{60 if FILM else 74},&H00FFFFFF,&H00FFFFFF,&H1E101010,&H1E101010,-1,0,0,0,100,100,{SP1},0,3,18,0,8,80,80,{60 if FILM else 190},1
 Style: Tag,{FONT},44,&H00B4B4B4,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,4,0,1,3,0,2,90,90,{220 if FILM else 300},1
@@ -3508,8 +3531,15 @@ def build_video(sb: dict, work: Path, recording: Path | None = None,
                        imgs[k] if k != "thumb" else thumb_img) for k, v in sources.items() if not v}
         for k in horde_batch(missing, minutes=80 if FILM else 45):
             sources[k] = "ai-horde"
+    broken: set[int] = set()
     if VISUAL_MODE == "ai":
-        frame_check(sb, imgs, sources, base_seed)
+        broken = frame_check(sb, imgs, sources, base_seed)
+        if len(broken) > max(1, len(scenes) // 4):  # too many to hide in the edit: better no video than a bad one
+            raise SystemExit(f"{len(broken)} of {len(scenes)} pictures are broken and could not be drawn again "
+                             "(the free picture services are used up for now); this video is not made. "
+                             "The next upload check tries again.")
+        for i in broken:  # a broken picture is not shown: its scene is cut from a neighbouring good one
+            sources[i] = None
     clips = action_clips(sb, imgs, sources) if VISUAL_MODE == "ai" and voice else {}
     moves = second_poses(sb, imgs, sources, base_seed, skip=set(clips)) if VISUAL_MODE == "ai" and voice else {}
     hold = 0.0 if FILM else 2.8  # Shorts hold the last image for the closing line instead of a black card
@@ -3530,19 +3560,19 @@ def build_video(sb: dict, work: Path, recording: Path | None = None,
             elif i in moves:
                 two_looks(imgs[i], L, s["camera"], i, part, moves[i])
                 src += " +pose"
-            elif voice and s["seconds"] >= SECOND_LOOK:
+            elif s["seconds"] >= SECOND_LOOK:
                 two_looks(imgs[i], L, s["camera"], i, part)
                 src += " x2"
             else:
                 kenburns(imgs[i], L, s["camera"], part)
             report["ai"] += 1
-        elif fetch_clip(s.get("query") or s["image_prompt"][:40], raw, used):
+        elif i not in broken and fetch_clip(s.get("query") or s["image_prompt"][:40], raw, used):
             clip_scene(raw, L, part)
             src = "stock"
             report["stock"] += 1
         elif (near := next((j for d in range(1, len(scenes)) for j in (i - d, i + d)
                             if 0 <= j < len(scenes) and sources.get(j) and imgs[j].exists()), None)) is not None \
-                and report["reused"] < max(1, len(scenes) // 4):  # at most about a quarter of the shots
+                and report["reused"] < max(1, len(scenes) // 4) + len(broken):  # at most about a quarter of the shots
             reframe_scene(imgs[near], L, i, part)
             src = f"reframe {near + 1}"
             report["reused"] += 1
