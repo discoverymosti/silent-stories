@@ -2469,6 +2469,25 @@ def two_looks(img: Path, seconds: float, motion: str, idx: int, dest: Path, move
        "".join(f"[{k}:v]" for k in range(n)) + f"concat=n={n}:v=1:a=0[v]", "-map", "[v]", *ENC, str(dest))
 
 
+FRAME_CHECK_PROMPT = """You are the quality checker of an animated video. Each picture below was drawn by an AI from the
+description given before it. Report only pictures that are clearly BROKEN and would look like a mistake
+to a viewer:
+- readable or garbled text, letters, numbers, watermarks or logos drawn into the picture;
+- a deformed body: extra or missing limbs, two heads, a melted or doubled face, fused characters;
+- the main subject of the description is not in the picture at all;
+- a real photograph of a person instead of a drawing;
+- a named character drawn wrong: wearing another character's clothes, turban or hair, or looking like a
+  different person than the character list below says (a wrong age, beard, skin or outfit);
+- a stray person in a clearly different drawing style from the rest (realistic, a different cartoon
+  style) or someone who does not belong to the scene at all;
+- speech bubbles, signs, screens or papers covered in scribbles or fake writing.
+Small differences from the description, an odd background or a slightly different pose are FINE: do not
+report them. When in doubt, the picture is fine.
+
+Return ONLY JSON: {"bad": [{"n": int, "why": str}]}  ("n" = the picture's number; [] if all are fine)"""
+FRAME_REDRAWS = int(os.getenv("FRAME_REDRAWS") or 2)  # each redraw costs one picture of the free allowance
+
+
 def frame_check(sb: dict, imgs: list[Path], sources: dict, seed: int) -> set[int]:
     """Looks at the finished pictures before the video is cut: a clearly broken one (garbled text, a
     deformed body, the subject missing) is drawn again, at most FRAME_REDRAWS per video. Needs a model
