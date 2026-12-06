@@ -2371,7 +2371,16 @@ def set_grade(grade: str) -> None:
     LOOK = f"{GRADES.get(grade, GRADES['teal_orange'])},{_BASE_LOOK}"
 
 
-def font_file(bold: bool = True) -> str:
+def font_file(bold: bool = True, text: str = "") -> str:
+    """The font file for text drawn straight onto the picture. The Hindi caption font has no English
+    letters, so plain English text (the channel name, an English thumbnail line) gets a Latin font."""
+    font = FONT
+    if "devanagari" in FONT.lower() and text and text.isascii():
+        font = "DejaVu Sans"
+    return _font_file(font, bold)
+
+
+def _font_file(FONT: str, bold: bool) -> str:
     if FONTS_DIR:
         name = FONT.replace(" ", "")
         for cand in (f"{name}-{'Bold' if bold else 'Regular'}.ttf", f"{name}{'-Bold' if bold else ''}.ttf"):
@@ -3420,7 +3429,7 @@ def watermark_filter() -> str:
     if not WATERMARK:
         return ""
     pos = "x=w-tw-44:y=h-th-36" if FILM else "x=48:y=90"
-    return (f",drawtext=fontfile='{font_file(True)}':text='{drawtext_escape(WATERMARK)}':"
+    return (f",drawtext=fontfile='{font_file(True, WATERMARK)}':text='{drawtext_escape(WATERMARK)}':"
             f"fontsize={40 if FILM else 46}:fontcolor=white@0.62:borderw=2:bordercolor=black@0.45:{pos}")
 
 
@@ -3439,7 +3448,7 @@ def make_thumbnail(sb: dict, src: Path | None, dest: Path) -> None:
         else:
             cur = f"{cur} {w}".strip()
     lines.append(cur)
-    ffile = font_file(True)
+    ffile = font_file(True, " ".join(lines))
     draws = []
     for i, line in enumerate(lines[:3]):
         y = 220 + i * 170

@@ -37,7 +37,7 @@ jobs:
           command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null; }
           mkdir -p previews; : > list.txt
           echo "$REQ" | while read -r CHANNEL COUNT; do
-            [ -n "$CHANNEL" ] || continue
+            case "$CHANNEL" in main|tech) ;; *) continue ;; esac
             if [ "$CHANNEL" = tech ]; then PREFIX=tech-short-; else PREFIX=short-; fi
             gh api "repos/$REPO/actions/artifacts?per_page=100" \
               --jq ".artifacts[] | select(.expired | not) | select(.name | startswith(\"$PREFIX\")) | \"\(.workflow_run.id) \(.name)\"" \
@@ -45,8 +45,8 @@ jobs:
           done
           while read -r run name; do
             rm -rf v && mkdir v
-            gh run download "$run" -R "$REPO" -n "$name" -D v || continue
-            ffmpeg -y -loglevel error -i v/short.mp4 -vf "fps=1/2,scale=270:480,tile=6x5:padding=4" \
+            gh run download "$run" -R "$REPO" -n "$name" -D v </dev/null || continue
+            ffmpeg -nostdin -y -loglevel error -i v/short.mp4 -vf "fps=1/2,scale=270:-2,tile=6x5:padding=4" \
               -frames:v 1 -q:v 4 "previews/$name.jpg"
             cp v/storyboard.json "previews/$name.storyboard.json" 2>/dev/null || true
           done < list.txt
