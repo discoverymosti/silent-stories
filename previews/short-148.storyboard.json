@@ -1,0 +1,286 @@
+{
+  "logline": "A timid ghost hiding in a brass vase wants thieves to leave him alone, but a dusty sneeze blows his cover, and his panicked flight through the haveli scares them into putting everything back.",
+  "beats": [
+    "Midnight at the haveli: thieves sneak in while timid Bholu hides in a brass vase",
+    "The thieves fill their sack as Bholu trembles",
+    "Dust tickles Bholu's nose and a thief's hand reaches in",
+    "Bholu sneezes and the vase flies",
+    "Bholu bursts out in front of the thieves, who jump back",
+    "Bholu flees in panic and the thieves think the ghost is chasing them",
+    "Stuck in a cobweb, Bholu casts a giant monster shadow",
+    "The thieves beg for mercy",
+    "They put everything back and run away",
+    "Bholu hides again while Kaka notices nothing"
+  ],
+  "title": "Darpok Bhoot Bholu: चोरों ने सामान वापस क्यों रखा?",
+  "description": "आधी रात हवेली में चोर घुसे, और एक डरपोक भूत की छींक ने सब बदल दिया।\nदो चोर पुरानी हवेली से चांदी का सामान चुराते हैं, और भोलू भूत पीतल के फूलदान में छुपा है।\nतभी भोलू को छींक आती है और वो डर के मारे पूरी हवेली में भागता है।\nइस भूतिया कॉमेडी में चोर इतना डर जाते हैं कि चुराया हुआ सारा सामान वापस रख देते हैं।\nऐसी और सुनाई जाने वाली मज़ेदार कहानियों के लिए चैनल को सब्सक्राइब करें।",
+  "hashtags": [
+    "#DarpokBhoot",
+    "#हिंदीकहानी",
+    "#HindiStory",
+    "#भूतियाकॉमेडी",
+    "#HorrorComedy",
+    "#DarpokBhootBholu"
+  ],
+  "tags": [
+    "hindi kahani",
+    "हिंदी कहानी",
+    "bhoot comedy",
+    "funny ghost story",
+    "haveli me chor",
+    "darpok bhoot",
+    "भूतिया हवेली",
+    "chor aur bhoot",
+    "hindi cartoon story",
+    "funny hindi shorts",
+    "ghost comedy cartoon",
+    "thieves and ghost",
+    "scared ghost cartoon",
+    "bholu bhoot",
+    "hindi comedy kahani"
+  ],
+  "social_caption": "डरपोक भूत की एक छींक ने दो चोरों को ऐसा डराया कि सारा सामान वापस रख गए 😄\nआधी रात की सबसे मज़ेदार हवेली कहानी, पूरी देखिए!\n#हिंदीकहानी #HindiStory #भूतियाकॉमेडी #HorrorComedy #DarpokBhootBholu #FunnyGhost #CartoonStory #HindiShorts #ComedyShorts #HaveliStory",
+  "thumbnail_prompt": "Vertical image: A, the small pale-blue ghost, bursting halfway out of a big brass vase with huge panicked eyes and puffed cheeks about to sneeze, red nightcap over one eye; in the background C and D, the two thieves, frozen with jaws dropped and a sack falling from their hands; simple moonlit haveli hall, strong blue glow on A, clean dark empty space at the top",
+  "thumbnail_text": "ACHOO! RUN!",
+  "style": "2D hand-drawn cartoon illustration, bold clean black outlines, flat cel-shaded colours, bright saturated palette, simple expressive characters with big eyes, flat hand-drawn animated TV series look",
+  "grade": "teal_orange",
+  "music_mood": "curious",
+  "ending": "डरपोक भूत ने बिना चाहे हवेली बचा ली!",
+  "cast": [
+    {
+      "id": "A",
+      "name": "timid ghost Bholu",
+      "look": "small, round, softly glowing pale-blue ghost shaped like a little bedsheet with stubby arms, huge worried round eyes, a tiny mouth and a faded red nightcap that keeps slipping over one eye"
+    },
+    {
+      "id": "B",
+      "name": "caretaker Kaka",
+      "look": "thin old caretaker of about 65 with a white walrus moustache, a grey woollen cap and a brown shawl over a white kurta-pyjama, carrying an old brass lantern"
+    },
+    {
+      "id": "C",
+      "name": "tall thief",
+      "look": "lanky young thief, very tall and thin, olive skin, sharp nose, black mask pushed up on his forehead, grey-and-black striped long-sleeve shirt, dark trousers, carrying a big brown burlap sack"
+    },
+    {
+      "id": "D",
+      "name": "short thief",
+      "look": "short round thief, warm brown skin, bushy black beard, dark teal hooded sweater, dark trousers, small torch in his hand"
+    }
+  ],
+  "locations": [
+    {
+      "id": "L1",
+      "look": "grand old haveli hall at midnight, carved dark wooden pillars, stone arches, pale blue moonbeams through lattice windows, a tall shiny brass vase on a wooden stand in the centre, silver plates and candlesticks on a low table, a few cobwebs in the corners, deep indigo shadows"
+    },
+    {
+      "id": "L2",
+      "look": "long haveli corridor at midnight, repeating stone arches, stripes of pale moonlight on a worn checkered floor, hanging cobwebs, deep indigo shadows"
+    },
+    {
+      "id": "L3",
+      "look": "old haveli drawing room at midnight, tall plain pale wall, a dusty chandelier thick with cobwebs, an old sofa, moonlight from a high window"
+    }
+  ],
+  "scenes": [
+    {
+      "shot": "wide",
+      "image_prompt": "A ducks down into the big brass vase in the centre of the hall, only his scared wide eyes and the top of his head above the rim, while C and D sneak in through the hall from the left with a sack",
+      "cast": [
+        "A",
+        "C",
+        "D"
+      ],
+      "location": "L1",
+      "lighting": "cool moonbeams from lattice windows, deep indigo shadows",
+      "camera": "zoom_in",
+      "music": "calm",
+      "query": "thieves sneaking haveli night",
+      "caption": "क्या डरपोक भूत चोरों से बचता है?",
+      "seconds": 4.75,
+      "narration": "आधी रात, पुरानी हवेली। चोर घुसे, और भोलू फूलदान में जा छुपा!",
+      "dialogue": "",
+      "dialogue_voice": "",
+      "move": ""
+    },
+    {
+      "shot": "medium",
+      "image_prompt": "C and D happily stuffing silver plates and candlesticks into the sack, while A peeks over the vase rim behind them, trembling with eyes wide and hands clasped",
+      "cast": [
+        "A",
+        "C",
+        "D"
+      ],
+      "location": "L1",
+      "lighting": "moonlight with a small torch beam on the silver, soft shadows",
+      "camera": "pan_right",
+      "music": "calm",
+      "query": "thieves stealing silver",
+      "caption": "शांत रहो भोलू, शांत...",
+      "seconds": 4.1,
+      "narration": "चोर थैला भरते रहे। भोलू सोचे, बस ये जल्दी चले जाएं।",
+      "dialogue": "",
+      "dialogue_voice": "",
+      "move": ""
+    },
+    {
+      "shot": "close-up",
+      "image_prompt": "Inside the vase, A scrunches his face as dust floats around his nose and it twitches, while the big hand of C reaches over the rim toward him",
+      "cast": [
+        "A",
+        "C"
+      ],
+      "location": "L1",
+      "lighting": "dim brass-gold glow inside the vase, a beam of moonlight from the top",
+      "camera": "zoom_in",
+      "music": "build",
+      "query": "dust tickle nose",
+      "caption": "नाक में आफत आने वाली है",
+      "seconds": 4.4,
+      "narration": "चोर पास आया। उधर धूल से भोलू की नाक में गुदगुदी हुई।",
+      "dialogue": "",
+      "dialogue_voice": "",
+      "move": "Same close view inside the vase: the big hand of C is now right above A's head, almost touching, A's face is scrunched even tighter, nose twitching hard, eyes watering, dust swirling thicker"
+    },
+    {
+      "shot": "extreme close-up",
+      "image_prompt": "A's face filling the frame, one hand pinching his nose, eyes squeezed shut, cheeks puffed, mouth just starting to open to say the sneeze",
+      "cast": [
+        "A"
+      ],
+      "location": "L1",
+      "lighting": "bright blue ghost glow, dark background",
+      "camera": "zoom_in",
+      "music": "silence",
+      "query": "sneeze closeup face",
+      "caption": "छींक रोकना नामुमकिन है",
+      "seconds": 4.7,
+      "narration": "भोलू ने नाक दबाई, पर बहुत देर हो चुकी थी।",
+      "dialogue": "आ... आ... आछीं!",
+      "dialogue_voice": "creature",
+      "move": "Same framing: A's hand is flung away from his nose, mouth wide open in a huge sneeze saying 'aa-aa-aachhii', eyes still shut, nightcap flying off his head"
+    },
+    {
+      "shot": "wide",
+      "image_prompt": "The brass vase is flung up into the air in the hall, and A tumbles out of it glowing blue, high in front of C and D, who stand with the sack in their hands, looking up startled",
+      "cast": [
+        "A",
+        "C",
+        "D"
+      ],
+      "location": "L1",
+      "lighting": "bright blue burst of ghost glow, moonbeams",
+      "camera": "zoom_out",
+      "music": "peak",
+      "query": "vase flying ghost falling",
+      "caption": "",
+      "seconds": 4.1,
+      "narration": "फूलदान उछला, और नीला भूत सीधे चोरों के सामने आ गिरा!",
+      "dialogue": "",
+      "dialogue_voice": "",
+      "move": "Same hall and framing: the vase clangs down on the floor, A lands glowing blue right in front of C and D, who leap back with hair standing up and mouths wide open, the sack flying out of their hands"
+    },
+    {
+      "shot": "medium",
+      "image_prompt": "A runs toward the camera down the corridor, arms flailing and eyes wide, nightcap over one eye, while C and D run behind him screaming with arms in the air",
+      "cast": [
+        "A",
+        "C",
+        "D"
+      ],
+      "location": "L2",
+      "lighting": "stripes of moonlight and a blue ghost glow, long shadows",
+      "camera": "pan_left",
+      "music": "build",
+      "query": "running in corridor",
+      "caption": "चोर समझते हैं: भूत पीछे पड़ा",
+      "seconds": 4.4,
+      "narration": "भोलू डर के मारे भागा। चोरों को लगा, भूत उनके पीछे है!",
+      "dialogue": "",
+      "dialogue_voice": "",
+      "move": ""
+    },
+    {
+      "shot": "wide",
+      "image_prompt": "A hangs stuck in a big cobweb under the chandelier, arms spread, and his shadow on the wall behind is a huge monster with horns, while C and D stare up in horror",
+      "cast": [
+        "A",
+        "C",
+        "D"
+      ],
+      "location": "L3",
+      "lighting": "low blue glow from below throwing a giant shadow on the wall",
+      "camera": "zoom_out",
+      "music": "peak",
+      "query": "giant shadow wall",
+      "caption": "",
+      "seconds": 4.1,
+      "narration": "जाले में फंसा भोलू, और परछाईं दानव जैसी बड़ी हो गई!",
+      "dialogue": "",
+      "dialogue_voice": "",
+      "move": ""
+    },
+    {
+      "shot": "medium",
+      "image_prompt": "C and D on their knees with hands joined, sack dropped and silver spilled on the floor, C speaking with mouth open and eyes teary, the big monster shadow behind them",
+      "cast": [
+        "C",
+        "D"
+      ],
+      "location": "L3",
+      "lighting": "moonlight from the high window, big shadow on the wall",
+      "camera": "zoom_in",
+      "music": "release",
+      "query": "thieves begging",
+      "caption": "अब माफी का वक़्त",
+      "seconds": 5.7,
+      "narration": "चोरों के हाथ कांपे, थैला गिरा, और दोनों घुटनों पर आ गए।",
+      "dialogue": "भूत जी, सब वापस रख देंगे!",
+      "dialogue_voice": "man",
+      "move": ""
+    },
+    {
+      "shot": "over-the-shoulder",
+      "image_prompt": "Over D's shoulder, C tiptoes while placing the silver plates and candlesticks back on the low table, both looking nervously around, sack empty on the floor",
+      "cast": [
+        "C",
+        "D"
+      ],
+      "location": "L1",
+      "lighting": "soft moonbeams and a torch beam, soft shadows",
+      "camera": "pan_right",
+      "music": "release",
+      "query": "tiptoeing thieves",
+      "caption": "सब पहले जैसा, चोर गायब",
+      "seconds": 4.4,
+      "narration": "दोनों ने सब सामान चुपचाप वापस सजाया, और सरपट बाहर भाग गए।",
+      "dialogue": "",
+      "dialogue_voice": "",
+      "move": ""
+    },
+    {
+      "shot": "wide",
+      "image_prompt": "A ducks back into the brass vase in the centre of the hall with a small relieved smile, only his head above the rim, silver neatly back on the low table, B standing beside the vase with his lantern, half asleep, pointing at the shaking vase and yawning with mouth open as he speaks",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "location": "L1",
+      "lighting": "warm lantern glow on B against cool moonbeams, soft shadows",
+      "camera": "zoom_in",
+      "music": "calm",
+      "query": "sleepy caretaker lantern vase",
+      "caption": "",
+      "seconds": 6.0,
+      "narration": "भोलू फिर छुपा। काका को, हमेशा की तरह, कुछ पता नहीं।",
+      "dialogue": "अरे, फूलदान आज फिर हिल रहा!",
+      "dialogue_voice": "old_man",
+      "move": ""
+    }
+  ],
+  "series": "Darpok Bhoot Bholu",
+  "characters": "",
+  "genre": "comedy",
+  "headline": "",
+  "subline": ""
+}
