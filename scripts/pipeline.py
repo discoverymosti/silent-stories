@@ -3572,12 +3572,13 @@ def diagram_scenes(sb: dict, work: Path, lengths: list[float]) -> dict[int, Path
         with dg.Studio(seed, FONTS_DIR) as studio:
             for i, (s, spec, L) in enumerate(zip(scenes, plan, lengths)):
                 part = work / f"scene_{i:02d}.mp4"
+                fade = s["seconds"] - 0.2 if i == len(scenes) - 1 and L > s["seconds"] + XF + 1 else 0.0  # under the closing line
                 try:
-                    studio.clip(spec, L, part, t0, top, FPS, ENC)
+                    studio.clip(spec, L, part, t0, top, FPS, ENC, fade)
                 except RuntimeError as e:
                     print(f"  diagrams: scene {i + 1} ({spec['type']}) failed ({str(e)[:100]}); plain words instead")
                     plan[i] = spec = dg.words_spec(s.get("caption") or s.get("narration") or sb["title"])
-                    studio.clip(spec, L, part, t0, top, FPS, ENC)
+                    studio.clip(spec, L, part, t0, top, FPS, ENC, fade)
                 drawn[i] = part
                 s["diagram"] = spec["type"]
                 t0 += s["seconds"]

@@ -222,8 +222,9 @@ class Studio:
         dest.write_bytes(base64.b64decode(b64))
 
     def clip(self, spec: dict, seconds: float, dest: Path, t0: float = 0.0, top: int = 330, fps: int = 30,
-             enc: list[str] | None = None) -> None:
-        """The scene as a silent clip of exactly round(seconds * fps) frames."""
+             enc: list[str] | None = None, fade_at: float = 0.0) -> None:
+        """The scene as a silent clip of exactly round(seconds * fps) frames; from fade_at seconds on the
+        diagram dims, for text the pipeline writes over it."""
         self.errors.clear()
         self.page.evaluate("s => { window.SPEC = s; return prepare(s); }", spec)
         frames = int(round(seconds * fps))
@@ -233,7 +234,7 @@ class Studio:
              "-frames:v", str(frames), str(dest)], stdin=subprocess.PIPE)
         try:
             for f in range(frames):
-                b64 = self.page.evaluate("([u,d,t,top]) => frame(window.SPEC,u,d,t,top)", [f / fps, seconds, t0, top])
+                b64 = self.page.evaluate("([u,d,t,top,fa]) => frame(window.SPEC,u,d,t,top,0.93,fa)", [f / fps, seconds, t0, top, fade_at])
                 ff.stdin.write(base64.b64decode(b64))
             ff.stdin.close()
         except BrokenPipeError as e:

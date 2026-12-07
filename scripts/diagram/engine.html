@@ -107,7 +107,7 @@ function background(T) {
 const SCENES = {
   // one big icon with an effect, a label under it and an optional check or cross
   hero(s, u, d, T, z) {
-    const k = seg(u, 0.15, 0.7), r = 215, y = z.cy - 40, fx = s.effect || 'pulse', col = s.mark === 'x' ? RED : A;
+    const k = seg(u, 0.15, 0.7), r = 250, y = z.cy - 40, fx = s.effect || 'pulse', col = s.mark === 'x' ? RED : A;
     if (fx === 'pulse') rings(540, y, T, col, 3, r, r + 190, 0.55 * k);
     if (fx === 'glow') { g.save(); const gr = g.createRadialGradient(540, y, r * 0.6, 540, y, r * (2 + 0.25 * Math.sin(T * 2.4))); gr.addColorStop(0, col + '66'); gr.addColorStop(1, col + '00'); g.fillStyle = gr; g.globalAlpha = k; g.fillRect(0, y - 600, W, 1200); g.restore(); }
     if (fx === 'spin') { g.save(); g.translate(540, y); g.rotate(T * 0.8); g.setLineDash([36, 30]); g.strokeStyle = B; g.lineWidth = 8; g.globalAlpha = k; g.beginPath(); g.arc(0, 0, r + 48, 0, 7); g.stroke(); g.restore(); }
@@ -129,13 +129,13 @@ const SCENES = {
   },
   // 2-4 steps in a chain, a pulse running through them
   flow(s, u, d, T, z) {
-    const N = (s.nodes || []).slice(0, 4), n = N.length, y0 = z.top + 130, y1 = z.bottom - 130, r = n > 3 ? 88 : 104, x = 250;
+    const N = (s.nodes || []).slice(0, 4), n = N.length, y0 = z.top + 130, y1 = z.bottom - 130, r = n > 3 ? 100 : 118, x = 230;
     const ys = N.map((_, i) => n > 1 ? lerp(y0, y1, i / (n - 1)) : z.cy), all = when(n, n, d) + 0.2, run = u > all ? ((u - all) * 0.45) % 1 : -1;
     N.forEach((nd, i) => { if (i < n - 1) { const p = out(seg(u, when(i, n, d) + 0.3, when(i + 1, n, d) + 0.1)); line(x, ys[i] + r, x, ys[i + 1] - r, P.line, 8, p);
       if (p >= 1) line(x, ys[i] + r + 8, x, ys[i + 1] - r - 8, A, 4, 1, [10, 22], -T * 70); } });
     if (run >= 0 && n > 1) { const yy = lerp(ys[0], ys[n - 1], run); for (let k = 0; k < 6; k++) dot(x, yy - k * 14, 15 - k * 2, B, 1 - k / 6); }
     N.forEach((nd, i) => { const k = seg(u, when(i, n, d), when(i, n, d) + 0.45), lit = run >= 0 && n > 1 ? clamp(1 - Math.abs(run * (n - 1) - i) * 2.2) : 0;
-      node(nd.icon, x, ys[i], r, lit > 0.3 ? B : A, k, lit); text(nd.label, x + r + 50 + 40 * (1 - out(k)), ys[i], 62, INK, 700, 'left', k, 1020 - (x + r + 50));
+      node(nd.icon, x, ys[i], r, lit > 0.3 ? B : A, k, lit); text(nd.label, x + r + 50 + 40 * (1 - out(k)), ys[i], 70, INK, 700, 'left', k, 1020 - (x + r + 50));
       text(String(i + 1), x - r - 46, ys[i], 44, DIM, 700, 'center', k); });
   },
   // something travels from a sender (top) to a receiver (bottom)
@@ -179,7 +179,7 @@ const SCENES = {
     let cur = -1; I.forEach((_, i) => { if (u >= when(i, n, d)) cur = i; });
     I.forEach((it, i) => { const k = seg(u, when(i, n, d), when(i, n, d) + 0.45), y = y0 + i * rowH, dx = 200 * (1 - out(k)), on = i === cur;
       g.save(); g.globalAlpha = clamp(k * 2) * (on ? 1 : 0.62); rrect(70 + dx, y - rowH * 0.4, 940, rowH * 0.8, 34); g.fillStyle = P.panel; g.fill(); g.lineWidth = 4; g.strokeStyle = on ? B : P.line; g.stroke(); g.restore();
-      g.save(); g.globalAlpha = on ? 1 : 0.7; node(it.icon, 180 + dx, y, Math.min(74, rowH * 0.32), on ? B : A, k, on ? 0.5 : 0); text(it.text, 290 + dx, y, 58, INK, 700, 'left', k, 690); g.restore(); });
+      g.save(); g.globalAlpha = on ? 1 : 0.7; node(it.icon, 180 + dx, y, Math.min(80, rowH * 0.34), on ? B : A, k, on ? 0.5 : 0); text(it.text, 290 + dx, y, 64, INK, 700, 'left', k, 690); g.restore(); });
   },
   // 2-4 horizontal bars growing to their values
   bars(s, u, d, T, z) {
@@ -252,21 +252,22 @@ const SCENES = {
   grid(s, u, d, T, z) {
     const cols = 5, rows = 5, sp = 180, x0 = 540 - sp * (cols - 1) / 2, y0 = z.cy - 60 - sp * (rows - 1) / 2, pick = 12, th = Math.max(1.5, d * 0.5), hk = s.highlight ? seg(u, th, th + 0.5) : 0;
     for (let r = 0; r < rows; r++) for (let q = 0; q < cols; q++) { const i = r * cols + q, k = seg(u, 0.2 + (r + q) * 0.09, 0.5 + (r + q) * 0.09), x = x0 + q * sp, y = y0 + r * sp, bob = Math.sin(T * 1.6 + i) * 5;
-      if (i === pick && hk > 0) continue; icon(s.icon, x, y + bob, 96 * back(k), A, clamp(k * 2) * (1 - 0.6 * hk)); }
+      if (i === pick && hk > 0) continue; icon(s.icon, x, y + bob, 112 * back(k), A, clamp(k * 2) * (1 - 0.6 * hk)); }
     if (hk > 0) { const x = x0 + 2 * sp, y = y0 + 2 * sp; rings(x, y, T, B, 2, 80, 190, 0.5 * hk); node(s.icon, x, y, 80 + 40 * hk, B, 1, hk); }
     pill(s.label, 540, y0 + sp * rows + 10, 52, s.highlight ? B : A, seg(u, Math.max(1.0, d * 0.35), Math.max(1.0, d * 0.35) + 0.4));
   },
 };
 
 // u: seconds into the scene; d: its length; t0: where the scene starts in the video; top: first free pixel row
-function draw(spec, u, d, t0, top) {
+function draw(spec, u, d, t0, top, fadeAt) {
   g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.shadowBlur = 0; const T = (t0 || 0) + u; background(T);
   const zoneTop = (top || 330) + (spec.title ? 150 : 0), z = { top: zoneTop, bottom: 1310, cy: (zoneTop + 1310) / 2 };
   const zoom = 1 + 0.035 * (1 - out(seg(u, 0, 0.6))) + 0.02 * clamp(u / Math.max(1, d));
   g.save(); g.translate(540, z.cy); g.scale(zoom, zoom); g.translate(-540, -z.cy);
+  if (fadeAt > 0) g.globalAlpha = 1 - 0.9 * ease(seg(u, fadeAt, fadeAt + 0.45));   // the closing line is written over the last scene
   if (spec.title) { const k = seg(u, 0.1, 0.5); text(S(spec.title).toUpperCase(), 540, (top || 330) + 60 - 20 * (1 - out(k)), 66, INK, 700, 'center', k, 940); }
   try { (SCENES[spec.type] || SCENES.words)(spec, u, d, T, z); } catch (e) { console.log('scene error: ' + e); }
   g.restore();
 }
-function frame(spec, u, d, t0, top, q) { draw(spec, u, d, t0, top); return c.toDataURL('image/jpeg', q || 0.93).split(',')[1]; }
+function frame(spec, u, d, t0, top, q, fadeAt) { draw(spec, u, d, t0, top, fadeAt); return c.toDataURL('image/jpeg', q || 0.93).split(',')[1]; }
 </script>
