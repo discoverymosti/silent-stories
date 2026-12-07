@@ -3471,7 +3471,7 @@ def make_thumbnail(sb: dict, src: Path | None, dest: Path) -> None:
     draws = []
     for i, line in enumerate(lines[:3]):
         y = 220 + i * 170
-        draws.append(f"drawtext=fontfile='{ffile}':text='{drawtext_escape(line)}':fontsize=150:"
+        draws.append(f"drawtext=fontfile='{ffile}':text='{drawtext_escape(line)}':fontsize=150:expansion=none:"
                      f"fontcolor=white:borderw=10:bordercolor=black@0.85:x=(w-text_w)/2:y={y}")
     grad = "drawbox=x=0:y=0:w=iw:h=760:color=black@0.35:t=fill"
     vf = f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},eq=contrast=1.1:saturation=1.15,{grad},{','.join(draws)}"
@@ -3485,6 +3485,110 @@ def make_thumbnail(sb: dict, src: Path | None, dest: Path) -> None:
 
 
 # ================================================================ build
+
+# ================================================================ code-drawn scenes
+
+# DIAGRAMS=1 (TECH Shorts): every scene is an animated diagram drawn by code (scripts/diagram) instead of an
+# AI picture: icons, numbers, flows and charts that show what the voice is saying. Nothing depends on a
+# picture service, so nothing can run out, come back broken or change style from scene to scene. If the
+# diagrams can't be planned or drawn, the video is made with pictures as before.
+DIAGRAMS = TECH and not FILM and not TEASER and (os.getenv("DIAGRAMS") or "0").strip() == "1"
+
+DIAGRAM_PROMPT = """You are the motion designer of "{channel}", a tech explainer channel. Below is the narration of a
+{n}-scene vertical Short. For every scene choose ONE diagram template and fill it in, so the screen SHOWS what
+the voice is saying at that moment. A code engine draws and animates the diagrams: there are no photos and
+no characters, only icons, labels, numbers and motion.
+
+TEMPLATES (the JSON to return for each; ICON is one icon name from the list at the end):
+{templates}
+
+RULES
+- Exactly {n} specs, one per scene, in the scenes' order.
+- The diagram is about that scene's own line: the thing the line names is the thing on screen.
+- Every number, year, unit and name on screen must be said in the narration. Other words are plain everyday
+  labels for the things named ("Your phone", "Cell tower"). Never add a fact the voice does not say.
+- Keep to the word limits: labels are a few words, never a sentence. English only, no emojis, no hashtags.
+- Variety: never the same template two scenes in a row, at least {kinds} different templates in the video,
+  "words" at most twice (it suits the opening hook and the closing line).
+- Scene 1 must stop the scroll: hero, stat or words.
+- Choose the template by what the line does: a process = flow; something sent or received = signal; a
+  number = stat or meter; two options = compare; several amounts = bars; parts of a thing = inside or layers;
+  many connected things = network; a history = timeline; tips or reasons = list.
+- Icons must look like the thing: a phone = smartphone, the internet = globe, AI = brain-circuit or sparkles,
+  an attacker = bug or skull, a company's computers = server, a person = user, electricity = zap.
+
+ICONS: {icons}
+
+SCENES
+{scenes}
+
+Return ONLY JSON: {{"scenes": [spec, spec, ...]}}"""
+
+
+def plan_diagrams(sb: dict) -> list[dict] | None:
+    """One diagram spec per scene, chosen by the AI and checked; None when no usable plan comes back."""
+    from diagram import render as dg
+    scenes = sb["scenes"]
+    prompt = DIAGRAM_PROMPT.format(
+        channel=CHANNEL_NAME, n=len(scenes), kinds=min(5, max(3, len(scenes) // 2)),
+        templates="\n".join(f"- {t}" for t in dg.TEMPLATES.values()), icons=" ".join(dg.ICONS),
+        scenes="\n".join(f"{i}. says: {s.get('narration') or s.get('caption') or ''}  |  was to show: "
+                         f"{s['image_prompt'][:140]}" for i, s in enumerate(scenes, 1)))
+    for attempt in range(2):
+        try:
+            got = json.loads(_strip_fences(ask_ai(prompt)))
+            specs = got.get("scenes") if isinstance(got, dict) else got
+            if not isinstance(specs, list) or len(specs) != len(scenes):
+                raise ValueError(f"{len(specs) if isinstance(specs, list) else 'no'} specs for {len(scenes)} scenes")
+        except (ValueError, RuntimeError, SystemExit) as e:
+            print(f"  diagrams: plan not usable ({str(e)[:120]})" + ("; asking again" if attempt == 0 else ""))
+            continue
+        plan, plain = [], 0
+        for s, raw in zip(scenes, specs):
+            spec = dg.clean_spec(raw)
+            if not spec:  # this scene's key words in big type instead
+                spec, plain = dg.words_spec(s.get("caption") or s.get("narration") or sb["title"]), plain + 1
+            plan.append(spec)
+        if plain > len(scenes) // 3:
+            print(f"  diagrams: {plain} of {len(scenes)} specs were unusable" + ("; asking again" if attempt == 0 else ""))
+            continue
+        return plan
+    return None
+
+
+def diagram_scenes(sb: dict, work: Path, lengths: list[float]) -> dict[int, Path]:
+    """Every scene as a code-drawn clip (work/scene_NN.mp4) and work/thumb_src.jpg; {} when that isn't possible."""
+    try:
+        from diagram import render as dg
+        plan = plan_diagrams(sb)
+        if not plan:
+            return {}
+        scenes = sb["scenes"]
+        # the banner of list videos and "#1 ..." labels sit on top: the diagrams start below them
+        top = 540 if sb.get("headline") or any(re.match(r"#\s*\d", s.get("caption", "")) for s in scenes) else 330
+        seed = sum(map(ord, sb.get("title", ""))) or 1
+        (work / "diagrams.json").write_text(json.dumps(plan, indent=1, ensure_ascii=False), encoding="utf-8")
+        drawn, t0 = {}, 0.0
+        with dg.Studio(seed, FONTS_DIR) as studio:
+            for i, (s, spec, L) in enumerate(zip(scenes, plan, lengths)):
+                part = work / f"scene_{i:02d}.mp4"
+                fade = s["seconds"] - 0.2 if i == len(scenes) - 1 and L > s["seconds"] + XF + 1 else 0.0  # under the closing line
+                try:
+                    studio.clip(spec, L, part, t0, top, FPS, ENC, fade)
+                except RuntimeError as e:
+                    print(f"  diagrams: scene {i + 1} ({spec['type']}) failed ({str(e)[:100]}); plain words instead")
+                    plan[i] = spec = dg.words_spec(s.get("caption") or s.get("narration") or sb["title"])
+                    studio.clip(spec, L, part, t0, top, FPS, ENC, fade)
+                drawn[i] = part
+                s["diagram"] = spec["type"]
+                t0 += s["seconds"]
+            best = next((i for i, p in enumerate(plan) if p["type"] in ("hero", "orbit", "network", "inside")), 0)
+            studio.still(plan[best], lengths[best] * 0.8, lengths[best], work / "thumb_src.jpg", 0.0, 760)
+        return drawn
+    except Exception as e:  # noqa: BLE001 - whatever goes wrong here, the video is made with pictures instead
+        print(f"  diagrams: not possible this time ({type(e).__name__}: {str(e)[:160]}); using pictures")
+        return {}
+
 
 def finish_video(sb: dict, parts: list[Path], lengths: list[float], work: Path, report: dict,
                  intro_len: float = 0.0, voice: Path | None = None) -> tuple[Path, float]:
@@ -3536,7 +3640,7 @@ def build_video(sb: dict, work: Path, recording: Path | None = None,
     work.mkdir(parents=True, exist_ok=True)
     voice = prepare_voice(recording, sb, work) if recording else cloned_voice(sb, sample, work) if sample else None
     used: set[int] = set()
-    parts, lengths, report = [], [], {"ai": 0, "stock": 0, "reused": 0, "fallback": 0}
+    parts, lengths, report = [], [], {"ai": 0, "stock": 0, "reused": 0, "fallback": 0, "drawn": 0}
     base_seed = random.randint(1, 10_000_000)
     set_grade(sb.get("grade", "teal_orange"))
     intro_len = 3.5 + XF if FILM else 0.0
@@ -3549,7 +3653,13 @@ def build_video(sb: dict, work: Path, recording: Path | None = None,
     imgs = [work / f"img_{i:02d}.png" for i in range(len(scenes))]
     thumb_img = work / "thumb_src.png"
     sources: dict = {}
-    if VISUAL_MODE == "ai":  # all images first: fast sources one by one, then AI Horde in one batch
+    hold = 0.0 if FILM else 2.8  # Shorts hold the last image for the closing line instead of a black card
+    drawn = diagram_scenes(sb, work, [s["seconds"] + XF + (hold if s is scenes[-1] else 0.0) for s in scenes]) \
+        if DIAGRAMS else {}
+    if drawn:
+        thumb_img = work / "thumb_src.jpg"
+    pictures = VISUAL_MODE == "ai" and not drawn
+    if pictures:  # all images first: fast sources one by one, then AI Horde in one batch
         for i, s in enumerate(scenes):
             sources[i] = gen_image(full_prompt(sb, s), imgs[i], base_seed + i)
         if sb.get("thumbnail_prompt"):
@@ -3560,7 +3670,7 @@ def build_video(sb: dict, work: Path, recording: Path | None = None,
         for k in horde_batch(missing, minutes=80 if FILM else 45):
             sources[k] = "ai-horde"
     broken: set[int] = set()
-    if VISUAL_MODE == "ai":
+    if pictures:
         broken = frame_check(sb, imgs, sources, base_seed)
         if len(broken) > max(1, len(scenes) // 4):  # too many to hide in the edit: better no video than a bad one
             raise SystemExit(f"{len(broken)} of {len(scenes)} pictures are broken and could not be drawn again "
@@ -3568,9 +3678,8 @@ def build_video(sb: dict, work: Path, recording: Path | None = None,
                              "The next upload check tries again.")
         for i in broken:  # a broken picture is not shown: its scene is cut from a neighbouring good one
             sources[i] = None
-    clips = action_clips(sb, imgs, sources) if VISUAL_MODE == "ai" and voice else {}
-    moves = second_poses(sb, imgs, sources, base_seed, skip=set(clips)) if VISUAL_MODE == "ai" and voice else {}
-    hold = 0.0 if FILM else 2.8  # Shorts hold the last image for the closing line instead of a black card
+    clips = action_clips(sb, imgs, sources) if pictures and voice else {}
+    moves = second_poses(sb, imgs, sources, base_seed, skip=set(clips)) if pictures and voice else {}
     for i, s in enumerate(scenes):
         L = s["seconds"] + XF  # extra overlap for crossfade
         if i == len(scenes) - 1:
@@ -3578,7 +3687,10 @@ def build_video(sb: dict, work: Path, recording: Path | None = None,
         part = work / f"scene_{i:02d}.mp4"
         raw = work / f"raw_{i:02d}.mp4"
         src = sources.get(i)
-        if src:
+        if i in drawn:  # already made by diagram_scenes
+            src = "drawn " + s.get("diagram", "")
+            report["drawn"] += 1
+        elif src:
             if i in clips:
                 try:
                     action_scene(clips[i], L, part)
@@ -3619,7 +3731,7 @@ def build_video(sb: dict, work: Path, recording: Path | None = None,
         lengths.append(4.0 + XF)
 
     final, total = finish_video(sb, parts, lengths, work, report, intro_len, voice)
-    if not (sources.get("thumb") and thumb_img.exists()):
+    if not ((sources.get("thumb") or drawn) and thumb_img.exists()):
         thumb_img = imgs[0]
     try:
         make_thumbnail(sb, thumb_img if thumb_img.exists() else None, work / "thumbnail.jpg")

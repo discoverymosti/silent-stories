@@ -101,7 +101,13 @@ jobs:
 
       - name: Install Python deps
         if: steps.due.outputs.go == 'true'
-        run: pip install -r requirements.txt
+        run: |
+          pip install -r requirements.txt
+          # code-drawn scenes (DIAGRAMS): drawn in the runner's own Chrome; a small Chromium only if that is missing
+          if [ "${{ vars.TECH_DIAGRAMS || '1' }}" = "1" ]; then
+            pip install "playwright>=1.48" || true
+            command -v google-chrome >/dev/null || timeout 240 python -m playwright install chromium || true
+          fi
 
       - name: Voice model cache
         if: steps.due.outputs.go == 'true' && (vars.NARRATION || 'clone') == 'clone' && hashFiles('voice/sample.*', 'channels/tech/voice/sample.*') != ''
@@ -136,6 +142,8 @@ jobs:
           VISUAL_MODE: ${{ vars.VISUAL_MODE || 'ai' }}
           # TECH keeps its own look (3D cartoon); it no longer follows the main channel's VISUAL_STYLE
           VISUAL_STYLE: ${{ vars.TECH_VISUAL_STYLE || 'cartoon' }}
+          # Shorts drawn by code as animated diagrams (scripts/diagram) instead of AI pictures; 0 = pictures again
+          DIAGRAMS: ${{ vars.TECH_DIAGRAMS || '1' }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           AIREITER_CODING_KEY: ${{ secrets.AIREITER_CODING_KEY || secrets.VIDU_API_KEY }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}

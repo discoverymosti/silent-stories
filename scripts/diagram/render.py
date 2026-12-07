@@ -1,0 +1,260 @@
+"""
+Code-drawn scenes for explainer Shorts: turns a scene "spec" (see engine.html and TEMPLATES below) into
+a video clip, drawn frame by frame in a headless browser. No picture service is involved, so nothing
+can run out, come back broken or drift in style.
+
+Used by pipeline.py (render_scenes); needs the "playwright" package and a Chrome or Chromium browser
+(the GitHub runner already has Chrome). The icons are a subset of Lucide (ISC licence, ICONS-LICENSE.txt).
+
+  python scripts/diagram/render.py SPECS.json OUT_DIR     # test: one still per scene, at 60% of 4 seconds
+"""
+from __future__ import annotations
+
+import base64
+import difflib
+import json
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ICONS: dict = json.loads((HERE / "icons.json").read_text(encoding="utf-8"))
+
+# What the storyboard may ask for: template -> its fields, as shown to the AI that plans the scenes.
+TEMPLATES = {
+    "hero": '{"type":"hero","icon":ICON,"label":"max 4 words","effect":"pulse|scan|spin|shake|glow","mark":"none|check|x"}'
+            "  - one big object; scan = being read or analysed, shake = alarm or fault, x = wrong / blocked / myth",
+    "stat": '{"type":"stat","value":"20,200","prefix":"","suffix":" km","label":"max 5 words","icon":ICON}'
+            "  - one number counting up",
+    "flow": '{"type":"flow","nodes":[{"icon":ICON,"label":"max 3 words"}]}'
+            "  - 2 to 4 steps in order, a pulse runs through them",
+    "signal": '{"type":"signal","from":{"icon":ICON,"label":"max 2 words"},"to":{"icon":ICON,"label":"max 2 words"},'
+              '"kind":"wave|beam|dots","label":"max 3 words","blocked":false}'
+              "  - something travels from one thing to another (radio = wave, light or data = beam, packets = dots); "
+              "blocked = it is stopped on the way",
+    "compare": '{"type":"compare","left":{"icon":ICON,"label":"max 2 words","value":"short"},'
+               '"right":{"icon":ICON,"label":"max 2 words","value":"short"},"winner":"left|right|none"}'
+               "  - two things against each other",
+    "equation": '{"type":"equation","a":{"value":"0.067 s","label":"max 3 words"},"op":"×","b":{"value":"300,000 km/s",'
+                '"label":"max 3 words"},"result":{"value":"20,200 km","label":"max 3 words"}}'
+                "  - a calculation or \"this plus this gives that\"; values may be words",
+    "list": '{"type":"list","items":[{"icon":ICON,"text":"max 4 words"}]}'
+            "  - 2 to 4 points, one at a time",
+    "bars": '{"type":"bars","bars":[{"label":"max 3 words","value":120,"display":"120 Hz"}]}'
+            "  - 2 to 4 amounts compared as bars",
+    "layers": '{"type":"layers","layers":["top layer","...","bottom layer"],"highlight":1}'
+              "  - 3 or 4 layers of something, lifted apart (a screen, a chip, a stack); highlight = index of the one "
+              "the line is about, or -1",
+    "network": '{"type":"network","center":{"icon":ICON,"label":"max 2 words"},"nodes":[{"icon":ICON,"label":"max 2 words"}],'
+               '"direction":"in|out|both"}'
+               "  - one hub with 3 to 6 things around it and traffic between them",
+    "orbit": '{"type":"orbit","center":{"icon":ICON,"label":"max 3 words"},"icon":ICON,"count":8,"label":"max 4 words"}'
+             "  - several of the same thing circling one thing",
+    "timeline": '{"type":"timeline","points":[{"when":"1973","label":"max 4 words"}]}'
+                "  - 3 or 4 moments in order",
+    "words": '{"type":"words","lines":["MAX 3 WORDS","PER LINE"],"accent":1,"icon":ICON}'
+             "  - 1 to 3 short lines of big type (a hook, a question, a punchline); accent = index of the line in colour",
+    "meter": '{"type":"meter","value":80,"label":"max 5 words","icon":ICON}'
+             "  - a percentage filling a ring",
+    "inside": '{"type":"inside","outer":{"icon":ICON,"label":"max 2 words"},"inner":[{"icon":ICON,"label":"max 2 words"}]}'
+              "  - one thing opened up into its 2 to 4 parts",
+    "grid": '{"type":"grid","icon":ICON,"label":"max 4 words","highlight":true}'
+            "  - very many of the same thing (pixels, transistors, users); highlight = one stands out",
+}
+_LIMITS = {"label": 30, "text": 34, "title": 26, "value": 14, "display": 14, "when": 12, "prefix": 4, "suffix": 8, "op": 2}
+
+
+def _icon(name) -> str:
+    """The nearest icon that exists: the AI's name when it is one, else the closest name, else a plain dot."""
+    name = "-".join(str(name or "").strip().lower().replace("_", "-").split())
+    if name in ICONS:
+        return name
+    close = difflib.get_close_matches(name, ICONS, n=1, cutoff=0.72)
+    if close:
+        return close[0]
+    for part in name.split("-"):  # "phone-screen" -> "phone"
+        if part in ICONS:
+            return part
+    return "circle-dot"
+
+
+def _text(v, limit: int) -> str:
+    s = " ".join(str(v if v is not None else "").split())
+    return s if len(s) <= limit else s[:limit].rsplit(" ", 1)[0]
+
+
+def _tidy(o, key: str = ""):
+    if isinstance(o, dict):
+        return {k: _tidy(v, k) for k, v in o.items()}
+    if isinstance(o, list):
+        return [_tidy(v, key) for v in o]
+    if key == "icon":
+        return _icon(o)
+    if isinstance(o, str):
+        return _text(o, _LIMITS.get(key, 30))
+    return o
+
+
+def clean_spec(spec) -> dict | None:
+    """A spec the engine can draw as it stands, or None when the AI's answer can't be used."""
+    if not isinstance(spec, dict) or spec.get("type") not in TEMPLATES:
+        return None
+    s = _tidy(spec)
+    t = s["type"]
+
+    def items(key: str, lo: int, hi: int, need: str) -> bool:
+        s[key] = [x for x in s.get(key) or [] if isinstance(x, dict) and str(x.get(need, "")).strip()][:hi]
+        return len(s[key]) >= lo
+
+    def pair(key: str) -> bool:
+        if isinstance(s.get(key), dict) and s[key].get("icon"):
+            return True
+        return False
+
+    def number(v) -> bool:
+        try:
+            float(str(v).replace(",", ""))
+            return True
+        except ValueError:
+            return False
+
+    ok = {
+        "hero": lambda: bool(s.get("icon")),
+        "stat": lambda: number(s.get("value")),
+        "flow": lambda: items("nodes", 2, 4, "label"),
+        "signal": lambda: pair("from") and pair("to"),
+        "compare": lambda: pair("left") and pair("right"),
+        "equation": lambda: all(isinstance(s.get(k), dict) and str(s[k].get("value", "")).strip() for k in ("a", "b", "result")),
+        "list": lambda: items("items", 2, 4, "text"),
+        "bars": lambda: items("bars", 2, 4, "label") and all(number(b.get("value")) for b in s["bars"]),
+        "layers": lambda: 3 <= len([x for x in s.get("layers") or [] if str(x).strip()]) <= 4,
+        "network": lambda: pair("center") and items("nodes", 3, 6, "icon"),
+        "orbit": lambda: pair("center") and bool(s.get("icon")),
+        "timeline": lambda: items("points", 3, 4, "when"),
+        "words": lambda: 1 <= len([x for x in s.get("lines") or [] if str(x).strip()]) <= 3,
+        "meter": lambda: number(s.get("value")),
+        "inside": lambda: pair("outer") and items("inner", 2, 4, "icon"),
+        "grid": lambda: bool(s.get("icon")),
+    }[t]()
+    if not ok:
+        return None
+    if t == "words":
+        s["lines"] = [_text(x, 16) for x in s["lines"] if str(x).strip()]
+    if t == "layers":
+        s["layers"] = [_text(x, 20) for x in s["layers"] if str(x).strip()]
+    if t in ("hero", "signal", "orbit", "grid") and "label" in s:
+        s["label"] = _text(s["label"], 26)
+    s.pop("title", None)  # the pipeline's own captions name the scene
+    return s
+
+
+def words_spec(text: str) -> dict:
+    """The plain stand-in for a scene the AI gave no usable spec for: its key words in big type."""
+    words = [w.strip(".,;:!?\"'") for w in str(text).split()][:6] or ["..."]
+    lines, cur = [], []
+    for w in words:
+        if cur and len(" ".join(cur + [w])) > 14:
+            lines.append(" ".join(cur))
+            cur = []
+        cur.append(w)
+    lines.append(" ".join(cur))
+    return {"type": "words", "lines": lines[:3], "accent": min(2, len(lines) - 1)}
+
+
+def _launch(p):
+    tries = []
+    if os.getenv("DIAGRAM_BROWSER"):
+        tries.append({"executable_path": os.environ["DIAGRAM_BROWSER"]})
+    tries += [{"channel": "chrome"}, {}, {"executable_path": "/opt/pw-browsers/chromium"}]
+    last = None
+    for kw in tries:
+        try:
+            return p.chromium.launch(args=["--no-sandbox"], **kw)
+        except Exception as e:  # noqa: BLE001 - whichever browser this machine has
+            last = e
+    raise RuntimeError(f"no browser to draw with ({str(last)[:200]})")
+
+
+def _font_urls(fonts_dir: str) -> dict:
+    out = {}
+    for key, names in (("regular", ("NotoSans-Regular.ttf", "DejaVuSans.ttf")), ("bold", ("NotoSans-Bold.ttf", "DejaVuSans-Bold.ttf"))):
+        for folder in filter(None, [fonts_dir, "/usr/share/fonts/truetype/dejavu"]):
+            f = next((Path(folder) / n for n in names if (Path(folder) / n).is_file()), None)
+            if f:
+                out[key] = "data:font/ttf;base64," + base64.b64encode(f.read_bytes()).decode()
+                break
+    return out
+
+
+class Studio:
+    """One browser page that draws scenes: `with Studio(seed, fonts_dir) as s: s.clip(...)`."""
+
+    def __init__(self, seed: int = 0, fonts_dir: str = ""):
+        self.seed, self.fonts_dir = seed, fonts_dir
+
+    def __enter__(self):
+        from playwright.sync_api import sync_playwright
+        self._pw = sync_playwright().start()
+        try:
+            self.browser = _launch(self._pw)
+            self.page = self.browser.new_page(viewport={"width": 1080, "height": 1920})
+            self.errors: list[str] = []
+            self.page.on("console", lambda m: self.errors.append(m.text) if "error" in m.text.lower() else None)
+            self.page.on("pageerror", lambda e: self.errors.append(str(e)))
+            self.page.goto((HERE / "engine.html").as_uri())
+            self.page.evaluate("o => setup(o)", {"palette": self.seed % 4, "bg": (self.seed // 4) % 3, "icons": ICONS,
+                                                 "fonts": _font_urls(self.fonts_dir)})
+        except Exception:
+            self._pw.stop()
+            raise
+        return self
+
+    def __exit__(self, *exc):
+        try:
+            self.browser.close()
+        finally:
+            self._pw.stop()
+
+    def still(self, spec: dict, u: float, d: float, dest: Path, t0: float = 0.0, top: int = 330) -> None:
+        self.page.evaluate("s => prepare(s)", spec)
+        b64 = self.page.evaluate("([s,u,d,t,top]) => frame(s,u,d,t,top,0.95)", [spec, u, d, t0, top])
+        dest.write_bytes(base64.b64decode(b64))
+
+    def clip(self, spec: dict, seconds: float, dest: Path, t0: float = 0.0, top: int = 330, fps: int = 30,
+             enc: list[str] | None = None, fade_at: float = 0.0) -> None:
+        """The scene as a silent clip of exactly round(seconds * fps) frames; from fade_at seconds on the
+        diagram dims, for text the pipeline writes over it."""
+        self.errors.clear()
+        self.page.evaluate("s => { window.SPEC = s; return prepare(s); }", spec)
+        frames = int(round(seconds * fps))
+        ff = subprocess.Popen(
+            ["ffmpeg", "-nostdin", "-hide_banner", "-loglevel", "error", "-y", "-f", "image2pipe", "-c:v", "mjpeg",
+             "-framerate", str(fps), "-i", "-", *(enc or ["-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p"]),
+             "-frames:v", str(frames), str(dest)], stdin=subprocess.PIPE)
+        try:
+            for f in range(frames):
+                b64 = self.page.evaluate("([u,d,t,top,fa]) => frame(window.SPEC,u,d,t,top,0.93,fa)", [f / fps, seconds, t0, top, fade_at])
+                ff.stdin.write(base64.b64decode(b64))
+            ff.stdin.close()
+        except BrokenPipeError as e:
+            raise RuntimeError("ffmpeg stopped while the scene was being drawn") from e
+        finally:
+            if ff.wait(timeout=300) != 0:
+                raise RuntimeError(f"ffmpeg could not encode {dest.name}")
+        if self.errors:
+            raise RuntimeError(f"the scene did not draw cleanly: {self.errors[0][:200]}")
+
+
+if __name__ == "__main__":
+    specs, out = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8")), Path(sys.argv[2])
+    out.mkdir(parents=True, exist_ok=True)
+    with Studio(int(sys.argv[3]) if len(sys.argv) > 3 else 0) as studio:
+        for n, raw in enumerate(specs):
+            spec = clean_spec(raw)
+            if not spec:
+                print(f"scene {n}: unusable spec {raw!r}")
+                continue
+            for j, u in enumerate((1.0, 2.4, 3.6)):
+                studio.still(spec, u, 4.0, out / f"s{n:02d}_{j}.jpg", t0=n * 4.0)
+        print("errors:", studio.errors or "none")
