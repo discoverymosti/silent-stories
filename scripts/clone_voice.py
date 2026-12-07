@@ -97,6 +97,30 @@ def fade_out(wav, sr: int, seconds: float = 0.06):
     return wav
 
 
+def noise_burst(y, sr: int) -> float:
+    """Seconds of loud hiss or static inside a take. The voice model now and then drops a burst of noise into
+    the middle of a line; speech has pitch and gaps in its spectrum, static fills it evenly. A frame counts as
+    noise when its spectrum between 300 Hz and 8 kHz is nearly flat while it is as loud as speech; a burst is
+    half a second in which most frames are (an "s" or "sh" is shorter and quieter than that)."""
+    import numpy as np
+    y = np.asarray(y, dtype="float32")
+    hop = int(sr * 0.05)
+    if len(y) < hop * 12:
+        return 0.0
+    peak = float(np.sqrt(np.mean(y ** 2)))  # the take's own loudness
+    freqs = np.fft.rfftfreq(hop, 1 / sr)
+    band = (freqs > 300) & (freqs < min(8000, sr / 2 - 200))
+    window, noisy = np.hanning(hop), []
+    for i in range(0, len(y) - hop, hop):
+        seg = y[i:i + hop]
+        spec = np.abs(np.fft.rfft(seg * window))[band] ** 2 + 1e-12
+        flat = float(np.exp(np.mean(np.log(spec))) / np.mean(spec))
+        noisy.append(flat > 0.22 and float(np.sqrt(np.mean(seg ** 2))) > 0.35 * peak)
+    noisy = np.array(noisy, dtype=float)
+    runs = np.convolve(noisy, np.ones(10), mode="valid")  # noisy frames in every half second
+    return float(noisy.sum() * 0.05) if len(runs) and runs.max() >= 7 else 0.0
+
+
 def main() -> int:
     # the workflow passes HF_TOKEN even when that secret is not set: an empty token makes the model
     # download send an invalid "Bearer " header and fail. The model is public; no token is needed.
@@ -183,8 +207,8 @@ def main() -> int:
                     voices[key] = builtin or voices["narrator"]
             model.conds = voices[key if character else "narrator"]
             expected = len(text.split()) / WORDS_PER_SECOND
-            best = None
-            for attempt in range(3):  # a take that is far too long or short is a slip of the model: take it again
+            best, best_rank = None, (0.0, 0)
+            for attempt in range(4):  # a take that is far too long or short is a slip of the model: take it again
                 t1 = time.time()
                 if character:  # a character line: the owner's own settings, a little steadier, so short lines end cleanly
                     kw = {"exaggeration": exaggeration if item.get("own") else 0.8,
@@ -204,14 +228,17 @@ def main() -> int:
                 wav = fade_out(wav[:keep], model.sr)
                 seconds = wav.numel() / model.sr
                 longest = (1.2 * expected + 0.3) if character else (1.6 * expected + 0.8)
-                if 0.3 * expected <= seconds <= longest:
+                static = noise_burst(wav.numpy(), model.sr)  # a burst of hiss inside the line: take it again
+                if 0.3 * expected <= seconds <= longest and not static:
                     break
-                if seconds >= 0.3 * expected and (best is None or wav.numel() < best.numel()):
-                    best = wav  # if every take runs long, the shortest one is used
-                print(f"  {name}: take {attempt + 1} is {seconds:.1f} s for a {expected:.1f} s line, again")
+                rank = (static, wav.numel())  # if no take is right, the one with the least noise, then the shortest
+                if seconds >= 0.3 * expected and (best is None or rank < best_rank):
+                    best, best_rank = wav, rank
+                print(f"  {name}: take {attempt + 1} " + (f"has {static:.1f} s of noise in it" if static else
+                      f"is {seconds:.1f} s for a {expected:.1f} s line") + ", again")
             else:
                 if best is None:
-                    raise RuntimeError("could not be spoken properly after 3 takes")
+                    raise RuntimeError("could not be spoken properly after 4 takes")
                 wav, seconds = best, best.numel() / model.sr
         except Exception as e:  # noqa: BLE001
             if not character:
