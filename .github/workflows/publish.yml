@@ -108,7 +108,7 @@ jobs:
         run: |
           pip install -r requirements.txt
           # code-drawn scenes (DIAGRAMS): drawn in the runner's own Chrome; a small Chromium only if that is missing
-          if [ "${{ vars.DIAGRAMS || '1' }}" = "1" ]; then
+          if [ "${{ vars.DIAGRAMS || '1' }}" = "1" ] || [ "${{ vars.TOON || '1' }}" = "1" ]; then
             pip install "playwright>=1.48" || true
             command -v google-chrome >/dev/null || timeout 240 python -m playwright install chromium || true
           fi
@@ -149,6 +149,8 @@ jobs:
           # this is the story channel: 2D cartoon pictures with characters for every story and series episode.
           # Only its one-off "explainer" and "fact" Shorts are drawn by code (scripts/diagram), as on TECH; 0 = never
           DIAGRAMS: ${{ vars.DIAGRAMS || '1' }}
+          # stories and series as animated cartoons drawn by code (scripts/diagram/toon.html); 0 = AI pictures as before
+          TOON: ${{ vars.TOON || '1' }}
           # style test: every other Short in a semi-realistic painted look until this date, to compare views
           # no second look is being tried: every Short is the 2D cartoon (set the variable to test another style)
           STYLE_TEST: ${{ vars.STYLE_TEST }}
@@ -238,6 +240,7 @@ jobs:
           if [ -f style_test.txt ]; then git add style_test.txt; fi
           if [ -f music_used.txt ]; then git add music_used.txt; fi
           if [ -f lessons.json ]; then git add lessons.json; fi
+          if [ -f toon_cast.json ]; then git add toon_cast.json; fi
           # narration scripts written, and scripts + recordings used up by this run
           if [ -d voice ] || git ls-files --error-unmatch voice >/dev/null 2>&1; then git add -A voice; fi
           git diff --cached --quiet || git commit -m "chore: published next story [skip ci]"

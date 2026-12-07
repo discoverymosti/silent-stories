@@ -2934,6 +2934,9 @@ def ass_escape(text: str) -> str:
     return text.replace("\\", "").replace("{", "(").replace("}", ")").replace("\n", " ")
 
 
+CAP_MARGIN = 520  # how far above the bottom edge the captions of a Short sit (cartoon stories: lower, under the characters)
+
+
 def write_captions(scenes: list[dict], starts: list[float], ending: str,
                    end_start: float, end_len: float, dest: Path, title: str = "",
                    title_len: float = 0.0, headline: str = "", subline: str = "") -> None:
@@ -2945,11 +2948,11 @@ WrapStyle: 0
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Cap,{FONT},{72 if FILM else 86},&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,{SP1},0,1,5,3,2,90,90,{90 if FILM else 520},1
+Style: Cap,{FONT},{72 if FILM else 86},&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,{SP1},0,1,5,3,2,90,90,{90 if FILM else CAP_MARGIN},1
 Style: End,{FONT},92,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,{SP1},0,1,6,2,5,110,110,0,1
 Style: Title,{FONT},96,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,-1,0,0,0,100,100,{SP2},0,1,0,0,5,160,160,0,1
-Style: Pill,{FONT},{58 if FILM else 68},&H00141414,&H00141414,&H0033D6FF,&H0033D6FF,-1,0,0,0,100,100,{SP1},0,3,14,0,2,90,90,{90 if FILM else 520},1
-Style: Sub,{FONT},{76 if FILM else 98},&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,-1,0,0,0,100,100,0,0,1,9,3,2,80,80,{90 if FILM else 430},1
+Style: Pill,{FONT},{58 if FILM else 68},&H00141414,&H00141414,&H0033D6FF,&H0033D6FF,-1,0,0,0,100,100,{SP1},0,3,14,0,2,90,90,{90 if FILM else CAP_MARGIN},1
+Style: Sub,{FONT},{76 if FILM else 98},&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,-1,0,0,0,100,100,0,0,1,9,3,2,80,80,{90 if FILM else CAP_MARGIN - 90},1
 Style: PillTop,{FONT},{54 if FILM else 62},&H00141414,&H00141414,&H0033D6FF,&H0033D6FF,-1,0,0,0,100,100,{SP1},0,3,12,0,8,90,90,{190 if FILM else 400},1
 Style: Head,{FONT},{60 if FILM else 74},&H00FFFFFF,&H00FFFFFF,&H1E101010,&H1E101010,-1,0,0,0,100,100,{SP1},0,3,18,0,8,80,80,{60 if FILM else 190},1
 Style: Tag,{FONT},44,&H00B4B4B4,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,4,0,1,3,0,2,90,90,{220 if FILM else 300},1
@@ -3644,6 +3647,155 @@ def diagram_scenes(sb: dict, work: Path, lengths: list[float]) -> dict[int, Path
         return {}
 
 
+# ================================================================ cartoon stories
+
+# TOON=1 (the story channel's Shorts; not films, not TECH): every story is a cartoon drawn and animated by code
+# (scripts/diagram/toon.html). The characters really move: they walk, run, sit, hug, talk; a character looks
+# the same in every scene and every episode, because it is drawn from its saved description (toon_cast.json),
+# not generated. The AI only plans the scenes. If a story can't be planned or drawn, it is made with pictures.
+TOON = not TECH and not FILM and not TEASER and (os.getenv("TOON") or "0").strip() == "1"
+TOON_CAST_FILE = CH_DIR / "toon_cast.json"
+
+TOON_PROMPT = """You are the animation director of "{channel}", a channel of short narrated cartoon stories. Below is
+the narration of a {n}-scene vertical Short. Plan every scene for a code engine that draws 2D cut-out cartoon
+characters and moves them. It can ONLY draw what is listed here.
+
+CAST: give every character of the story an entry {{"id": "A", "kind": KIND, ...}}.
+  KIND, people: {people}. For people also: "skin", "hair", "top", "bottom", "shoes" (hex colours like "#4f7cac"),
+  "hairStyle": {hair}; optional true/false: "moustache", "glasses", "pants" (a woman or girl in trousers).
+  KIND, animals: {animals}. KIND, birds: {birds}. KIND, others: ghost, robot.
+  For animals, birds, ghost, robot: optional "color" (hex), "glasses", "size" (0.6 small to 1.5 big).
+  A creature the list lacks: use the nearest kind (a snake or insect can't be drawn: tell that moment with the
+  other characters' reactions, a prop or a sign bubble).
+{saved}
+SCENE: {{"place": PLACE, "time": TIME, "actors": [ACTOR], "props": [PROP], "fx": FX, "closeup": {{"prop": PROPNAME, "at": seconds}}, "camera": {{"from": 1.0, "to": 1.15, "x": 0.5}}}}
+  PLACE: {places}
+  TIME: {times}
+  ACTOR: {{"id": "A", "x": 0.1-0.9 (left to right; where the actor ends up), "action": ACTION, "emotion": EMOTION,
+          "from": x where the actor starts when it moves across the scene (below 0 or above 1 = enters from outside),
+          "then": ACTION once it has arrived (or after "at" seconds when it does not move), "thenEmotion": EMOTION,
+          "face": 1 looks right / -1 looks left, "talk": true while this character is speaking,
+          "say": "a few words" (a speech bubble: at most 4 short words, in {language}) OR "bubble": SIGN,
+          "hold": PROPNAME (people and the robot only)}}
+  ACTION: {actions}   (animals: stand walk run jump sit sleep eat; birds also fly)
+  EMOTION: {emotions}
+  SIGN: {signs}
+  PROP: {{"type": PROPNAME, "x": 0.05-0.95, "scale": 0.5-1.8, "front": true to stand in front of the actors}}
+  PROPNAME: {props}
+  FX (optional): {fx}
+
+RULES
+- Exactly {n} scenes, in order. Each scene SHOWS what its narration line says: who is there, what they do, how
+  they feel. Something must move in every scene: an actor who walks or runs in ("from"), an action that changes
+  ("then"), someone talking, a wave, a jump.
+- At most 3 actors in a scene; keep them at least 0.25 apart in x; two who talk face each other.
+- The same character keeps its id in every scene. Use only ids from the cast.
+- The thing a line is about, when it is an object, is a prop in the scene or a "closeup".
+- Change place or time when the story does; do not invent places the narration does not suggest.
+- "say" bubbles: only words the narration or dialogue of that scene really says. No other text anywhere.
+
+STORY: {title}
+CHARACTERS (as the script describes them): {chars}
+SCENES
+{scenes}
+
+Return ONLY JSON: {{"cast": [ ... ], "scenes": [ ... ]}}"""
+
+
+def _toon_saved(series: str) -> dict:
+    try:
+        return json.loads(TOON_CAST_FILE.read_text(encoding="utf-8")).get(series, {}) if series else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def plan_toon(sb: dict) -> tuple[dict, list[dict]] | None:
+    """The cast and one cartoon scene per narration line, planned by the AI and checked; None when unusable."""
+    from diagram import render as dg
+    scenes = sb["scenes"]
+    names = {c.get("id"): c.get("name", "") for c in sb.get("cast") or [] if isinstance(c, dict)}
+    saved = _toon_saved(sb.get("series", ""))  # {character name: its drawn look}: a series keeps its characters
+    chars = "; ".join(f"{c.get('id')}: {c.get('name')}: {c.get('look', '')[:160]}" for c in sb.get("cast") or []
+                      if isinstance(c, dict)) or sb.get("characters") or "see the narration"
+    prompt = TOON_PROMPT.format(
+        channel=CHANNEL_NAME, n=len(scenes), language=NARRATION_LANGUAGE, title=sb.get("title", ""), chars=chars,
+        people=", ".join(dg.TOON_PEOPLE), animals=" ".join(dg.TOON_ANIMALS), birds=" ".join(dg.TOON_BIRDS),
+        hair=" ".join(dg.TOON_HAIR), places=" ".join(dg.TOON_PLACES), times=" ".join(dg.TOON_TIMES),
+        actions=" ".join(dg.TOON_ACTIONS), emotions=" ".join(dg.TOON_EMOTIONS), signs=" ".join(dg.TOON_SIGNS),
+        props=" ".join(dg.TOON_PROPS), fx=" ".join(dg.TOON_FX),
+        saved=("  These characters of the series are already drawn; reuse their entries exactly (same id as in "
+               "CHARACTERS below): " + json.dumps(saved, ensure_ascii=False) + "\n") if saved else "",
+        scenes="\n".join(f"{i}. says: {s.get('narration') or s.get('caption') or ''}"
+                         + (f"  | a character says: {s['dialogue']}" if s.get("dialogue") else "")
+                         + f"  | in the picture: {', '.join(names.get(c, c) for c in s.get('cast') or []) or '-'}"
+                         + f"  | was to show: {s['image_prompt'][:160]}" for i, s in enumerate(scenes, 1)))
+    for attempt in range(2):
+        try:
+            got = json.loads(_strip_fences(ask_ai(prompt)))
+            raw = got.get("scenes") if isinstance(got, dict) else None
+            if not isinstance(raw, list) or len(raw) != len(scenes):
+                raise ValueError(f"{len(raw) if isinstance(raw, list) else 'no'} scenes for {len(scenes)} lines")
+            cast = dg.clean_cast(got.get("cast"))
+            for cid, name in names.items():  # a series character keeps the look it was first drawn with
+                if name in saved and cid in cast:
+                    cast[cid] = dg.clean_cast({cid: saved[name]}).get(cid, cast[cid])
+            if not cast:
+                raise ValueError("no character the engine can draw")
+            specs = [dg.clean_scene(r, cast) for r in raw]
+            empty = sum(1 for x in specs if not x or not x["actors"])
+            if empty > len(scenes) // 3:
+                raise ValueError(f"{empty} of {len(scenes)} scenes have nobody in them")
+            last = next((x for x in specs if x), None)
+            for i, x in enumerate(specs):  # a scene that could not be used repeats its neighbour's staging
+                if x:
+                    last = x
+                else:
+                    specs[i] = json.loads(json.dumps(last))
+            return cast, specs
+        except (ValueError, RuntimeError, SystemExit, AttributeError) as e:
+            print(f"  cartoon: plan not usable ({str(e)[:120]})" + ("; asking again" if attempt == 0 else ""))
+    return None
+
+
+def toon_scenes(sb: dict, work: Path, lengths: list[float]) -> dict[int, Path]:
+    """Every scene as an animated cartoon clip (work/scene_NN.mp4) and work/thumb_src.jpg; {} when not possible."""
+    try:
+        from diagram import render as dg
+        plan = plan_toon(sb)
+        if not plan:
+            return {}
+        cast, specs = plan
+        scenes = sb["scenes"]
+        (work / "toon.json").write_text(json.dumps({"cast": cast, "scenes": specs}, indent=1, ensure_ascii=False),
+                                        encoding="utf-8")
+        drawn, t0 = {}, 0.0
+        with dg.ToonStudio(0, FONTS_DIR, "devanagari" in FONT.lower()) as studio:
+            for i, (s, spec, L) in enumerate(zip(scenes, specs, lengths)):
+                part = work / f"scene_{i:02d}.mp4"
+                fade = s["seconds"] - 0.2 if i == len(scenes) - 1 and L > s["seconds"] + XF + 1 else 0.0  # under the closing line
+                studio.clip(spec, cast, L, part, t0, FPS, ENC, fade)
+                drawn[i] = part
+                s["diagram"] = "cartoon"
+                t0 += s["seconds"]
+            best = max(range(len(specs)), key=lambda i: (len(specs[i]["actors"]), -abs(i - len(specs) * 0.6)))
+            studio.still(specs[best], cast, lengths[best] * 0.7, lengths[best], work / "thumb_src.jpg")
+        if sb.get("series"):  # remember how the series' characters are drawn, for the next episode
+            names = {c.get("id"): c.get("name", "") for c in sb.get("cast") or [] if isinstance(c, dict)}
+            try:
+                book = json.loads(TOON_CAST_FILE.read_text(encoding="utf-8")) if TOON_CAST_FILE.exists() else {}
+                mine = book.setdefault(sb["series"], {})
+                for cid, ch in cast.items():
+                    if names.get(cid):
+                        mine.setdefault(names[cid], ch)
+                TOON_CAST_FILE.write_text(json.dumps(book, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+            except (OSError, ValueError) as e:
+                print(f"  cartoon: the series' characters were not saved ({e})")
+        return drawn
+    except Exception as e:  # noqa: BLE001 - whatever goes wrong here, the video is made with pictures instead
+        print(f"  cartoon: not possible this time ({type(e).__name__}: {str(e)[:160]}); using pictures")
+        return {}
+
+
 def finish_video(sb: dict, parts: list[Path], lengths: list[float], work: Path, report: dict,
                  intro_len: float = 0.0, voice: Path | None = None) -> tuple[Path, float]:
     """Crossfade the scene clips, then add captions, original music and the watermark."""
@@ -3708,9 +3860,17 @@ def build_video(sb: dict, work: Path, recording: Path | None = None,
     thumb_img = work / "thumb_src.png"
     sources: dict = {}
     hold = 0.0 if FILM else 2.8  # Shorts hold the last image for the closing line instead of a black card
-    drawn = diagram_scenes(sb, work, [s["seconds"] + XF + (hold if s is scenes[-1] else 0.0) for s in scenes]) \
-        if DIAGRAMS and (TECH or (sb.get("genre") in ("explainer", "fact") and not sb.get("series"))) else {}
-    # (on the story channel only one-off explainers and facts are drawn by code: stories and series need their characters)
+    spans = [s["seconds"] + XF + (hold if s is scenes[-1] else 0.0) for s in scenes]
+    # one-off explainers and facts (and every TECH Short) are animated diagrams; stories and series are cartoons
+    # with their characters (TOON); whatever can't be drawn that way is made with pictures
+    global CAP_MARGIN
+    drawn = {}
+    if DIAGRAMS and (TECH or (sb.get("genre") in ("explainer", "fact") and not sb.get("series"))):
+        drawn = diagram_scenes(sb, work, spans)
+    elif TOON:
+        drawn = toon_scenes(sb, work, spans)
+        if drawn:
+            CAP_MARGIN = 400  # the captions sit on the floor, under the characters' feet
     if drawn:
         thumb_img = work / "thumb_src.jpg"
     pictures = VISUAL_MODE == "ai" and not drawn

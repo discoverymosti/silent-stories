@@ -97,28 +97,59 @@ def fade_out(wav, sr: int, seconds: float = 0.06):
     return wav
 
 
-def noise_burst(y, sr: int) -> float:
-    """Seconds of loud hiss or static inside a take. The voice model now and then drops a burst of noise into
-    the middle of a line; speech has pitch and gaps in its spectrum, static fills it evenly. A frame counts as
-    noise when its spectrum between 300 Hz and 8 kHz is nearly flat while it is as loud as speech; a burst is
-    half a second in which most frames are (an "s" or "sh" is shorter and quieter than that)."""
+def _frames(y, sr: int):
+    """Per 50 ms frame: how flat the spectrum is between 300 Hz and 8 kHz (speech: near 0, noise: high)
+    and how loud the frame is against the whole take."""
     import numpy as np
     y = np.asarray(y, dtype="float32")
     hop = int(sr * 0.05)
-    if len(y) < hop * 12:
-        return 0.0
-    peak = float(np.sqrt(np.mean(y ** 2)))  # the take's own loudness
+    peak = float(np.sqrt(np.mean(y ** 2)) + 1e-9)  # the take's own loudness
     freqs = np.fft.rfftfreq(hop, 1 / sr)
     band = (freqs > 300) & (freqs < min(8000, sr / 2 - 200))
-    window, noisy = np.hanning(hop), []
+    window, flat, loud = np.hanning(hop), [], []
     for i in range(0, len(y) - hop, hop):
         seg = y[i:i + hop]
         spec = np.abs(np.fft.rfft(seg * window))[band] ** 2 + 1e-12
-        flat = float(np.exp(np.mean(np.log(spec))) / np.mean(spec))
-        noisy.append(flat > 0.22 and float(np.sqrt(np.mean(seg ** 2))) > 0.35 * peak)
-    noisy = np.array(noisy, dtype=float)
-    runs = np.convolve(noisy, np.ones(10), mode="valid")  # noisy frames in every half second
-    return float(noisy.sum() * 0.05) if len(runs) and runs.max() >= 7 else 0.0
+        flat.append(float(np.exp(np.mean(np.log(spec))) / np.mean(spec)))
+        loud.append(float(np.sqrt(np.mean(seg ** 2))) / peak)
+    return np.array(flat), np.array(loud)
+
+
+def noise_burst(y, sr: int) -> float:
+    """Seconds of noise inside a take. The voice model now and then drops noise into a line, in two shapes:
+    1. static: a loud burst with a nearly flat spectrum (speech has pitch and gaps in its spectrum);
+    2. a rough, crackling or garbled stretch: still voice-like, but every frame is far noisier than clean
+       speech, for half a second on end (in clean speech only single frames, an "s" or "sh", are).
+    A burst is half a second in which most frames are noisy."""
+    import numpy as np
+    if len(y) < int(sr * 0.05) * 12:
+        return 0.0
+    flat, loud = _frames(y, sr)
+    total = 0.0
+    for noisy, need in (((flat > 0.22) & (loud > 0.35), 7), ((flat > 0.03) & (loud > 0.25), 8)):
+        noisy = noisy.astype(float)
+        runs = np.convolve(noisy, np.ones(10), mode="valid")  # noisy frames in every half second
+        if len(runs) and runs.max() >= need:
+            total = max(total, float(noisy.sum() * 0.05))
+    return total
+
+
+def noise_tail(y, sr: int) -> int:
+    """Where to cut a take whose END is noise: the voice model sometimes goes on after the last word with a
+    rough or garbled sound that still has pitch (so voiced_end keeps it). If, from some pause on, hardly any
+    clean speech follows but noisy frames do, everything from that pause is dropped. Returns the number of
+    samples to keep (all of them when the ending is clean)."""
+    import numpy as np
+    hop = int(sr * 0.05)
+    if len(y) < hop * 20:
+        return len(y)
+    flat, loud = _frames(y, sr)
+    n = len(flat)
+    clean, noisy, quiet = (flat < 0.02) & (loud > 0.25), (flat > 0.03) & (loud > 0.25), loud < 0.12
+    for i in range(int(n * 0.4), n - 6):  # the earliest pause after which the rest is noise, not speech
+        if quiet[i] and quiet[i - 1] and noisy[i:].sum() >= 6 and clean[i:].sum() <= 0.2 * (loud[i:] > 0.25).sum():
+            return min(len(y), i * hop)
+    return len(y)
 
 
 def main() -> int:
@@ -223,6 +254,7 @@ def main() -> int:
                 keep = (tail_cut(wav.numpy(), model.sr, expected) if character else
                         tail_cut(wav.numpy(), model.sr, expected, over=(1.35, 0.5), dip_ok=False))
                 keep = min(keep, voiced_end(wav.numpy()[:keep], model.sr))  # and nothing unvoiced trailing after the voice
+                keep = min(keep, noise_tail(wav.numpy()[:keep], model.sr))  # nor a rough, garbled sound after the last word
                 if wav.numel() - keep > int(model.sr * 0.15):
                     print(f"  {name}: {(wav.numel() - keep) / model.sr:.1f} s of sound after the last word removed")
                 wav = fade_out(wav[:keep], model.sr)

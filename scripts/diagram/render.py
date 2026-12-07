@@ -13,6 +13,7 @@ from __future__ import annotations
 import base64
 import difflib
 import json
+import re
 import os
 import subprocess
 import sys
@@ -238,6 +239,179 @@ class Studio:
             for f in range(frames):
                 b64 = self.page.evaluate("([u,d,t,top,fa]) => frame(window.SPEC,u,d,t,top,0.93,fa)", [f / fps, seconds, t0, top, fade_at])
                 ff.stdin.write(base64.b64decode(b64))
+            ff.stdin.close()
+        except BrokenPipeError as e:
+            raise RuntimeError("ffmpeg stopped while the scene was being drawn") from e
+        finally:
+            if ff.wait(timeout=300) != 0:
+                raise RuntimeError(f"ffmpeg could not encode {dest.name}")
+        if self.errors:
+            raise RuntimeError(f"the scene did not draw cleanly: {self.errors[0][:200]}")
+
+
+# ================================================================ cartoon stories (toon.html)
+
+TOON_PEOPLE = ("man", "woman", "boy", "girl", "old man", "old woman", "baby")
+TOON_ANIMALS = ("dog cat cow buffalo goat sheep horse donkey lion tiger elephant rabbit mouse monkey fox wolf deer bear "
+                "pig squirrel camel turtle frog crocodile").split()
+TOON_BIRDS = "owl parrot crow sparrow pigeon hen duck eagle peacock bird".split()
+TOON_KINDS = TOON_PEOPLE + tuple(TOON_ANIMALS) + tuple(TOON_BIRDS) + ("ghost", "robot")
+TOON_ACTIONS = ("stand walk tiptoe run jump sit sew sleep wave give hug peek cry point think cheer look_down eat fly").split()
+TOON_EMOTIONS = "neutral happy love sad cry surprised scared angry sleep".split()
+TOON_PLACES = ("room kitchen classroom shop office hospital street market school village field forest river mountain "
+               "park palace beach desert cave space sky").split()
+TOON_TIMES = "day morning evening night".split()
+TOON_PROPS = ("shoe shoes piggy lamp bed blanket thread bag heart tree palm pine bush flower grass rock table chair bench "
+              "door book books ball kite phone laptop tv money coin coins gift box chest plate roti mango apple fruits cake "
+              "sweets pot bucket cup bicycle car bus auto boat cart stall well hut house fire star key letter paper map "
+              "umbrella clock crown sword torch magnifier bone fish balloon flag blackboard sign trophy medicine pillow "
+              "mirror moon cloud rocket").split()
+TOON_FX = "hearts rain snow sparkles leaves confetti".split()
+TOON_SIGNS = "! ? idea heart music zzz anger sweat".split()
+TOON_HAIR = "short pigtails ponytail long bun bald spiky".split()
+_HEX = re.compile(r"^#[0-9a-fA-F]{6}$")
+
+
+def _num(v, lo: float, hi: float, default=None):
+    try:
+        v = float(v)
+    except (TypeError, ValueError):
+        return default
+    return default if v != v else max(lo, min(hi, v))
+
+
+def clean_cast(raw) -> dict:
+    """The characters of a cartoon story, checked: {id: {kind, colours ...}}; unknown kinds are dropped."""
+    cast = {}
+    items = raw.items() if isinstance(raw, dict) else ((c.get("id"), c) for c in raw or [] if isinstance(c, dict))
+    for cid, c in items:
+        if not isinstance(c, dict) or not cid:
+            continue
+        kind = str(c.get("kind") or "").strip().lower().replace("_", " ")
+        if kind not in TOON_KINDS:
+            continue
+        ch = {"kind": kind}
+        for k in ("skin", "hair", "top", "bottom", "shoes", "color"):
+            if isinstance(c.get(k), str) and _HEX.match(c[k].strip()):
+                ch[k] = c[k].strip()
+        if c.get("hairStyle") in TOON_HAIR:
+            ch["hairStyle"] = c["hairStyle"]
+        for k in ("moustache", "glasses", "pants", "hat"):
+            if c.get(k) is True:
+                ch[k] = True
+        size = _num(c.get("size"), 0.6, 1.5)
+        if size:
+            ch["size"] = size
+        if kind in TOON_PEOPLE:
+            ch.setdefault("skin", "#c58a5c")
+            ch.setdefault("hairStyle", "short")
+        cast[str(cid)[:12]] = ch
+    return cast
+
+
+def clean_scene(raw, cast: dict) -> dict | None:
+    """One cartoon scene, checked against what the engine can draw; None when nothing usable is left."""
+    if not isinstance(raw, dict):
+        return None
+    place = str(raw.get("place") or "").strip().lower()
+    spec = {"place": place if place in TOON_PLACES else "room",
+            "time": raw.get("time") if raw.get("time") in TOON_TIMES else "day", "actors": [], "props": []}
+    for a in (raw.get("actors") or [])[:4]:
+        if not isinstance(a, dict) or str(a.get("id")) not in cast:
+            continue
+        kind = cast[str(a["id"])]["kind"]
+        act = {"id": str(a["id"]), "x": _num(a.get("x"), 0.08, 0.92, 0.5),
+               "action": a.get("action") if a.get("action") in TOON_ACTIONS else "stand",
+               "emotion": a.get("emotion") if a.get("emotion") in TOON_EMOTIONS else "neutral"}
+        if _num(a.get("from"), -0.3, 1.3) is not None:
+            act["from"] = _num(a.get("from"), -0.3, 1.3)
+            end = _num(a.get("end"), 0.5, 8)
+            if end:
+                act["end"] = end
+        if a.get("face") in (1, -1):
+            act["face"] = a["face"]
+        if a.get("then") in TOON_ACTIONS:
+            act["then"] = a["then"]
+            if a.get("thenEmotion") in TOON_EMOTIONS:
+                act["thenEmotion"] = a["thenEmotion"]
+            if "from" not in act:
+                act["at"] = _num(a.get("at"), 0.3, 8, 1.5)
+        if a.get("talk") is True:
+            act["talk"] = True
+        if a.get("bubble") in TOON_SIGNS:
+            act["bubble"] = a["bubble"]
+        elif isinstance(a.get("say"), str) and a["say"].strip():
+            act["say"] = " ".join(a["say"].split()[:4])[:28]
+        if "bubble" in act or "say" in act:
+            act["sayAt"] = _num(a.get("sayAt"), 0, 6, 0.6)
+        if a.get("hold") in TOON_PROPS and kind in TOON_PEOPLE + ("robot",):
+            act["hold"] = a["hold"]
+        if kind in TOON_BIRDS and act["action"] == "fly":
+            act["y"] = 0
+        act["scale"] = _num(a.get("scale"), 0.7, 1.6, 1.25 if kind in TOON_PEOPLE else 1.1)
+        spec["actors"].append(act)
+    for pr in (raw.get("props") or [])[:6]:
+        if isinstance(pr, dict) and pr.get("type") in TOON_PROPS:
+            item = {"type": pr["type"], "x": _num(pr.get("x"), 0.05, 0.95, 0.5), "scale": _num(pr.get("scale"), 0.5, 1.8, 1.0)}
+            if pr.get("front") is True:
+                item["front"], item["y"] = True, 30
+            if isinstance(pr.get("color"), str) and _HEX.match(pr["color"]):
+                item["color"] = pr["color"]
+            if pr.get("open") is True:
+                item["open"] = True
+            if isinstance(pr.get("text"), str):
+                item["text"] = pr["text"][:10]
+            spec["props"].append(item)
+    if raw.get("fx") in TOON_FX:
+        spec["fx"] = raw["fx"]
+    cu = raw.get("closeup")
+    if isinstance(cu, dict) and cu.get("prop") in TOON_PROPS:
+        spec["closeup"] = {"prop": cu["prop"], "at": _num(cu.get("at"), 0.2, 6, 1.0)}
+    cam = raw.get("camera")
+    if isinstance(cam, dict):
+        spec["camera"] = {"from": _num(cam.get("from"), 1.0, 1.3, 1.0), "to": _num(cam.get("to"), 1.0, 1.35, 1.08),
+                          "x": _num(cam.get("x"), 0.2, 0.8, 0.5), "y": 0.6}
+    if spec["time"] == "night":
+        spec["lights"] = [{"x": a["x"], "y": -320, "r": 520} for a in spec["actors"][:2]] or [{"x": 0.5, "y": -320, "r": 560}]
+    return spec if spec["actors"] or spec["props"] or "closeup" in spec else None
+
+
+class ToonStudio(Studio):
+    """The cartoon-story page: `with ToonStudio(0, fonts_dir, devanagari) as s: s.clip(spec, cast, ...)`."""
+
+    def __enter__(self):
+        from playwright.sync_api import sync_playwright
+        self._pw = sync_playwright().start()
+        try:
+            self.browser = _launch(self._pw)
+            self.page = self.browser.new_page(viewport={"width": 1080, "height": 1920})
+            self.errors: list[str] = []
+            self.page.on("console", lambda m: self.errors.append(m.text) if "error" in m.text.lower() else None)
+            self.page.on("pageerror", lambda e: self.errors.append(str(e)))
+            self.page.goto((HERE / "toon.html").as_uri())
+            self.page.evaluate("o => setup(o)", {"fonts": _font_urls(self.fonts_dir, self.devanagari)})
+        except Exception:
+            self._pw.stop()
+            raise
+        return self
+
+    def still(self, spec: dict, cast: dict, u: float, d: float, dest: Path, t0: float = 0.0) -> None:
+        dest.write_bytes(base64.b64decode(self.page.evaluate("([s,c,u,d,t]) => frame(s,c,u,d,t,0.95)", [spec, cast, u, d, t0])))
+
+    def clip(self, spec: dict, cast: dict, seconds: float, dest: Path, t0: float = 0.0, fps: int = 30,
+             enc: list[str] | None = None, fade_at: float = 0.0) -> None:
+        """The scene as a silent clip of exactly round(seconds * fps) frames."""
+        self.errors.clear()
+        self.page.evaluate("([s,c]) => { window.SPEC = s; window.CAST = c; }", [spec, cast])
+        frames = int(round(seconds * fps))
+        ff = subprocess.Popen(
+            ["ffmpeg", "-nostdin", "-hide_banner", "-loglevel", "error", "-y", "-f", "image2pipe", "-c:v", "mjpeg",
+             "-framerate", str(fps), "-i", "-", *(enc or ["-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p"]),
+             "-frames:v", str(frames), str(dest)], stdin=subprocess.PIPE)
+        try:
+            for f in range(frames):
+                ff.stdin.write(base64.b64decode(self.page.evaluate(
+                    "([u,d,t,fa]) => frame(window.SPEC,window.CAST,u,d,t,0.93,fa)", [f / fps, seconds, t0, fade_at])))
             ff.stdin.close()
         except BrokenPipeError as e:
             raise RuntimeError("ffmpeg stopped while the scene was being drawn") from e
