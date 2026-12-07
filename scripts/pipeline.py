@@ -3488,7 +3488,8 @@ def make_thumbnail(sb: dict, src: Path | None, dest: Path) -> None:
 
 # ================================================================ code-drawn scenes
 
-# DIAGRAMS=1 (Shorts of either channel): every scene is an animated diagram drawn by code (scripts/diagram) instead of an
+# DIAGRAMS=1 (TECH Shorts, and the main channel's "explainer" and "fact" Shorts; stories keep their pictures):
+# every scene is an animated diagram drawn by code (scripts/diagram) instead of an
 # AI picture: icons, numbers, flows and charts that show what the voice is saying. Nothing depends on a
 # picture service, so nothing can run out, come back broken or change style from scene to scene. If the
 # diagrams can't be planned or drawn, the video is made with pictures as before.
@@ -3668,7 +3669,7 @@ def build_video(sb: dict, work: Path, recording: Path | None = None,
     sources: dict = {}
     hold = 0.0 if FILM else 2.8  # Shorts hold the last image for the closing line instead of a black card
     drawn = diagram_scenes(sb, work, [s["seconds"] + XF + (hold if s is scenes[-1] else 0.0) for s in scenes]) \
-        if DIAGRAMS else {}
+        if DIAGRAMS and (TECH or sb.get("genre") in ("explainer", "fact")) else {}  # stories need characters: pictures
     if drawn:
         thumb_img = work / "thumb_src.jpg"
     pictures = VISUAL_MODE == "ai" and not drawn
