@@ -552,9 +552,15 @@ def refill_queue(min_left: int = 2 if FILM else 5) -> None:
         except (OSError, ValueError):
             shows = {}
         if shows and not FILM:
-            prompt += ("\nOur recurring series: " + "; ".join(f'"@{k}" = {v.get("pitch", v.get("title", k))}' for k, v in shows.items())
-                       + '.\nOne or two of the ideas are new episodes of a series: write the idea as "@<key> <this '
-                       'episode\'s case in one sentence>" with genre "comedy" or "mystery". Never repeat a case.')
+            # the channel's programme: about half the Shorts are episodes of its series, the rest one-off stories
+            prompt += ("\nOur recurring series:\n" + "\n".join(
+                f'- "@{k}" (genre "{v.get("genre", "comedy")}") = {v.get("pitch", v.get("title", k))}' for k, v in shows.items())
+                       + f'\nAbout half of the ideas ({n // 2} of {n}) are new episodes of these series, each of a '
+                       'DIFFERENT series (use every series before using one twice), spread between the other ideas '
+                       'and never two in a row. Write an episode as "@<key> <this episode\'s case in one sentence>" '
+                       'with the genre given for that series. Never repeat a case from the list below. An episode of '
+                       'an educational series (genre "explainer" or "fact") names the exact question or fact, and it '
+                       'must be true.')
     try:
         ideas = json.loads(_strip_fences(ask_ai(prompt)))["ideas"]
     except (SystemExit, Exception) as e:  # refilling is best effort; the run goes on
@@ -1556,7 +1562,10 @@ def fact_check(sb: dict, idea: str) -> None:
     facts are corrected, uncertain ones are said in a way that stays true. Best effort."""
     scenes = sb["scenes"]
     try:
-        ans = json.loads(_strip_fences(ask_ai(FACT_CHECK_PROMPT.format(
+        ans = json.loads(_strip_fences(ask_ai((FACT_CHECK_PROMPT if TECH else FACT_CHECK_PROMPT.replace(
+            "a channel that explains technology", "a channel whose educational videos explain how the world works") +
+            f"\nThe narration is in {NARRATION_LANGUAGE}: keep that language and its script; change only what is wrong."
+        ).format(
             channel=CHANNEL_NAME, idea=idea, words=CAPTION_WORDS,
             scenes=json.dumps([{"narration": s.get("narration", ""), "caption": s.get("caption", "")} for s in scenes],
                               ensure_ascii=False, indent=1)))))
@@ -1899,7 +1908,7 @@ def storyboard(genre: str, idea: str) -> dict:
             sb["hashtags"] = [series["hashtag"]] + [h for h in sb.get("hashtags") or [] if isinstance(h, str)]
     sb["locations"] = [l for l in sb.get("locations") or [] if isinstance(l, dict) and l.get("look")]
     fix_screenplay(sb, plot)
-    if TECH:
+    if TECH or genre in ("explainer", "fact"):  # also the entertainment channel's educational videos
         fact_check(sb, plot)
     if VOICED:
         match_pictures(sb, plot)

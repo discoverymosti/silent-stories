@@ -17,7 +17,8 @@
         "look": "small white goat with one black ear, half-closed unimpressed eyes, a tiny brass bell on a blue thread collar and a marigold tucked behind the black ear"
       }
     ],
-    "rules": "Every episode is one small village mystery. Golgappa announces a grand, wrong theory and accuses the wrong suspect; Chameli notices the real clue in the background (the viewer sees it before he does) and nudges him to the answer; he proudly takes the credit and she gives the camera one tired look in the last scene. Golgappa's lines are short and boastful; Chameli only ever says one dry word or a bleat."
+    "rules": "Every episode is one small village mystery. Golgappa announces a grand, wrong theory and accuses the wrong suspect; Chameli notices the real clue in the background (the viewer sees it before he does) and nudges him to the answer; he proudly takes the credit and she gives the camera one tired look in the last scene. Golgappa's lines are short and boastful; Chameli only ever says one dry word or a bleat.",
+    "genre": "mystery"
   },
   "guddu": {
     "title": "Guddu Ke Kisse",
@@ -50,6 +51,112 @@
         "look": "tall, thin teacher of about 55 with a grey side parting, a chalk-dusted brown sleeveless sweater over a white shirt and a long wooden ruler"
       }
     ],
-    "rules": "Every episode is one relatable situation. The narrator tells it as a memory about a friend (\"My friend Guddu...\") and never speaks as Guddu. Scene 1 shows the ordinary problem; each scene makes it worse in a bigger, sillier way; the last scene is the reaction of Guddu's mother or Sharma Sir, which is the punchline. Use only the characters the episode needs."
+    "rules": "Every episode is one relatable situation. The narrator tells it as a memory about a friend (\"My friend Guddu...\") and never speaks as Guddu. Scene 1 shows the ordinary problem; each scene makes it worse in a bigger, sillier way; the last scene is the reaction of Guddu's mother or Sharma Sir, which is the punchline. Use only the characters the episode needs.",
+    "genre": "relatable"
+  },
+  "ullu": {
+    "title": "Professor Ullu Ki Paathshala",
+    "genre": "explainer",
+    "pitch": "Pihu, a nine-year-old girl who asks \"why?\" about everything, and Professor Ullu, a small wise owl in round spectacles who shows her the true answer up close (an educational series: one everyday question, answered correctly and simply)",
+    "hashtag": "#ProfessorUllu",
+    "cast": [
+      {
+        "id": "A",
+        "name": "curious girl Pihu",
+        "voice": "girl",
+        "look": "nine-year-old girl with two short pigtails tied with red ribbons, big curious brown eyes, a yellow frock with white polka dots and a small magnifying lens hanging on a string round her neck"
+      },
+      {
+        "id": "B",
+        "name": "owl Professor Ullu",
+        "voice": "old_man",
+        "look": "small plump brown owl with huge round gold-rimmed spectacles, a tiny black graduation cap with a yellow tassel and a short red bow tie, holding a thin wooden pointer under one wing"
+      }
+    ],
+    "rules": "Every episode answers ONE everyday \"why\" or \"how\" question. Scene 1: Pihu meets the puzzle in daily life and asks it aloud. Professor Ullu then takes her to see the cause up close (they shrink and go inside the thing, or he sets up a simple experiment), and the explanation goes step by step, each step shown in the picture. Every fact must be true and simple enough for a ten-year-old; say nothing you are not sure of. The last scene: Pihu uses what she learned, and the narrator gives one line worth remembering."
+  },
+  "mithu": {
+    "title": "Jungle Ki Khabar",
+    "genre": "fact",
+    "pitch": "Mithu, a parrot news reporter who reports one astonishing TRUE fact about an animal or about nature as breaking news from the jungle, filmed by his slow cameraman, the tortoise Kachhua Kaka (an educational series)",
+    "hashtag": "#JungleKiKhabar",
+    "cast": [
+      {
+        "id": "A",
+        "name": "parrot reporter Mithu",
+        "voice": "boy",
+        "look": "bright green parrot with a red beak and a ring of pink round his neck, wearing a tiny blue press waistcoat with a white badge and holding a little microphone made from an acorn on a twig"
+      },
+      {
+        "id": "B",
+        "name": "tortoise cameraman Kachhua Kaka",
+        "voice": "old_man",
+        "look": "old olive-green tortoise with sleepy eyes and a grey moustache, a small wooden film camera strapped on top of his shell and a red cap worn backwards"
+      }
+    ],
+    "rules": "Every episode is one true, surprising fact about an animal or nature, told as a news report. Scene 1: Mithu, excited, announces the breaking news to camera. The middle scenes show the animal itself doing the surprising thing, clearly and correctly, one step per scene. Every fact must be accurate; say nothing you are not sure of, and give no exact number unless it is well known. The last scene: Kachhua Kaka, far too slow, arrives or reacts after everything is over, which is the joke."
+  },
+  "bhoot": {
+    "title": "Darpok Bhoot Bholu",
+    "genre": "comedy",
+    "pitch": "Bholu, a small, shy ghost in an old haveli who is far more scared of people than they are of him, and Kaka, the sleepy caretaker who has never once noticed him (a spooky comedy)",
+    "hashtag": "#DarpokBhoot",
+    "cast": [
+      {
+        "id": "A",
+        "name": "timid ghost Bholu",
+        "voice": "creature",
+        "look": "small, round, softly glowing pale-blue ghost shaped like a little bedsheet with stubby arms, huge worried round eyes, a tiny mouth and a faded red nightcap that keeps slipping over one eye"
+      },
+      {
+        "id": "B",
+        "name": "caretaker Kaka",
+        "voice": "old_man",
+        "look": "thin old caretaker of about 65 with a white walrus moustache, a grey woollen cap and a brown shawl over a white kurta-pyjama, carrying an old brass lantern"
+      }
+    ],
+    "rules": "Every episode someone new comes to the old haveli at night (guests, thieves, ghost hunters, a wedding party, a lost child). Bholu tries to hide, or tries to be scary, and fails in a bigger and funnier way each scene. Nobody is ever hurt and nothing is gory or truly frightening: moonlight, cobwebs and long shadows only. The twist: Bholu's fear accidentally solves the visitors' problem. The last scene: Kaka, who notices nothing, says one sleepy line."
+  },
+  "nani": {
+    "title": "Nani Ki Kahaniyan",
+    "genre": "moral",
+    "pitch": "Nani, a grandmother who answers every small mischief of her grandson Chintu with a brand-new fable about animals or villagers, each with one clear lesson",
+    "hashtag": "#NaniKiKahaniyan",
+    "cast": [
+      {
+        "id": "A",
+        "name": "grandmother Nani",
+        "voice": "old_woman",
+        "look": "small, soft-faced grandmother of about 70 with silver hair in a bun, round wire spectacles, a cream cotton sari with a thin maroon border and a maroon shawl"
+      },
+      {
+        "id": "B",
+        "name": "grandson Chintu",
+        "voice": "boy",
+        "look": "six-year-old boy with a round face and messy black hair, in blue striped pyjamas, hugging a patched cloth elephant"
+      }
+    ],
+    "rules": "Scene 1: Nani and Chintu on a charpai under the night sky; Chintu has just done one small wrong thing (a lie, greed, impatience, boasting). Then Nani's tale is shown: an ORIGINAL fable, never a retelling of a known Panchatantra or Aesop story, with its own animals or villagers as this episode's characters. The tale has a clear turn where the fault costs its hero something. The last scene is back on the charpai: Chintu says the lesson in his own funny words."
+  },
+  "robo": {
+    "title": "Robo Chacha",
+    "genre": "sci-fi",
+    "pitch": "Robo Chacha, a home-made robot built from an oil drum who takes every instruction word for word, and Tara, the twelve-year-old mechanic who built him and has to stop the result (a sci-fi comedy)",
+    "hashtag": "#RoboChacha",
+    "cast": [
+      {
+        "id": "A",
+        "name": "robot Robo Chacha",
+        "voice": "man",
+        "look": "tall, boxy home-made robot built from a dented blue oil drum, with a square head made from an old radio, two round yellow headlamp eyes, a moustache of bent wire, arms of flexible silver pipe and one bicycle wheel instead of legs"
+      },
+      {
+        "id": "B",
+        "name": "young mechanic Tara",
+        "voice": "girl",
+        "look": "twelve-year-old girl with a short ponytail and a grease smudge on one cheek, in oversized orange mechanic's dungarees over a white t-shirt, a spanner tucked behind her ear"
+      }
+    ],
+    "rules": "Every episode Tara gives Robo Chacha one simple household job in a few words. He takes the words literally and does it in a spectacularly wrong, over-engineered way; every scene the machine or the mess gets bigger. Tara tries to stop it and makes it worse once. The ending: by accident the mess turns out to be useful to the whole lane, and Robo Chacha says one proud line."
   }
 }

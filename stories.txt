@@ -6,10 +6,15 @@
 # The top line is published next. Mix genres to find what your audience likes.
 
 adventure | Two siblings follow a map drawn on the back of their grandfather's old kite across a river, a market and a monkey-filled temple ruin to find what he hid as a boy.
+comedy | @bhoot Two thieves break into the haveli at midnight; Bholu hides in a big brass vase, sneezes, and his panicked flight through the rooms scares them into putting back everything they took.
 story | A stray kitten curls up inside a blind street violinist's open case every night, drawing mesmerized crowds who fill the case with coins to avoid waking the sleeping cat.
+explainer | @ullu Why does cutting an onion make us cry: the cut onion releases a gas, the gas reaches the wet surface of the eye and turns into a mild acid there, and the eye makes tears to wash it away.
 story | A movie projectionist at an open-air cinema notices a stray puppy watching the light from a dark alley, so he angles a small mirror to project a miniature film screen down to the puppy's corner.
+sci-fi | @robo Tara asks Robo Chacha to "keep an eye on the milk" on the stove, and he builds a rooftop watchtower with searchlights for it while the milk quietly boils over.
 explainer | How Raku pottery is crafted: red-hot ceramic vessels are pulled straight from a roaring furnace and buried in sawdust, creating brilliant metallic glazes through rapid oxygen reduction.
+moral | @nani Chintu wants all the mangoes for himself, so Nani tells of a crow who hid every fruit of the forest in his own nest until the branch could not hold it.
 explainer | How an acoustic guitar body is built: thin wooden boards are softened with steam, curved manually over hot metal bending irons, and glued together to form a resonant sound chamber.
+fact | @mithu Breaking news from the sea: an octopus has three hearts and blue blood, and the heart that serves its body pauses while it swims, which is why it prefers to crawl.
 explainer | How natural pearls are formed: when a small irritant gets trapped inside an oyster shell, the mollusk secretes thousands of microscopic layers of iridescent nacre to coat the grain over several years.
 fact | Synchronous fireflies in select dark forests naturally coordinate their bioluminescent blinks, lighting up entire tree canopies in perfectly timed pulses.
 fact | Archerfish hunt insects resting on overhanging branches by shooting high-pressure jets of water out of their mouths with pinpoint accuracy to knock prey into the river.
