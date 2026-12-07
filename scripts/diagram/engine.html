@@ -96,7 +96,7 @@ function background(T) {
     const v = g.createRadialGradient(540, 820, 200, 540, 820, 1100); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, P.bg[1]); g.globalAlpha = 1; g.fillStyle = v; g.fillRect(0, 0, W, H);
   } else for (let i = 0; i < 26; i++) {                               // soft floating discs
     const x = rnd(i) * W + Math.sin(T * 0.2 + i) * 40, y = (rnd(i + 50) * H - T * (6 + 10 * rnd(i + 90)) + 4 * H) % H;
-    g.globalAlpha = 0.05 + 0.06 * rnd(i + 7); g.fillStyle = i % 3 ? A : B; g.beginPath(); g.arc(x, y, 20 + 90 * rnd(i + 20), 0, 7); g.fill();
+    g.globalAlpha = 0.03 + 0.04 * rnd(i + 7); g.fillStyle = i % 3 ? A : B; g.beginPath(); g.arc(x, y, 20 + 90 * rnd(i + 20), 0, 7); g.fill();
   }
   g.globalAlpha = 1;
 }

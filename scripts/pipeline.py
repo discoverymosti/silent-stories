@@ -3471,7 +3471,7 @@ def make_thumbnail(sb: dict, src: Path | None, dest: Path) -> None:
     draws = []
     for i, line in enumerate(lines[:3]):
         y = 220 + i * 170
-        draws.append(f"drawtext=fontfile='{ffile}':text='{drawtext_escape(line)}':fontsize=150:"
+        draws.append(f"drawtext=fontfile='{ffile}':text='{drawtext_escape(line)}':fontsize=150:expansion=none:"
                      f"fontcolor=white:borderw=10:bordercolor=black@0.85:x=(w-text_w)/2:y={y}")
     grad = "drawbox=x=0:y=0:w=iw:h=760:color=black@0.35:t=fill"
     vf = f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},eq=contrast=1.1:saturation=1.15,{grad},{','.join(draws)}"
