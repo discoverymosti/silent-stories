@@ -1,0 +1,38 @@
+{
+ "Darpok Bhoot Bholu": {
+  "timid ghost Bholu": {
+   "kind": "ghost",
+   "color": "#a8d8f0",
+   "size": 0.8
+  },
+  "caretaker Kaka": {
+   "kind": "old man",
+   "skin": "#d9a679",
+   "hair": "#e8e8e8",
+   "top": "#f2f2f2",
+   "bottom": "#f2f2f2",
+   "shoes": "#5a3a22",
+   "hairStyle": "short",
+   "moustache": true
+  },
+  "tall thief": {
+   "kind": "man",
+   "skin": "#b08d57",
+   "hair": "#111111",
+   "top": "#555555",
+   "bottom": "#222222",
+   "shoes": "#111111",
+   "hairStyle": "short"
+  },
+  "short thief": {
+   "kind": "man",
+   "skin": "#a0703f",
+   "hair": "#111111",
+   "top": "#1f4d4f",
+   "bottom": "#222222",
+   "shoes": "#111111",
+   "hairStyle": "short",
+   "moustache": true
+  }
+ }
+}
