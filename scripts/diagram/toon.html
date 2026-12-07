@@ -465,8 +465,8 @@ function draw(spec, cast, u, d, T) {
     items.push({ depth: a0.y || 0, draw: () => actor(ch, a, T) });
     if (a0.say || a0.bubble) { const k = back(seg(u, a0.sayAt === undefined ? 0.5 : a0.sayAt, (a0.sayAt === undefined ? 0.5 : a0.sayAt) + 0.3)); if (k > 0) bubbles.push(() => bubble(a.x + (a.face === -1 ? -30 : 30), a.y - tallOf(ch, a) - 10, a0, T, k)); } }
   items.sort((p, q) => p.depth - q.depth).forEach(i => i.draw());
-  if (spec.time === 'night') { g.fillStyle = 'rgba(16,18,64,0.38)'; g.fillRect(-200, -200, W + 400, H + 400);
-    for (const l of spec.lights || []) { const gr = g.createRadialGradient(l.x * W, G + l.y, 20, l.x * W, G + l.y, l.r || 460); gr.addColorStop(0, 'rgba(255,214,120,0.55)'); gr.addColorStop(1, 'rgba(255,214,120,0)'); g.globalCompositeOperation = 'lighter'; g.fillStyle = gr; g.fillRect(-200, -200, W + 400, H + 400); g.globalCompositeOperation = 'source-over'; } }
+  if (spec.time === 'night') { g.fillStyle = 'rgba(16,18,64,0.3)'; g.fillRect(-200, -200, W + 400, H + 400);
+    for (const l of spec.lights || []) { const gr = g.createRadialGradient(l.x * W, G + l.y, 20, l.x * W, G + l.y, l.r || 460); gr.addColorStop(0, 'rgba(255,214,120,0.26)'); gr.addColorStop(1, 'rgba(255,214,120,0)'); g.globalCompositeOperation = 'lighter'; g.fillStyle = gr; g.fillRect(-200, -200, W + 400, H + 400); g.globalCompositeOperation = 'source-over'; } }
   bubbles.forEach(f => f());
   if (spec.fx === 'rain') { g.strokeStyle = 'rgba(190,225,255,0.75)'; g.lineWidth = 5; g.lineCap = 'round'; for (let i = 0; i < 70; i++) { const x = rnd(i) * (W + 300) - 100, y = ((rnd(i + 7) * H + T * 1500) % (G + 200)) - 100; g.beginPath(); g.moveTo(x, y); g.lineTo(x - 16, y + 54); g.stroke(); } }
   if (spec.fx === 'snow') for (let i = 0; i < 60; i++) ell(rnd(i) * W + Math.sin(T * 1.5 + i) * 30, ((rnd(i + 7) * H + T * 160) % (G + 100)), 6 + rnd(i + 2) * 6, 6 + rnd(i + 2) * 6, '#fff', null);
