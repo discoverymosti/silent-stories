@@ -176,9 +176,11 @@ def _launch(p):
     raise RuntimeError(f"no browser to draw with ({str(last)[:200]})")
 
 
-def _font_urls(fonts_dir: str) -> dict:
+def _font_urls(fonts_dir: str, devanagari: bool = False) -> dict:
     out = {}
-    for key, names in (("regular", ("NotoSans-Regular.ttf", "DejaVuSans.ttf")), ("bold", ("NotoSans-Bold.ttf", "DejaVuSans-Bold.ttf"))):
+    first = ("NotoSansDevanagari-{}.ttf",) if devanagari else ()  # Hindi: this font has the Latin letters too
+    for key, names in (("regular", tuple(f.format("Regular") for f in first) + ("NotoSans-Regular.ttf", "DejaVuSans.ttf")),
+                       ("bold", tuple(f.format("Bold") for f in first) + ("NotoSans-Bold.ttf", "DejaVuSans-Bold.ttf"))):
         for folder in filter(None, [fonts_dir, "/usr/share/fonts/truetype/dejavu"]):
             f = next((Path(folder) / n for n in names if (Path(folder) / n).is_file()), None)
             if f:
@@ -190,8 +192,8 @@ def _font_urls(fonts_dir: str) -> dict:
 class Studio:
     """One browser page that draws scenes: `with Studio(seed, fonts_dir) as s: s.clip(...)`."""
 
-    def __init__(self, seed: int = 0, fonts_dir: str = ""):
-        self.seed, self.fonts_dir = seed, fonts_dir
+    def __init__(self, seed: int = 0, fonts_dir: str = "", devanagari: bool = False):
+        self.seed, self.fonts_dir, self.devanagari = seed, fonts_dir, devanagari
 
     def __enter__(self):
         from playwright.sync_api import sync_playwright
@@ -204,7 +206,7 @@ class Studio:
             self.page.on("pageerror", lambda e: self.errors.append(str(e)))
             self.page.goto((HERE / "engine.html").as_uri())
             self.page.evaluate("o => setup(o)", {"palette": self.seed % 4, "bg": (self.seed // 4) % 3, "icons": ICONS,
-                                                 "fonts": _font_urls(self.fonts_dir)})
+                                                 "fonts": _font_urls(self.fonts_dir, self.devanagari)})
         except Exception:
             self._pw.stop()
             raise

@@ -3488,13 +3488,22 @@ def make_thumbnail(sb: dict, src: Path | None, dest: Path) -> None:
 
 # ================================================================ code-drawn scenes
 
-# DIAGRAMS=1 (TECH Shorts): every scene is an animated diagram drawn by code (scripts/diagram) instead of an
+# DIAGRAMS=1 (Shorts of either channel): every scene is an animated diagram drawn by code (scripts/diagram) instead of an
 # AI picture: icons, numbers, flows and charts that show what the voice is saying. Nothing depends on a
 # picture service, so nothing can run out, come back broken or change style from scene to scene. If the
 # diagrams can't be planned or drawn, the video is made with pictures as before.
-DIAGRAMS = TECH and not FILM and not TEASER and (os.getenv("DIAGRAMS") or "0").strip() == "1"
+DIAGRAMS = not FILM and not TEASER and (os.getenv("DIAGRAMS") or "0").strip() == "1"
 
-DIAGRAM_PROMPT = """You are the motion designer of "{channel}", a tech explainer channel. Below is the narration of a
+DIAGRAM_STORY_RULES = """- This is a STORY, told with icons like a picture book: each character is one icon and keeps that same
+  icon in every scene (a person = user, a child = baby, an animal = cat / dog / bird / fish), places are icons
+  (house, school, store, hospital, tree-pine, mountain), feelings are icons (heart, smile, heart-pulse, flame,
+  cloud-rain, sparkles) and so are objects (key, gift, mail, clock, lamp, door-open).
+- Show what HAPPENS in the line: someone goes somewhere = signal or flow; a meeting or a choice = compare; a
+  secret or a find = hero; things that happen one after another = flow or timeline; a big feeling or the
+  turn of the story = words.
+"""
+
+DIAGRAM_PROMPT = """You are the motion designer of "{channel}", {kind}. Below is the narration of a
 {n}-scene vertical Short. For every scene choose ONE diagram template and fill it in, so the screen SHOWS what
 the voice is saying at that moment. A code engine draws and animates the diagrams: there are no photos and
 no characters, only icons, labels, numbers and motion.
@@ -3507,7 +3516,7 @@ RULES
 - The diagram is about that scene's own line: the thing the line names is the thing on screen.
 - Every number, year, unit and name on screen must be said in the narration. Other words are plain everyday
   labels for the things named ("Your phone", "Cell tower"). Never add a fact the voice does not say.
-- Keep to the word limits: labels are a few words, never a sentence. English only, no emojis, no hashtags.
+- Keep to the word limits: labels are a few words, never a sentence. {language}, no emojis, no hashtags.
 - Variety: never the same template two scenes in a row, at least {kinds} different templates in the video,
   "words" at most twice (it suits the opening hook and the closing line).
 - Scene 1 must stop the scroll: hero, stat or words.
@@ -3516,7 +3525,7 @@ RULES
   many connected things = network; a history = timeline; tips or reasons = list.
 - Icons must look like the thing: a phone = smartphone, the internet = globe, AI = brain-circuit or sparkles,
   an attacker = bug or skull, a company's computers = server, a person = user, electricity = zap.
-
+{story_rules}
 ICONS: {icons}
 
 SCENES
@@ -3531,6 +3540,10 @@ def plan_diagrams(sb: dict) -> list[dict] | None:
     scenes = sb["scenes"]
     prompt = DIAGRAM_PROMPT.format(
         channel=CHANNEL_NAME, n=len(scenes), kinds=min(5, max(3, len(scenes) // 2)),
+        kind="a tech explainer channel" if TECH else "a channel of short narrated stories and facts",
+        story_rules="" if TECH or sb.get("genre") in ("explainer", "fact") else DIAGRAM_STORY_RULES,
+        language="English only" if NARRATION_LANGUAGE.lower() == "english" else
+        f"Every word on screen is in {NARRATION_LANGUAGE}, in its own script, exactly as the narration spells it",
         templates="\n".join(f"- {t}" for t in dg.TEMPLATES.values()), icons=" ".join(dg.ICONS),
         scenes="\n".join(f"{i}. says: {s.get('narration') or s.get('caption') or ''}  |  was to show: "
                          f"{s['image_prompt'][:140]}" for i, s in enumerate(scenes, 1)))
@@ -3569,7 +3582,7 @@ def diagram_scenes(sb: dict, work: Path, lengths: list[float]) -> dict[int, Path
         seed = sum(map(ord, sb.get("title", ""))) or 1
         (work / "diagrams.json").write_text(json.dumps(plan, indent=1, ensure_ascii=False), encoding="utf-8")
         drawn, t0 = {}, 0.0
-        with dg.Studio(seed, FONTS_DIR) as studio:
+        with dg.Studio(seed, FONTS_DIR, "devanagari" in FONT.lower()) as studio:
             for i, (s, spec, L) in enumerate(zip(scenes, plan, lengths)):
                 part = work / f"scene_{i:02d}.mp4"
                 fade = s["seconds"] - 0.2 if i == len(scenes) - 1 and L > s["seconds"] + XF + 1 else 0.0  # under the closing line
