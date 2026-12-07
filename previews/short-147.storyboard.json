@@ -1,0 +1,302 @@
+{
+  "logline": "Siblings Meera and Kabir follow a map hidden on their grandfather's old kite across a river, a busy market and a monkey-filled temple ruin. A monkey steals the map, but it leads them straight to his boyhood golden kite and a note telling them to draw the next map.",
+  "beats": [
+    "Meera holds Grandpa's old kite up to the sun, so a hidden map glows through the paper.",
+    "So Kabir traces the route, which crosses the river and ends at an old temple.",
+    "But the river has no bridge, so they hop across slippery stepping stones.",
+    "So they reach a crowded market, but their only clue is a red flag.",
+    "But Meera spots a kite-shaped red flag above a stall, so they find the path.",
+    "So they reach the temple ruin, but a monkey snatches the kite-map.",
+    "So they chase it up the broken steps, but the monkey climbs to the very top.",
+    "But the monkey taps a stone with a kite carved on it, so they see the hiding spot.",
+    "So Meera pulls the stone away and finds a dusty old tin box.",
+    "So they open it and find Grandpa's golden boyhood kite and a note, which Kabir reads aloud.",
+    "So they lift the golden kite to the sun, ready for their own adventure."
+  ],
+  "title": "दादाजी की पतंग पर छुपा नक्शा कहां ले गया?",
+  "description": "दादाजी की पुरानी पतंग के पीछे छुपा नक्शा मिला, और शुरू हुआ खज़ाने का सफ़र!\nमीरा और कबीर पत्थरों पर कूदकर नदी पार करते हैं, फिर भीड़ भरे बाज़ार में लाल झंडा ढूंढते हैं।\nपुराने मंदिर के खंडहर में एक शरारती बंदर नक्शा छीनकर भाग जाता है।\nवही बंदर उन्हें उस पत्थर तक ले जाता है जहां दादाजी ने बचपन की सुनहरी पतंग और एक चिट्ठी छुपाई थी।\nऐसी ही आवाज़ में सुनाई गई कार्टून कहानियों के लिए चैनल सब्सक्राइब करें।",
+  "hashtags": [
+    "#हिंदीकहानी",
+    "#HindiStory",
+    "#AdventureStory",
+    "#कार्टूनकहानी",
+    "#TreasureHunt"
+  ],
+  "tags": [
+    "हिंदी कहानी",
+    "hindi kahani",
+    "adventure story in hindi",
+    "cartoon kahani",
+    "treasure hunt story",
+    "खज़ाने की कहानी",
+    "khazane ki kahani",
+    "दादाजी की पतंग",
+    "dadaji ki patang",
+    "hidden map story",
+    "kite map adventure",
+    "monkey temple story",
+    "bandar ki kahani",
+    "bhai behen ki kahani",
+    "animated short story hindi"
+  ],
+  "social_caption": "दादाजी की पुरानी पतंग के पीछे छुपा था एक नक्शा 🪁\nनदी, बाज़ार और बंदरों से भरा मंदिर पार करके मीरा और कबीर को आखिर मिला क्या?\n#हिंदीकहानी #HindiStory #AdventureStory #कार्टूनकहानी #TreasureHunt #दादाजी #KiteStory #बच्चोंकीकहानी #AnimatedStory #Shorts",
+  "thumbnail_prompt": "Vertical image in the same 2D cartoon style: cast C, the cheeky monkey, swings from a vine on a crumbling sandstone temple ruin, grinning and clutching the faded old kite with a glowing hand-drawn map on its back. Cast A and B leap after it with wide eyes and open mouths, arms reaching up. Golden afternoon light and jade-green vines. Clean, simple pale-sky space at the top for text.",
+  "thumbnail_text": "MONKEY STOLE IT!",
+  "style": "2D hand-drawn cartoon illustration, bold clean black outlines, flat cel-shaded colours, bright saturated palette, simple expressive characters with big eyes, flat hand-drawn animated TV series look",
+  "grade": "golden",
+  "music_mood": "uplifting",
+  "ending": "हर पुरानी पतंग में एक सफ़र छुपा है।",
+  "cast": [
+    {
+      "id": "A",
+      "name": "brave older sister",
+      "look": "cartoon girl about 12 years old, slim and tall for her age, warm brown skin, big dark brown eyes, thick black hair in one long braid tied with a bright yellow ribbon (signature), wears a teal knee-length tunic over white trousers, brown sandals and a small tan canvas satchel across her body"
+    },
+    {
+      "id": "B",
+      "name": "excitable little brother",
+      "look": "cartoon boy about 8 years old, short and round, light brown skin, messy curly black hair, huge round eyes behind oversized round orange-framed glasses (signature), wears a red t-shirt, khaki shorts and blue sneakers"
+    },
+    {
+      "id": "C",
+      "name": "cheeky temple monkey",
+      "look": "small cartoon monkey, wiry body, warm brown fur, pink face with big shiny black eyes and a wide toothy grin, one floppy bent ear and a white tuft of fur sticking up on its head (signature), long curly tail, no clothes"
+    }
+  ],
+  "locations": [
+    {
+      "id": "L1",
+      "look": "flat rooftop of an old family house, sun-baked clay-orange walls, a few potted green plants, simple clear sky-blue background, bright morning sun"
+    },
+    {
+      "id": "L2",
+      "look": "wide shallow river with clear turquoise water, a line of round grey stepping stones, grassy green banks, simple sky, late-morning sunshine"
+    },
+    {
+      "id": "L3",
+      "look": "busy open-air market street, colourful cloth awnings over wooden stalls of fruit, spices and fabric, shoppers of many different ethnicities, warm midday light, red flags as the accent colour"
+    },
+    {
+      "id": "L4",
+      "look": "ancient overgrown temple ruin on a hill, crumbling sandstone steps and stone towers, jade-green vines, many playful monkeys on the walls, golden afternoon sunlight"
+    }
+  ],
+  "scenes": [
+    {
+      "shot": "medium",
+      "image_prompt": "A stretches up on tiptoe, holding a faded old diamond-shaped kite high against the bright sun, mouth open in amazement, as a hand-drawn map of wavy lines and an X glows through the thin paper; B beside her, jaw dropped, glasses sliding down his nose",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "location": "L1",
+      "lighting": "bright morning sun behind the kite, glowing backlight, soft warm fill",
+      "camera": "zoom_in",
+      "music": "calm",
+      "query": "kite against sun",
+      "caption": "दादाजी ने क्या छुपाया?",
+      "narration": "मीरा ने दादाजी की पुरानी पतंग धूप में उठाई, पीछे नक्शा चमक उठा!",
+      "dialogue": "",
+      "dialogue_voice": "",
+      "seconds": 4.6,
+      "move": ""
+    },
+    {
+      "shot": "close-up",
+      "image_prompt": "B jumps with joy, eyes huge behind his orange glasses, tracing a dotted line on the back of the kite with his finger from a drawn wavy river to a tiny temple drawing with an X, while A holds the kite and grins",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "location": "L1",
+      "lighting": "warm morning light from the left, soft shadows",
+      "camera": "pan_right",
+      "music": "build",
+      "query": "child pointing at map",
+      "caption": "पचास साल पुराना राज़",
+      "narration": "कबीर उछल पड़ा, रास्ता नदी पार पुराने मंदिर तक था।",
+      "dialogue": "",
+      "dialogue_voice": "",
+      "seconds": 3.6,
+      "move": ""
+    },
+    {
+      "shot": "wide",
+      "image_prompt": "A and B hop across round grey stepping stones over the turquoise river with no bridge in sight; B wobbles mid-leap on one stone with arms flailing, and A on the next stone reaches back toward his hand as water splashes up",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "location": "L2",
+      "lighting": "bright late-morning sun, sparkling reflections on the water",
+      "camera": "pan_left",
+      "music": "build",
+      "query": "children stepping stones river",
+      "caption": "एक गलत कदम, छपाक!",
+      "narration": "पर नदी पर पुल नहीं था, पत्थरों पर कूदना पड़ा।",
+      "dialogue": "",
+      "dialogue_voice": "",
+      "seconds": 3.6,
+      "move": "Same river, stones and framing: A has caught B's hand and pulled him steady onto the next round stone, both landing balanced and breathless, water droplets still flying around their feet."
+    },
+    {
+      "shot": "wide",
+      "image_prompt": "A and B, small and squeezed between busy shoppers and colourful stall awnings, turn in different directions looking lost and confused; A clutches the kite-map and B stands on tiptoe to see over the crowd; a single small red flag is just visible far down the street among the awnings",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "location": "L3",
+      "lighting": "warm midday sun, bright colourful awnings casting soft shade",
+      "camera": "zoom_out",
+      "music": "build",
+      "query": "crowded market street",
+      "caption": "कौन सा झंडा?",
+      "narration": "बाज़ार की भीड़ में सुराग था बस एक लाल झंडा।",
+      "dialogue": "",
+      "dialogue_voice": "",
+      "seconds": 3.6,
+      "move": ""
+    },
+    {
+      "shot": "medium",
+      "image_prompt": "A points high with her whole arm, mouth wide open shouting with excitement, at a bright red kite-shaped flag fluttering above a spice stall and pointing toward a leafy hill path; B spins around to look",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "location": "L3",
+      "lighting": "midday sun from above, red flag glowing against the blue sky",
+      "camera": "pan_up",
+      "music": "build",
+      "query": "red flag market",
+      "caption": "सही रास्ता!",
+      "narration": "तभी मीरा को एक दुकान के ऊपर कुछ लहराता दिखा।",
+      "dialogue": "वो रहा, पतंग वाला झंडा!",
+      "dialogue_voice": "girl",
+      "seconds": 5.2,
+      "move": ""
+    },
+    {
+      "shot": "medium",
+      "image_prompt": "Monkey C grabs the kite-map out of B's hands with a cheeky grin, B clutching at it in shock with his mouth wide open shouting, while other monkeys watch from the crumbling temple walls",
+      "cast": [
+        "B",
+        "C"
+      ],
+      "location": "L4",
+      "lighting": "golden afternoon light through the vines, playful dappled shadows",
+      "camera": "pan_right",
+      "music": "tension",
+      "query": "monkey snatching kite",
+      "caption": "नक्शा गया!",
+      "narration": "खंडहर में बंदरों की फौज थी, एक ने पतंग छीनी!",
+      "dialogue": "अरे! नक्शा वापस दो!",
+      "dialogue_voice": "boy",
+      "seconds": 4.9,
+      "move": "Same temple ruin and framing: C has swung away on a jade-green vine with the kite-map in its hands, grinning back, while B lunges after it with arms outstretched, mouth still wide open shouting."
+    },
+    {
+      "shot": "wide",
+      "image_prompt": "A and B scramble up steep crumbling sandstone steps, panting and sweating with determined faces, while far above them C sits on the highest stone of a broken tower, waving the kite",
+      "cast": [
+        "A",
+        "B",
+        "C"
+      ],
+      "location": "L4",
+      "lighting": "strong golden afternoon sun from the top, long shadows on the steps",
+      "camera": "pan_up",
+      "music": "tension",
+      "query": "climbing ancient steps",
+      "caption": "हार मानना मना है",
+      "narration": "दोनों टूटी सीढ़ियों पर हांफते भागे, बंदर ऊपर जा बैठा।",
+      "dialogue": "",
+      "dialogue_voice": "",
+      "seconds": 3.6,
+      "move": ""
+    },
+    {
+      "shot": "close-up",
+      "image_prompt": "C proudly taps a weathered stone with a kite shape carved into it, grinning at the siblings; A and B peek in at the edge of the frame with jaws dropped and eyes wide",
+      "cast": [
+        "A",
+        "B",
+        "C"
+      ],
+      "location": "L4",
+      "lighting": "golden sunbeam falling on the carved stone, darker vines around it",
+      "camera": "zoom_in",
+      "music": "tension",
+      "query": "carved stone close up",
+      "caption": "",
+      "narration": "पर बंदर एक पत्थर थपथपाने लगा, उस पर पतंग खुदी थी!",
+      "dialogue": "",
+      "dialogue_voice": "",
+      "seconds": 3.9,
+      "move": ""
+    },
+    {
+      "shot": "over-the-shoulder",
+      "image_prompt": "Seen over A's shoulder, she grips the loose carved kite stone with both hands and tugs it out of the wall, a dark hollow showing behind it; B leans in holding his breath and C peeks over the top of the wall",
+      "cast": [
+        "A",
+        "B",
+        "C"
+      ],
+      "location": "L4",
+      "lighting": "soft golden light spilling into the dark hollow, dust sparkling in the air",
+      "camera": "zoom_in",
+      "music": "silence",
+      "query": "removing stone hidden box",
+      "caption": "दिल ज़ोर से धड़का",
+      "narration": "मीरा ने पत्थर हटाया, नीचे धूल भरा पुराना डिब्बा था।",
+      "dialogue": "",
+      "dialogue_voice": "",
+      "seconds": 3.6,
+      "move": "Same view over A's shoulder: the carved stone is now set down on the ground, and the hollow clearly reveals a dusty old tin box; A reaches toward it while B and C lean in wide-eyed."
+    },
+    {
+      "shot": "extreme close-up",
+      "image_prompt": "The open tin box glows gold, holding a small shining golden kite; B's face is lit up with wonder as he holds a folded paper note and reads it aloud with his mouth open, eyes sparkling behind his orange glasses",
+      "cast": [
+        "B"
+      ],
+      "location": "L4",
+      "lighting": "warm golden glow rising from the box onto B's face",
+      "camera": "zoom_out",
+      "music": "peak",
+      "query": "golden treasure box",
+      "caption": "",
+      "narration": "अंदर दादाजी की सुनहरी पतंग थी, कबीर ने चिट्ठी पढ़ी।",
+      "dialogue": "अगला नक्शा तुम बनाना!",
+      "dialogue_voice": "boy",
+      "seconds": 4.9,
+      "move": ""
+    },
+    {
+      "shot": "medium",
+      "image_prompt": "On top of the temple ruin, A and B stretch up together and hold the shining golden kite high against the golden sun, beaming with triumph, with C riding on B's shoulder and cheering",
+      "cast": [
+        "A",
+        "B",
+        "C"
+      ],
+      "location": "L4",
+      "lighting": "bright sun behind the golden kite, glowing backlight, warm fill on their faces",
+      "camera": "zoom_out",
+      "music": "release",
+      "query": "children holding golden kite",
+      "caption": "अब नक्शा तुम्हारा",
+      "narration": "दादाजी ने खज़ाना नहीं, एक सफ़र छुपाया था, और अब अगला सफ़र इनका है।",
+      "dialogue": "",
+      "dialogue_voice": "",
+      "seconds": 4.9,
+      "move": ""
+    }
+  ],
+  "characters": "",
+  "genre": "adventure",
+  "headline": "",
+  "subline": ""
+}
