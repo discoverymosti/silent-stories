@@ -108,7 +108,7 @@ jobs:
         run: |
           pip install -r requirements.txt
           # code-drawn scenes (DIAGRAMS): drawn in the runner's own Chrome; a small Chromium only if that is missing
-          if [ "${{ vars.DIAGRAMS || '1' }}" = "1" ]; then
+          if [ "${{ vars.DIAGRAMS || '0' }}" = "1" ]; then
             pip install "playwright>=1.48" || true
             command -v google-chrome >/dev/null || timeout 240 python -m playwright install chromium || true
           fi
@@ -146,10 +146,12 @@ jobs:
           VISUAL_MODE: ${{ vars.VISUAL_MODE || 'ai' }}
           # the entertainment channel is drawn in 2D for every video (a series or genre may refine the 2D look)
           VISUAL_STYLE: ${{ vars.VISUAL_STYLE || '2d' }}
-          # Shorts drawn by code as animated diagrams (scripts/diagram) instead of AI pictures; 0 = pictures again
-          DIAGRAMS: ${{ vars.DIAGRAMS || '1' }}
+          # this is the story channel: 2D cartoon pictures with characters. DIAGRAMS=1 would draw its
+          # "explainer" and "fact" Shorts by code (scripts/diagram), as on TECH; off unless the variable is set
+          DIAGRAMS: ${{ vars.DIAGRAMS || '0' }}
           # style test: every other Short in a semi-realistic painted look until this date, to compare views
-          STYLE_TEST: ${{ vars.STYLE_TEST || 'semi_real' }}
+          # no second look is being tried: every Short is the 2D cartoon (set the variable to test another style)
+          STYLE_TEST: ${{ vars.STYLE_TEST }}
           STYLE_TEST_UNTIL: ${{ vars.STYLE_TEST_UNTIL || '2026-12-12' }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           AIREITER_CODING_KEY: ${{ secrets.AIREITER_CODING_KEY || secrets.VIDU_API_KEY }}
