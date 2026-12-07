@@ -306,6 +306,25 @@ STORY_GENRES = {
     "moral": "a folk-tale style fable: a choice, its consequence and a clear lesson anyone can retell",
     "motivational": "someone fails, keeps going against the odds and wins; the viewer leaves inspired",
     "emotional": "a tender micro-drama about kindness, love or loss",
+    "family": "a family story: parents and children, siblings or grandparents; a small conflict or sacrifice at "
+              "home, and one gesture that shows how much they care",
+    "heartwarming": "a small act of kindness between people who owe each other nothing, and the quiet way it "
+                    "comes back; the viewer ends with a smile, not a tear",
+    "slice-of-life": "an ordinary day made special: one small, true moment (a tea stall, a bus ride, a rainy "
+                     "evening) noticed closely, gentle and warm, with a soft smile at the end",
+    "coming-of-age": "a child or teenager meets one moment that makes them grow up a little: a first failure, a "
+                     "first responsibility, a truth about a parent; the last scene shows them changed",
+    "action": "chases, stunts and a clear goal: a hero outruns or outsmarts an opponent through fast, physical "
+              "set pieces; exciting, never bloody, nobody is seriously hurt",
+    "survival": "one person or animal against nature (a storm, a desert, the sea, a mountain): the danger grows, "
+                "one clever idea or act of will saves them",
+    "revenge": "a clean payback story: someone is cheated or humiliated, plans patiently, and turns the tables "
+               "with cleverness, never with violence; the wrongdoer is caught by their own greed",
+    "tragedy": "a bittersweet story of loss or a chance missed: told gently, with dignity, and ending on one "
+               "small light (a memory kept, a promise carried on); never hopeless, never graphic",
+    "historical": "a story set in a clearly shown past time (an old kingdom, a village a century ago, the first "
+                  "railways): invented ordinary people, no real rulers or leaders, no event stated as fact; the "
+                  "period's clothes, tools and places are part of the charm",
     "relatable": "a moment everyone in India knows from their own life (school, exams, tuition, festivals, weddings, "
                  "cricket in the lane, strict parents, relatives, power cuts) blown up into absurd cartoon chaos: it "
                  "starts ordinary, escalates wildly with every scene, and ends on a punchline the viewer recognises; "
@@ -318,11 +337,16 @@ GENRE_STYLE = {
                  "eyes, flailing arms), comic action lines and impact bursts, funny animated web-series look",
 }
 GENRE_MIX = ("relatable (everyday-life comedy), romance (a love story), drama, suspense, comedy, sci-fi, horror (scary, never gory), mystery, thriller, "
-             "adventure, fantasy, moral (a fable with a lesson), motivational and emotional")
+             "adventure, action, survival, fantasy, historical, moral (a fable with a lesson), motivational (an underdog wins), "
+             "family, heartwarming (an act of kindness), slice-of-life, coming-of-age, revenge (clever, never violent), "
+             "tragedy (bittersweet, gentle) and emotional")
 # other ways the owner or the AI may write a genre in the queue
 GENRE_ALIASES = {"love story": "romance", "love": "romance", "romantic": "romance", "scifi": "sci-fi", "sifi": "sci-fi",
                  "science fiction": "sci-fi", "spooky": "horror", "scary": "horror", "ghost": "horror",
-                 "funny": "comedy", "inspirational": "motivational", "fable": "moral", "sad": "emotional"}
+                 "funny": "comedy", "inspirational": "motivational", "fable": "moral", "sad": "emotional",
+                 "slice of life": "slice-of-life", "coming of age": "coming-of-age", "kindness": "heartwarming",
+                 "triumph": "motivational", "underdog": "motivational", "tragic": "tragedy", "history": "historical",
+                 "period": "historical", "family drama": "family", "moral tale": "moral", "payback": "revenge"}
 
 REFILL_PROMPT = """You plan content for "{channel}", a worldwide YouTube channel of SILENT stories:
 no voiceover, no dialogue, only {images}, short captions and music.
@@ -552,9 +576,15 @@ def refill_queue(min_left: int = 2 if FILM else 5) -> None:
         except (OSError, ValueError):
             shows = {}
         if shows and not FILM:
-            prompt += ("\nOur recurring series: " + "; ".join(f'"@{k}" = {v.get("pitch", v.get("title", k))}' for k, v in shows.items())
-                       + '.\nOne or two of the ideas are new episodes of a series: write the idea as "@<key> <this '
-                       'episode\'s case in one sentence>" with genre "comedy" or "mystery". Never repeat a case.')
+            # the channel's programme: about half the Shorts are episodes of its series, the rest one-off stories
+            prompt += ("\nOur recurring series:\n" + "\n".join(
+                f'- "@{k}" (genre "{v.get("genre", "comedy")}") = {v.get("pitch", v.get("title", k))}' for k, v in shows.items())
+                       + f'\nAbout half of the ideas ({n // 2} of {n}) are new episodes of these series, each of a '
+                       'DIFFERENT series (use every series before using one twice), spread between the other ideas '
+                       'and never two in a row. Write an episode as "@<key> <this episode\'s case in one sentence>" '
+                       'with the genre given for that series. Never repeat a case from the list below. An episode of '
+                       'an educational series (genre "explainer" or "fact") names the exact question or fact, and it '
+                       'must be true.')
     try:
         ideas = json.loads(_strip_fences(ask_ai(prompt)))["ideas"]
     except (SystemExit, Exception) as e:  # refilling is best effort; the run goes on
@@ -1556,7 +1586,10 @@ def fact_check(sb: dict, idea: str) -> None:
     facts are corrected, uncertain ones are said in a way that stays true. Best effort."""
     scenes = sb["scenes"]
     try:
-        ans = json.loads(_strip_fences(ask_ai(FACT_CHECK_PROMPT.format(
+        ans = json.loads(_strip_fences(ask_ai((FACT_CHECK_PROMPT if TECH else FACT_CHECK_PROMPT.replace(
+            "a channel that explains technology", "a channel whose educational videos explain how the world works") +
+            f"\nThe narration is in {NARRATION_LANGUAGE}: keep that language and its script; change only what is wrong."
+        ).format(
             channel=CHANNEL_NAME, idea=idea, words=CAPTION_WORDS,
             scenes=json.dumps([{"narration": s.get("narration", ""), "caption": s.get("caption", "")} for s in scenes],
                               ensure_ascii=False, indent=1)))))
@@ -1827,8 +1860,10 @@ def storyboard(genre: str, idea: str) -> dict:
             "                  Everything follows this genre: the plot, the acting in the pictures, the captions,\n"
             '                  the narration\'s voice and the "music_mood" (comedy: curious or uplifting; mystery,\n'
             "                  thriller, suspense, horror: tense; adventure, motivational: uplifting; sci-fi, fantasy:\n"
-            "                  curious; romance, moral: warm; drama, emotional: warm or sad). Do not turn it into a sad or sentimental story\n"
-            "                  unless the genre is emotional.").replace(
+            "                  curious; romance, moral: warm; drama, emotional: warm or sad; action, survival,\n"
+            "                  revenge: tense or uplifting; family, heartwarming, slice-of-life, coming-of-age: warm;\n"
+            "                  tragedy: sad; historical: warm or curious). Do not turn it into a sad or sentimental story\n"
+            "                  unless the genre is emotional or tragedy.").replace(
             "- Clear arc: hook -> build -> turn -> emotional payoff.",
             "- Clear arc: hook -> build -> turn -> the payoff this genre promises (a laugh, a gasp, a reveal, "
             "a win, a lesson, a tear).").replace(
@@ -1899,7 +1934,7 @@ def storyboard(genre: str, idea: str) -> dict:
             sb["hashtags"] = [series["hashtag"]] + [h for h in sb.get("hashtags") or [] if isinstance(h, str)]
     sb["locations"] = [l for l in sb.get("locations") or [] if isinstance(l, dict) and l.get("look")]
     fix_screenplay(sb, plot)
-    if TECH:
+    if TECH or genre in ("explainer", "fact"):  # also the entertainment channel's educational videos
         fact_check(sb, plot)
     if VOICED:
         match_pictures(sb, plot)
@@ -3095,7 +3130,12 @@ GENRE_FEEL = {"comedy": ("Humorous", "Bouncy"), "relatable": ("Humorous", "Bounc
               "emotional": ("Somber", "Calming", "Uplifting"), "adventure": ("Epic", "Action", "Driving", "Uplifting"),
               "fantasy": ("Mystical", "Epic"), "sci-fi": ("Mysterious", "Mystical", "Driving"),
               "moral": ("Calming", "Relaxed", "Mystical"), "motivational": ("Uplifting", "Epic", "Driving"),
-              "deepdive": ("Mysterious", "Calming", "Bright")}
+              "deepdive": ("Mysterious", "Calming", "Bright"),
+              "family": ("Calming", "Relaxed", "Uplifting"), "heartwarming": ("Bright", "Uplifting", "Relaxed"),
+              "slice-of-life": ("Relaxed", "Bright", "Calming"), "coming-of-age": ("Uplifting", "Bright", "Calming"),
+              "action": ("Action", "Driving", "Intense"), "survival": ("Intense", "Epic", "Suspenseful"),
+              "revenge": ("Suspenseful", "Driving", "Mysterious"), "tragedy": ("Somber", "Calming"),
+              "historical": ("Epic", "Mystical", "Calming")}
 DARK_GENRES = {"horror", "suspense", "thriller", "mystery"}
 
 
