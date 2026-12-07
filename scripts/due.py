@@ -42,6 +42,15 @@ if CHANNEL == "tech":  # Discovery Mosti TECH (English): viewers in the USA, Eas
     WINDOWS = {"film": [(14, 18, {5})], "short": [(11, 15, set(range(7))), (18, 22, set(range(7)))]}
 
 
+# The free picture services cover about two Shorts a day in all (one per channel), or one film and one
+# Short. SHORTS_PER_DAY=1 (the default) keeps only the evening Short, and none on the channel's film
+# day; SHORTS_PER_DAY=2 brings back the lunchtime Short and the film-day Short.
+SHORTS_PER_DAY = int(os.getenv("SHORTS_PER_DAY") or 1)
+if SHORTS_PER_DAY < 2:
+    film_days = set().union(*(days for _, _, days in WINDOWS["film"]))
+    WINDOWS["short"] = [(start, end, days - film_days) for start, end, days in WINDOWS["short"][-1:]]
+
+
 def last_upload(fmt: str) -> datetime | None:
     """Time of the newest upload of this format in done.txt (lines: idea | url | time | format)."""
     if not DONE.exists():

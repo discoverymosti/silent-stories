@@ -59,6 +59,7 @@ jobs:
           SCHEDULE: ${{ github.event.schedule }}
           MANUAL_FORMAT: ${{ inputs.format }}
           ONLY_IF_DUE: ${{ inputs.only_if_due }}
+          SHORTS_PER_DAY: ${{ vars.SHORTS_PER_DAY || '1' }}
         run: python3 scripts/due.py
 
       - uses: actions/setup-python@v6
