@@ -3709,7 +3709,8 @@ def build_video(sb: dict, work: Path, recording: Path | None = None,
     sources: dict = {}
     hold = 0.0 if FILM else 2.8  # Shorts hold the last image for the closing line instead of a black card
     drawn = diagram_scenes(sb, work, [s["seconds"] + XF + (hold if s is scenes[-1] else 0.0) for s in scenes]) \
-        if DIAGRAMS and (TECH or sb.get("genre") in ("explainer", "fact")) else {}  # stories need characters: pictures
+        if DIAGRAMS and (TECH or (sb.get("genre") in ("explainer", "fact") and not sb.get("series"))) else {}
+    # (on the story channel only one-off explainers and facts are drawn by code: stories and series need their characters)
     if drawn:
         thumb_img = work / "thumb_src.jpg"
     pictures = VISUAL_MODE == "ai" and not drawn
