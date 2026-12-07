@@ -154,11 +154,11 @@ const SCENES = {
   // two things side by side; one can win
   compare(s, u, d, T, z) {
     const L = s.left || {}, R = s.right || {}, y = z.cy - 110, tw = Math.max(1.4, d * 0.55), won = seg(u, tw, tw + 0.5), w = s.winner;
-    [[L, 275, -1, 'left', A], [R, 805, 1, 'right', B]].forEach(([o, x, dir, id, col], i) => {
+    [[L, 285, -1, 'left', A], [R, 795, 1, 'right', B]].forEach(([o, x, dir, id, col], i) => {
       const k = seg(u, 0.15 + i * 0.25, 0.65 + i * 0.25), dx = dir * 260 * (1 - out(k)), win = w === id ? won : 0, lose = (w === 'left' || w === 'right') && w !== id ? won : 0;
       g.save(); g.globalAlpha = 1 - 0.6 * lose; g.translate(x + dx, y); const sc = 1 + 0.06 * win; g.scale(sc, sc);
       if (win > 0) rings(0, 0, T, col, 2, 150, 250, 0.5 * win);
-      node(o.icon, 0, 0, 140, col, k, 0.3 + 0.7 * win); text(o.label, 0, 220, 54, INK, 700, 'center', k, 430); text(o.value, 0, 310, 76, col, 700, 'center', seg(u, 0.8 + i * 0.25, 1.2 + i * 0.25), 430);
+      node(o.icon, 0, 0, 140, col, k, 0.3 + 0.7 * win); text(o.label, 0, 220, 54, INK, 700, 'center', k, 400); text(o.value, 0, 310, 76, col, 700, 'center', seg(u, 0.8 + i * 0.25, 1.2 + i * 0.25), 400);
       g.restore(); if (win > 0) mark('check', x + 110, y - 120, 46, win); });
     g.save(); g.translate(540, y); const k = back(seg(u, 0.5, 0.9)); g.scale(k, k); g.beginPath(); g.arc(0, 0, 56, 0, 7); g.fillStyle = P.panel; g.fill(); g.lineWidth = 4; g.strokeStyle = DIM; g.stroke(); text('VS', 0, 2, 40, DIM, 700); g.restore();
   },
