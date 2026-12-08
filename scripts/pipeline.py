@@ -3142,7 +3142,52 @@ GENRE_FEEL = {"comedy": ("Humorous", "Bouncy"), "relatable": ("Humorous", "Bounc
 DARK_GENRES = {"horror", "suspense", "thriller", "mystery"}
 
 
-def library_track(mood: str, genre: str, seconds: float, work: Path) -> tuple[Path, str, str] | None:
+MUSIC_PICK_PROMPT = """You choose the background music for a {seconds:.0f}-second narrated vertical video of "{channel}"
+({kind}). The music plays quietly under the narrator's voice from start to finish.
+
+THE VIDEO
+{story}
+
+CANDIDATE PIECES (number | title | feel | tempo | instruments | what the composer says about it)
+{pieces}
+
+Choose the ONE piece whose character matches this video: what happens in it, how it should feel to the viewer
+and how fast it moves. Rules:
+- The feeling of the piece must be the feeling of the story as a whole (a tender family story: gentle and warm; a
+  funny mishap: light and playful; a mystery: curious, not frightening; a tech explainer: modern, clean, steady).
+- It must sit under a speaking voice: no piece that is loud, busy or grand all the way through (no marches, no
+  big orchestral finales, no heavy rock), nothing that sounds like a joke unless the video is a comedy.
+- {taste}
+- If two pieces suit equally, take the simpler, calmer one.
+
+Return ONLY JSON: {{"pick": number, "why": "a few words"}}"""
+
+
+def pick_music(short: list, story: str) -> tuple | None:
+    """The candidate (fit, title, filename, piece) the AI finds right for this story; None when it can't say."""
+    lines = []
+    for n, (_, title, _, p) in enumerate(short, 1):
+        lines.append(f"{n} | {title} | {p.get('feel') or '-'} | {p.get('bpm') or '?'} bpm | "
+                     f"{str(p.get('instruments') or '-')[:70]} | {' '.join(str(p.get('description') or '').split())[:150]}")
+    prompt = MUSIC_PICK_PROMPT.format(
+        seconds=VOICE_SECONDS, channel=CHANNEL_NAME, story=story, pieces="\n".join(lines),
+        kind="English tech explainers for viewers in the USA" if TECH else
+        "Hindi cartoon stories and facts for families in India",
+        taste="Modern electronic or light acoustic pieces suit this channel; no medieval, circus or cartoon music."
+        if TECH else "Where a piece with Indian or folk colour (flute, sitar, tabla, strings, hand drums) fits the "
+        "story, prefer it; no 8-bit video-game music and no western classical concert pieces.")
+    try:
+        got = json.loads(_strip_fences(ask_ai(prompt, creative=False)))
+        n = int(got.get("pick"))
+        if 1 <= n <= len(short):
+            print(f"  music: chosen for this story: {short[n - 1][1]!r} ({str(got.get('why') or '')[:80]})")
+            return short[n - 1][:3]
+    except (ValueError, TypeError, AttributeError, RuntimeError, SystemExit) as e:
+        print(f"  music: no choice from the AI ({str(e)[:80]}); taking a piece that fits the mood")
+    return None
+
+
+def library_track(mood: str, genre: str, seconds: float, work: Path, story: str = "") -> tuple[Path, str, str] | None:
     """A royalty-free recording that suits this story: (file, title, credit line), or None if the library
     can't be reached or has nothing suitable. Pieces with singing are skipped (they fight the narration),
     pieces already used on this channel are avoided, and the piece is long enough not to loop."""
@@ -3170,12 +3215,17 @@ def library_track(mood: str, genre: str, seconds: float, work: Path) -> tuple[Pa
             continue
         fit = 2 * len(feels & set(want_genre)) + len(feels & set(want_mood))
         if fit:
-            ranked.append((fit, title, name))
+            ranked.append((fit, title, name, p))
     if not ranked:
         print("  music library: nothing suitable found")
         return None
     best = max(x[0] for x in ranked)
-    _, title, name = random.choice([x for x in ranked if x[0] >= best - 1][:60])  # variety among the best fits
+    short = [x for x in ranked if x[0] >= best - 1]
+    random.shuffle(short)  # variety among the best fits
+    _, title, name = short[0][:3]
+    picked = pick_music(short[:36], story) if story else None  # the piece that suits THIS story, not just its tags
+    if picked:
+        _, title, name = picked
     dest = work / "library.mp3"
     try:
         r = requests.get(f"{LIBRARY}/mp3-royaltyfree/{quote(unquote(name))}", headers=agent, timeout=120)
@@ -3190,7 +3240,7 @@ def library_track(mood: str, genre: str, seconds: float, work: Path) -> tuple[Pa
 
 
 def make_music(mood: str, seconds: float, dest: Path, cues: list | None = None, seed: int = 1,
-               genre: str = "", report: dict | None = None) -> str:
+               genre: str = "", report: dict | None = None, story: str = "") -> str:
     """Background music that supports the story without taking the focus. In order: one of your own tracks
     from music/; a royalty-free recording that suits the story (MUSIC_SOURCE=library); the original score
     composed for this video. Whatever it is, it follows the scenes' cues (calm, build, tension, peak,
@@ -3206,7 +3256,7 @@ def make_music(mood: str, seconds: float, dest: Path, cues: list | None = None, 
     if pool:
         print("  music: none of the tracks in music/ worked")
     if MUSIC_SOURCE == "library":
-        found = library_track(mood, genre, seconds, dest.parent)
+        found = library_track(mood, genre, seconds, dest.parent, story)
         if found:
             try:
                 bgm_track(found[0], seconds, dest, cues)
@@ -3812,7 +3862,10 @@ def finish_video(sb: dict, parts: list[Path], lengths: list[float], work: Path, 
     cues = [(t, s.get("music", "")) for s, t in zip(sb["scenes"], scene_starts)]  # the score follows the scenes
     report["music"] = make_music(sb.get("music_mood", "warm"), total, music, cues,
                                  seed=sum(map(ord, sb.get("title", ""))) or 1,
-                                 genre=sb.get("genre", ""), report=report)
+                                 genre=sb.get("genre", ""), report=report,
+                                 story=f"Title: {sb.get('title', '')}\nKind: {sb.get('genre', '')}; mood: "
+                                       f"{sb.get('music_mood', '')}\nNarration: "
+                                       + " ".join(s.get("narration") or s.get("caption") or "" for s in sb["scenes"])[:900])
     if voice:  # the first scene starts where the film's title card ends
         mixed = work / "audio.m4a"
         mix_voice(voice, music, scene_starts[0] + VOICE_LEAD, total, mixed)
