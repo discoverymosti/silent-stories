@@ -1,18 +1,18 @@
 {
  "v": 3,
- "date": "2026-12-06",
- "videos": 42,
+ "date": "2026-12-09",
+ "videos": 43,
  "lessons": [
-  "Do name the specific, concrete thing in the title and description, so the viewer instantly knows what they will see or learn.",
-  "Do write titles as a plain question or a clear statement of what the video shows, instead of a branded or teaser-style name.",
-  "Avoid titles that depend on recurring character names or in-jokes the new viewer cannot yet understand.",
-  "Do state the real payoff in the description in one plain sentence, and make sure the video delivers it.",
-  "Avoid vague, dramatic phrasing in the title or description; say plainly what happens and to whom."
+  "Do state the core fact or outcome plainly in the title, so the viewer knows what they will learn or see.",
+  "Avoid titles that hide the key information behind 'Why this...' or a mystery question with no concrete detail.",
+  "Do name people, objects and actions with specific, everyday words rather than abstract labels like 'magical', 'deadly' or 'courage'.",
+  "Avoid unfamiliar invented names or in-jokes in titles; a new viewer cannot tell what the video is about.",
+  "Do write the description as one concrete sentence adding a new detail, such as who, what or how often, instead of repeating the title."
  ],
  "openings": [
-  "A direct question about why or how something familiar works",
-  "A plain statement of exactly what the viewer is about to see",
-  "The middle of the action, with the main subject named immediately",
-  "A concrete detail the viewer can picture in the first sentence"
+  "A plain statement of one specific action, repeated on a schedule",
+  "A how-question about something that seems impossible to pull off",
+  "The surprising result stated up front, with the reason left to unfold",
+  "A single concrete detail the viewer can picture right away"
  ]
 }

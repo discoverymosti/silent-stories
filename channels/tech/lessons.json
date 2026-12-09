@@ -1,17 +1,17 @@
 {
  "v": 3,
- "date": "2026-12-05",
+ "date": "2026-12-08",
  "videos": 44,
  "lessons": [
-  "Do put a widely recognized name or familiar object first in the title; avoid leading with obscure acronyms or little-known product names.",
-  "Do name the specific, vivid result the video explains, such as a visible effect, instead of a generic benefit like 'keeps you safe'.",
-  "Avoid question titles that make viewers guess; state clearly in the title and first line what happened or how it works.",
-  "Do focus each script on one clear idea; avoid packing several loosely related subpoints into one video."
+  "Do state the title as a plain declarative sentence naming the specific result or effect, not a question to the viewer.",
+  "Avoid hedged or speculative wording such as 'may have known' or 'are you ruining'; say what the video actually establishes.",
+  "Do put a count in the title when the video is a list, so the viewer knows how much is coming.",
+  "Do name the concrete thing and its outcome in the title, such as what changes or what it does.",
+  "Avoid stacking unexplained technical terms in the title; frame the subject by what it means for the viewer."
  ],
  "openings": [
-  "a plain statement that something long considered unsolved has just been done",
-  "a familiar everyday thing paired with the surprising effect it produces",
-  "a well-known name followed immediately by one concrete outcome",
-  "a small exact number promising quick, usable tips"
+  "A flat statement of a new result, delivered as fact",
+  "A number telling the viewer how many things will follow",
+  "A direct claim about what something does and the effect it produces"
  ]
 }

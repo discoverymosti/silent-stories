@@ -7,8 +7,6 @@
 #         (@jasoos, @guddu, @ullu, @mithu, @bhoot, @nani, @robo).
 # The top line is published next. Mix genres to find what your audience likes.
 
-comedy | @bhoot Two thieves break into the haveli at midnight; Bholu hides in a big brass vase, sneezes, and his panicked flight through the rooms scares them into putting back everything they took.
-story | A stray kitten curls up inside a blind street violinist's open case every night, drawing mesmerized crowds who fill the case with coins to avoid waking the sleeping cat.
 explainer | @ullu Why does cutting an onion make us cry: the cut onion releases a gas, the gas reaches the wet surface of the eye and turns into a mild acid there, and the eye makes tears to wash it away.
 story | A movie projectionist at an open-air cinema notices a stray puppy watching the light from a dark alley, so he angles a small mirror to project a miniature film screen down to the puppy's corner.
 sci-fi | @robo Tara asks Robo Chacha to "keep an eye on the milk" on the stove, and he builds a rooftop watchtower with searchlights for it while the milk quietly boils over.
