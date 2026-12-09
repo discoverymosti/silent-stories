@@ -1006,6 +1006,13 @@ DIALOGUE_RULES = """CHARACTER VOICE RULES (the narrator tells the story; now and
 - Dialogue words count toward the narration's total.
 """
 
+HINDI_GENDER = """
+- Hindi grammar follows each character's gender, in the narration and in what characters say. A girl or
+  woman: करती है, गई, बोली, थकी थी, "मैं आ रही हूँ", "मैं खुश थी". A boy or man: करता है, गया, बोला, थका था,
+  "मैं आ रहा हूँ". Several people or a respected elder: करते हैं, गए, बोले (a respected woman: करती हैं, गईं).
+  Possessives agree with the thing owned (उसकी किताब, उसका घर). An animal or object takes the gender of its
+  Hindi word (बकरी, गाय, बिल्ली, चिड़िया: feminine; कुत्ता, शेर, उल्लू, तोता, भूत, रोबोट: masculine) and keeps it in
+  every line. Never switch a character's gender from one line to the next."""
 US_ENGLISH = """
 - American English for an American audience: US spelling (color, favorite, center, realize, program),
   US words (cell phone, apartment, vacation, trash, sidewalk, gas, fall, movie), dollars, miles, feet,
@@ -1619,6 +1626,61 @@ def fact_check(sb: dict, idea: str) -> None:
     sb["fact_flags"] = flags
 
 
+GENDER_CHECK_PROMPT = """You are the Hindi language editor of "{channel}". Below is the script of a short narrated
+video: the characters, and for every scene the narrator's line and (sometimes) a line a character speaks.
+
+Check ONLY grammatical gender and number agreement, and correct what is wrong:
+- Verbs, participles and adjectives agree with the gender of the one they are about: a girl or woman करती है / गई /
+  बोली / थकी थी; a boy or man करता है / गया / बोला / थका था; several people or a respected elder करते हैं / गए / बोले
+  (a respected woman करती हैं / गईं).
+- A character who speaks about themself uses their own gender: a girl says "मैं आ रही हूँ", "मैंने सोचा था कि मैं
+  जाऊँगी"; a boy says "मैं आ रहा हूँ", "मैं जाऊँगा". "speaker" tells you who speaks a dialogue line.
+- Possessives agree with the thing owned (उसकी किताब, उसका घर, मेरी माँ, मेरा भाई).
+- An animal or object takes the gender of its Hindi word (बकरी, गाय, बिल्ली, चिड़िया feminine; कुत्ता, शेर, उल्लू,
+  तोता, भूत, रोबोट masculine) and keeps it in every line. A named character keeps one gender through the script.
+Change nothing else: not the wording, the meaning, the length or the order. A line that is already right comes
+back exactly as it is.
+
+CHARACTERS: {cast}
+SCENES: {scenes}
+
+Return ONLY JSON: {{"scenes": [{{"narration": str, "dialogue": str}}], "fixed": ["what was wrong, in a few words"]}}
+with exactly {n} scenes in the same order."""
+
+
+def gender_check(sb: dict) -> None:
+    """Hindi scripts: one more reader corrects grammatical gender (करता/करती, गया/गई, रहा/रही) so that every
+    character is spoken of, and speaks, in their own gender. Only small corrections are taken. Best effort."""
+    scenes = sb["scenes"]
+    try:
+        ans = json.loads(_strip_fences(ask_ai(GENDER_CHECK_PROMPT.format(
+            channel=CHANNEL_NAME, n=len(scenes),
+            cast=json.dumps([{"name": c.get("name"), "look": str(c.get("look") or "")[:120]} for c in sb.get("cast") or []
+                             if isinstance(c, dict)], ensure_ascii=False) or sb.get("characters") or "see the lines",
+            scenes=json.dumps([{"narration": s.get("narration", ""), **({"dialogue": s["dialogue"], "speaker":
+                               s.get("dialogue_voice", "")} if s.get("dialogue") else {})} for s in scenes],
+                              ensure_ascii=False, indent=1)), creative=False)))
+        fixed = ans.get("scenes") if isinstance(ans, dict) else ans
+        if not isinstance(fixed, list) or len(fixed) != len(scenes):
+            raise ValueError("the scenes came back incomplete")
+    except (SystemExit, Exception) as e:  # noqa: BLE001 - the draft is still a usable video
+        print(f"  Hindi gender check skipped ({str(e)[:100]})")
+        return
+    changed = 0
+    for s, f in zip(scenes, fixed):
+        if not isinstance(f, dict):
+            continue
+        for key in ("narration", "dialogue"):
+            old, line = s.get(key) or "", " ".join(str(f.get(key) or "").split())
+            # a grammar correction keeps the line's length and nearly all of its words
+            if old and line and line != old and abs(len(line.split()) - len(old.split())) <= 1 \
+                    and len(set(old.split()) & set(line.split())) >= 0.5 * len(old.split()):
+                s[key] = line
+                changed += 1
+    notes = [" ".join(str(x).split())[:120] for x in (ans.get("fixed") if isinstance(ans, dict) else None) or []][:6]
+    print(f"  Hindi gender check: {changed} lines corrected" + "".join(f"\n    - {x}" for x in notes if changed))
+
+
 def match_pictures(sb: dict, idea: str) -> None:
     """Narrated videos: every picture shows what its line says. The storyboard is asked for that, but
     the free models drift (the voice talks about one thing, the picture shows another), so one more
@@ -1894,7 +1956,7 @@ def storyboard(genre: str, idea: str) -> dict:
             total=f"{NARRATION_WORDS[0]}-{NARRATION_WORDS[1]} (never more: the video must stay "
                   f"{'under ' + str(int(hi)) if FILM else 'around 50'} seconds)",
             piece="explanation" if TECH else "story", dialect=US_ENGLISH if NARRATION_LANGUAGE.lower() == "english"
-            else "") + "\nVISUAL RULES", 1).replace(
+            else HINDI_GENDER if NARRATION_LANGUAGE.lower() == "hindi" else "") + "\nVISUAL RULES", 1).replace(
             '"query": str, "caption": str, "seconds": number}]}', '"query": str, "caption": str, "narration": str, '
             + ('"dialogue": str, "dialogue_voice": str, ' if CHARACTERS else "") + '"seconds": number}]}')
         if CHARACTERS:
@@ -1936,6 +1998,8 @@ def storyboard(genre: str, idea: str) -> dict:
     fix_screenplay(sb, plot)
     if TECH or genre in ("explainer", "fact"):  # also the entertainment channel's educational videos
         fact_check(sb, plot)
+    if VOICED and NARRATION_LANGUAGE.lower() == "hindi":
+        gender_check(sb)
     if VOICED:
         match_pictures(sb, plot)
     for s in sb["scenes"]:
