@@ -79,3 +79,4 @@ Tech news: Critical Vulnerability Chain in TeamViewer Clients (source: https://w
 How a QR code still scans when part of it is torn or covered: built-in Reed-Solomon error correction stores spare data, so up to about 30% can be missing and the phone rebuilds the message. | https://youtube.com/shorts/zuy1WXweHA8 | 2026-12-08T16:32Z | short
 Tech news: Local LLM development is here? (source: https://blog.klabbet.com/2026/12/07/local-llm-development-is-here/) | https://youtube.com/shorts/2asf_bRf-S0 | 2026-12-08T23:31Z | short
 How a microwave oven heats food from the inside out: invisible waves flip water molecules back and forth about 2.45 billion times per second, and that jostling friction becomes heat. | https://youtube.com/shorts/QFgrvVNGjHs | 2026-12-09T16:44Z | short
+Tech news: Theta – A foundation model trained on neural network weights directly (source: https://weightspacelabs.ai/theta/) | https://youtube.com/shorts/jnrWFfJlDyc | 2026-12-09T23:30Z | short
