@@ -33,25 +33,6 @@
    "shoes": "#111111",
    "hairStyle": "short",
    "moustache": true
-  },
-  "tall skinny thief": {
-   "kind": "man",
-   "skin": "#b08d57",
-   "hair": "#111111",
-   "top": "#555555",
-   "bottom": "#222222",
-   "shoes": "#111111",
-   "hairStyle": "short"
-  },
-  "short chubby thief": {
-   "kind": "man",
-   "skin": "#a0703f",
-   "hair": "#111111",
-   "top": "#1f4d4f",
-   "bottom": "#222222",
-   "shoes": "#111111",
-   "hairStyle": "short",
-   "moustache": true
   }
  }
 }
