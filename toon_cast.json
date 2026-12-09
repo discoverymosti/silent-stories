@@ -34,5 +34,22 @@
    "hairStyle": "short",
    "moustache": true
   }
+ },
+ "Professor Ullu Ki Paathshala": {
+  "curious girl Pihu": {
+   "kind": "girl",
+   "skin": "#e8b48a",
+   "hair": "#2b1a12",
+   "top": "#f6d743",
+   "bottom": "#f6d743",
+   "shoes": "#c0392b",
+   "hairStyle": "pigtails"
+  },
+  "owl Professor Ullu": {
+   "kind": "owl",
+   "color": "#8b5a2b",
+   "glasses": true,
+   "size": 0.8
+  }
  }
 }
