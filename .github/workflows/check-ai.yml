@@ -44,4 +44,4 @@ jobs:
           PAID_BUDGET_USD: ${{ vars.PAID_BUDGET_USD }}
           CLAUDE_MODEL: ${{ vars.CLAUDE_MODEL }}
           FREE_ONLY: ${{ vars.FREE_ONLY }}
-        run: python scripts/check_ai.py
+        run: python scripts/yt_stats.py
