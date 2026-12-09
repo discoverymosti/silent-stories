@@ -570,9 +570,11 @@ def refill_queue(min_left: int = 2 if FILM else 5) -> None:
         prompt = prompt.replace(
             'Mix genres: about half "story" (emotional micro-drama), a quarter "explainer" (how something '
             'works) and a quarter "fact" (surprising true fact, must be accurate).',
-            f'"genre" is one of: {GENRE_MIX}; plus about one idea in five "explainer" (how something works) and '
-            'one in five "fact" (surprising true fact, must be accurate). Use as many different genres as '
-            'possible: no two ideas in a row share a genre and "emotional" appears at most twice.').replace(
+            f'"genre" is one of: {GENRE_MIX}; plus about one idea in four "explainer" (how something is made or '
+            'works) and one in four "fact" (surprising true fact, must be accurate). Our own results: these get about '
+            'five times the views of a story, best of all amazing animal and nature behaviour (starlings, penguins, '
+            'flamingos) and how a familiar thing is made by hand (silk, stained glass, a piano key). Use as many '
+            'different genres as possible: no two ideas in a row share a genre and "emotional" appears at most twice.').replace(
             'genre is always "story".', f'"genre" is one of: {GENRE_MIX}. Every idea has a different genre.').replace(
             "Each idea: one sentence with a clear character, situation and emotional or surprising payoff.",
             "Each idea: one sentence with a clear character, situation and a payoff that fits its genre (a laugh, "
@@ -587,7 +589,7 @@ def refill_queue(min_left: int = 2 if FILM else 5) -> None:
             # the channel's programme: about half the Shorts are episodes of its series, the rest one-off stories
             prompt += ("\nOur recurring series:\n" + "\n".join(
                 f'- "@{k}" (genre "{v.get("genre", "comedy")}") = {v.get("pitch", v.get("title", k))}' for k, v in shows.items())
-                       + f'\nAbout half of the ideas ({n // 2} of {n}) are new episodes of these series, each of a '
+                       + f'\nAbout one idea in four ({n // 4} of {n}) is a new episode of these series, each of a '
                        'DIFFERENT series (use every series before using one twice), spread between the other ideas '
                        'and never two in a row. Write an episode as "@<key> <this episode\'s case in one sentence>" '
                        'with the genre given for that series. Never repeat a case from the list below. An episode of '
@@ -3783,6 +3785,7 @@ def diagram_scenes(sb: dict, work: Path, lengths: list[float]) -> dict[int, Path
 # the same in every scene and every episode, because it is drawn from its saved description (toon_cast.json),
 # not generated. The AI only plans the scenes. If a story can't be planned or drawn, it is made with pictures.
 TOON = not TECH and not FILM and not TEASER and (os.getenv("TOON") or "0").strip() == "1"
+FACT_DIAGRAMS = (os.getenv("FACT_DIAGRAMS") or "0").strip() == "1"
 TOON_CAST_FILE = CH_DIR / "toon_cast.json"
 
 TOON_PROMPT = """You are the animation director of "{channel}", a channel of short narrated cartoon stories. Below is
@@ -3993,13 +3996,14 @@ def build_video(sb: dict, work: Path, recording: Path | None = None,
     sources: dict = {}
     hold = 0.0 if FILM else 2.8  # Shorts hold the last image for the closing line instead of a black card
     spans = [s["seconds"] + XF + (hold if s is scenes[-1] else 0.0) for s in scenes]
-    # one-off explainers and facts (and every TECH Short) are animated diagrams; stories and series are cartoons
-    # with their characters (TOON); whatever can't be drawn that way is made with pictures
+    # every TECH Short is an animated diagram; the main channel's stories and series are cartoons with their
+    # characters (TOON); its one-off explainers and facts, and whatever can't be drawn, are made with pictures
     global CAP_MARGIN
     drawn = {}
-    if DIAGRAMS and (TECH or (sb.get("genre") in ("explainer", "fact") and not sb.get("series"))):
+    # the main channel's facts did best with realistic pictures: diagrams there only with FACT_DIAGRAMS=1
+    if DIAGRAMS and (TECH or (FACT_DIAGRAMS and sb.get("genre") in ("explainer", "fact") and not sb.get("series"))):
         drawn = diagram_scenes(sb, work, spans)
-    elif TOON:
+    elif TOON and not (sb.get("genre") in ("explainer", "fact") and not sb.get("series")):
         drawn = toon_scenes(sb, work, spans)
         if drawn:
             CAP_MARGIN = 400  # the captions sit on the floor, under the characters' feet

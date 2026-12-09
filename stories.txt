@@ -7,14 +7,14 @@
 #         (@jasoos, @guddu, @ullu, @mithu, @bhoot, @nani, @robo).
 # The top line is published next. Mix genres to find what your audience likes.
 
-story | A movie projectionist at an open-air cinema notices a stray puppy watching the light from a dark alley, so he angles a small mirror to project a miniature film screen down to the puppy's corner.
-sci-fi | @robo Tara asks Robo Chacha to "keep an eye on the milk" on the stove, and he builds a rooftop watchtower with searchlights for it while the milk quietly boils over.
 explainer | How Raku pottery is crafted: red-hot ceramic vessels are pulled straight from a roaring furnace and buried in sawdust, creating brilliant metallic glazes through rapid oxygen reduction.
-moral | @nani Chintu wants all the mangoes for himself, so Nani tells of a crow who hid every fruit of the forest in his own nest until the branch could not hold it.
+story | A movie projectionist at an open-air cinema notices a stray puppy watching the light from a dark alley, so he angles a small mirror to project a miniature film screen down to the puppy's corner.
 explainer | How an acoustic guitar body is built: thin wooden boards are softened with steam, curved manually over hot metal bending irons, and glued together to form a resonant sound chamber.
-fact | @mithu Breaking news from the sea: an octopus has three hearts and blue blood, and the heart that serves its body pauses while it swims, which is why it prefers to crawl.
+sci-fi | @robo Tara asks Robo Chacha to "keep an eye on the milk" on the stove, and he builds a rooftop watchtower with searchlights for it while the milk quietly boils over.
 explainer | How natural pearls are formed: when a small irritant gets trapped inside an oyster shell, the mollusk secretes thousands of microscopic layers of iridescent nacre to coat the grain over several years.
+moral | @nani Chintu wants all the mangoes for himself, so Nani tells of a crow who hid every fruit of the forest in his own nest until the branch could not hold it.
 fact | Synchronous fireflies in select dark forests naturally coordinate their bioluminescent blinks, lighting up entire tree canopies in perfectly timed pulses.
+fact | @mithu Breaking news from the sea: an octopus has three hearts and blue blood, and the heart that serves its body pauses while it swims, which is why it prefers to crawl.
 fact | Archerfish hunt insects resting on overhanging branches by shooting high-pressure jets of water out of their mouths with pinpoint accuracy to knock prey into the river.
 family | A father secretly repairs his daughter's broken school shoes every night with glue and thread, until she finds his own shoes held together the same way.
 heartwarming | A bus conductor notices an old woman counting coins that fall short every morning, and quietly starts tearing her ticket from his own pocket.

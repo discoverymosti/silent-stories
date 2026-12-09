@@ -149,6 +149,7 @@ jobs:
           # this is the story channel: 2D cartoon pictures with characters for every story and series episode.
           # Only its one-off "explainer" and "fact" Shorts are drawn by code (scripts/diagram), as on TECH; 0 = never
           DIAGRAMS: ${{ vars.DIAGRAMS || '1' }}
+          FACT_DIAGRAMS: ${{ vars.FACT_DIAGRAMS || '0' }}
           # stories and series as animated cartoons drawn by code (scripts/diagram/toon.html); 0 = AI pictures as before
           TOON: ${{ vars.TOON || '1' }}
           # style test: every other Short in a semi-realistic painted look until this date, to compare views
