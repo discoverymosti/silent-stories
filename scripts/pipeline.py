@@ -99,7 +99,14 @@ _FREE_ONLY = os.getenv("FREE_ONLY", "").strip().lower()
 AI_TIER = "free" if _FREE_ONLY == "true" else (
     os.getenv("AI_TIER") or ("paid" if _FREE_ONLY == "false" else "auto")).strip().lower()
 PAID_MIN_REVENUE = float(os.getenv("PAID_MIN_REVENUE_USD") or 20)
-PAID_BUDGET = float(os.getenv("PAID_BUDGET_USD") or 10)
+PAID_BUDGET = float(os.getenv("PAID_BUDGET_USD") or 85)
+# all-time ceiling on the logged paid cost: the size of the promotional API credit, less a margin
+# because the log runs a little under the real bill. Once reached, everything is free again for good,
+# so the credit is used up but nothing beyond it is ever spent.
+PAID_CREDIT = float(os.getenv("PAID_CREDIT_USD") or 85)
+# while the credit lasts Claude does every text step (ideas, stories, scene plans, checks, music pick,
+# translations), not only the stories. PAID_HEAVY=0 goes back to stories only.
+PAID_HEAVY = (os.getenv("PAID_HEAVY") or "1").strip() != "0"
 # last day (UTC, YYYY-MM-DD) paid models may be used, e.g. the day before promotional API credits expire:
 # from the next day on the run is free again by itself, so nothing is ever billed to a card afterwards
 PAID_UNTIL = (os.getenv("PAID_UNTIL") or "").strip()
@@ -118,6 +125,7 @@ PAID = False  # decided once per run by decide_tier()
 CLAUDE_PRICES = {"claude-fable-5-1": (10.0, 50.0), "claude-opus-5-5": (4.0, 20.0),
                  "claude-sonnet-5-5": (2.0, 10.0), "claude-haiku-5-5": (0.10, 0.50)}
 CLAUDE_FALLBACK_OK = {"claude-fable-5-1", "claude-opus-5-5", "claude-opus-5", "claude-sonnet-5-5"}
+GEMINI_IMAGE_BUDGET = 10.0  # most a month's paid pictures may cost
 GEMINI_IMAGE_USD = float(os.getenv("GEMINI_IMAGE_USD") or 0.07)  # cautious estimate per Gemini image
 
 # Narration in the channel owner's own voice (YouTube's reused-content policy: original commentary).
@@ -740,15 +748,17 @@ def lessons_text() -> str:
 
 # ================================================================ AI tier (free now, paid once the channel earns)
 
-def month_spend(log: Path | None = None) -> float:
-    """Estimated paid AI cost logged this calendar month (spend.txt lines: time | what | usd)."""
+def month_spend(log: Path | None = None, month: str | None = None, what: str = "") -> float:
+    """Estimated paid AI cost logged this calendar month (spend.txt lines: time | what | usd);
+    month="" adds up every month, what="claude" only the lines for that service."""
     log = log or SPEND
     if not log.exists():
         return 0.0
-    month, total = datetime.now(timezone.utc).strftime("%Y-%m"), 0.0
+    month = datetime.now(timezone.utc).strftime("%Y-%m") if month is None else month
+    total = 0.0
     for line in log.read_text(encoding="utf-8").splitlines():
         parts = [x.strip() for x in line.split("|")]
-        if len(parts) == 3 and parts[0].startswith(month):
+        if len(parts) == 3 and parts[0].startswith(month) and parts[1].startswith(what):
             try:
                 total += float(parts[2])
             except ValueError:
@@ -769,6 +779,9 @@ def paid_ok(cost: float = 0.0) -> bool:
         PAID = False
     if PAID and month_spend() + cost > PAID_BUDGET:
         print(f"  this month's paid AI budget (${PAID_BUDGET:g}) is reached: free models only from here")
+        PAID = False
+    if PAID and month_spend(month="", what="claude") + cost > PAID_CREDIT:
+        print(f"  the API credit (${PAID_CREDIT:g}) is used up: free models only from here")
         PAID = False
     return PAID
 
@@ -1367,16 +1380,16 @@ def ask_ai(prompt: str, creative: bool = True) -> str:
     """Text from the best provider that answers with valid JSON: the strongest free Gemini model is
     retried patiently for creative text before a weaker one is used. In the paid tier Claude writes
     the creative text (ideas, stories) first; translations always use the free models."""
+    if (creative or PAID_HEAVY) and os.getenv("ANTHROPIC_API_KEY") and paid_ok():
+        try:
+            return ask_claude(prompt)
+        except Exception as e:  # noqa: BLE001 - paid is a bonus: the next provider takes over
+            print(f"  Claude unavailable ({str(e)[:150]}); trying the next provider")
     if creative and CODING_KEY and not _coding_off:
         try:
             return ask_coding_plan(prompt)
-        except Exception as e:  # noqa: BLE001 - prepaid plan used up or down: the next provider takes over
-            print(f"  Coding Plan unavailable ({str(e)[:150]}); trying the next provider")
-    if creative and os.getenv("ANTHROPIC_API_KEY") and paid_ok():
-        try:
-            return ask_claude(prompt)
-        except Exception as e:  # noqa: BLE001 - paid is a bonus: the free models take over
-            print(f"  Claude unavailable ({str(e)[:150]}); using the free models")
+        except Exception as e:  # noqa: BLE001 - prepaid plan used up or down: the free models take over
+            print(f"  Coding Plan unavailable ({str(e)[:150]}); using the free models")
     if os.getenv("GEMINI_API_KEY"):
         try:
             return ask_gemini(prompt, patient=creative)
@@ -2103,7 +2116,9 @@ def full_prompt(sb: dict, scene: dict | str) -> str:
 
 def gen_image_gemini(prompt: str, dest: Path) -> bool:
     global _gemini_img_ok
-    if not (_gemini_img_ok and os.getenv("GEMINI_API_KEY") and paid_ok(GEMINI_IMAGE_USD)):
+    # paid pictures bill Google, not the Claude credit: they keep the old small monthly ceiling
+    if not (_gemini_img_ok and os.getenv("GEMINI_API_KEY") and paid_ok(GEMINI_IMAGE_USD)
+            and month_spend(what="gemini image") + GEMINI_IMAGE_USD <= GEMINI_IMAGE_BUDGET):
         return False
     model = pick_gemini_model("image")
     if not model:

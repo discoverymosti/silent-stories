@@ -176,6 +176,8 @@ jobs:
           PAID_UNTIL: ${{ vars.PAID_UNTIL }}
           PAID_MIN_REVENUE_USD: ${{ vars.PAID_MIN_REVENUE_USD }}
           PAID_BUDGET_USD: ${{ vars.PAID_BUDGET_USD }}
+          PAID_CREDIT_USD: ${{ vars.PAID_CREDIT_USD }}
+          PAID_HEAVY: ${{ vars.PAID_HEAVY }}
           CLAUDE_MODEL: ${{ vars.CLAUDE_MODEL }}
           FREE_ONLY: ${{ vars.FREE_ONLY }}
           # library = a royalty-free recording that suits the story (credited in the description); score = composed in code
