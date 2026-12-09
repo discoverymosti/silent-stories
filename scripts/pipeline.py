@@ -124,6 +124,7 @@ PAID = False  # decided once per run by decide_tier()
 # $ per million input / output tokens, for the spend log (an unknown model is costed as the dearest)
 CLAUDE_PRICES = {"claude-fable-5-1": (10.0, 50.0), "claude-opus-5-5": (4.0, 20.0),
                  "claude-sonnet-5-5": (2.0, 10.0), "claude-haiku-5-5": (0.10, 0.50)}
+CLAUDE_MAX_TOKENS = 32000  # thinking and answer together
 CLAUDE_FALLBACK_OK = {"claude-fable-5-1", "claude-opus-5-5", "claude-opus-5", "claude-sonnet-5-5"}
 GEMINI_IMAGE_BUDGET = 10.0  # most a month's paid pictures may cost
 GEMINI_IMAGE_USD = float(os.getenv("GEMINI_IMAGE_USD") or 0.07)  # cautious estimate per Gemini image
@@ -1441,18 +1442,23 @@ def ask_claude(prompt: str) -> str:
     server-side fallback) and the cost of what ran is logged."""
     import anthropic
     inp, out = CLAUDE_PRICES.get(CLAUDE_MODEL, (10.0, 50.0))
-    if not paid_ok(16000 * out / 1e6):  # the dearest this call can be must fit in the month's budget
+    if not paid_ok(CLAUDE_MAX_TOKENS * out / 1e6):  # the dearest this call can be must fit in the budget
         raise RuntimeError("monthly paid budget reached")
     fallback = ({"betas": ["server-side-fallback-2026-07-01"], "fallbacks": "default"}
                 if CLAUDE_MODEL in CLAUDE_FALLBACK_OK else {})
-    msg = anthropic.Anthropic().beta.messages.create(
-        model=CLAUDE_MODEL, max_tokens=16000, output_config={"effort": "high"},
-        system="Reply with valid JSON only, no other text.",
-        messages=[{"role": "user", "content": prompt}], **fallback)
+    # streamed, because a long thinking + answer would time out as one plain request; the limit leaves the
+    # answer room after the thinking (16000 was not always enough: the JSON was cut off mid-way)
+    with anthropic.Anthropic().beta.messages.stream(
+            model=CLAUDE_MODEL, max_tokens=CLAUDE_MAX_TOKENS, output_config={"effort": "high"},
+            system="Reply with valid JSON only, no other text.",
+            messages=[{"role": "user", "content": prompt}], **fallback) as stream:
+        msg = stream.get_final_message()
     inp, out = CLAUDE_PRICES.get(msg.model, (inp, out))
     log_spend(f"claude {msg.model}", (msg.usage.input_tokens * inp + msg.usage.output_tokens * out) / 1e6)
     if msg.stop_reason == "refusal":
         raise RuntimeError("Claude declined this prompt")
+    if msg.stop_reason == "max_tokens":
+        raise RuntimeError(f"Claude's answer was cut off at {CLAUDE_MAX_TOKENS} tokens")
     text = next((b.text for b in msg.content if b.type == "text"), "")
     json.loads(_strip_fences(text))
     print(f"  answer by {msg.model}")
