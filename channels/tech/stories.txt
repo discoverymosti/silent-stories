@@ -1,7 +1,6 @@
 # Discovery Mosti TECH idea queue: one per line, "genre | idea" (explainer, tip, product, list, myths, hacks, versus, repos, news).
 # The top line is used next. When fewer than 5 are left the AI adds more, and one fresh tech news
 # story (Hacker News front page) is put on top at most once a day.
-explainer | How song-recognition apps like Shazam name a tune in seconds: your phone turns the sound into a starfield of loudest-frequency peaks and matches that pattern against millions of song fingerprints.
 explainer | How streaming video squeezes a whole movie through your internet: most frames save only the pixels that changed since the last picture instead of redrawing the entire image.
 tip | Copy text straight out of any photo or screenshot with your phone's built-in text recognition (Live Text on iPhone, Google Lens on Android), no typing needed.
 list | 5 free tools already hidden in your phone that replace paid apps: document scanner, measuring tape, magnifier, QR reader and voice recorder, with the money each one saves.
