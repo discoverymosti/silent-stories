@@ -1,0 +1,303 @@
+{
+ "seq": 16,
+ "genre": "tragedy",
+ "idea": "An old clockmaker winds every clock in his shop each morning for his late wife who loved their chime, until a little girl asks to learn the winding.",
+ "storyboard": {
+  "logline": "An old clockmaker winds a hundred clocks every morning for his late wife who loved their chime, but his hands are failing, until a little girl asks to learn, and after he is gone she keeps the chimes ringing.",
+  "beats": [
+   "Every morning at six, an old clockmaker climbs a ladder to wind a hundred clocks.",
+   "He does it because his late wife loved their chime, so he never misses a day.",
+   "But his hands now shake, and today the winding key slips and falls.",
+   "So the key rolls to the doorway, where a little girl stops every day to hear the chimes.",
+   "So she hands the key back and bravely asks him to teach her.",
+   "So he laughs for the first time in years, and every morning they wind the clocks together.",
+   "But one morning no chime rings, and his chair is empty.",
+   "So she finds his key left beside his wife's photo, like a gift meant for her.",
+   "So she wipes her tears, climbs the ladder and winds the big clock herself.",
+   "So at six every clock chimes at once, and the old couple's memory smiles on."
+  ],
+  "title": "बूढ़ा घड़ीसाज़ पत्नी की याद में रोज़ भरता था सौ घड़ियाँ",
+  "description": "एक बूढ़ा घड़ीसाज़ दस साल से हर सुबह छह बजे सौ घड़ियों में चाबी भरता था।\nउसकी पत्नी को इन घड़ियों की एक साथ बजती घंटी सबसे प्यारी थी।\nफिर काँपते हाथों के बीच एक छोटी बच्ची ने पूछा, क्या मुझे भी सिखाओगे?\nयादों, वादों और एक अधूरी धुन की दिल छू लेने वाली हिंदी कहानी।\nऐसी ही आवाज़ में सुनाई गई कहानियों के लिए DiscoveryMosti को Subscribe करें।",
+  "hashtags": [
+   "#हिंदीकहानी",
+   "#HindiStory",
+   "#EmotionalStory",
+   "#घड़ीसाज़",
+   "#SadStory"
+  ],
+  "tags": [
+   "hindi kahani",
+   "हिंदी कहानी",
+   "emotional story",
+   "sad hindi story",
+   "dukh bhari kahani",
+   "दिल छू लेने वाली कहानी",
+   "animated story hindi",
+   "cartoon kahani",
+   "old clockmaker story",
+   "घड़ीसाज़ की कहानी",
+   "ghadisaz ki kahani",
+   "pati patni ki yaad",
+   "grandpa and little girl story",
+   "clock shop story",
+   "short story with moral"
+  ],
+  "social_caption": "हर सुबह छह बजे, सौ घड़ियाँ, एक ही वजह: उसकी पत्नी की प्यारी घंटी।\nफिर एक छोटी बच्ची ने चाबी भरना सीखा, और धुन कभी नहीं रुकी।\nलोग चले जाते हैं, धुन रह जाती है 🕰️\n#हिंदीकहानी #HindiStory #EmotionalStory #SadStory #घड़ीसाज़ #AnimatedStory #DilChhooLeneWali #Yaadein #StoryTime #DiscoveryMosti",
+  "thumbnail_prompt": "B standing on a tall wooden ladder beside a giant round wall clock, hugging the long brass winding key with a red tassel to her chest, smiling through tears, faint glowing figures of A and C arm in arm behind her in golden window light, dozens of clocks around, clean warm empty space at the top of the vertical frame",
+  "thumbnail_text": "WHO WINDS THEM NOW?",
+  "style": "2D hand-drawn cartoon illustration, bold clean black outlines, flat cel-shaded colours, bright saturated palette, simple expressive characters with big eyes, flat hand-drawn animated TV series look",
+  "grade": "golden",
+  "music_mood": "sad",
+  "ending": "लोग चले जाते हैं, धुन रह जाती है।",
+  "cast": [
+   {
+    "id": "A",
+    "name": "old clockmaker",
+    "look": "cartoon elderly man about 78, thin and slightly stooped, warm brown skin, bald head with tufts of white hair at the sides, big bushy white moustache, kind big brown eyes behind round brass-rimmed spectacles, signature long brass winding key with a red tassel always in his hand, mustard-yellow knitted cardigan over a white collared shirt, brown trousers, brown slippers"
+   },
+   {
+    "id": "B",
+    "name": "little girl",
+    "look": "cartoon girl about 8, small and lively, dark brown skin, very big round black eyes, curly black hair in two puffs tied with bright yellow ribbons, signature small red backpack, knee-length teal dress, white sneakers"
+   },
+   {
+    "id": "C",
+    "name": "late wife",
+    "look": "cartoon elderly woman about 75, soft round face, warm brown skin, silver hair in a neat bun with a small red flower, gentle smiling big eyes, lavender cardigan over a long cream dress; seen only in a small wooden-framed portrait or as a faint golden glowing memory"
+   }
+  ],
+  "locations": [
+   {
+    "id": "L1",
+    "look": "small old clock shop interior at dawn, warm wooden walls covered with dozens of round, square and cuckoo clocks, one giant round wall clock with a tall wooden ladder beside it, a worn workbench with tools and an empty wooden chair, a big round window letting in golden morning light, teal-green clock faces as the one strong accent colour, simple uncluttered shapes"
+   },
+   {
+    "id": "L2",
+    "look": "the clock shop's front doorway seen from a quiet cobbled street in early morning, a teal-green wooden door with a small brass bell, stone doorstep, glimpse of clocks glowing warmly inside, soft pale sky, simple uncluttered background"
+   }
+  ],
+  "scenes": [
+   {
+    "shot": "wide",
+    "image_prompt": "A stands high on the tall wooden ladder beside the giant round wall clock, both arms stretched up, turning the brass key with the red tassel with fierce determined focus, his tiny figure dwarfed by the huge clock, dozens of clocks around him",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "golden dawn light from the round window on the right, long soft shadows",
+    "camera": "zoom_in",
+    "music": "calm",
+    "query": "old clock shop",
+    "caption": "कब तक बजेंगी ये घंटियाँ?",
+    "narration": "हर सुबह छह बजे, बूढ़े घड़ीसाज़ अपनी सौ घड़ियों में चाबी भरते हैं।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "clock winding",
+    "ambience": "clock ticking",
+    "hush": false,
+    "seconds": 4.3,
+    "move": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "A sits at the workbench holding the small wooden-framed portrait of C smiling, his eyes wet but his lips smiling softly, clocks behind him ringing with little golden sound rings",
+    "cast": [
+     "A",
+     "C"
+    ],
+    "location": "L1",
+    "lighting": "warm window light from the left, gentle glow on his face",
+    "camera": "zoom_in",
+    "music": "calm",
+    "query": "old man holding photo",
+    "caption": "दस साल से, हर रोज़",
+    "narration": "उनकी पत्नी को ये घंटियाँ प्यारी थीं। वो चली गईं, घंटियाँ नहीं रुकीं।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "clock chime",
+    "ambience": "clock ticking",
+    "hush": false,
+    "seconds": 4.3,
+    "move": ""
+   },
+   {
+    "shot": "extreme close-up",
+    "image_prompt": "A's wrinkled hands trembling with cartoon wobble lines as the brass key with the red tassel slips from his fingers, his alarmed wide eyes behind spectacles at the top edge of the frame",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "warm light from above, deeper shadows around the hands",
+    "camera": "pan_up",
+    "music": "build",
+    "query": "trembling hands dropping key",
+    "caption": "हाथ अब साथ नहीं देते",
+    "narration": "पर अब हाथ काँपते हैं। आज चाबी उँगलियों से फिसलकर गिर गई।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "metal key drop",
+    "ambience": "clock ticking",
+    "hush": false,
+    "seconds": 4.0,
+    "move": "Same framing one moment later: A's trembling hands are empty and open, the brass key with the red tassel is mid-fall below them, nearly at the wooden floor, his eyes behind the spectacles wider in shock"
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "The brass key with the red tassel rolls over the stone doorstep toward the white sneakers of B, who stands at the teal-green door peeking in at the glowing clocks, big eyes full of wonder looking down at the rolling key",
+    "cast": [
+     "B"
+    ],
+    "location": "L2",
+    "lighting": "soft pale morning light, warm glow from inside the shop",
+    "camera": "pan_right",
+    "music": "build",
+    "query": "key rolling doorstep",
+    "caption": "उसकी सबसे प्यारी आवाज़",
+    "narration": "चाबी लुढ़ककर दरवाज़े तक पहुँची, जहाँ एक बच्ची रोज़ घंटियाँ सुनने रुकती थी।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "coin rolling on floor",
+    "ambience": "quiet street",
+    "hush": false,
+    "seconds": 4.3,
+    "move": "Same framing one moment later: the key has stopped at B's sneakers and B has knelt down on the stone doorstep, picking it up in her small hand, examining it with wonder"
+   },
+   {
+    "shot": "over-the-shoulder",
+    "image_prompt": "Over A's stooped shoulder, B stands in the doorway holding the brass key out with both hands, mouth open asking, hopeful huge eyes and eyebrows raised, leaning forward on tiptoe",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L2",
+    "lighting": "warm glow from inside the shop on her face, pale sky behind",
+    "camera": "zoom_in",
+    "music": "build",
+    "query": "child asking grandpa",
+    "caption": "",
+    "narration": "उसने दोनों हाथों से चाबी लौटाई और पूरी हिम्मत जुटाकर पूछा।",
+    "dialogue": "बाबा, मुझे भी चाबी भरना सिखाओगे?",
+    "dialogue_voice": "girl",
+    "sfx": "",
+    "ambience": "quiet street",
+    "hush": false,
+    "seconds": 5.5,
+    "move": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "A laughs with crinkled eyes while guiding B's small hands as she turns a key in a mantel clock on the workbench, B grinning proudly; the clocks all around have tiny cartoon faces leaning in and smiling at them",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L1",
+    "lighting": "bright golden window light, cheerful soft shadows",
+    "camera": "pan_left",
+    "music": "build",
+    "query": "grandpa teaching child",
+    "caption": "हर सुबह, एक नया पाठ",
+    "narration": "बरसों बाद बाबा हँसे। फिर हर सुबह दो जोड़ी हाथ चाबी भरने लगे।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "",
+    "ambience": "clock ticking",
+    "hush": false,
+    "seconds": 4.3,
+    "move": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "B stands frozen just inside the dim, silent shop with her red backpack, both hands over her mouth, staring at A's empty wooden chair at the workbench holding his folded mustard-yellow cardigan, every clock on the walls stopped with no sound rings",
+    "cast": [
+     "B"
+    ],
+    "location": "L1",
+    "lighting": "cool grey dawn light, the shop inside dim and still",
+    "camera": "zoom_in",
+    "music": "tension",
+    "query": "empty chair silent shop",
+    "caption": "",
+    "narration": "पर एक सुबह कोई घंटी नहीं बजी। बाबा की कुर्सी खाली थी।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "shop door bell",
+    "ambience": "",
+    "hush": true,
+    "seconds": 4.0,
+    "move": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "On the worn workbench the brass key with the red tassel lies carefully placed beside the small wooden-framed portrait of C smiling, B's small hand reaching toward it, her tearful face at the edge of the frame",
+    "cast": [
+     "B",
+     "C"
+    ],
+    "location": "L1",
+    "lighting": "single soft beam of window light on the key and the portrait",
+    "camera": "zoom_out",
+    "music": "tension",
+    "query": "key beside old photo",
+    "caption": "अब ये चाबी उसकी है",
+    "narration": "मेज़ पर पत्नी की तस्वीर के पास उनकी चाबी रखी थी, जैसे कोई अमानत।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "",
+    "ambience": "",
+    "hush": false,
+    "seconds": 4.6,
+    "move": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "B at the top of the tall wooden ladder grips the brass key in the giant wall clock with both hands, cheeks wet, jaw set with determination, mouth open speaking",
+    "cast": [
+     "B"
+    ],
+    "location": "L1",
+    "lighting": "first golden rays entering through the round window behind her",
+    "camera": "pan_up",
+    "music": "silence",
+    "query": "girl winding wall clock",
+    "caption": "",
+    "narration": "बच्ची ने आँसू पोंछे, सीढ़ी चढ़ी और चाबी घुमाते हुए बोली।",
+    "dialogue": "बाबा, अम्मा की घंटी बजेगी।",
+    "dialogue_voice": "girl",
+    "sfx": "clock winding",
+    "ambience": "",
+    "hush": true,
+    "seconds": 5.2,
+    "move": "Same framing one moment later: B has turned the key a half turn, her wrists rotated, the giant clock's hands starting to move, her mouth still open speaking, a small determined smile forming"
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "Same composition as the opening: B stands high on the tall ladder beside the giant round wall clock, arms raised, beaming through tears as every clock chimes at once with golden sound rings and tiny cartoon notes, while in the golden window light faint glowing figures of A and C stand arm in arm smiling up at her",
+    "cast": [
+     "B",
+     "A",
+     "C"
+    ],
+    "location": "L1",
+    "lighting": "rich golden dawn light from the round window, warm glow filling the shop",
+    "camera": "zoom_out",
+    "music": "peak",
+    "query": "clocks chiming sunrise",
+    "caption": "घंटियाँ आज भी बजती हैं",
+    "narration": "छह बजे सारी घड़ियाँ एक साथ बज उठीं। लोग चले जाते हैं, धुन रह जाती है।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "clock chimes",
+    "ambience": "clock ticking",
+    "hush": false,
+    "seconds": 5.2,
+    "move": ""
+   }
+  ],
+  "characters": "",
+  "genre": "tragedy",
+  "headline": "",
+  "subline": ""
+ },
+ "written": "2026-12-11T04:31Z"
+}
