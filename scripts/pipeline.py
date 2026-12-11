@@ -185,9 +185,10 @@ SOUND_RULES = """SOUND RULES (a film's sound design: the voice and the score, pl
 - "ambience": the background of the place, 1-3 English words, e.g. "rain", "busy market", "night
   crickets", "city traffic", "forest birds", "classroom", "wind", "sea waves"; "" for an indoor quiet room.
   Scenes in the same place keep the same ambience.
-- "hush": true for the 1 to 3 strongest moments (a shock, a reveal, a heartbreak, the turning point),
+HUSH_RULE = """- "hush": true for the 1 to 3 strongest moments (a shock, a reveal, a heartbreak, the turning point),
   where the music falls away and only the voice and the world are heard; false everywhere else.
 """
+SOUND_RULES += HUSH_RULE
 WORDS_PER_SECOND = 2.4  # calm storytelling pace
 
 NO_TEXT = ("No text, no letters, no captions, no speech bubbles, no signs or papers with writing, "
@@ -1582,7 +1583,7 @@ def fix_screenplay(sb: dict, idea: str) -> None:
     print(f"  screenplay check: {'; '.join(x[:160] for x in problems)}")
     keys = ("shot", "image_prompt", "cast", "location", "lighting", "camera", "music", "query", "caption", "seconds") \
         + (("narration",) if VOICED else ()) + (("dialogue", "dialogue_voice") if CHARACTERS else ()) \
-        + (("sfx", "ambience", "hush") if SOUND_FX else ())
+        + (("sfx", "ambience", "hush") if SOUND_FX else ("hush",) if not TECH else ())
     try:
         fix = json.loads(_strip_fences(ask_ai(SCREENPLAY_FIX_PROMPT.format(
             channel=CHANNEL_NAME, idea=idea, problems="\n".join(f"- {x}" for x in problems),
@@ -2013,6 +2014,9 @@ def storyboard(genre: str, idea: str) -> dict:
     if SOUND_FX:
         prompt = prompt.replace("VISUAL RULES", SOUND_RULES + "\nVISUAL RULES", 1).replace(
             '"seconds": number}]}', '"sfx": str, "ambience": str, "hush": bool, "seconds": number}]}')
+    elif not TECH:  # no sound library: the music can still fall away at the strongest moments
+        prompt = prompt.replace("VISUAL RULES", "SOUND RULES\n" + HUSH_RULE + "\nVISUAL RULES", 1).replace(
+            '"seconds": number}]}', '"hush": bool, "seconds": number}]}')
     prompt += lessons_text()
     if HINDI_META and not TECH:
         prompt += HINDI_META_RULE
