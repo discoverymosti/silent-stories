@@ -1,0 +1,332 @@
+{
+ "seq": 11,
+ "genre": "slice-of-life",
+ "idea": "During a monsoon power cut, a whole apartment building drifts down to the one flat with a working lantern and ends up sharing dinner on the stairs.",
+ "storyboard": {
+  "logline": "When a monsoon power cut leaves a hungry eight-year-old boy with half-cooked rice, he follows the smell of khichdi down to an old woman's lantern, the whole building follows him, and the dark stairwell becomes one shared dinner table they keep even after the lights return.",
+  "beats": [
+   "Hook: the whole apartment building eats dinner on the stairs by one lantern, but how?",
+   "Earlier, a monsoon storm cuts the power, so a hungry boy's rice is left half-cooked.",
+   "So he steps out onto the stairs, but every neighbour's phone torch is dying too.",
+   "But a smell of khichdi rises from below, so it pulls him downstairs.",
+   "So he reaches the old woman's door, where her lantern burns and she calls him in.",
+   "But half the building has followed their noses down behind him.",
+   "So, with a tiny flat and a tiny pot, she sets her lantern on the stairs.",
+   "So every door opens and food comes down the steps to the lantern.",
+   "So neighbours who never talked now share plates and laugh.",
+   "But the power comes back, so she smiles and asks them to switch it off.",
+   "So they stay in lantern light, and the boy learns light comes from open doors."
+  ],
+  "title": "बारिश में बत्ती गई, पूरी बिल्डिंग ने सीढ़ियों पर खाना खाया",
+  "description": "बारिश में बत्ती गई और एक बूढ़ी नानी की लालटेन ने पूरी बिल्डिंग को जोड़ दिया।\nआठ साल का छोटू कच्चे चावल से परेशान था, तभी नीचे से खिचड़ी की खुशबू आई।\nदेखते ही देखते चालीस पड़ोसी रोटी, अचार और दाल लेकर सीढ़ियों पर बैठ गए।\nऔर जब बत्ती लौटी, तो किसी ने उसे जलाना नहीं चाहा।\nऐसी ही प्यारी हिंदी कहानियों के लिए चैनल को सब्सक्राइब करें।",
+  "hashtags": [
+   "#हिंदीकहानी",
+   "#HindiStory",
+   "#बारिशकीरात",
+   "#Neighbours",
+   "#SliceOfLife"
+  ],
+  "tags": [
+   "hindi kahani",
+   "हिंदी कहानी",
+   "hindi story",
+   "animated story hindi",
+   "cartoon kahani",
+   "बारिश की कहानी",
+   "monsoon story",
+   "power cut story",
+   "बत्ती गुल",
+   "neighbours sharing dinner",
+   "lantern story",
+   "padosi ki kahani",
+   "apartment building story",
+   "heartwarming hindi story",
+   "slice of life animation"
+  ],
+  "social_caption": "बारिश की रात, बत्ती गुल, और एक लालटेन जिसने पूरी बिल्डिंग को सीढ़ियों पर एक साथ बिठा दिया।\nआप अपने पड़ोसी से आखिरी बार कब मिले थे? कमेंट में बताइए 🏮\n#हिंदीकहानी #HindiStory #बारिश #Monsoon #Neighbours #पड़ोसी #AnimatedStory #SliceOfLife #Heartwarming",
+  "thumbnail_prompt": "Vertical image: A holds her glowing brass lantern high in a dark stairwell, beaming warmly; B beside her grins with stuffed cheeks, holding up a steel plate; C and a crowd of neighbours of varied ages and ethnicities lean in from the dark steps behind with delighted faces; deep blue darkness all around, golden lantern glow in the centre, bright red stair railing as accent, clean dark empty space at the top for text.",
+  "thumbnail_text": "ONE LANTERN, FORTY NEIGHBOURS",
+  "style": "2D hand-drawn cartoon illustration, bold clean black outlines, flat cel-shaded colours, bright saturated palette, simple expressive characters with big eyes, flat hand-drawn animated TV series look",
+  "grade": "warm",
+  "music_mood": "warm",
+  "ending": "रोशनी खुले दरवाज़ों से आती है",
+  "cast": [
+   {
+    "id": "A",
+    "name": "lantern grandmother",
+    "look": "cartoon old woman about 75, short and plump, warm brown skin, white hair in a low round bun, big kind dark eyes behind round silver-rimmed glasses, deep smile lines; signature: always carries an old glowing brass kerosene lantern; wears a mustard-yellow long cotton tunic with loose white trousers and a maroon shawl over her shoulders, simple brown slippers"
+   },
+   {
+    "id": "B",
+    "name": "hungry boy",
+    "look": "cartoon boy of 8, small and skinny, light brown skin, messy black hair with one big tuft sticking straight up, huge round dark eyes, gap-toothed grin; signature: hair tuft and a dented steel plate he carries; wears an oversized red-and-white striped t-shirt, green shorts and blue rubber slippers"
+   },
+   {
+    "id": "C",
+    "name": "upstairs neighbour",
+    "look": "cartoon young man in his late 20s, tall and thin, dark brown skin, short black curly hair, big expressive eyes, thin moustache; signature: round orange headphones always around his neck; wears a teal hoodie, grey track pants and white socks with no shoes"
+   }
+  ],
+  "locations": [
+   {
+    "id": "L1",
+    "look": "B's small apartment kitchen at night during a power cut, modern era, plain cabinets, steel pressure cooker on a simple counter, one window with rain streaks and lightning, everything in deep cool blue darkness, accent colour bright red cooker handle"
+   },
+   {
+    "id": "L2",
+    "look": "narrow concrete apartment stairwell at night, modern era, cream walls, grey steps, metal railing painted bright red as accent, rain-streaked landing window, a single bare ceiling bulb, deep blue shadows above and warm golden lantern light below when lit"
+   },
+   {
+    "id": "L3",
+    "look": "ground-floor landing outside A's flat at night, modern era, green-painted wooden door, small shoe rack and round doormat, a potted money plant, warm orange light spilling from inside, blue darkness on the stairs behind"
+   }
+  ],
+  "scenes": [
+   {
+    "shot": "wide",
+    "image_prompt": "Crowded stairwell on a rainy night, rain streaking the landing window, lit only by A's brass lantern on a middle step; neighbours of varied ages and ethnicities sit on every step eating and laughing; B in front, cheeks stuffed with food, eyes huge with delight, holds his steel plate up toward the viewer; C two steps behind mid-laugh; A sits beside the lantern beaming",
+    "cast": [
+     "A",
+     "B",
+     "C"
+    ],
+    "location": "L2",
+    "lighting": "warm golden lantern glow from the centre, deep blue shadows at the top of the stairs",
+    "camera": "zoom_in",
+    "music": "calm",
+    "query": "lantern dinner stairs",
+    "caption": "एक लालटेन, चालीस भूखे लोग?",
+    "narration": "उस बारिश की रात, पूरी बिल्डिंग ने एक लालटेन के सहारे खाना खाया।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "plates clinking",
+    "ambience": "rain",
+    "hush": false,
+    "seconds": 4.3,
+    "move": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "B stands on a stool in the dark kitchen, lightning flashing in the window behind him, lifting the lid of a dead pressure cooker and staring in horror at half-cooked hard rice, cartoon rumble lines around his growling belly",
+    "cast": [
+     "B"
+    ],
+    "location": "L1",
+    "lighting": "cold blue lightning flash from the window, rest in deep blue darkness",
+    "camera": "pan_right",
+    "music": "calm",
+    "query": "power cut kitchen",
+    "caption": "रात आठ बजे, सब अंधेरा",
+    "narration": "बत्ती गई, और आठ साल के छोटू का चावल कच्चा रह गया।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "thunder crack",
+    "ambience": "rain",
+    "hush": false,
+    "seconds": 4.0,
+    "move": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "B steps out onto the dark stairwell landing; beside him C holds up his phone with its torch still shining but flickering weakly; on the steps above, other neighbours' phone lights glow faintly and blink",
+    "cast": [
+     "B",
+     "C"
+    ],
+    "location": "L2",
+    "lighting": "weak white phone-torch beams fading into deep blue darkness",
+    "camera": "pan_left",
+    "music": "build",
+    "query": "phone torch dying",
+    "caption": "दस मंज़िल, एक भी रोशनी नहीं",
+    "narration": "वो बाहर निकला, पर सबकी टॉर्च भी बुझ रही थी।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "",
+    "ambience": "rain",
+    "hush": false,
+    "seconds": 4.3,
+    "move": "Same framing: C's phone torch has gone completely dark and his shoulders slump in frustration; B looks up in dismay as the neighbours' phone lights above have all blinked out, leaving the stairwell in deep blue darkness"
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "A golden ribbon of khichdi steam shaped like a curling hand floats up the stairwell from below and gently holds B's finger, tugging him toward the steps down; B rises onto tiptoe, eyes closed, sniffing with a blissful smile, little steam swirls dancing around his hair tuft",
+    "cast": [
+     "B"
+    ],
+    "location": "L2",
+    "lighting": "soft warm golden glow rising from below into blue darkness",
+    "camera": "pan_up",
+    "music": "build",
+    "query": "food aroma steam",
+    "caption": "भूख रास्ता ढूँढ लेती है",
+    "narration": "तभी नीचे से खिचड़ी की खुशबू आई, मानो उँगली पकड़कर बुला रही हो।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "sniff",
+    "ambience": "rain",
+    "hush": false,
+    "seconds": 4.3,
+    "move": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "The green door swings open; A holds up her glowing brass lantern, mouth open as she warmly calls out, waving B inside with her free hand; B at the doorway with a hopeful gap-toothed grin; a small steaming pot of khichdi on a tiny stove behind her",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L3",
+    "lighting": "warm orange lantern light spilling out of the doorway onto B's face",
+    "camera": "zoom_in",
+    "music": "build",
+    "query": "old woman lantern",
+    "caption": "ग्राउंड फ़्लोर, सबसे पुराना घर",
+    "narration": "खुशबू उसे नानी के दरवाज़े तक ले गई। नानी बोलीं...",
+    "dialogue": "आ जा बेटा, खिचड़ी तैयार है।",
+    "dialogue_voice": "old_woman",
+    "sfx": "door creak",
+    "ambience": "rain",
+    "hush": false,
+    "seconds": 5.2,
+    "move": ""
+   },
+   {
+    "shot": "over-the-shoulder",
+    "image_prompt": "Over A's shoulder: behind B, C and a long line of neighbours squeeze down the stairs toward the door, every nose lifted high sniffing the air, holding empty plates and bowls; A's eyebrows shoot up in surprise",
+    "cast": [
+     "A",
+     "B",
+     "C"
+    ],
+    "location": "L3",
+    "lighting": "lantern glow on the front faces, the crowd fading into blue shadow",
+    "camera": "zoom_out",
+    "music": "tension",
+    "query": "crowd on stairs",
+    "caption": "एक पतीला, चालीस मेहमान",
+    "narration": "पर पीछे-पीछे आधी बिल्डिंग भी अपनी नाक के सहारे चली आई।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "footsteps on stairs",
+    "ambience": "rain",
+    "hush": false,
+    "seconds": 3.7,
+    "move": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "A steps out from her cramped tiny doorway onto the dark stairwell with her small khichdi pot on her hip, bending to place her brass lantern on a middle step with a determined smile; neighbours on the steps above and below wait in blue shadow",
+    "cast": [
+     "A"
+    ],
+    "location": "L2",
+    "lighting": "golden lantern light blooming outward from the centre, blue shadows retreating",
+    "camera": "zoom_out",
+    "music": "silence",
+    "query": "lantern on stairs",
+    "caption": "",
+    "narration": "घर छोटा था, पतीला भी। तो नानी ने लालटेन सीढ़ियों पर रख दी।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "",
+    "ambience": "rain",
+    "hush": true,
+    "seconds": 4.3,
+    "move": "Same framing: the lantern now sits on the step and A straightens up, hands on hips, smiling; golden light spreads up the cream walls like a sunrise and the neighbours on the steps gasp, their faces now glowing warm"
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "Doors open up and down the stairwell: C hurries down the steps with a tall wobbling stack of rotis, a woman passes a big pickle jar hand to hand, a man carries a pot of dal, everyone grinning as the food travels down toward the lantern",
+    "cast": [
+     "C"
+    ],
+    "location": "L2",
+    "lighting": "warm lantern glow from below, open doorways glowing faintly orange",
+    "camera": "pan_left",
+    "music": "peak",
+    "query": "neighbours sharing food",
+    "caption": "हर घर से थोड़ा-थोड़ा",
+    "narration": "फिर हर दरवाज़ा खुला, किसी की रोटी आई तो किसी का अचार।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "jar lid pop",
+    "ambience": "rain",
+    "hush": false,
+    "seconds": 4.0,
+    "move": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "On the steps, C laughs so hard his eyes squeeze shut as a grey-haired neighbour he never spoke to feeds him a bite from their shared steel plate; B giggles between them, rice on his chin",
+    "cast": [
+     "B",
+     "C"
+    ],
+    "location": "L2",
+    "lighting": "warm golden lantern light on the faces, soft blue background",
+    "camera": "zoom_in",
+    "music": "release",
+    "query": "friends eating laughing",
+    "caption": "सालों बाद पहली बातचीत",
+    "narration": "सालों से अनजान पड़ोसी आज एक-दूसरे की थाली से खा रहे थे।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "",
+    "ambience": "rain",
+    "hush": false,
+    "seconds": 4.0,
+    "move": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "Stairwell glowing only with lantern light, the bare ceiling bulb dark; neighbours eat on the steps; A sits by her lantern with a mischievous smile, mouth open speaking",
+    "cast": [
+     "A"
+    ],
+    "location": "L2",
+    "lighting": "harsh white bulb light flooding the stairwell, softer lantern glow beside A",
+    "camera": "zoom_out",
+    "music": "peak",
+    "query": "light bulb turns on",
+    "caption": "",
+    "narration": "तभी बत्ती लौट आई, पर नानी मुस्कुराकर बोलीं...",
+    "dialogue": "बत्ती बुझा दो, लालटेन काफ़ी है।",
+    "dialogue_voice": "old_woman",
+    "sfx": "light switch click",
+    "ambience": "rain",
+    "hush": false,
+    "seconds": 4.6,
+    "move": "Same framing: the ceiling bulb suddenly blazes bright white, neighbours squint and freeze mid-bite; A, still smiling with mouth open speaking, raises one finger and points at the light switch on the wall"
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "Wide stairwell with the ceiling bulb switched off: every apartment door up the stairs stands wide open, warm golden light spilling from each doorway onto the steps, meeting A's brass lantern glowing on the middle step; neighbours eat and laugh on every step; B in front holds his steel plate up with a huge grin; C behind him laughing; A beaming beside the lantern",
+    "cast": [
+     "A",
+     "B",
+     "C"
+    ],
+    "location": "L2",
+    "lighting": "warm golden lantern glow from the centre, deep blue shadows at the top of the stairs",
+    "camera": "zoom_out",
+    "music": "release",
+    "query": "open doors warm light",
+    "caption": "आज कोई ऊपर नहीं जाता",
+    "narration": "उस रात समझ आया, रोशनी बिजली से नहीं, खुले दरवाज़ों से होती है।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "",
+    "ambience": "rain",
+    "hush": false,
+    "seconds": 4.3,
+    "move": ""
+   }
+  ],
+  "characters": "",
+  "genre": "slice-of-life",
+  "headline": "",
+  "subline": ""
+ },
+ "written": "2026-12-11T04:13Z"
+}
