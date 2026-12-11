@@ -1,0 +1,272 @@
+{
+ "seq": 24,
+ "genre": "versus",
+ "idea": "Local AI on your laptop vs. cloud AI chatbots, compared fairly: where your words travel, which one works offline, which can run bigger and smarter models, and what each really costs.",
+ "storyboard": {
+  "logline": "Should you run AI on your own laptop or use a cloud chatbot? Local AI keeps your words private and works offline but runs smaller models, while cloud AI runs the biggest, smartest models but sends your words away and often costs monthly.",
+  "beats": [
+   "Hook: the same AI question can take two very different roads from your laptop.",
+   "Cloud road: your typed words travel over the internet to a company's faraway data center.",
+   "There, huge servers think, send the answer back, and may store the chat depending on the company.",
+   "Local road: the model runs inside the laptop itself, so the words never leave the machine.",
+   "Because nothing has to travel, local AI keeps working on a plane with no Wi-Fi.",
+   "The cloud's strength: whole halls of powerful chips run the biggest, smartest models.",
+   "The local limit: a laptop's memory decides how big a model fits, so local models are usually smaller.",
+   "Cloud cost: free plans exist, but the best models usually mean a monthly bill.",
+   "Local cost: the apps are often free, but you pay up front for a stronger laptop.",
+   "Takeaway part one: if privacy and offline use matter most, local AI fits you.",
+   "Takeaway part two: if you want the smartest model, go cloud; back to the two roads, now understood."
+  ],
+  "title": "Local AI vs Cloud AI: Where Your Words Really Go",
+  "description": "Local AI vs cloud AI: your words either stay on your laptop or travel across the world.\nCloud chatbots send your prompts to big data centers that run the largest, smartest AI models.\nLocal AI runs offline on your own computer for more privacy, but laptop memory limits model size.\nWe also compare the real costs: free plans, monthly subscriptions and stronger hardware.\nSubscribe to Discovery Mosti TECH for tech explained simply.",
+  "hashtags": [
+   "#LocalAI",
+   "#CloudAI",
+   "#AIPrivacy",
+   "#OfflineAI",
+   "#TechExplained"
+  ],
+  "tags": [
+   "artificial intelligence",
+   "AI chatbot",
+   "local AI",
+   "cloud AI",
+   "local AI vs cloud AI",
+   "run AI on laptop",
+   "offline AI",
+   "AI privacy",
+   "is AI chat private",
+   "where do AI chats go",
+   "local LLM",
+   "run AI without internet",
+   "AI chatbot cost",
+   "best way to use AI",
+   "AI explained simply"
+  ],
+  "social_caption": "Your AI questions take one of two roads: across the world to a data center, or nowhere at all.\nLocal AI wins on privacy and offline use, cloud AI wins on raw brainpower. Which road do you take? 🤖\n#LocalAI #CloudAI #AIPrivacy #OfflineAI #ArtificialIntelligence #TechExplained #AIChatbot #TechTips #LearnTech",
+  "thumbnail_prompt": "Vertical split composition: on the left, a chunky cartoon laptop with a glowing padlock shield around it and its words as glowing dots staying inside; on the right, a giant glowing cloud holding a data center with a huge glowing brain, words as dots flying up into it. A stands in the center between them, arms out toward both, wide-eyed with delight. Bright teal background on the left, warm orange on the right, clean empty space at the top, no text or logos.",
+  "thumbnail_text": "PRIVACY OR POWER",
+  "style": "3D animated cartoon, stylized characters with big expressive eyes and simple rounded shapes, bold readable silhouettes, vibrant saturated colours, soft warm lighting, polished animated family film look",
+  "grade": "teal_orange",
+  "music_mood": "curious",
+  "ending": "Privacy stays local, power lives in clouds.",
+  "cast": [
+   {
+    "id": "A",
+    "name": "guide robot",
+    "look": "small friendly cartoon robot about knee-high, round egg-shaped body in glossy white with teal panels, big round glowing cyan eyes on a dark visor face, short bendy arms with mitten hands, stubby legs, one signature curly antenna topped with a glowing orange bulb, a small orange scarf around its neck"
+   }
+  ],
+  "locations": [
+   {
+    "id": "L1",
+    "look": "bright minimal cartoon home desk: rounded pale wooden desk, chunky unbranded silver laptop, soft teal wall, one round window showing blue daytime sky, a small potted plant, uncluttered"
+   },
+   {
+    "id": "L2",
+    "look": "stylized sky network world: puffy white clouds in a bright blue sky, a big rounded cartoon data center building floating on a cloud, rows of server racks with teal and orange glowing lights, glowing data paths drawn as dotted lines, daytime"
+   },
+   {
+    "id": "L3",
+    "look": "cutaway inside of a laptop, drawn like a clean diagram: dark teal circuit board with glowing traces, one big square processor chip in the center, rows of chunky memory chip blocks beside it, orange glowing accents, no text"
+   },
+   {
+    "id": "L4",
+    "look": "cartoon airplane cabin: rounded window seat in soft gray, fold-down tray table, oval window showing white clouds and blue sky, calm daytime light"
+   }
+  ],
+  "scenes": [
+   {
+    "shot": "close-up",
+    "image_prompt": "A chunky unbranded laptop on the desk sends glowing dots of words along two paths: one shoots up out the round window into the sky, the other curls back inside the laptop. A stands beside the keyboard, head tilted, watching both paths.",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "bright daylight from the window on the left, soft shadows",
+    "camera": "zoom_in",
+    "music": "calm",
+    "query": "laptop data two paths",
+    "caption": "Cloud AI vs laptop AI",
+    "narration": "Your AI questions take two roads: across the world, or nowhere at all.",
+    "seconds": 4.1,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "A long trail of glowing orange dots representing typed words races along a dotted path across the sky, over puffy clouds, toward a big rounded data center floating far away on a cloud.",
+    "cast": [],
+    "location": "L2",
+    "lighting": "bright blue sky light, glowing orange data trail",
+    "camera": "pan_right",
+    "music": "build",
+    "query": "data travelling network",
+    "caption": "Cloud: words leave your device",
+    "narration": "With cloud chatbots, your words zip over the internet to a company's faraway computers.",
+    "seconds": 4.4,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "Cutaway of the floating data center: server racks light up as a glowing brain shape above them processes the orange dots; a stream of teal answer dots flies back out, while one glowing blank chat bubble slides into a small filing drawer.",
+    "cast": [],
+    "location": "L2",
+    "lighting": "cool server glow inside, warm orange highlights on the data",
+    "camera": "zoom_in",
+    "music": "build",
+    "query": "data center servers processing",
+    "caption": "",
+    "narration": "Huge servers think, reply, and may save your chat, depending on the company.",
+    "seconds": 4.1,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "Inside the laptop cutaway: glowing word dots flow from the keyboard edge straight into the big central chip and loop around inside a glowing teal shield bubble that seals the whole circuit board, nothing escaping.",
+    "cast": [],
+    "location": "L3",
+    "lighting": "teal circuit glow with orange highlights on the chip",
+    "camera": "zoom_out",
+    "music": "build",
+    "query": "laptop processor chip glowing",
+    "caption": "Local: private by design",
+    "narration": "Local AI flips that. The model runs inside your laptop, so your chats stay there.",
+    "seconds": 4.1,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "A chunky unbranded laptop on an airplane tray table shows glowing blank answer bubbles appearing on screen, while a crossed-out wifi wave symbol floats above it and white clouds drift past the oval window.",
+    "cast": [],
+    "location": "L4",
+    "lighting": "soft daylight from the oval window, gentle cabin glow",
+    "camera": "pan_left",
+    "music": "build",
+    "query": "laptop on airplane tray",
+    "caption": "No internet required",
+    "narration": "Which means it keeps working on a plane, or anywhere the Wi-Fi gives up.",
+    "seconds": 4.4,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "A vast hall of glowing server racks stretching into the distance on a floating cloud, thousands of chips pulsing orange, powering one enormous glowing brain that fills the space above them.",
+    "cast": [],
+    "location": "L2",
+    "lighting": "dramatic cool blue hall light with bright orange chip glow",
+    "camera": "pan_up",
+    "music": "tension",
+    "query": "server room rows glowing",
+    "caption": "",
+    "narration": "But the cloud has muscle: rooms of powerful chips running the biggest, smartest models.",
+    "seconds": 4.4,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "extreme close-up",
+    "image_prompt": "Memory chip blocks inside the laptop form an open box: a small glowing brain sits snugly inside, while a giant glowing brain presses down against the edges. A peeks in from the side, face calm and curious.",
+    "cast": [
+     "A"
+    ],
+    "location": "L3",
+    "lighting": "teal circuit glow, orange rim light on the brains",
+    "camera": "zoom_in",
+    "music": "tension",
+    "query": "memory chips circuit board",
+    "caption": "Memory limits model size",
+    "narration": "Your laptop only fits what its memory holds, so local models are usually smaller.",
+    "seconds": 4.4,
+    "move": "Same framing: the giant glowing brain bounces off the edges of the memory-chip box and cannot fit, the small brain still snug inside; A's face has changed to eyes wide and mouth open in surprise.",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "A friendly cartoon chatbot cloud floats with a small gift ribbon tied on one side, and on the other side gold coins drop into a slot as a blank calendar page flips, unlocking a bigger glowing brain behind a little gate.",
+    "cast": [],
+    "location": "L2",
+    "lighting": "bright sky light, warm gold glints on the coins",
+    "camera": "pan_right",
+    "music": "tension",
+    "query": "coins subscription payment",
+    "caption": "Cloud: free tier, paid upgrades",
+    "narration": "Cloud chatbots have free plans, but the best models usually mean a monthly bill.",
+    "seconds": 4.4,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "On the desk, a glowing gift box tied with a ribbon pops open to release a small glowing AI brain into the laptop, while beside it a single tall pile of gold coins stands next to a bigger, beefier laptop with chunky cooling fans.",
+    "cast": [],
+    "location": "L1",
+    "lighting": "warm window light from the left, soft shadows",
+    "camera": "zoom_out",
+    "music": "silence",
+    "query": "new laptop purchase",
+    "caption": "Local: pay once for hardware",
+    "narration": "Local apps are often free, but you might pay up front for a beefier laptop.",
+    "seconds": 4.4,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "A giant cartoon balance scale on the desk, level and still: the left pan holds the laptop wrapped in a glowing teal padlock shield with a small toy airplane beside it; the right pan holds a puffy cloud with a glowing orange brain.",
+    "cast": [],
+    "location": "L1",
+    "lighting": "bright even daylight, teal and orange glow from each pan",
+    "camera": "zoom_in",
+    "music": "peak",
+    "query": "balance scale comparison",
+    "caption": "Privacy and offline: go local",
+    "narration": "So if privacy and offline use matter most, local AI is your friend.",
+    "seconds": 4.1,
+    "move": "Same framing: the left pan with the shielded laptop and toy airplane has sunk down heavily and glows bright teal, while the right pan with the cloud and brain has risen high, the scale clearly tipped toward local.",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "The same laptop on the desk sends glowing word dots along the same two paths, one up through the round window to the sky, one curling inside; A stands beside the keyboard, arms at its sides, looking back and forth between the two paths.",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "bright daylight from the window on the left, soft shadows",
+    "camera": "zoom_out",
+    "music": "release",
+    "query": "robot pointing at sky",
+    "caption": "Biggest brains: go cloud",
+    "narration": "Want the smartest brain around? Go cloud. Same question, two roads, your call.",
+    "seconds": 4.1,
+    "move": "Same framing: A has turned toward the window, now smiling and pointing one arm up at the path rising into the sky toward the cloud.",
+    "dialogue": "",
+    "dialogue_voice": ""
+   }
+  ],
+  "fact_flags": [
+   "Scene 4: 'nothing leaves' overstated, since some local apps still check for updates or send usage data; narrowed it to the chats themselves.",
+   "Scene 9: not everyone needs to buy a beefier laptop to run small local models; softened 'you pay' to 'you might pay'."
+  ],
+  "characters": "",
+  "genre": "versus",
+  "headline": "",
+  "subline": ""
+ },
+ "written": "2026-12-11T04:37Z"
+}
