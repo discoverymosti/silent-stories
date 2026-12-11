@@ -90,3 +90,6 @@
 2026-12-11T04:47Z | claude claude-opus-5-5 | 0.0424
 2026-12-11T04:47Z | claude claude-opus-5-5 | 0.0533
 2026-12-11T04:47Z | claude claude-opus-5-5 | 0.0074
+2026-12-11T04:49Z | claude claude-opus-5-5 | 0.2428
+2026-12-11T04:49Z | claude claude-opus-5-5 | 0.0254
+2026-12-11T04:49Z | claude claude-opus-5-5 | 0.0553
