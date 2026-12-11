@@ -51,5 +51,22 @@
    "glasses": true,
    "size": 0.8
   }
+ },
+ "Robo Chacha": {
+  "robot Robo Chacha": {
+   "kind": "robot",
+   "color": "#3b6fb6",
+   "size": 1.2
+  },
+  "young mechanic Tara": {
+   "kind": "girl",
+   "skin": "#c68e5e",
+   "hair": "#2b1a10",
+   "top": "#f08a24",
+   "bottom": "#f08a24",
+   "shoes": "#5a3b22",
+   "hairStyle": "ponytail",
+   "pants": true
+  }
  }
 }
