@@ -1,0 +1,273 @@
+{
+ "seq": 13,
+ "genre": "myths",
+ "idea": "3 AI myths busted: chatbots do not look answers up in a giant database, they predict words one piece at a time; you do not always need the internet, because small models run offline; and the biggest model is not always the best for simple jobs.",
+ "storyboard": {
+  "logline": "Do AI chatbots look up answers, always need the internet and work best when they are the biggest? No: they predict words one piece at a time, small models run offline, and the right size beats the biggest for simple jobs.",
+  "beats": [
+   "Hook: three popular AI beliefs are wrong, shown as three bubbles around a glowing chatbot phone.",
+   "Myth one appears: the chatbot as a giant library of stored answers, and that library cracks away.",
+   "The truth: the model picks the most likely next tiny word piece from a few candidates.",
+   "It adds that piece and loops back to guess again, so the answer grows bit by bit.",
+   "Because it guesses, a confident answer can still hide a wrong piece, so double-check.",
+   "Myth two appears: AI seems to need a long cable to a faraway data center.",
+   "The truth: the cable snaps, yet a small model keeps answering from the phone's own chip.",
+   "Payoff: it works offline on a plane and the words stay locked inside the phone.",
+   "Myth three appears: a giant AI brain machine next to a tiny chip, facing one small mistake.",
+   "The truth: the tiny chip fixes the typo instantly while the giant one still drains power.",
+   "Aha and loop: back to the opening phone, all three myths busted, the right size beats the biggest."
+  ],
+  "title": "AI Myths Busted: Chatbots Don't Look Anything Up",
+  "description": "AI myths busted: your chatbot doesn't look up answers, it predicts them word by word.\nAI language models build every reply one small piece at a time, picking the most likely next word.\nSmall AI models can run offline right on your phone or laptop, so your words stay on the device.\nAnd the biggest AI model isn't always best: for simple jobs, smaller models are faster and cheaper.\nSubscribe to Discovery Mosti TECH for tech explained simply.",
+  "hashtags": [
+   "#AIMyths",
+   "#ArtificialIntelligence",
+   "#Chatbots",
+   "#TechExplained",
+   "#OfflineAI"
+  ],
+  "tags": [
+   "artificial intelligence",
+   "AI explained",
+   "AI myths",
+   "how chatbots work",
+   "how AI chatbots work",
+   "does AI look up answers",
+   "AI predicts next word",
+   "large language model explained",
+   "offline AI",
+   "AI without internet",
+   "on device AI",
+   "small AI models",
+   "small vs large language models",
+   "AI myths busted",
+   "tech explained simply"
+  ],
+  "social_caption": "Your chatbot doesn't search a giant database. It guesses the next word, again and again.\nPlus: AI can work with no internet, and bigger isn't always better. 🤖\n#AIMyths #ArtificialIntelligence #Chatbots #TechExplained #OfflineAI #AI #MachineLearning #TechTips #LearnTech #DiscoveryMostiTECH",
+  "thumbnail_prompt": "Vertical image: A, the small white robot with the glowing orange antenna, points up in amazement at a huge glowing chat bubble rising from a chunky unbranded phone; the bubble is made of glowing orange word-piece tiles, with three candidate tiles hovering over the next empty slot, each with a glowing bar of different height and the tallest lighting up. Clean deep teal gradient background, big empty space at the top, no readable text.",
+  "thumbnail_text": "IT JUST GUESSES",
+  "style": "3D animated cartoon, stylized characters with big expressive eyes and simple rounded shapes, bold readable silhouettes, vibrant saturated colours, soft warm lighting, polished animated family film look",
+  "grade": "teal_orange",
+  "music_mood": "curious",
+  "ending": "Pick the AI that fits the job.",
+  "headline": "3 AI Myths",
+  "subline": "you still believe",
+  "cast": [
+   {
+    "id": "A",
+    "name": "guide robot",
+    "look": "small friendly cartoon robot about knee-high, round egg-shaped glossy white body with teal side panels, dark face screen with two big round glowing cyan eyes, signature single bendy orange antenna topped with a glowing orange bulb, short stubby arms with three-fingered teal hands, two little rounded feet, a small orange scarf around its neck"
+   }
+  ],
+  "locations": [
+   {
+    "id": "L1",
+    "look": "bright minimal cartoon studio stage, smooth deep teal gradient background, glossy pale floor with soft reflections, one warm orange accent glow, clean and uncluttered, daytime studio light"
+   },
+   {
+    "id": "L2",
+    "look": "inside-the-AI digital space, dark teal void with a faint glowing grid floor, floating glowing orange word-piece tiles and cyan data dots, simple diagram-like layout, no readable text"
+   },
+   {
+    "id": "L3",
+    "look": "cartoon airplane cabin window seat, rounded oval window showing fluffy white clouds and blue sky, pale grey seat back with a fold-down tray table, bright daytime, simple and uncluttered with an orange accent seat cushion"
+   },
+   {
+    "id": "L4",
+    "look": "clean cartoon desk workspace, plain teal wall, light wooden desk top, one small white note card on the desk, warm orange accent lamp glow, daytime, uncluttered"
+   }
+  ],
+  "scenes": [
+   {
+    "shot": "close-up",
+    "image_prompt": "A holds up a chunky unbranded phone; a huge glowing chat bubble bursts out of the screen, and three floating bubbles orbit it with simple icons: a stack of books, a wifi wave, a giant brain. A stares up wide-eyed with curiosity.",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "soft warm key light from the front, orange rim glow on the phone",
+    "camera": "zoom_in",
+    "music": "calm",
+    "query": "robot holding phone",
+    "caption": "3 AI myths fooling everyone",
+    "narration": "Three things most people believe about AI chatbots are wrong. Let's bust them.",
+    "seconds": 4.1,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "A gigantic cartoon library of filing cabinets towers to the ceiling, with a tiny chunky phone at its base shining a search beam up into it; the library stands solid and whole.",
+    "cast": [],
+    "location": "L1",
+    "lighting": "cool teal ambient light, warm orange glow from the search beam",
+    "camera": "pan_up",
+    "music": "build",
+    "query": "giant filing cabinets library",
+    "caption": "#1 Myth: AI searches databases",
+    "narration": "Myth one: chatbots look up answers in a giant database. Not even close.",
+    "seconds": 4.1,
+    "move": "Same wide framing: the tiny phone's search beam still points up, but the towering library of filing cabinets has cracked apart and is fading away like a mirage, leaving the empty stage behind it.",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "A row of glowing orange word-piece tiles forming a half-built sentence; above the next empty slot hover three candidate tiles, each with a glowing bar of a different height, and the tallest bar lights up bright.",
+    "cast": [],
+    "location": "L2",
+    "lighting": "glowing orange tiles against dark teal, soft bloom",
+    "camera": "zoom_in",
+    "music": "build",
+    "query": "glowing data blocks",
+    "caption": "Prediction, piece by piece",
+    "narration": "Instead, they predict a likely next piece of text, often part of a word.",
+    "seconds": 3.8,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "The chosen tile clicks into place, a glowing arrow loops from the end of the sentence back into a round glowing prediction core, which pops out the next tile; the sentence grows longer like a train of tiles.",
+    "cast": [],
+    "location": "L2",
+    "lighting": "bright cyan glow from the core, orange tile highlights",
+    "camera": "pan_right",
+    "music": "build",
+    "query": "glowing loop animation",
+    "caption": "",
+    "narration": "They add that piece, guess again, and build your answer bit by bit.",
+    "seconds": 4.1,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "A big confident chat bubble wearing a shiny gold star badge, while a large magnifying glass passes over it and reveals one cracked red tile hidden inside its sentence.",
+    "cast": [],
+    "location": "L2",
+    "lighting": "golden shine on the badge, red warning glow inside the lens",
+    "camera": "zoom_in",
+    "music": "tension",
+    "query": "magnifying glass closeup",
+    "caption": "Guessing, not knowing",
+    "narration": "So they can sound totally sure and still be wrong. Double-check important stuff.",
+    "seconds": 4.1,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "A chunky phone on the left linked by a very long glowing cable of cyan data dots stretching across the stage to a giant faraway data center of tall server towers on the right horizon.",
+    "cast": [],
+    "location": "L1",
+    "lighting": "cool teal light, bright cyan dots streaming along the cable",
+    "camera": "pan_right",
+    "music": "build",
+    "query": "data center servers",
+    "caption": "#2 Myth: always needs internet",
+    "narration": "Myth two: AI always needs the internet to reach some faraway data center.",
+    "seconds": 4.1,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "Cutaway view of the chunky phone: its glowing wifi wave icon has just switched off and gone grey, the long data cable is starting to snap loose, and a small chip inside is beginning to glow orange.",
+    "cast": [],
+    "location": "L1",
+    "lighting": "warm orange glow from the chip inside, dim grey on the broken cable",
+    "camera": "zoom_in",
+    "music": "build",
+    "query": "smartphone chip cutaway",
+    "caption": "No signal needed",
+    "narration": "Nope. Small models can run right on your phone's chip, even with Wi-Fi off.",
+    "seconds": 4.4,
+    "move": "Same cutaway framing: the data cable now dangles fully snapped, the wifi icon stays grey, and the small chip glows bright orange, sending a stream of answer dots up onto the screen where they form a chat bubble.",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "The chunky phone lies on an airplane tray table by the window with clouds outside, a glowing answer bubble on its screen, and a glowing padlock-shaped bubble wraps the data dots so they stay inside the phone.",
+    "cast": [],
+    "location": "L3",
+    "lighting": "bright daylight from the airplane window on the right, soft shadows",
+    "camera": "pan_left",
+    "music": "release",
+    "query": "airplane window clouds",
+    "caption": "",
+    "narration": "So it even works on a plane, and your words can stay on the phone.",
+    "seconds": 4.4,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "A gigantic glowing brain-shaped machine towers over the desk beside a tiny palm-sized glowing brain chip; both face the same small note card that has one smudged red mistake on it.",
+    "cast": [],
+    "location": "L4",
+    "lighting": "warm lamp glow from the left, cool teal wall, dramatic scale contrast",
+    "camera": "pan_up",
+    "music": "silence",
+    "query": "big and small comparison",
+    "caption": "#3 Myth: biggest is best",
+    "narration": "Myth three: the biggest model is always best. Bigger brain, better answers, right?",
+    "seconds": 4.1,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "A stands beside the tiny brain chip on the desk as it fires one quick orange spark at the note card's red smudge, while the giant brain machine behind is only slowly warming up, plugged into a huge battery.",
+    "cast": [
+     "A"
+    ],
+    "location": "L4",
+    "lighting": "bright orange spark highlight, warm lamp glow, cool teal wall",
+    "camera": "zoom_in",
+    "music": "peak",
+    "query": "small chip fixing mistake",
+    "caption": "Small wins simple jobs",
+    "narration": "For simple jobs like fixing typos, small models are faster, cheaper and use less power.",
+    "seconds": 4.7,
+    "move": "Same framing: the note card is now spotless, A throws both arms up in delight next to the tiny chip, and the giant brain machine is still warming up while its huge battery has drained almost empty.",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "Same framing as the opening: A holds up the chunky phone with the big glowing chat bubble, the three orbiting bubbles (books, wifi wave, giant brain) now each glowing calm green as busted, and A smiles knowingly.",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "soft warm key light from the front, orange rim glow on the phone",
+    "camera": "zoom_out",
+    "music": "release",
+    "query": "robot holding phone",
+    "caption": "Fit beats size",
+    "narration": "AI isn't a magic library. It's a word guesser, and the right size can beat the biggest.",
+    "seconds": 4.9,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   }
+  ],
+  "fact_flags": [
+   "Scene 3: chatbots often sample a likely token rather than always the single most likely one, and tokens can be whole words, so the line was ",
+   "Scene 8: on-device processing keeps text local only if the app does not send it elsewhere, so 'stay' became 'can stay'.",
+   "Scene 11: 'the right size beats the biggest' overgeneralized, so it became 'can beat'."
+  ],
+  "characters": "",
+  "genre": "myths"
+ },
+ "written": "2026-12-11T04:07Z"
+}
