@@ -123,7 +123,15 @@ def paid_period_over() -> bool:
     except ValueError:
         return True  # a date that can't be read: be safe, no paid models
 SPEND = ROOT / "spend.txt"
+SPEND_LOG = SPEND  # where log_spend writes; a bank run writes its own file (no clash with uploads)
+# Screenplays written ahead (BANK_WRITE=N): while the paid Claude credit lasts, Claude writes finished
+# screenplays into bank/<format>/; uploads use them first, so Claude's writing outlives the key.
+BANK_DIR = CH_DIR / "bank" / FORMAT
+BANK_WRITE = int(os.getenv("BANK_WRITE") or 0)
+BANK_RESERVE = float(os.getenv("BANK_RESERVE_USD") or 8)  # Claude credit kept for the live uploads
+BANK_LIVE = ("news", "repos")  # written on the day, never ahead
 PAID = False  # decided once per run by decide_tier()
+CLAUDE_FAILS = 0  # Claude calls that failed this run (a bank run keeps only screenplays Claude wrote)
 # $ per million input / output tokens, for the spend log (an unknown model is costed as the dearest)
 CLAUDE_PRICES = {"claude-fable-5-1": (10.0, 50.0), "claude-opus-5-5": (4.0, 20.0),
                  "claude-sonnet-5-5": (2.0, 10.0), "claude-haiku-5-5": (0.10, 0.50)}
@@ -276,6 +284,93 @@ def next_story() -> tuple[str, str] | None:
     return None
 
 
+def bank_file(idea: str) -> Path:
+    import hashlib
+    return BANK_DIR / f"{hashlib.sha1(idea.encode('utf-8')).hexdigest()[:12]}.json"
+
+
+def banked() -> list[dict]:
+    """Screenplays written ahead, oldest first."""
+    out = []
+    for f in sorted(BANK_DIR.glob("*.json")) if BANK_DIR.exists() else []:
+        try:
+            d = json.loads(f.read_text(encoding="utf-8"))
+            if d.get("storyboard", {}).get("scenes"):
+                out.append(d)
+        except (OSError, ValueError):
+            pass
+    return sorted(out, key=lambda d: d.get("seq", 0))
+
+
+def bank_main() -> int:
+    """Write up to BANK_WRITE screenplays ahead with the paid Claude credit (queue order, then fresh ideas),
+    within this run's share (BANK_SHARE) of the credit left above BANK_RESERVE_USD."""
+    global SPEND_LOG, STORIES
+    decide_tier()
+    if not PAID:
+        print("Bank: the paid tier is off: nothing written ahead.")
+        return 0
+    OUT.mkdir(exist_ok=True)  # fresh ideas go into the bank only: the real queue file is never touched
+    shutil.copy(STORIES, OUT / "bank_queue.txt")
+    STORIES = OUT / "bank_queue.txt"
+    SPEND_LOG = ROOT / "bank" / f"spend-{CHANNEL}-{FORMAT}.txt"
+    SPEND_LOG.parent.mkdir(parents=True, exist_ok=True)
+    BANK_DIR.mkdir(parents=True, exist_ok=True)
+    left = PAID_CREDIT - BANK_RESERVE - month_spend(month="", what="claude")
+    cap = max(0.0, left * float(os.getenv("BANK_SHARE") or 0.25))
+    print(f"Bank: up to {BANK_WRITE} screenplays for up to ${cap:.2f} "
+          f"(${left:.2f} of Claude credit left above the ${BANK_RESERVE:g} kept for uploads)")
+    start = month_spend(SPEND_LOG, month="", what="claude")
+    have = {d.get("idea") for d in banked()}
+    seq = max([d.get("seq", 0) for d in banked()] + [0])
+    made, tried, refills, misses = 0, set(), 0, 0
+    while made < BANK_WRITE:
+        spent = month_spend(SPEND_LOG, month="", what="claude") - start
+        if spent >= cap or not paid_ok():
+            print(f"Bank: stopping, ${spent:.2f} of this run's ${cap:.2f} used")
+            break
+        todo = [(g, i) for g, i in queue() if g not in BANK_LIVE and i not in have and i not in tried]
+        if not todo:
+            n = len(queue())
+            if refills >= 8:
+                break
+            refills += 1
+            refill_queue(min_left=n + 1)
+            if len(queue()) <= n:
+                break
+            continue
+        genre, idea = todo[0]
+        tried.add(idea)
+        print(f"[{genre}] {idea}")
+        fails = CLAUDE_FAILS
+        try:
+            sb = storyboard(genre, idea)
+        except (SystemExit, Exception) as e:  # one bad screenplay never stops the others
+            print(f"  bank: skipped ({str(e)[:200]})")
+            sb = None
+        if sb is None or CLAUDE_FAILS > fails:  # only Claude's own work is kept for later
+            misses += 1
+            print("  bank: not kept (Claude did not write all of it); the queue writes it live later")
+            if misses >= 3:
+                print("Bank: Claude failed three screenplays in a row: stopping")
+                break
+            continue
+        misses = 0
+        seq += 1
+        bank_file(idea).write_text(json.dumps({"seq": seq, "genre": genre, "idea": idea, "storyboard": sb,
+                                               "written": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")},
+                                              indent=1, ensure_ascii=False), encoding="utf-8")
+        made += 1
+        print(f"  banked {made}: {sb.get('title')} ({len(sb['scenes'])} scenes)")
+        if os.getenv("BANK_SAVE_CMD"):  # save each one as it is written: a time-out loses nothing
+            subprocess.run(os.environ["BANK_SAVE_CMD"], shell=True, cwd=ROOT)
+    if os.getenv("BANK_SAVE_CMD"):
+        subprocess.run(os.environ["BANK_SAVE_CMD"], shell=True, cwd=ROOT)
+    spent = month_spend(SPEND_LOG, month="", what="claude") - start
+    print(f"Bank: {made} screenplays written for ${spent:.2f}; {len(banked())} waiting in {BANK_DIR.relative_to(ROOT)}/")
+    return 0
+
+
 def queue() -> list[tuple[str, str]]:
     """Every (genre, idea) waiting in the queue, top first."""
     out = []
@@ -297,6 +392,8 @@ def mark_done(idea: str, video_id: str | None) -> None:
         base = "https://youtu.be/" if FILM else "https://youtube.com/shorts/"
         stamp = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
         f.write(f"{idea} | {(base + video_id) if video_id else 'not uploaded'} | {stamp} | {FORMAT}\n")
+    if video_id and bank_file(idea).exists():
+        bank_file(idea).unlink()
     if video_id and STYLE_TEST and FORMAT == "short":
         with STYLE_TEST_LOG.open("a", encoding="utf-8") as f:
             f.write(f"{video_id} | {VISUAL_STYLE.split()[0][:30]} | {stamp}\n")
@@ -777,7 +874,8 @@ def lessons_text() -> str:
 def month_spend(log: Path | None = None, month: str | None = None, what: str = "") -> float:
     """Estimated paid AI cost logged this calendar month (spend.txt lines: time | what | usd);
     month="" adds up every month, what="claude" only the lines for that service."""
-    log = log or SPEND
+    if log is None:  # the uploads' log plus every bank run's own log
+        return sum(month_spend(f, month, what) for f in [SPEND, *sorted((ROOT / "bank").glob("spend-*.txt"))])
     if not log.exists():
         return 0.0
     month = datetime.now(timezone.utc).strftime("%Y-%m") if month is None else month
@@ -793,7 +891,7 @@ def month_spend(log: Path | None = None, month: str | None = None, what: str = "
 
 
 def log_spend(what: str, usd: float, log: Path | None = None) -> None:
-    with (log or SPEND).open("a", encoding="utf-8") as f:
+    with (log or SPEND_LOG).open("a", encoding="utf-8") as f:
         f.write(f"{datetime.now(timezone.utc):%Y-%m-%dT%H:%MZ} | {what} | {usd:.4f}\n")
 
 
@@ -1414,6 +1512,8 @@ def ask_ai(prompt: str, creative: bool = True) -> str:
         try:
             return ask_claude(prompt)
         except Exception as e:  # noqa: BLE001 - paid is a bonus: the next provider takes over
+            global CLAUDE_FAILS
+            CLAUDE_FAILS += 1
             print(f"  Claude unavailable ({str(e)[:150]}); trying the next provider")
     if creative and CODING_KEY and not _coding_off:
         try:
@@ -4621,6 +4721,8 @@ def main() -> int:
         return voice_test(Path(os.environ["VOICE_TEST_DIR"]))
     if TEASER:
         return teaser_main()
+    if BANK_WRITE > 0:
+        return bank_main()
     # Scheduled runs skip if this format was uploaded in the last few hours. With a catch-up
     # cron 2 h after each slot, a run GitHub delayed or dropped is made up for, never doubled.
     recent = float(os.getenv("SKIP_IF_UPLOADED_WITHIN_HOURS") or 0)
@@ -4669,6 +4771,10 @@ def main() -> int:
             return 0
         genre, idea = item
         folder = recording = sb = None
+        ready = banked() if not os.getenv("STORY_OVERRIDE") and genre not in BANK_LIVE else []
+        if ready:  # a screenplay written ahead by Claude goes first
+            genre, idea, sb = ready[0]["genre"], ready[0]["idea"], ready[0]["storyboard"]
+            print(f"Screenplay written ahead on {ready[0].get('written', '?')} ({len(ready) - 1} more waiting)")
     print(f"[{genre}] {idea}")
 
     OUT.mkdir(exist_ok=True)

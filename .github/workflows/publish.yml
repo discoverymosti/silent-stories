@@ -31,12 +31,21 @@ on:
         description: "Timer mode: upload only if this window's video isn't up yet (format and preview are ignored)"
         type: boolean
         default: false
+      bank_write:
+        description: "Write this many screenplays ahead with the paid Claude credit (no video; 0 = normal run)"
+        type: string
+        default: "0"
+      bank_share:
+        description: "Share of the Claude credit left (above the reserve kept for uploads) this bank run may use"
+        type: string
+        default: "0.25"
 
 permissions:
   contents: write
 
 concurrency:
-  group: publish
+  # a bank run (screenplays written ahead, no video) never holds up the uploads
+  group: ${{ (inputs.bank_write || '0') != '0' && format('bank-{0}-{1}', github.workflow, inputs.format) || 'publish' }}
   cancel-in-progress: false
 
 jobs:
@@ -67,7 +76,7 @@ jobs:
           cache: pip
 
       - name: Install ffmpeg + fonts
-        if: steps.due.outputs.go == 'true'
+        if: (inputs.bank_write || '0') == '0' && steps.due.outputs.go == 'true'
         timeout-minutes: 8
         env:
           DEBIAN_FRONTEND: noninteractive
@@ -107,6 +116,7 @@ jobs:
         if: steps.due.outputs.go == 'true'
         run: |
           pip install -r requirements.txt
+          [ "${{ inputs.bank_write || '0' }}" = "0" ] || exit 0  # a bank run writes text only
           # code-drawn scenes (DIAGRAMS): drawn in the runner's own Chrome; a small Chromium only if that is missing
           if [ "${{ vars.DIAGRAMS || '1' }}" = "1" ] || [ "${{ vars.TOON || '1' }}" = "1" ]; then
             pip install "playwright>=1.48" || true
@@ -114,14 +124,14 @@ jobs:
           fi
 
       - name: Voice model cache
-        if: steps.due.outputs.go == 'true' && (vars.NARRATION || 'clone') == 'clone' && hashFiles('voice/sample.*', 'channels/tech/voice/sample.*') != ''
+        if: (inputs.bank_write || '0') == '0' && steps.due.outputs.go == 'true' && (vars.NARRATION || 'clone') == 'clone' && hashFiles('voice/sample.*', 'channels/tech/voice/sample.*') != ''
         uses: actions/cache@v4
         with:
           path: ~/.cache/huggingface
           key: voice-model-chatterbox-0.1.7
 
       - name: Install voice cloning (your own voice, from voice/sample.*)
-        if: steps.due.outputs.go == 'true' && (vars.NARRATION || 'clone') == 'clone' && hashFiles('voice/sample.*', 'channels/tech/voice/sample.*') != ''
+        if: (inputs.bank_write || '0') == '0' && steps.due.outputs.go == 'true' && (vars.NARRATION || 'clone') == 'clone' && hashFiles('voice/sample.*', 'channels/tech/voice/sample.*') != ''
         timeout-minutes: 15
         run: |
           pip install torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
@@ -198,16 +208,20 @@ jobs:
           VOICE_EXAGGERATION: ${{ vars.VOICE_EXAGGERATION }}
           VOICE_TEMPERATURE: ${{ vars.VOICE_TEMPERATURE }}
           SKIP_UPLOAD: ${{ github.event_name == 'workflow_dispatch' && !inputs.only_if_due && inputs.skip_upload || 'false' }}
+          BANK_WRITE: ${{ !inputs.only_if_due && inputs.bank_write || '0' }}
+          BANK_SHARE: ${{ inputs.bank_share }}
+          BANK_RESERVE_USD: ${{ vars.BANK_RESERVE_USD }}
+          BANK_SAVE_CMD: scripts/bank_save.sh
         run: |
           python scripts/pipeline.py
           # after the weekly film: a vertical teaser Short cut from the film's own pictures. Best
           # effort: it must never fail this step, or the film's upload wouldn't be recorded
-          if [ "$VIDEO_FORMAT" = film ]; then
+          if [ "$VIDEO_FORMAT" = film ] && [ "$BANK_WRITE" = 0 ]; then
             VIDEO_FORMAT=teaser python scripts/pipeline.py || echo "::warning::teaser Short failed; the film itself is up"
           fi
 
       - name: Cross-post to Instagram, Facebook and X
-        if: success() && steps.due.outputs.go == 'true' && !(github.event_name == 'workflow_dispatch' && inputs.skip_upload && !inputs.only_if_due)
+        if: (inputs.bank_write || '0') == '0' && (success() && steps.due.outputs.go == 'true' && !(github.event_name == 'workflow_dispatch' && inputs.skip_upload && !inputs.only_if_due))
         continue-on-error: true
         env:
           YT_PRIVACY: ${{ vars.YT_PRIVACY || 'public' }}
@@ -219,7 +233,7 @@ jobs:
         run: python scripts/crosspost.py
 
       - name: Keep video as downloadable artifact
-        if: always() && steps.due.outputs.go == 'true'
+        if: (inputs.bank_write || '0') == '0' && (always() && steps.due.outputs.go == 'true')
         uses: actions/upload-artifact@v7
         with:
           name: short-${{ github.run_number }}
@@ -236,7 +250,7 @@ jobs:
           if-no-files-found: ignore
 
       - name: Update story queue
-        if: steps.due.outputs.go == 'true'
+        if: (inputs.bank_write || '0') == '0' && (steps.due.outputs.go == 'true')
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
