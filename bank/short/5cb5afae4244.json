@@ -1,0 +1,302 @@
+{
+ "seq": 44,
+ "genre": "fact",
+ "idea": "@mithu Mithu breaks the jungle news live from a coral reef that the octopus has three hearts and blue blood, while Kachhua Kaka slowly swims in with the camera just as the octopus changes color and vanishes into the rocks.",
+ "storyboard": {
+  "logline": "Parrot reporter Mithu wants to show the world live that the octopus has three hearts and blue blood, but his slow tortoise cameraman never arrives in time, and by the time he does, the octopus has changed colour and vanished into the rocks.",
+  "beats": [
+   "Mithu stands on a reef rock and shouts breaking news: a sea creature has three hearts, but no camera is there.",
+   "So he points down into the water, where the octopus crawls over the coral on its eight arms.",
+   "So we look inside the octopus and find two small hearts pushing blood through its gills.",
+   "But there is more: a third, bigger heart pumps blood through the whole body.",
+   "But the real shock is the colour: its blood is blue, because it carries copper instead of iron.",
+   "So when the octopus swims, its big heart stops, which is why it would rather crawl.",
+   "But such big news needs a camera, so Mithu turns and shouts for Kachhua Kaka, still far away on the beach.",
+   "But the shouting and flapping alarm the octopus, so its skin turns the exact colour of the rock.",
+   "So it melts into the rocks, and Mithu searches the empty water in shock.",
+   "But only now does Kachhua Kaka paddle in with the camera, asking where the news is."
+  ],
+  "title": "Jungle Ki Khabar: ऑक्टोपस के तीन दिल और नीला खून",
+  "description": "ऑक्टोपस के तीन दिल होते हैं और खून नीला, मिट्ठू तोते की लाइव रिपोर्ट!\nदो छोटे दिल गलफड़ों में खून भेजते हैं, और तीसरा बड़ा दिल पूरे शरीर में।\nइसके खून में लोहे की जगह ताँबा होता है, इसीलिए वो नीला दिखता है।\nपर कैमरामैन कछुआ काका इतने धीमे हैं कि ऑक्टोपस रंग बदलकर पत्थरों में छिप जाता है।\nऐसी और मज़ेदार जंगल की ख़बरों के लिए चैनल को सब्सक्राइब करें!",
+  "hashtags": [
+   "#JungleKiKhabar",
+   "#ऑक्टोपस",
+   "#OctopusFacts",
+   "#JungleKiKhabar",
+   "#AnimalFacts",
+   "#रोचकतथ्य"
+  ],
+  "tags": [
+   "animal facts",
+   "octopus facts",
+   "ऑक्टोपस",
+   "octopus three hearts",
+   "octopus blue blood",
+   "ऑक्टोपस के तीन दिल",
+   "नीला खून",
+   "octopus ke teen dil",
+   "animal facts in hindi",
+   "jaanwaron ke rochak tathya",
+   "amazing facts hindi",
+   "octopus color change",
+   "octopus camouflage",
+   "jungle ki khabar",
+   "समुद्री जीव"
+  ],
+  "social_caption": "ब्रेकिंग न्यूज़: ऑक्टोपस के तीन दिल हैं और खून नीला! 🐙\nमिट्ठू तोता लाइव रिपोर्ट कर रहा था, पर कछुआ काका कैमरा लेकर कब पहुँचे?\n#ऑक्टोपस #OctopusFacts #JungleKiKhabar #AnimalFacts #रोचकतथ्य #HindiFacts #समुद्र #OceanLife #KidsLearning #ScienceForKids",
+  "thumbnail_prompt": "Vertical image: C the octopus floats in front of the orange coral of L2, its body drawn as a see-through cutaway showing three glowing hearts and bright blue blood flowing through it, while A pokes his head down through the water surface from above, eyes huge and beak wide open in shock, holding the acorn microphone; clean empty pale-turquoise water space at the top for text.",
+  "thumbnail_text": "3 HEARTS, BLUE BLOOD",
+  "style": "2D hand-drawn cartoon illustration, bold clean black outlines, flat cel-shaded colours, bright saturated palette, simple expressive characters with big eyes, flat hand-drawn animated TV series look",
+  "grade": "teal_orange",
+  "music_mood": "curious",
+  "ending": "ख़बर तेज़ थी, कैमरा धीमा।",
+  "cast": [
+   {
+    "id": "A",
+    "name": "parrot reporter Mithu",
+    "look": "bright green parrot with a red beak and a ring of pink round his neck, wearing a tiny blue press waistcoat with a white badge and holding a little microphone made from an acorn on a twig"
+   },
+   {
+    "id": "B",
+    "name": "tortoise cameraman Kachhua Kaka",
+    "look": "old olive-green tortoise with sleepy eyes and a grey moustache, a small wooden film camera strapped on top of his shell and a red cap worn backwards"
+   },
+   {
+    "id": "C",
+    "name": "reef octopus",
+    "look": "medium-sized cartoon octopus with a soft rounded head, smooth reddish-orange skin with pale cream spots, big round golden eyes with dark horizontal slit pupils and expressive eyebrows, eight long curling arms with pale cream suckers underneath, signature feature: the tip of one arm always curled into a little spiral; when shown in cutaway the body becomes see-through, revealing two small hearts near the gills and one bigger heart in the middle"
+   }
+  ],
+  "locations": [
+   {
+    "id": "L1",
+    "look": "sunny flat dark-grey rock sticking out at the edge of a clear turquoise coral lagoon, shallow see-through water around it, a strip of white sandy beach far behind, plain pale-blue sky, one bright orange coral fan visible under the water as the single accent colour, midday sun"
+   },
+   {
+    "id": "L2",
+    "look": "underwater coral reef in clear turquoise water, smooth grey-brown rocks with dark crevices, a few rounded coral heads, one bright orange coral fan as the single accent colour, soft sunbeams slanting down from the surface, simple uncluttered pale sandy floor, midday"
+   }
+  ],
+  "scenes": [
+   {
+    "shot": "medium",
+    "image_prompt": "A stands on the flat dark-grey rock in the lagoon, wings still folded, holding an acorn microphone up to his beak, beak just starting to open, eyes wide with excitement, a faint orange octopus shape visible under the water beside the rock",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "bright midday sun from above, crisp short shadows",
+    "camera": "zoom_in",
+    "music": "calm",
+    "query": "parrot squawking excitedly",
+    "caption": "तीन दिल, पर कैमरा कहाँ?",
+    "narration": "ब्रेकिंग न्यूज़! मिट्ठू चीख रहा है, समंदर में एक जीव के तीन दिल हैं!",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "parrot squawk",
+    "ambience": "sea waves",
+    "hush": false,
+    "seconds": 4.6,
+    "move": "A on the same rock in the same framing now has his wings flung wide, beak wide open shouting into the acorn microphone, feathers puffed up with excitement, the faint orange octopus shape still under the water beside the rock"
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "C crawls across the coral rocks on its eight long arms, arms stretching and curling forward, golden eyes looking toward the viewer, the orange coral fan beside it",
+    "cast": [
+     "C"
+    ],
+    "location": "L2",
+    "lighting": "soft sunbeams slanting down from the surface, gentle blue shadows",
+    "camera": "pan_right",
+    "music": "calm",
+    "query": "octopus crawling reef",
+    "caption": "आज का ख़ास मेहमान",
+    "narration": "ये है वो जीव, ऑक्टोपस, जो आठ बाँहों से मूंगे पर रेंगता है।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "underwater bubbles",
+    "ambience": "underwater",
+    "hush": false,
+    "seconds": 4.3,
+    "move": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "cutaway view: C's body turns see-through, showing two small hearts beside its feathery gills, each squeezing and pushing blood into the gills, C looking down at them in surprise",
+    "cast": [
+     "C"
+    ],
+    "location": "L2",
+    "lighting": "soft blue underwater light with a gentle glow from inside the body",
+    "camera": "zoom_in",
+    "music": "build",
+    "query": "octopus anatomy",
+    "caption": "दिल नंबर एक और दो",
+    "narration": "अंदर झाँको तो दो छोटे दिल हैं, जो गलफड़ों में खून भेजते हैं।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "",
+    "ambience": "underwater",
+    "hush": false,
+    "seconds": 4.3,
+    "move": ""
+   },
+   {
+    "shot": "extreme close-up",
+    "image_prompt": "inside the see-through body of C, all three hearts are visible: the two small ones by the gills and the third, much bigger heart in the middle pumping hard with bold motion lines, blood racing out from it to all eight arms",
+    "cast": [
+     "C"
+    ],
+    "location": "L2",
+    "lighting": "warm glow pulsing from the big heart against cool blue water",
+    "camera": "zoom_out",
+    "music": "build",
+    "query": "heart pumping animation",
+    "caption": "तीसरा दिल है बॉस",
+    "narration": "और तीसरा बड़ा दिल पूरे शरीर में खून दौड़ाता है। पूरे तीन!",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "heartbeat",
+    "ambience": "underwater",
+    "hush": false,
+    "seconds": 4.0,
+    "move": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "C's see-through body shows bright blue blood flowing through its veins instead of red, and inside one blue blood drop a small shiny copper-coloured nugget glows, C looking at its own blue arm in amazement",
+    "cast": [
+     "C"
+    ],
+    "location": "L2",
+    "lighting": "bright sunbeams from the surface making the blue blood glow",
+    "camera": "pan_up",
+    "music": "build",
+    "query": "octopus blue blood",
+    "caption": "",
+    "narration": "और खून? लाल नहीं, नीला! क्योंकि उसमें लोहे की जगह ताँबा होता है।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "",
+    "ambience": "underwater",
+    "hush": true,
+    "seconds": 4.3,
+    "move": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "C swims through the open water with arms trailing behind, face tired and cheeks puffed, its big heart visible inside it gone still and pale, C glancing longingly at a nearby rock to crawl on",
+    "cast": [
+     "C"
+    ],
+    "location": "L2",
+    "lighting": "clear blue water with strong sunbeams, long soft shadows on the sand",
+    "camera": "pan_left",
+    "music": "build",
+    "query": "octopus swimming open water",
+    "caption": "तैरना इसके लिए भारी",
+    "narration": "पर तैरते वक़्त बड़ा दिल रुक जाता है, इसलिए ये रेंगना पसंद करता है।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "water swoosh",
+    "ambience": "underwater",
+    "hush": false,
+    "seconds": 4.6,
+    "move": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "A stands on the dark-grey rock flapping his wings in panic, beak wide open yelling toward the distant beach, where tiny B is slowly taking one sleepy step toward the water, camera on his shell",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L1",
+    "lighting": "bright midday sun, wide open sky",
+    "camera": "pan_left",
+    "music": "tension",
+    "query": "parrot shouting beach",
+    "caption": "कैमरामैन अभी भी रास्ते में",
+    "narration": "इतनी बड़ी ख़बर, और कैमरा कहाँ है? मिट्ठू घबराकर किनारे की ओर चिल्लाया...",
+    "dialogue": "काका, जल्दी कैमरा लाओ!",
+    "dialogue_voice": "boy",
+    "sfx": "",
+    "ambience": "sea waves",
+    "hush": false,
+    "seconds": 5.5,
+    "move": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "C on the reef rock glances up nervously at the flapping shadow above, its reddish-orange skin starting to ripple, only the tips of its arms turning grey-brown and bumpy like the rock behind it",
+    "cast": [
+     "C"
+    ],
+    "location": "L2",
+    "lighting": "dim cool light as a shadow passes over, soft highlights on the changing skin",
+    "camera": "zoom_in",
+    "music": "silence",
+    "query": "octopus changing color",
+    "caption": "",
+    "narration": "हलचल देखते ही ऑक्टोपस ने पलक झपकते अपना रंग चट्टान जैसा कर लिया।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "magic shimmer",
+    "ambience": "underwater",
+    "hush": true,
+    "seconds": 4.3,
+    "move": "the same C in the same framing now has almost its whole body grey-brown and bumpy, matching the rock behind it so well that only its two golden eyes still stand out"
+   },
+   {
+    "shot": "over-the-shoulder",
+    "image_prompt": "over A's shoulder on the rock, looking down into the clear water at plain grey rocks where the octopus was, only a faint outline of two golden eyes left among the stones, A leaning far forward, eyes popping, wings on his head in disbelief",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "bright sun sparkling on the water surface",
+    "camera": "zoom_in",
+    "music": "peak",
+    "query": "octopus hidden camouflage rocks",
+    "caption": "ख़बर हुई छूमंतर",
+    "narration": "और बस! वो पत्थरों में ऐसा छिपा कि मिट्ठू ढूँढता रह गया।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "whoosh",
+    "ambience": "sea waves",
+    "hush": false,
+    "seconds": 4.0,
+    "move": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "A on the dark-grey rock with wings drooping in exasperation, while B's head is just rising out of the water beside the rock, cap dripping, sleepy eyes half open, mouth opening to ask, camera on his shell, the water around empty",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L1",
+    "lighting": "bright midday sun from above, crisp short shadows",
+    "camera": "zoom_out",
+    "music": "release",
+    "query": "tortoise swimming slowly",
+    "caption": "आख़िरकार कैमरा आ गया",
+    "narration": "ऑक्टोपस कब का गायब था, जब धीरे-धीरे तैरते काका पहुँचे और बोले...",
+    "dialogue": "हाँ बेटा, ख़बर कहाँ है?",
+    "dialogue_voice": "old_man",
+    "sfx": "water splash",
+    "ambience": "sea waves",
+    "hush": false,
+    "seconds": 5.5,
+    "move": "in the same framing B has pulled his head and shell fully up beside the rock, mouth wide open asking, camera on his shell pointed at the empty water, while A throws his wings wide in exasperation"
+   }
+  ],
+  "series": "Jungle Ki Khabar",
+  "fact_flags": [],
+  "characters": "",
+  "genre": "fact",
+  "headline": "",
+  "subline": ""
+ },
+ "written": "2026-12-11T06:13Z"
+}
