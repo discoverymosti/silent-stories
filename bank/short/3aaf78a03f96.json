@@ -1,0 +1,308 @@
+{
+ "seq": 6,
+ "genre": "fact",
+ "idea": "@mithu Breaking news from the sea: an octopus has three hearts and blue blood, and the heart that serves its body pauses while it swims, which is why it prefers to crawl.",
+ "storyboard": {
+  "logline": "Parrot reporter Mithu wants to show viewers why an octopus that can swim chooses to crawl, but the answer is hidden inside its three hearts and blue blood, until a cutaway reveals its body heart stops while it swims, and his slow tortoise cameraman arrives only at the end, proudly agreeing that slow is smart.",
+  "beats": [
+   "Mithu shouts breaking news from the shore: a sea creature can swim but walks instead.",
+   "So we meet the octopus, strolling across the seabed on its eight arms.",
+   "But a look inside shocks Mithu: the octopus has three hearts.",
+   "So we follow the first two small hearts, which pump blood only to the gills.",
+   "But the third, bigger heart pumps blood to the whole body, and that blood is blue.",
+   "So the octopus shows why it is blue: copper in its blood carries oxygen in cold water.",
+   "But when the octopus jets off to swim fast, something strange begins.",
+   "So within moments it is gasping, worn out, as if it ran a long race.",
+   "Because, it turns out, the body heart completely stops beating while it swims.",
+   "So the octopus happily crawls back, and Kachhua Kaka finally arrives to say he walks slowly for the same reason."
+  ],
+  "title": "Jungle Ki Khabar: ऑक्टोपस के तीन दिल और नीला खून",
+  "description": "ऑक्टोपस के तीन दिल होते हैं, और तैरते वक़्त इसका एक दिल धड़कना ही बंद कर देता है!\nदो छोटे दिल सिर्फ़ गलफड़ों तक खून भेजते हैं, और एक बड़ा दिल पूरे शरीर तक।\nइसके खून में ताँबा होता है, इसीलिए ऑक्टोपस का खून नीला होता है और ये तैरने की जगह चलना पसंद करता है।\nये ब्रेकिंग न्यूज़ लाया है मिठ्ठू तोता, और कैमरामैन कछुआ काका, हमेशा की तरह, सबसे लेट।\nऐसी ही सच्ची और मज़ेदार खबरों के लिए चैनल को सब्सक्राइब करें!",
+  "hashtags": [
+   "#JungleKiKhabar",
+   "#ऑक्टोपस",
+   "#Octopus",
+   "#AnimalFacts",
+   "#जानवरोंकेफैक्ट्स",
+   "#HindiFacts"
+  ],
+  "tags": [
+   "animal facts",
+   "जानवरों के रोचक तथ्य",
+   "octopus facts",
+   "ऑक्टोपस",
+   "octopus three hearts",
+   "ऑक्टोपस के तीन दिल",
+   "octopus blue blood",
+   "ऑक्टोपस का नीला खून",
+   "octopus ke teen dil",
+   "octopus ka neela khoon",
+   "why octopus crawls instead of swimming",
+   "octopus heart stops when swimming",
+   "sea animal facts in hindi",
+   "hindi facts for kids",
+   "jungle ki khabar"
+  ],
+  "social_caption": "ऑक्टोपस के तीन दिल होते हैं और खून नीला!\nपर असली झटका: तैरते वक़्त इसका शरीर वाला दिल रुक जाता है, इसलिए ये चलना पसंद करता है 🐙\n#ऑक्टोपस #Octopus #AnimalFacts #जानवरोंकेफैक्ट्स #HindiFacts #OceanFacts #ScienceForKids #समंदर #DidYouKnow #JungleKiKhabar",
+  "thumbnail_prompt": "C the octopus with his body turned see-through like glass, three hearts glowing inside and bright blue blood flowing into his arms, his huge eyes wide with surprise; A beside him in a round glass diving bubble, jaw dropped, pointing a wing at the hearts; clear turquoise water with one orange coral fan, big clean empty space at the top of the vertical frame",
+  "thumbnail_text": "HEART STOPS SWIMMING!",
+  "style": "2D hand-drawn cartoon illustration, bold clean black outlines, flat cel-shaded colours, bright saturated palette, simple expressive characters with big eyes, flat hand-drawn animated TV series look",
+  "grade": "teal_orange",
+  "music_mood": "curious",
+  "ending": "तीन दिल वाला, फिर भी पैदल!",
+  "cast": [
+   {
+    "id": "A",
+    "name": "parrot reporter Mithu",
+    "look": "bright green parrot with a red beak and a ring of pink round his neck, wearing a tiny blue press waistcoat with a white badge and holding a little microphone made from an acorn on a twig"
+   },
+   {
+    "id": "B",
+    "name": "tortoise cameraman Kachhua Kaka",
+    "look": "old olive-green tortoise with sleepy eyes and a grey moustache, a small wooden film camera strapped on top of his shell and a red cap worn backwards"
+   },
+   {
+    "id": "C",
+    "name": "reef octopus",
+    "look": "young reddish-orange octopus with a round bulb-shaped head, huge shiny black eyes with white highlights, eight long curling arms with pale peach suckers, signature small white heart-shaped spot on his forehead, no clothes"
+   }
+  ],
+  "locations": [
+   {
+    "id": "L1",
+    "look": "sunny rocky seashore in the morning, smooth grey boulders, one small tide pool, calm turquoise sea behind, pale blue sky, a tiny red-and-white striped lighthouse far away as the one accent colour"
+   },
+   {
+    "id": "L2",
+    "look": "shallow sandy seabed in daytime, soft golden sand, a few smooth grey rocks and pale green sea grass, clear sunlit turquoise water with light ripples, one bright orange coral fan as the accent colour"
+   },
+   {
+    "id": "L3",
+    "look": "open deep blue water above the reef, cooler darker blue gradient, a few floating bubbles, empty uncluttered background, faint pale seabed far below"
+   }
+  ],
+  "scenes": [
+   {
+    "shot": "medium",
+    "image_prompt": "A stands on a grey boulder at the shore, wings flung wide, beak open in an excited shout, acorn microphone in one wing, pointing with the other at C, who walks on his eight arms across the wet rocks beside the tide pool instead of swimming, the calm sea sparkling behind them",
+    "cast": [
+     "A",
+     "C"
+    ],
+    "location": "L1",
+    "lighting": "bright morning sun from the right, crisp soft shadows",
+    "camera": "zoom_in",
+    "music": "calm",
+    "query": "octopus walking rocks",
+    "caption": "तैर सकता है, फिर पैदल क्यों?",
+    "narration": "ब्रेकिंग न्यूज़! समंदर का एक जीव तैर सकता है, फिर भी पैदल चलता है।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "parrot squawk",
+    "ambience": "sea waves",
+    "hush": false,
+    "seconds": 4.6,
+    "move": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "C strolls across the golden sand on the tips of his eight arms like legs, chin up with a happy whistling face, a trail of tiny arm-prints in the sand behind him",
+    "cast": [
+     "C"
+    ],
+    "location": "L2",
+    "lighting": "sunbeams slanting down through the water, dancing light ripples",
+    "camera": "pan_right",
+    "music": "calm",
+    "query": "octopus crawling seabed",
+    "caption": "आठ हाथ, पर सवाल एक",
+    "narration": "ये है ऑक्टोपस, आठ बाँहों से समंदर के तल पर मज़े से टहलता हुआ।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "",
+    "ambience": "underwater",
+    "hush": false,
+    "seconds": 4.6,
+    "move": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "Cutaway view: C's body turns see-through like glass, revealing three hearts glowing inside him; A floats beside him wearing a round glass diving bubble over his head, leaning in to peek, face calm and curious, beak closed",
+    "cast": [
+     "A",
+     "C"
+    ],
+    "location": "L2",
+    "lighting": "soft glow from the hearts inside C, sunbeams from above",
+    "camera": "zoom_in",
+    "music": "build",
+    "query": "octopus three hearts",
+    "caption": "",
+    "narration": "पर अंदर झाँकते ही मिठ्ठू की चोंच खुली रह जाती है।",
+    "dialogue": "एक नहीं, तीन दिल!",
+    "dialogue_voice": "boy",
+    "sfx": "heartbeat",
+    "ambience": "underwater",
+    "hush": true,
+    "seconds": 4.9,
+    "move": "Same framing: A's eyes pop wide, beak hangs wide open shouting, one wing pointing straight at the three glowing hearts inside see-through C, feathers bristling in shock"
+   },
+   {
+    "shot": "extreme close-up",
+    "image_prompt": "Cutaway of C's side: two small hearts squeeze in rhythm, each pushing blue blood into a feathery pink gill beside it, tiny bright oxygen bubbles sparkling inside the gills",
+    "cast": [
+     "C"
+    ],
+    "location": "L2",
+    "lighting": "warm inner glow on the hearts, cool blue water around",
+    "camera": "pan_left",
+    "music": "build",
+    "query": "octopus gills close up",
+    "caption": "दो दिल, सिर्फ़ साँस के लिए",
+    "narration": "दो छोटे दिल सिर्फ़ गलफड़ों तक खून पहुँचाते हैं, जहाँ उसे ऑक्सीजन मिलती है।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "",
+    "ambience": "underwater",
+    "hush": false,
+    "seconds": 4.6,
+    "move": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "Cutaway of C: a big central heart thumps hard, sending bright blue blood racing along tubes into his head and all eight arms like glowing blue rivers; C looks down at it with a proud, amazed grin",
+    "cast": [
+     "C"
+    ],
+    "location": "L2",
+    "lighting": "strong blue glow from the blood lines, sunlit water behind",
+    "camera": "zoom_out",
+    "music": "build",
+    "query": "blue liquid flowing",
+    "caption": "बॉस दिल: पूरा शरीर इसके भरोसे",
+    "narration": "तीसरा बड़ा दिल पूरे शरीर में खून दौड़ाता है, वो भी नीला खून!",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "liquid pumping",
+    "ambience": "underwater",
+    "hush": false,
+    "seconds": 4.3,
+    "move": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "C floats in cold deep blue water with a frosty shimmer around him, holding up one glowing blue drop of his blood on an arm tip; tiny copper-orange sparkles inside the drop each carry a tiny oxygen bubble; C smiles cosily, not cold at all",
+    "cast": [
+     "C"
+    ],
+    "location": "L3",
+    "lighting": "cool dim blue light from above, warm copper sparkle on the drop",
+    "camera": "zoom_in",
+    "music": "build",
+    "query": "octopus cold water",
+    "caption": "नीले खून का राज़: ताँबा",
+    "narration": "खून नीला है क्योंकि उसमें ताँबा है, जो ठंडे पानी में ऑक्सीजन ढोता है।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "",
+    "ambience": "underwater",
+    "hush": false,
+    "seconds": 4.6,
+    "move": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "C crouches in the open blue water, body squeezed tight, siphon aimed backward, eight arms gathered, eyes narrowed with determination, ready to launch",
+    "cast": [
+     "C"
+    ],
+    "location": "L3",
+    "lighting": "cool blue water, bright streaks of light along the bubble trail",
+    "camera": "pan_left",
+    "music": "tension",
+    "query": "octopus swimming fast",
+    "caption": "फिर आती है मुसीबत",
+    "narration": "पर जब ऑक्टोपस तेज़ी से तैरता है, तो कुछ अजीब होता है।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "water whoosh",
+    "ambience": "underwater",
+    "hush": false,
+    "seconds": 4.0,
+    "move": "Same framing: C shoots forward head-first like a rocket on a powerful jet of water from his siphon, eight arms streaming behind him, a big burst of bubbles trailing"
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "C slows down mid-swim, drooping in the water, cheeks puffed and gasping, sweat drops flying off his head, all eight arms sagging limply, only a few lazy bubbles around him",
+    "cast": [
+     "C"
+    ],
+    "location": "L3",
+    "lighting": "dimmer cool blue light, soft shadow under C",
+    "camera": "zoom_out",
+    "music": "silence",
+    "query": "tired sea creature",
+    "caption": "इतनी जल्दी थकान?",
+    "narration": "थोड़ी ही देर में वो ऐसे हाँफता है, जैसे लंबी रेस दौड़ आया हो।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "bubbles rising",
+    "ambience": "underwater",
+    "hush": false,
+    "seconds": 4.6,
+    "move": ""
+   },
+   {
+    "shot": "extreme close-up",
+    "image_prompt": "Cutaway of swimming C: his big central heart glows and thumps beside the two small gill hearts, blue blood flowing; C's huge eye at the edge of frame looks calm",
+    "cast": [
+     "C"
+    ],
+    "location": "L3",
+    "lighting": "cold dim blue, a single spotlight on the stopped grey heart",
+    "camera": "zoom_in",
+    "music": "peak",
+    "query": "octopus heart stops",
+    "caption": "",
+    "narration": "वजह ये है: तैरते वक़्त शरीर वाला दिल धड़कना बंद कर देता है!",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "heartbeat stop",
+    "ambience": "underwater",
+    "hush": true,
+    "seconds": 4.3,
+    "move": "Same framing: the big central heart has gone completely still and grey, frozen mid-beat, blood in its tubes stopped, while the two small gill hearts keep beating; C's huge eye now stares wide in shock"
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "Same shore boulder as the opening: C crawls happily up onto the rock beside A, who slaps a wing over his face holding the acorn microphone; B finally arrives at the edge of the rock, puffing, camera on his shell, mouth open speaking with a sly grin",
+    "cast": [
+     "A",
+     "B",
+     "C"
+    ],
+    "location": "L1",
+    "lighting": "bright morning sun from the right, crisp soft shadows",
+    "camera": "pan_up",
+    "music": "release",
+    "query": "tortoise on beach",
+    "caption": "धीमे चलो, दिल चलता रहे",
+    "narration": "इसलिए ऑक्टोपस चलना पसंद करता है। और काका अब पहुँचकर बोले...",
+    "dialogue": "मैं भी इसीलिए धीरे चलता हूँ!",
+    "dialogue_voice": "old_man",
+    "sfx": "film camera whirring",
+    "ambience": "sea waves",
+    "hush": false,
+    "seconds": 5.5,
+    "move": ""
+   }
+  ],
+  "series": "Jungle Ki Khabar",
+  "fact_flags": [],
+  "characters": "",
+  "genre": "fact",
+  "headline": "",
+  "subline": ""
+ },
+ "written": "2026-12-11T03:55Z"
+}

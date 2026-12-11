@@ -1,0 +1,267 @@
+{
+ "seq": 17,
+ "genre": "explainer",
+ "idea": "How a Starlink satellite dish aims at satellites racing overhead without moving: hundreds of tiny antennas shift their signal timing to steer an invisible radio beam electronically, called a phased array.",
+ "storyboard": {
+  "logline": "How can a flat satellite dish that never moves keep talking to satellites racing across the sky? Hundreds of tiny antennas shift their timing to steer an invisible radio beam, a trick called a phased array.",
+  "beats": [
+   "A flat dish sits still on a roof while satellites streak overhead.",
+   "Those satellites are low and fast, crossing the sky in minutes.",
+   "A normal dish would need motors swinging nonstop to follow them.",
+   "Opening the flat dish reveals hundreds of tiny antennas in a grid.",
+   "When all antennas send at the same moment, their ripples merge into one beam pointing straight up.",
+   "The beam forms because wave peaks that line up add together, while mismatched waves cancel.",
+   "Delaying each antenna slightly more than its neighbor tilts the beam sideways.",
+   "A chip keeps updating that timing so the beam follows the moving satellite.",
+   "When one satellite sinks toward the horizon, the beam hops to the next one.",
+   "This is a phased array: steering with timing instead of motors, also used in radar.",
+   "Back on the roof, the dish stays still while only the invisible beam moves."
+  ],
+  "title": "Starlink Dish Tracks Satellites Without Moving an Inch",
+  "description": "A Starlink dish follows satellites at 17,000 mph without moving an inch.\nInside the flat satellite dish, hundreds of tiny antennas send the same radio signal.\nBy shifting their timing a tiny bit, they steer an invisible beam. This is called a phased array.\nThe same idea is used in radar, and it keeps satellite internet connected as satellites race overhead.\nSubscribe to Discovery Mosti TECH for tech explained simply.",
+  "hashtags": [
+   "#Starlink",
+   "#PhasedArray",
+   "#HowItWorks",
+   "#SatelliteInternet",
+   "#TechExplained"
+  ],
+  "tags": [
+   "starlink",
+   "satellite internet",
+   "how starlink works",
+   "starlink dish",
+   "phased array",
+   "phased array antenna",
+   "beam steering",
+   "how does a satellite dish work",
+   "starlink dish explained",
+   "low earth orbit satellites",
+   "electronic beam steering",
+   "how satellite internet works",
+   "phased array explained simply",
+   "starlink dish not moving"
+  ],
+  "social_caption": "This flat dish never moves, yet it keeps up with satellites flying 17,000 mph overhead.\nThe secret: hundreds of tiny antennas and some perfect timing 📡\n#Starlink #PhasedArray #SatelliteInternet #HowItWorks #TechExplained #Space #Engineering #ScienceFacts #Technology #LearnOnInstagram",
+  "thumbnail_prompt": "Vertical image: a big flat white rectangular satellite dish on a rooftop under a deep blue evening sky, its top cut away to show a glowing grid of hundreds of tiny golden antennas, a bright orange beam of glowing rings shooting up at an angle toward a small silver satellite streaking across the sky with speed lines, small robot A at the dish's edge pointing up at the beam with wide delighted eyes, clean empty sky space at the top of the frame, no text",
+  "thumbnail_text": "INVISIBLE BEAM, ZERO MOTORS",
+  "style": "3D animated cartoon, stylized characters with big expressive eyes and simple rounded shapes, bold readable silhouettes, vibrant saturated colours, soft warm lighting, polished animated family film look",
+  "grade": "teal_orange",
+  "music_mood": "curious",
+  "ending": "Nothing moves except an invisible beam.",
+  "cast": [
+   {
+    "id": "A",
+    "name": "robot guide",
+    "look": "small curious cartoon robot about knee-high, smooth egg-shaped glossy white body with teal panels, round dark visor face with two big glowing cyan eyes, one thin antenna on its head topped with a glowing orange bulb (signature feature), short rounded arms with three-finger hands, two stubby legs, a soft orange scarf around its neck"
+   }
+  ],
+  "locations": [
+   {
+    "id": "L1",
+    "look": "flat rooftop of a simple modern house at early evening, smooth light-gray concrete, a low railing, wide deep-blue sky with a few early stars and a warm orange glow at the horizon, minimal uncluttered background"
+   },
+   {
+    "id": "L2",
+    "look": "clean cartoon cutaway diagram stage, smooth soft teal gradient backdrop, no clutter, glowing orange accents for signals and waves, bright friendly studio feel"
+   },
+   {
+    "id": "L3",
+    "look": "cartoon view of space just above a curved blue-and-green Earth, deep navy sky with soft stars, a thin glowing atmosphere line along the planet's edge"
+   }
+  ],
+  "scenes": [
+   {
+    "shot": "wide",
+    "image_prompt": "A flat white rectangular satellite dish sits perfectly still on a short pole on the rooftop while three small silver satellites streak fast across the sky above it with long glowing speed trails; robot A stands beside the dish looking up, head tilted in curiosity",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "cool evening sky light with warm orange glow from the horizon, soft shadows",
+    "camera": "zoom_in",
+    "music": "calm",
+    "query": "satellites night sky",
+    "caption": "Frozen dish, racing satellites",
+    "narration": "This flat dish stays still, yet it talks to satellites racing overhead.",
+    "seconds": 3.8,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "Small silver satellites with solar panel wings zoom in a line over the curved Earth with bold speed lines and motion blur, a tiny house with a dish visible far below on the planet's surface",
+    "cast": [],
+    "location": "L3",
+    "lighting": "bright sunlight from the right, glowing atmosphere rim",
+    "camera": "pan_left",
+    "music": "calm",
+    "query": "satellites orbiting earth",
+    "caption": "17,000 mph, gone in minutes",
+    "narration": "Those satellites fly a few hundred miles up, at about seventeen thousand miles an hour.",
+    "seconds": 4.7,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "A bulky old-fashioned round bowl dish on a clunky motorized mount swings wildly left and right on the rooftop, its gears glowing hot red, little motion arcs and puffs of smoke around the motor, struggling to follow a satellite streaking past",
+    "cast": [],
+    "location": "L1",
+    "lighting": "cool evening light with a red glow from the overheating gears",
+    "camera": "pan_right",
+    "music": "build",
+    "query": "satellite dish motor",
+    "caption": "Old way: swinging motors",
+    "narration": "A normal dish would need motors swinging nonstop just to keep up.",
+    "seconds": 3.8,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "The flat white dish with its smooth top cover just beginning to lift at one edge, a thin line of orange glow leaking out from the hidden grid underneath",
+    "cast": [],
+    "location": "L2",
+    "lighting": "bright soft studio light from above, golden glow from the antenna grid",
+    "camera": "zoom_in",
+    "music": "build",
+    "query": "antenna array circuit grid",
+    "caption": "All send one signal",
+    "narration": "Hidden under its cover sits a whole grid of tiny antennas.",
+    "seconds": 3.8,
+    "move": "The same flat white dish, its top cover now lifted fully off and floating away, revealing inside a neat glowing grid of hundreds of tiny golden square antennas, each with a small dot of orange light",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "Side cutaway of a single row of tiny golden antennas all pulsing at the same instant, each sending out round orange ripples that merge above them into one bright straight beam pointing directly upward",
+    "cast": [],
+    "location": "L2",
+    "lighting": "even bright light, strong orange glow from the ripples and beam",
+    "camera": "pan_up",
+    "music": "build",
+    "query": "radio waves ripples",
+    "caption": "",
+    "narration": "When they all send at the same moment, their ripples merge into one beam.",
+    "seconds": 4.4,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "extreme close-up",
+    "image_prompt": "Two glowing orange wave lines meeting: where their peaks line up they stack into one tall bright wave, and nearby where a peak meets a dip the lines flatten and fade to nothing",
+    "cast": [],
+    "location": "L2",
+    "lighting": "bright clean light, vivid orange waves glowing against teal",
+    "camera": "pan_right",
+    "music": "build",
+    "query": "wave interference animation",
+    "caption": "Peaks add, mismatches cancel",
+    "narration": "Where wave peaks line up, they get stronger. Everywhere else, they mostly cancel out.",
+    "seconds": 4.1,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "The row of tiny golden antennas with only the leftmost antenna starting to pulse, the others still dark and waiting, a faint orange beam above still pointing straight up",
+    "cast": [],
+    "location": "L2",
+    "lighting": "bright light, orange beam glow on robot A's face",
+    "camera": "zoom_out",
+    "music": "tension",
+    "query": "phased array beam steering",
+    "caption": "Staggered timing tilts the beam",
+    "narration": "Now the trick: delay each antenna a hair more than its neighbor, and the beam tilts.",
+    "seconds": 4.9,
+    "move": "The same row of antennas now lit one after another from left to right like falling dominoes, their ripples combining into a bright orange beam that has tilted clearly to the right at an angle",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "A small square computer chip under the antenna grid with glowing dots racing along thin circuit lines to each antenna, and above it the orange beam smoothly sweeping across the frame following a small silver satellite",
+    "cast": [],
+    "location": "L2",
+    "lighting": "bright light, cyan glow from the chip and orange glow from the beam",
+    "camera": "pan_left",
+    "music": "tension",
+    "query": "computer chip glowing",
+    "caption": "Updated faster than you blink",
+    "narration": "Tiny chips keep redoing that timing, so the beam follows the satellite.",
+    "seconds": 4.1,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "Over the rooftop, the glowing orange beam from the still flat dish stays locked onto one satellite sinking low toward the orange horizon, while a second satellite rises on the other side of the sky",
+    "cast": [],
+    "location": "L1",
+    "lighting": "deep blue sky with warm orange horizon, bright beam glow",
+    "camera": "pan_up",
+    "music": "silence",
+    "query": "satellite crossing evening sky",
+    "caption": "",
+    "narration": "When one satellite sinks toward the horizon, the beam just hops to the next.",
+    "seconds": 4.4,
+    "move": "The same rooftop and sky: the first satellite has dipped below the horizon and the orange beam from the still dish has snapped across the sky, now locked onto the second rising satellite",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "Simple side-by-side diagram: on the left the clunky motorized dish grayed out and faded with a dark stop symbol over it, on the right the flat antenna grid steering a bright orange beam with small glowing timing dots, and a round radar tower in the background using the same glowing grid",
+    "cast": [],
+    "location": "L2",
+    "lighting": "bright even light, orange beam as the strongest accent",
+    "camera": "zoom_in",
+    "music": "peak",
+    "query": "radar phased array",
+    "caption": "Phased array: timing replaces motors",
+    "narration": "That's a phased array. It steers with timing, not motors, and radar uses it too.",
+    "seconds": 4.7,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "Same rooftop as the opening: the flat white dish sits perfectly still while its glowing orange beam smoothly tracks a silver satellite streaking overhead; robot A stands beside the dish, waving happily up at the beam",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "cool evening sky light with warm orange glow from the horizon and the beam, soft shadows",
+    "camera": "zoom_out",
+    "music": "release",
+    "query": "satellite dish rooftop",
+    "caption": "Only the beam moves",
+    "narration": "So the dish sits still, while an invisible beam does all the chasing.",
+    "seconds": 4.1,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   }
+  ],
+  "fact_flags": [
+   "Scene 1: 'never moves' is too absolute, since some Starlink dishes have motors or a kickstand for initial positioning. Reworded to 'stays st",
+   "Scene 4: removed 'Pop the lid off' because opening the dish can damage it and void the warranty. Replaced the unsourced 'hundreds' with a sa",
+   "Scene 6: interference cancels the signal mostly, not completely (weak side lobes remain), so 'cancel out' became 'mostly cancel out'.",
+   "Scene 8: the beam is steered by many beamformer chips, not a single chip. Reworded to 'Tiny chips'."
+  ],
+  "characters": "",
+  "genre": "explainer",
+  "headline": "",
+  "subline": ""
+ },
+ "written": "2026-12-11T04:18Z"
+}

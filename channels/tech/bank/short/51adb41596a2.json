@@ -1,0 +1,255 @@
+{
+ "seq": 11,
+ "genre": "tip",
+ "idea": "Point your phone camera at any sign, menu or whiteboard and use the built-in Live Text (iPhone) or Google Lens (Android) to copy, search or translate the words instantly, with no typing.",
+ "storyboard": {
+  "logline": "Can your phone copy the words on a sign, menu or whiteboard without typing? Yes: Live Text on iPhone and Google Lens on Android let your camera copy, search or translate real-world text in seconds.",
+  "beats": [
+   "Hook: a phone camera pulls the words straight off a café menu board, no typing.",
+   "The old way: retyping a full whiteboard by hand is slow and painful.",
+   "iPhone step one: open the regular Camera and aim it at the words.",
+   "iPhone step two: tap the small text button in the corner and the words lift off.",
+   "Android: open Google Lens in the Google app and aim it the same way.",
+   "How it works: smart software spots letter shapes and turns the picture into real text.",
+   "Use one, copy: highlight the words, tap copy, paste them into a note or chat.",
+   "Use two, search: tap search on an unknown dish to see it before ordering.",
+   "Use three, translate: a foreign street sign switches to English on screen, the guide is delighted.",
+   "Aha: back at the café menu, the camera is now a keyboard, so skip typing for good."
+  ],
+  "title": "Copy Text From Any Sign Using Your Phone Camera",
+  "description": "Your phone camera can copy text from any sign, menu or whiteboard in seconds.\nOn iPhone, Live Text in the Camera app lets you copy, look up or translate the words you see.\nOn Android, Google Lens does the same. Point, tap Text or Translate, and grab what you need.\nNo retyping whiteboard notes, no guessing at foreign menus, no typing at all.\nSubscribe to Discovery Mosti TECH for tech explained simply.",
+  "hashtags": [
+   "#LiveText",
+   "#GoogleLens",
+   "#PhoneTips",
+   "#iPhoneTips",
+   "#AndroidTips"
+  ],
+  "tags": [
+   "phone tips",
+   "iphone tips",
+   "android tips",
+   "live text iphone",
+   "google lens",
+   "copy text from image",
+   "copy text from camera",
+   "scan text with phone",
+   "translate sign with camera",
+   "translate menu with phone",
+   "google lens translate",
+   "live text translate",
+   "whiteboard to text",
+   "no typing phone trick",
+   "how to use live text"
+  ],
+  "social_caption": "Your phone camera can copy, search and translate any sign, menu or whiteboard. No typing needed.\nLive Text on iPhone, Google Lens on Android. Try it on the next menu you see 📱\n#LiveText #GoogleLens #PhoneTips #iPhoneTips #AndroidTips #TechTips #TranslateApp #TravelTech #ProductivityHacks #DiscoveryMostiTECH",
+  "thumbnail_prompt": "Vertical image: a chunky generic cartoon phone held up in front of a dark green café chalkboard menu covered in unreadable chalk squiggles, glowing orange letter tiles streaming off the board and flying into the phone screen, robot A beside the phone with wide delighted cyan eyes and its orange antenna ball glowing, teal and orange palette, clean empty space at the top of the frame, no readable text, no logos",
+  "thumbnail_text": "NO KEYBOARD NEEDED",
+  "style": "3D animated cartoon, stylized characters with big expressive eyes and simple rounded shapes, bold readable silhouettes, vibrant saturated colours, soft warm lighting, polished animated family film look",
+  "grade": "teal_orange",
+  "music_mood": "uplifting",
+  "ending": "Point, tap, done. Your camera reads now.",
+  "cast": [
+   {
+    "id": "A",
+    "name": "guide robot",
+    "look": "small friendly cartoon robot about knee height, round egg-shaped glossy white body with teal side panels, big round glowing cyan screen-eyes, short stubby arms with three-finger hands, a single thin antenna topped with a glowing orange ball (signature feature), wears a bright orange neckerchief, rolls on one small black wheel"
+   }
+  ],
+  "locations": [
+   {
+    "id": "L1",
+    "look": "bright cozy modern café counter, big dark green chalkboard menu on the wall covered in white chalk squiggle lines and little doodles with no readable letters, warm light wood counter, orange pendant lamps, afternoon"
+   },
+   {
+    "id": "L2",
+    "look": "clean bright meeting room, large white whiteboard filled with blue marker squiggle lines, simple boxes and arrows with no readable letters, pale gray walls, one teal accent chair, daytime"
+   },
+   {
+    "id": "L3",
+    "look": "abstract cutaway interior of a chunky cartoon phone, deep teal backdrop, simplified rounded circuit boards, one big glowing square chip in the center, data drawn as glowing orange dots and arrows"
+   },
+   {
+    "id": "L4",
+    "look": "sunny city sidewalk, a bright blue street sign covered in unreadable foreign-style squiggle symbols, simple pastel buildings, round green trees, clear sky, midday"
+   }
+  ],
+  "scenes": [
+   {
+    "shot": "close-up",
+    "image_prompt": "a chunky generic cartoon phone held up in front of the chalkboard menu, the chalk squiggle lines peeling off the board as glowing orange letter tiles and streaming into the phone screen, robot A peeking in from the side with wide curious eyes",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "warm pendant light from above, soft shadows",
+    "camera": "zoom_in",
+    "music": "calm",
+    "query": "phone scanning menu",
+    "caption": "Your camera can copy this",
+    "narration": "Your phone camera can copy words off any menu, sign or whiteboard, no typing.",
+    "seconds": 4.4,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "a giant whiteboard packed with blue squiggle lines towering over a tiny phone, a cartoon hand with dark brown skin tapping a tiny on-screen keyboard, only a few letter tiles slowly crawling onto the phone, a small sweat drop on the phone",
+    "cast": [],
+    "location": "L2",
+    "lighting": "bright even daylight from tall windows on the right",
+    "camera": "pan_up",
+    "music": "calm",
+    "query": "typing on phone",
+    "caption": "",
+    "narration": "Many people still type it all out by hand, one painful letter at a time.",
+    "seconds": 4.4,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "a generic white cartoon phone with a plain camera view aimed at the whiteboard, a bright yellow frame snapping around the block of squiggle text on the screen, a cartoon hand with light pink skin holding it steady",
+    "cast": [],
+    "location": "L2",
+    "lighting": "soft daylight from the right, gentle glow from the phone screen",
+    "camera": "zoom_in",
+    "music": "build",
+    "query": "phone camera whiteboard",
+    "caption": "iPhone: open Camera, aim",
+    "narration": "On an iPhone, just open the regular camera and aim it at the words.",
+    "seconds": 4.4,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "extreme close-up",
+    "image_prompt": "a fingertip hovering just above a small glowing square button with lines inside it in the bottom corner of the phone screen, the blue squiggle text of the whiteboard lying flat inside the camera image",
+    "cast": [],
+    "location": "L2",
+    "lighting": "glow from the screen lighting the fingertip, soft background",
+    "camera": "zoom_in",
+    "music": "build",
+    "query": "finger tapping phone screen",
+    "caption": "Tap the text button",
+    "narration": "Tap the little text button in the corner, and the words lift right off.",
+    "seconds": 4.4,
+    "move": "the fingertip pressing down on the glowing square button, which lights up brighter, and the squiggle text on screen lifting up off the image as bright highlighted orange tiles floating above the screen",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "a different chunky cartoon phone with a teal case held by a hand with medium tan skin, a simple glowing circle-and-dot lens icon floating above it, the phone aimed at the blue street sign with a scanning beam of orange dots sweeping across the squiggle symbols",
+    "cast": [],
+    "location": "L4",
+    "lighting": "bright midday sun from the left, crisp shadows",
+    "camera": "pan_right",
+    "music": "build",
+    "query": "phone scanning street sign",
+    "caption": "Android: open Google Lens",
+    "narration": "On Android, open Google Lens in the Google app and point it the same way.",
+    "seconds": 4.7,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "cutaway inside the phone: a photo broken into glowing orange pixel dots flowing into the big glowing chip, coming out the other side as neat rows of clean letter-shaped tiles, arrows showing the flow from picture to text",
+    "cast": [],
+    "location": "L3",
+    "lighting": "glowing orange light from the chip against the deep teal dark",
+    "camera": "pan_left",
+    "music": "build",
+    "query": "glowing circuit chip",
+    "caption": "",
+    "narration": "Behind the scenes, smart software spots letter shapes and turns the picture into real text.",
+    "seconds": 4.7,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "a fingertip dragging across glowing highlighted squiggle text on a phone screen in front of the whiteboard, a small copy bubble popping above the selection, the highlighted ribbon of text arcing out into a floating blank notes card and a floating chat bubble beside the phone",
+    "cast": [],
+    "location": "L2",
+    "lighting": "bright daylight with a warm orange glow along the text ribbon",
+    "camera": "pan_right",
+    "music": "build",
+    "query": "copy paste on smartphone",
+    "caption": "Copy, then paste anywhere",
+    "narration": "Drag to highlight what you need, tap copy, and paste it into any note or chat.",
+    "seconds": 4.9,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "one squiggle line on the chalkboard menu glowing orange as if highlighted, a phone in front of it with a fingertip tapping a small sparkling magnifying glass icon on the plain screen",
+    "cast": [],
+    "location": "L1",
+    "lighting": "warm pendant light from above, glow from the pop-up card",
+    "camera": "zoom_in",
+    "music": "tension",
+    "query": "searching food on phone",
+    "caption": "Search a dish before ordering",
+    "narration": "Spot a dish you've never heard of, tap search, and see it before you order.",
+    "seconds": 4.7,
+    "move": "the same phone and fingertip, the magnifying glass icon flashing, and a cartoon bowl of steaming dumplings now popping out of the screen like a pop-up card in front of the glowing menu line",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "robot A holding up a phone toward the blue street sign, its metal finger tapping a small translate button, the phone screen showing the same foreign-style squiggle symbols as the sign, robot A's cyan eyes calm and focused, its orange antenna ball dim",
+    "cast": [
+     "A"
+    ],
+    "location": "L4",
+    "lighting": "bright midday sun from the left, sparkle glow from the screen",
+    "camera": "zoom_out",
+    "music": "peak",
+    "query": "translating sign with phone",
+    "caption": "Translate signs on the spot",
+    "narration": "Sign in another language? Tap translate, and it switches to your language right on your screen.",
+    "seconds": 4.4,
+    "move": "robot A in the same pose holding the phone, the screen's squiggle symbols now swapped for different bright orange squiggle lines in a shimmering wave, robot A's cyan eyes wide with delight and its orange antenna ball flashing",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "the chunky phone held up in front of the chalkboard menu, glowing orange letter tiles streaming off the board into the screen while a small cartoon keyboard beside it fades away, robot A beside it giving a happy thumbs up with a big smile",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "warm pendant light from above, soft shadows",
+    "camera": "zoom_out",
+    "music": "release",
+    "query": "happy robot thumbs up",
+    "caption": "Your camera is a keyboard",
+    "narration": "Skip the typing for good. Your camera already knows how to read. Just let it.",
+    "seconds": 4.7,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   }
+  ],
+  "fact_flags": [
+   "Scene 2: 'Most people' is an unsupported statistic; softened to 'Many people'.",
+   "Scene 9: Translation is not limited to English. It translates into your chosen language, so changed 'English' to 'your language'."
+  ],
+  "characters": "",
+  "genre": "tip",
+  "headline": "",
+  "subline": ""
+ },
+ "written": "2026-12-11T04:01Z"
+}

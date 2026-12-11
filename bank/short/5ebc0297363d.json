@@ -1,0 +1,310 @@
+{
+ "seq": 15,
+ "genre": "revenge",
+ "idea": "A sweet-maker cheated by a crooked landlord bakes him a box of his finest laddoos, each one hiding a copy of the rent receipts the landlord swore did not exist.",
+ "storyboard": {
+  "logline": "A sweet-maker whose crooked landlord demands a whole year's rent again, swearing no receipts exist, hides copies of every receipt inside her finest laddoos, and his own greed makes him eat the proof in front of the whole neighbourhood.",
+  "beats": [
+   "Sudha, a sweet-maker, slips tiny papers into her finest laddoos, grinning like she has a plan.",
+   "Because one month ago, the landlord stormed in and demanded a whole year's rent again.",
+   "So Sudha said she paid every month, but he laughed and swore no receipts exist.",
+   "But that night she remembered she had kept a copy of every single receipt in an old tin box.",
+   "But showing them would only make him call them fake, so she used his weakness: sweets.",
+   "So at the neighbourhood meeting she offers him a box of laddoos as an apology, and he greedily snatches it all.",
+   "But in his very first bite a tiny paper hangs from his teeth, and the elder pulls it out.",
+   "So he panics and breaks the rest, but every laddoo holds his own receipt, twelve in all.",
+   "So his lie is caught, and he must pay back the whole year in front of everyone.",
+   "So Sudha smiles back at her counter, rolling the next paper into a laddoo, because sweet truth always gets swallowed."
+  ],
+  "title": "लड्डुओं में छुपी रसीदों से पकड़ा गया लालची मकान-मालिक",
+  "description": "लड्डुओं में छुपी रसीदें: एक हलवाई का मीठा बदला।\nमकान-मालिक ने सुधा से पूरे साल का किराया दोबारा माँगा और कसम खाई कि कोई रसीद नहीं है।\nसुधा ने बारह रसीदों की नकलें बारह लड्डुओं में छुपाईं और मोहल्ले की बैठक में उसे दे दीं।\nलालच में उसने सारे लड्डू अकेले खाए, और हर कौर में उसका अपना झूठ निकला।\nऐसी और आवाज़ वाली कहानियों के लिए चैनल सब्सक्राइब करें।",
+  "hashtags": [
+   "#हिंदीकहानी",
+   "#HindiStory",
+   "#RevengeStory",
+   "#बदला",
+   "#AnimatedStory"
+  ],
+  "tags": [
+   "hindi kahani",
+   "हिंदी कहानी",
+   "revenge story",
+   "बदले की कहानी",
+   "badla kahani",
+   "animated story hindi",
+   "cartoon kahani",
+   "makan malik kahani",
+   "मकान मालिक की कहानी",
+   "laddoo story",
+   "लड्डू कहानी",
+   "halwai ki kahani",
+   "greedy landlord story",
+   "clever revenge story",
+   "moral story hindi"
+  ],
+  "social_caption": "मकान-मालिक बोला, कोई रसीद है ही नहीं। सुधा ने जवाब में बस लड्डू भेजे।\nबारह लड्डू, बारह रसीदें, और एक लालची का झूठ सबके सामने 😏\n#हिंदीकहानी #HindiStory #बदला #RevengeStory #लड्डू #मकानमालिक #AnimatedStory #कार्टूनकहानी #ShortStory #MoralStory",
+  "thumbnail_prompt": "Vertical cartoon image: B the landlord in close-up, cheeks stuffed with a golden laddoo, eyes bulging in shock as a tiny rolled paper receipt dangles from his teeth; behind him A the sweet-maker stands with arms crossed and a sly, satisfied smirk; plain warm sandy courtyard background with one red accent, clean empty space at the top for text.",
+  "thumbnail_text": "PROOF IN EVERY BITE",
+  "style": "2D hand-drawn cartoon illustration, bold clean black outlines, flat cel-shaded colours, bright saturated palette, simple expressive characters with big eyes, flat hand-drawn animated TV series look",
+  "grade": "warm",
+  "music_mood": "tense",
+  "ending": "सच मीठे में लपेटो, झूठा खुद निगलेगा",
+  "cast": [
+   {
+    "id": "A",
+    "name": "sweet-maker",
+    "look": "cartoon woman around forty, short and round, warm brown skin, thick black braid over her left shoulder, big dark eyes, tiny gold nose stud, bright mustard-yellow long tunic with sleeves rolled up, white apron dusted with flour"
+   },
+   {
+    "id": "B",
+    "name": "greedy landlord",
+    "look": "cartoon man around fifty, tall and very thin with a round little belly, pale olive skin, slicked-back grey hair, big curling black moustache, narrow greedy eyes, purple waistcoat over a cream shirt, gold pocket-watch chain, a fat ring of brass keys hanging at his belt"
+   },
+   {
+    "id": "C",
+    "name": "neighbourhood elder",
+    "look": "cartoon tiny old woman around seventy-five, dark brown skin, white hair in a neat bun, big round glasses, white shawl over a leaf-green wrap dress, carved wooden walking stick"
+   }
+  ],
+  "locations": [
+   {
+    "id": "L1",
+    "look": "small cheerful sweet shop in daytime, turquoise-painted walls, wooden counter, round brass trays piled with golden laddoos, simple uncluttered background with turquoise as the one accent colour"
+   },
+   {
+    "id": "L2",
+    "look": "open neighbourhood courtyard in the morning, sandy ground, white-washed walls, one big shady green tree, a wooden bench, a single red cloth awning as the accent colour"
+   },
+   {
+    "id": "L3",
+    "look": "tiny back room of the sweet shop at night, deep blue walls, one small glowing lamp, a low wooden shelf with an old dented tin box"
+   }
+  ],
+  "scenes": [
+   {
+    "shot": "close-up",
+    "image_prompt": "A grins mischievously as she presses a tiny rolled white paper into the centre of a big golden laddoo, eyebrows raised, more laddoos waiting on a brass tray",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "warm window light from the left, soft shadows",
+    "camera": "zoom_in",
+    "music": "calm",
+    "query": "making sweets closeup",
+    "caption": "लड्डू में कागज़ क्यों?",
+    "narration": "सुधा अपने सबसे बढ़िया लड्डुओं में कागज़ छुपा रही है। ये बदला है।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "paper rustle",
+    "ambience": "street market",
+    "hush": false,
+    "seconds": 4.3,
+    "move": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "B leans over the shop counter jabbing a bony finger at A, moustache bristling, demanding money, while A recoils with wide eyes clutching a tray of laddoos",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L1",
+    "lighting": "bright daylight, hard shadow from B across the counter",
+    "camera": "pan_right",
+    "music": "build",
+    "query": "angry man shop",
+    "caption": "दुकान दांव पर",
+    "narration": "एक महीना पहले, मकान-मालिक ने पूरे साल का किराया दोबारा माँगा।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "fist bang on table",
+    "ambience": "street market",
+    "hush": false,
+    "seconds": 3.7,
+    "move": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "B throws his head back laughing with his mouth wide open, clearly shouting as he flicks one empty palm dismissively, keys jangling at his belt, while A at the edge of the frame protests with both hands raised in disbelief",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L1",
+    "lighting": "warm daylight, strong highlight on B's face",
+    "camera": "zoom_in",
+    "music": "tension",
+    "query": "man laughing mockingly",
+    "caption": "झूठी कसम",
+    "narration": "सुधा बोली, हर महीने दिया है! पर वो ठहाका मारकर बोला...",
+    "dialogue": "कोई रसीद है ही नहीं!",
+    "dialogue_voice": "man",
+    "sfx": "keys jingling",
+    "ambience": "street market",
+    "hush": false,
+    "seconds": 5.2,
+    "move": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "A kneels by the low shelf and flips open the old dented tin box; small blank white receipt copies spill out around her amazed, delighted face in the glow of the lamp",
+    "cast": [
+     "A"
+    ],
+    "location": "L3",
+    "lighting": "single warm lamp glow in a dark blue room",
+    "camera": "zoom_out",
+    "music": "build",
+    "query": "opening old tin box",
+    "caption": "बारह नकलें, सब सलामत",
+    "narration": "रात को उसे याद आया, हर रसीद की नकल पुराने डिब्बे में रखी है!",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "metal box opening",
+    "ambience": "night crickets",
+    "hush": false,
+    "seconds": 4.6,
+    "move": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "A taps her chin with one finger and smiles slyly, holding a blank receipt copy, while a big thought bubble above her shows B drooling greedily over a box of golden laddoos",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L3",
+    "lighting": "lamp light from below, playful shadows on blue wall",
+    "camera": "pan_up",
+    "music": "build",
+    "query": "woman scheming idea",
+    "caption": "उसे खुद खोलनी होंगी",
+    "narration": "पर दिखाती तो वो इन्हें नकली बता देता। तो सुधा ने उसकी कमज़ोरी पकड़ी।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "",
+    "ambience": "night crickets",
+    "hush": false,
+    "seconds": 4.6,
+    "move": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "In the courtyard A bows with fake humility holding out a ribboned box of laddoos, while B lunges forward with both greedy hands reaching for it, neighbours of many backgrounds watching and C seated on the bench",
+    "cast": [
+     "A",
+     "B",
+     "C"
+    ],
+    "location": "L2",
+    "lighting": "bright morning sun, dappled shade under the tree",
+    "camera": "pan_left",
+    "music": "tension",
+    "query": "snatching gift box",
+    "caption": "किसी को एक भी नहीं",
+    "narration": "अगले दिन मोहल्ले की बैठक में, सुधा ने माफ़ी के लड्डू दिए। लालची ने झपट लिए।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "",
+    "ambience": "courtyard birds",
+    "hush": false,
+    "seconds": 4.9,
+    "move": "B has snatched the box and hugs it tight to his chest, turning his shoulder away from the neighbours, one laddoo already bulging in his cheek; A stands with empty hands, C watching from the bench"
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "B freezes mid-chew with cheeks puffed and eyes bulging as a tiny rolled blank paper dangles from his teeth, and C's wrinkled fingers reach in and pinch its end",
+    "cast": [
+     "B",
+     "C"
+    ],
+    "location": "L2",
+    "lighting": "sharp morning sun, spotlight feel on B's face",
+    "camera": "zoom_in",
+    "music": "silence",
+    "query": "paper in mouth surprise",
+    "caption": "",
+    "narration": "पहले कौर में ही दाँतों से कागज़ लटक आया। बुज़ुर्ग अम्मा ने खींच लिया।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "",
+    "ambience": "courtyard birds",
+    "hush": true,
+    "seconds": 4.6,
+    "move": "C's wrinkled hand has pulled the rolled paper free and holds it up, while B's jaw hangs open in shock, crumbs on his lip"
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "B frantically cracks a laddoo open in his hands, a rolled blank receipt poking out of it, other laddoos still whole in the box, while C stands tall beside him with her stick, mouth open speaking",
+    "cast": [
+     "B",
+     "C"
+    ],
+    "location": "L2",
+    "lighting": "bright golden morning light, papers glowing white",
+    "camera": "zoom_out",
+    "music": "peak",
+    "query": "breaking sweets panic",
+    "caption": "उसकी अपनी लिखावट",
+    "narration": "घबराकर उसने बाकी लड्डू तोड़े, हर एक में रसीद निकली। अम्मा बोलीं...",
+    "dialogue": "बारह लड्डू, बारह रसीदें!",
+    "dialogue_voice": "old_woman",
+    "sfx": "crowd gasp",
+    "ambience": "courtyard birds",
+    "hush": true,
+    "seconds": 5.2,
+    "move": "Every laddoo now lies broken in the box with rolled blank receipts spilling out of each one, B staring aghast, and C holds up a fistful of receipts, pointing her stick at him, mouth open speaking"
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "B, red-faced with slumped shoulders and drooping moustache, pours coins from a cloth bag into A's cupped hands while neighbours laugh and C nods firmly, A beaming with pride",
+    "cast": [
+     "A",
+     "B",
+     "C"
+    ],
+    "location": "L2",
+    "lighting": "warm midday sun, cheerful soft shadows",
+    "camera": "pan_right",
+    "music": "release",
+    "query": "paying money crowd",
+    "caption": "",
+    "narration": "झूठ पकड़ा गया। सबके सामने उसे पूरे साल का पैसा लौटाना पड़ा।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "coins dropping",
+    "ambience": "courtyard birds",
+    "hush": false,
+    "seconds": 4.0,
+    "move": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "Back at her counter A smiles warmly as she presses a tiny rolled paper into a fresh golden laddoo, giving a big playful wink straight at the viewer",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "warm window light from the left, soft shadows",
+    "camera": "zoom_in",
+    "music": "release",
+    "query": "woman winking smiling",
+    "caption": "मीठा बदला, पूरा हिसाब",
+    "narration": "सुधा मुस्कुराती है। सच को मीठे में लपेटो, तो झूठा भी निगल जाता है।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "paper rustle",
+    "ambience": "street market",
+    "hush": false,
+    "seconds": 4.6,
+    "move": ""
+   }
+  ],
+  "characters": "",
+  "genre": "revenge",
+  "headline": "",
+  "subline": ""
+ },
+ "written": "2026-12-11T04:28Z"
+}

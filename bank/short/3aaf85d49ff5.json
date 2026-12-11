@@ -1,0 +1,303 @@
+{
+ "seq": 10,
+ "genre": "motivational",
+ "idea": "A vegetable seller's son studies under the street lamp beside his mother's cart, fails the exam once, and returns a year later to hang his result on the cart.",
+ "storyboard": {
+  "logline": "A vegetable seller's son studies every night under the street lamp beside his mother's cart to pass a big exam, but he fails once and almost quits; pushed by his mother, he studies one more year and hangs his passing result on the cart.",
+  "beats": [
+   "Every night a boy studies under the street lamp beside his mother's vegetable cart, hoping to pass the big exam.",
+   "But on exam day his hands shake and his mind goes completely blank.",
+   "So when the result comes, his name is missing from the list.",
+   "So that night he pushes his books under the cart, ready to quit.",
+   "But his mother lifts his chin and tells him a fall is not a defeat.",
+   "So he starts again, every night for a year, and even the lamp seems to bend down to help.",
+   "But one night the power goes out, so his mother holds up a lantern until late.",
+   "So a year later he walks to the result board again, eyes shut, his mother at his side.",
+   "But this time his name shines at the very top, and he leaps with joy.",
+   "So that night he hangs his result on the cart under the same lamp."
+  ],
+  "title": "सब्ज़ी वाली का बेटा फेल हुआ, एक साल बाद पास हुआ",
+  "description": "सब्ज़ी वाली का बेटा रोज़ रात स्ट्रीट लैंप के नीचे पढ़ता था, फिर भी पहली बार फेल हो गया।\nमाँ के ठेले के पास, सड़क के शोर के बीच, उसने पूरे एक साल दोबारा तैयारी की।\nएक रात बत्ती गई तो माँ लालटेन लेकर देर तक खड़ी रहीं, और नतीजे वाले दिन सब बदल गया।\nये मोटिवेशनल हिंदी कहानी हर उस स्टूडेंट के लिए है जो एक बार हारा है।\nऐसी और आवाज़ में सुनाई गई कहानियों के लिए चैनल सब्सक्राइब करें।",
+  "hashtags": [
+   "#हिंदीकहानी",
+   "#MotivationalStory",
+   "#HindiStory",
+   "#मोटिवेशन",
+   "#StudentMotivation"
+  ],
+  "tags": [
+   "motivational story",
+   "हिंदी कहानी",
+   "hindi kahani",
+   "motivational kahani",
+   "student motivation",
+   "exam fail motivation",
+   "फेल होने के बाद सफलता",
+   "maa beta kahani",
+   "sabzi wali ka beta",
+   "street lamp study story",
+   "never give up story",
+   "पढ़ाई मोटिवेशन",
+   "exam result story",
+   "animated motivational story hindi",
+   "hindi cartoon kahani"
+  ],
+  "social_caption": "रोज़ रात ठेले के पास, लैंप की रोशनी में पढ़ाई... पहली बार फेल, पर हार नहीं मानी।\nएक साल बाद उसने अपना रिज़ल्ट माँ के ठेले पर टाँग दिया ✨\n#हिंदीकहानी #HindiStory #MotivationalStory #मोटिवेशन #StudentLife #NeverGiveUp #MaaBeta #ExamMotivation #AnimatedStory #DiscoveryMosti",
+  "thumbnail_prompt": "Vertical image, same 2D cartoon style: A holds his result sheet, marked only with a big gold star and green tick and no readable text, high above his head under the glowing street lamp, beaming with tears of joy; B hugs him from the side, laughing through happy tears; the vegetable cart full of red tomatoes below; clean dark blue night sky with empty space at the top.",
+  "thumbnail_text": "FAILED ONCE. NOT TWICE.",
+  "style": "2D hand-drawn cartoon illustration, bold clean black outlines, flat cel-shaded colours, bright saturated palette, simple expressive characters with big eyes, flat hand-drawn animated TV series look",
+  "grade": "golden",
+  "music_mood": "uplifting",
+  "ending": "गिरना हार नहीं, रुक जाना हार है।",
+  "cast": [
+   {
+    "id": "A",
+    "name": "student son",
+    "look": "15-year-old boy, slim and lanky, warm brown skin, messy short black hair with one cowlick sticking straight up, big dark eyes, signature round wire glasses with white tape on the bridge, faded mustard-yellow t-shirt, blue jeans rolled at the ankle, worn grey sandals"
+   },
+   {
+    "id": "B",
+    "name": "vegetable seller mother",
+    "look": "woman about 40, sturdy medium build, medium-brown skin, black hair in a low bun, big kind eyes, signature bright orange cotton scarf draped around her shoulders, long teal tunic dress with rolled-up sleeves, thin silver bangles on both wrists"
+   }
+  ],
+  "locations": [
+   {
+    "id": "L1",
+    "look": "quiet city street corner at night, a wooden vegetable cart with green spoked wheels piled with red tomatoes, green spinach and onions, beside a tall curved black iron street lamp casting a warm yellow cone of light, an upturned wooden crate as a seat, plain dark blue night background with a simple brick wall"
+   },
+   {
+    "id": "L2",
+    "look": "school courtyard in bright daytime, cream-coloured wall with a large glass-covered notice board full of white papers with tiny unreadable lines, red brick path, clear blue sky"
+   },
+   {
+    "id": "L3",
+    "look": "school exam hall in daytime, neat rows of wooden desks, pale green walls, one big round wall clock, soft daylight from tall windows"
+   }
+  ],
+  "scenes": [
+   {
+    "shot": "medium",
+    "image_prompt": "A sits on an upturned crate under the glowing street lamp, hunched over a thick open book, eyes wide and determined, pencil gripped tight, moths circling the light; behind him B weighs tomatoes at the cart and glances at him with a proud smile",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L1",
+    "lighting": "warm yellow lamp light from above, deep blue night shadows around",
+    "camera": "zoom_in",
+    "music": "calm",
+    "query": "boy studying streetlight",
+    "caption": "क्या ये रोशनी काफ़ी होगी?",
+    "narration": "हर रात, सब्ज़ी के ठेले के पास, एक लड़का लैंप के नीचे पढ़ता है।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "street lamp buzz",
+    "ambience": "night street",
+    "hush": false,
+    "seconds": 4.6,
+    "move": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "A at an exam desk, sweat drops flying off his forehead, pen shaking in his hand, eyes huge with panic, an empty cartoon thought bubble above his head with a tiny tumbleweed rolling through it, the big wall clock behind him",
+    "cast": [
+     "A"
+    ],
+    "location": "L3",
+    "lighting": "flat cool daylight from the windows, harsh and bright",
+    "camera": "zoom_in",
+    "music": "build",
+    "query": "nervous student exam",
+    "caption": "दस मिनट बचे हैं",
+    "narration": "पर इम्तिहान के दिन, हाथ काँपने लगे और दिमाग़ बिल्कुल खाली हो गया।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "clock ticking",
+    "ambience": "classroom",
+    "hush": false,
+    "seconds": 4.3,
+    "move": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "A stands at the notice board with his finger frozen on a long list of tiny unreadable lines, jaw dropped, glasses slipping down his nose, shoulders sagging, a small grey cartoon rain cloud forming over his head",
+    "cast": [
+     "A"
+    ],
+    "location": "L2",
+    "lighting": "bright daylight from the right, a cold grey shadow over A",
+    "camera": "zoom_out",
+    "music": "tension",
+    "query": "exam result board",
+    "caption": "",
+    "narration": "नतीजा आया। लिस्ट दो बार पढ़ी, पर उसका नाम कहीं नहीं था।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "",
+    "ambience": "schoolyard",
+    "hush": true,
+    "seconds": 4.0,
+    "move": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "Under the street lamp, A slumps on the ground and shoves his stack of books under the vegetable cart with both hands, head hanging low; B at the cart turns around in surprise, a bunch of spinach in her hand",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L1",
+    "lighting": "dim warm lamp light from above, long blue shadows",
+    "camera": "pan_left",
+    "music": "calm",
+    "query": "sad boy night street",
+    "caption": "छोड़ दूँ सब कुछ?",
+    "narration": "उस रात उसने किताबें ठेले के नीचे सरका दीं। सोचा, बस, अब नहीं।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "books thud",
+    "ambience": "night street",
+    "hush": false,
+    "seconds": 4.3,
+    "move": "Same wide shot under the street lamp: the books are now fully out of sight under the vegetable cart, A's hands lie empty on his knees and his head is buried in his folded arms; B has fully turned toward him, spinach lowered, worried look"
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "B kneels beside A and gently lifts his chin with one finger, a tomato still in her other hand, smiling with fierce kind eyes, mouth open as she speaks; A looks up at her, eyes wet but listening",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L1",
+    "lighting": "soft warm lamp light on their faces from above-left",
+    "camera": "zoom_in",
+    "music": "build",
+    "query": "mother comforting son",
+    "caption": "ठेला भी तो रोज़ खुलता है",
+    "narration": "माँ ने सब्ज़ी तौलना छोड़ा, उसकी ठुड्डी ऊपर उठाई और हँसकर बोलीं...",
+    "dialogue": "गिरे हो, हारे नहीं, बेटा!",
+    "dialogue_voice": "woman",
+    "sfx": "",
+    "ambience": "night street",
+    "hush": false,
+    "seconds": 5.5,
+    "move": "Same close-up: A's chin is now fully raised, his eyes meet B's and a small hopeful smile appears through his tears; B laughs warmly, mouth wide open mid-sentence, her finger still under his chin"
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "The tall iron street lamp comes alive and bends its neck down over A like a friendly giant, its glowing head smiling as it lights his page; A scribbles fast, surrounded by a swirl of seasons, rain on one side and falling leaves on the other, a growing tower of finished notebooks beside him",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "magical golden glow from the bending lamp, cool blue night around",
+    "camera": "pan_up",
+    "music": "build",
+    "query": "studying at night",
+    "caption": "हर रात, पूरे एक साल",
+    "narration": "फिर शुरू हुआ। लगता था, लैंप भी झुककर उसके साथ पढ़ रहा है।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "",
+    "ambience": "night street",
+    "hush": false,
+    "seconds": 4.3,
+    "move": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "The street lamp is dark; B stands tall beside the cart holding a glowing oil lantern high over A's open book, yawning but smiling; A reads hard inside the small warm circle of light",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L1",
+    "lighting": "single warm orange lantern glow, everything else deep blue darkness",
+    "camera": "pan_right",
+    "music": "build",
+    "query": "lantern night reading",
+    "caption": "बत्ती गई, पढ़ाई नहीं",
+    "narration": "एक रात बत्ती गुल हुई, तो माँ लालटेन लेकर देर तक खड़ी रहीं।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "match strike",
+    "ambience": "night street",
+    "hush": false,
+    "seconds": 4.3,
+    "move": ""
+   },
+   {
+    "shot": "over-the-shoulder",
+    "image_prompt": "From behind B's shoulder: A walks toward the crowded notice board with eyes squeezed shut and fists clenched, B gripping his arm with one hand and crossing the fingers of her other hand, students of many backgrounds crowding the board ahead",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L2",
+    "lighting": "bright morning sunlight from the front, soft shadows",
+    "camera": "zoom_in",
+    "music": "silence",
+    "query": "walking to notice board",
+    "caption": "दूसरी बार, वही डर",
+    "narration": "एक साल बाद, वही नोटिस बोर्ड। माँ साथ थीं, और दिल धड़क रहा था।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "heartbeat",
+    "ambience": "schoolyard",
+    "hush": false,
+    "seconds": 4.6,
+    "move": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "A stands right in front of the notice board, his eyes just snapping open wide, mouth open shouting, staring at the very top line of the list which glows bright gold; B beside him grips his arm, looking up at the board",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L2",
+    "lighting": "brilliant sunlight bursting from behind the board, golden rim light",
+    "camera": "pan_up",
+    "music": "peak",
+    "query": "student celebrating exam pass",
+    "caption": "",
+    "narration": "उसने आँखें खोलीं, और सबसे ऊपर उसका नाम चमक रहा था।",
+    "dialogue": "माँ, मैं पास हो गया!",
+    "dialogue_voice": "boy",
+    "sfx": "crowd cheering",
+    "ambience": "schoolyard",
+    "hush": true,
+    "seconds": 5.2,
+    "move": "Same wide shot at the notice board: A now leaps high into the air, arms flung up, glasses flying off, still shouting with mouth wide open; the top line still glows gold; B claps both hands to her mouth with tears of joy"
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "Under the same glowing street lamp, beside the same crate, A ties his result sheet, marked only with a big gold star and a green tick, onto the front of the vegetable cart; B hugs him from the side, laughing through happy tears, the lamp light shining warmly on the paper",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L1",
+    "lighting": "warm yellow lamp light from above, golden glow on the paper and faces",
+    "camera": "zoom_out",
+    "music": "release",
+    "query": "vegetable cart night",
+    "caption": "अब ठेले पर जीत टँगी है",
+    "narration": "उसने रिज़ल्ट ठेले पर टाँगा। ये जीत माँ के ठेले और लैंप की भी थी।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "applause",
+    "ambience": "night street",
+    "hush": false,
+    "seconds": 4.9,
+    "move": ""
+   }
+  ],
+  "characters": "",
+  "genre": "motivational",
+  "headline": "",
+  "subline": ""
+ },
+ "written": "2026-12-11T04:09Z"
+}

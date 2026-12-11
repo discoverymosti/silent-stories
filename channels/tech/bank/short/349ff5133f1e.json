@@ -1,0 +1,267 @@
+{
+ "seq": 6,
+ "genre": "versus",
+ "idea": "2.4 GHz versus 5 GHz Wi-Fi: the slower band slips through walls and reaches farther, while the faster band carries more data but fades quickly across rooms.",
+ "storyboard": {
+  "logline": "Why does one router send out two Wi-Fi signals? The slower 2.4 GHz band slips through walls and reaches farther, the faster 5 GHz band carries more data but fades across rooms, so you pick by distance.",
+  "beats": [
+   "Hook: one router quietly sends two signals, and the slower one reaches farther.",
+   "The two signals are the 2.4 GHz and 5 GHz bands, two radio lanes from one box.",
+   "Gigahertz means wiggles per second, so 5 GHz waves come out shorter.",
+   "More wiggles and wider lanes let 5 GHz carry much more data.",
+   "Close to the router, that speed makes streaming and gaming smooth.",
+   "The catch: walls and floors soak up the short waves, so they fade fast.",
+   "The longer 2.4 GHz waves lose less in walls and keep going.",
+   "Its downside: less speed and a lane crowded by neighbors' routers and microwaves.",
+   "That is why far-away smart gadgets usually use 2.4 GHz.",
+   "Aha: neither band wins, one gives reach and the other gives speed.",
+   "Takeaway, echoing the hook: far from the router pick 2.4, close by pick 5."
+  ],
+  "title": "2.4 GHz vs 5 GHz Wi-Fi: Slower Band Reaches Farther",
+  "description": "2.4 GHz vs 5 GHz Wi-Fi: your router sends two signals, and the slower one goes farther.\nThe 5 GHz band carries more data for streaming and gaming, but walls and floors fade it fast.\nThe 2.4 GHz band slips through walls and reaches far rooms, though it is slower and more crowded.\nEasy rule: far from the router, use 2.4 GHz. Close by, use 5 GHz.\nSubscribe to Discovery Mosti TECH for tech explained simply.",
+  "hashtags": [
+   "#WiFi",
+   "#WiFiTips",
+   "#TechExplained",
+   "#Router",
+   "#5GHz"
+  ],
+  "tags": [
+   "wifi",
+   "wifi tips",
+   "router tips",
+   "2.4 ghz vs 5 ghz",
+   "2.4ghz vs 5ghz wifi",
+   "which wifi band should i use",
+   "5ghz wifi explained",
+   "2.4ghz wifi explained",
+   "wifi through walls",
+   "wifi range vs speed",
+   "dual band router",
+   "slow wifi in bedroom",
+   "smart home 2.4ghz",
+   "home network basics"
+  ],
+  "social_caption": "Your router sends two Wi-Fi signals, and the slower one reaches farther.\n5 GHz is fast up close, 2.4 GHz slips through walls to far rooms.\nFar away? Use 2.4. Close by? Use 5. 📶\n#WiFi #WiFiTips #Router #TechExplained #HomeNetwork #5GHz #TechTips #Internet #SmartHome",
+  "thumbnail_prompt": "Vertical image: A, the small white robot, pointing at a chunky unbranded router inside a bright cutaway house wall; a wide glowing orange wave passes straight through a cross-section brick wall while a bright teal wave shatters into fading sparkles against it; simple cream background with clean empty light-blue space at the top.",
+  "thumbnail_text": "WALLS FADE FAST SIGNAL",
+  "style": "3D animated cartoon, stylized characters with big expressive eyes and simple rounded shapes, bold readable silhouettes, vibrant saturated colours, soft warm lighting, polished animated family film look",
+  "grade": "teal_orange",
+  "music_mood": "curious",
+  "ending": "Far away, pick 2.4. Close by, five.",
+  "cast": [
+   {
+    "id": "A",
+    "name": "curious guide robot",
+    "look": "small knee-high friendly robot, round glossy white egg-shaped body, big round glowing cyan screen-eyes, one bendy antenna topped with a small glowing orange ball, short stubby arms with mitten hands, a teal band around its middle, tiny rolling base instead of legs"
+   }
+  ],
+  "locations": [
+   {
+    "id": "L1",
+    "look": "bright cartoon cutaway of a simple two-story family home seen in cross-section like a dollhouse, cream walls, light wood floors, a living room with a chunky white unbranded router on a shelf, a bedroom at the far end, daytime, clean uncluttered rooms with teal accents"
+   },
+   {
+    "id": "L2",
+    "look": "clean diagram studio void, smooth pale sky-blue background with a soft floor gradient, no clutter, a place where signals and waves float as glowing shapes, even daytime light"
+   },
+   {
+    "id": "L3",
+    "look": "tidy cartoon garage corner of the same home, light gray concrete floor, cream wall with a cutaway edge showing its thickness, a workbench, daytime light from a small window, teal accent shelf"
+   }
+  ],
+  "scenes": [
+   {
+    "shot": "wide",
+    "image_prompt": "House cutaway: chunky white router on a living room shelf sends out a wide orange wave and a tight teal wave; the teal wave fades out halfway across the house while the orange wave arrives at robot A standing calmly in the far bedroom, looking down at a cell phone in its hand",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "soft warm daylight from the windows, gentle shadows",
+    "camera": "zoom_in",
+    "music": "calm",
+    "query": "wifi router signal house",
+    "caption": "One router, two hidden signals",
+    "narration": "Your Wi-Fi router quietly sends out two signals, and the slower one reaches farther.",
+    "seconds": 4.4,
+    "move": "Same house cutaway and framing: the orange wave now wraps around robot A in the far bedroom, the phone screen glows with full signal bars, and A's face has changed from calm to surprised, eyes wide and head pulled back, while the teal wave stays faded out halfway",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "Cutaway of a chunky unbranded router showing its glowing inner board with two antennas, one antenna pulsing out long orange waves, the other pulsing out tight teal waves, like two separate lanes leaving one box",
+    "cast": [],
+    "location": "L2",
+    "lighting": "even bright studio light, orange and teal glow on the router",
+    "camera": "zoom_out",
+    "music": "calm",
+    "query": "router antennas closeup",
+    "caption": "2.4 GHz and 5 GHz",
+    "narration": "Meet the two point four and five gigahertz bands: two radio lanes, one box.",
+    "seconds": 4.4,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "extreme close-up",
+    "image_prompt": "Two glowing waves side by side: a long, lazy orange wave with wide gentle curves above a tight, fast teal wave with many short squeezed curves, small motion streaks showing the teal one wiggling faster",
+    "cast": [],
+    "location": "L2",
+    "lighting": "clean bright light, neon glow from the waves",
+    "camera": "pan_right",
+    "music": "build",
+    "query": "radio wave animation",
+    "caption": "Faster wiggle, shorter wave",
+    "narration": "Gigahertz means billions of wiggles a second, so five gigahertz waves come out shorter.",
+    "seconds": 4.4,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "Data shown as glowing dots: a wide teal multi-lane highway packed with hundreds of bright teal data dots racing forward beside a narrow orange road carrying only a few orange dots",
+    "cast": [],
+    "location": "L2",
+    "lighting": "bright even light, glowing dots casting soft color",
+    "camera": "pan_left",
+    "music": "build",
+    "query": "data highway lights",
+    "caption": "5 GHz packs more data",
+    "narration": "More room for wider lanes lets the fast band carry way more data.",
+    "seconds": 4.1,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "Living room desk right next to the router: a chunky laptop playing a colorful cartoon movie and an unbranded game controller beside it, a thick dense stream of teal data dots flowing straight from the router into the laptop, no loading spinner",
+    "cast": [],
+    "location": "L1",
+    "lighting": "warm window light from the left, soft shadows",
+    "camera": "zoom_in",
+    "music": "build",
+    "query": "streaming laptop near router",
+    "caption": "",
+    "narration": "Close to the router, that's perfect for streaming movies or gaming without waiting.",
+    "seconds": 4.1,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "House cutaway: teal waves leave the router and rush toward a wall and a floor; two rooms away robot A stands holding a cell phone showing strong signal bars, looking at it calmly",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "soft daylight, teal sparkles dimming against the walls",
+    "camera": "pan_right",
+    "music": "tension",
+    "query": "weak wifi signal walls",
+    "caption": "Walls weaken it quickly",
+    "narration": "Here's the catch: walls and floors soak up short waves, so they fade fast.",
+    "seconds": 4.4,
+    "move": "Same house cutaway and framing: the teal waves have crashed into the wall and the floor, shrinking and breaking into fading sparkles; robot A's phone now shows one weak signal bar and A tilts its head, puzzled",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "Cross-section of a thick cream-painted wall: long orange waves pass straight through it and come out the other side still bright, while a few teal waves stop dead inside the wall",
+    "cast": [],
+    "location": "L1",
+    "lighting": "warm side light, strong orange glow passing through the wall",
+    "camera": "pan_left",
+    "music": "build",
+    "query": "signal passing through wall",
+    "caption": "2.4 GHz reaches far rooms",
+    "narration": "The longer two point four waves lose less in walls, so they keep going.",
+    "seconds": 4.4,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "A narrow orange signal lane jammed like rush-hour traffic: orange data dots squeezed between extra dots pouring in from several small neighbor routers and a chunky microwave oven, everything crawling slowly",
+    "cast": [],
+    "location": "L2",
+    "lighting": "bright even light, busy orange glow",
+    "camera": "zoom_out",
+    "music": "tension",
+    "query": "traffic jam lights",
+    "caption": "Busy lane, more slowdowns",
+    "narration": "Its downside: less speed, and the lane's crowded by neighbors' routers and microwaves.",
+    "seconds": 4.1,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "Garage corner: a small smart plug, a little security camera and a smart light bulb sit dark and unlit on the workbench and teal shelf, while gentle orange waves approach the cutaway edge of the garage wall from the house side",
+    "cast": [],
+    "location": "L3",
+    "lighting": "daylight from a small window, soft orange glow on the gadgets",
+    "camera": "pan_up",
+    "music": "silence",
+    "query": "smart home devices garage",
+    "caption": "",
+    "narration": "That's why smart gadgets in the garage usually stick with two point four.",
+    "seconds": 4.1,
+    "move": "Same garage corner and framing: the gentle orange waves have passed through the garage wall and reached the gadgets; the smart plug, security camera and smart light bulb now all glow and light up happily",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "Floating top-down floor plan of a small house: a soft orange glow covers every room from corner to corner, while a smaller but very bright teal bubble shines only around the router room in the middle",
+    "cast": [],
+    "location": "L2",
+    "lighting": "bright clean light, strong orange and teal glow",
+    "camera": "zoom_out",
+    "music": "peak",
+    "query": "house floor plan",
+    "caption": "Reach versus speed",
+    "narration": "So there's no winner: one band gives you reach, the other gives speed.",
+    "seconds": 4.1,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "Same house cutaway as the opening: robot A in the far bedroom happily holds up a cell phone connected by the orange wave, while near the router a laptop drinks in the bright teal wave; the router sends both waves out again",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "soft warm daylight from the windows, gentle shadows",
+    "camera": "zoom_out",
+    "music": "release",
+    "query": "happy robot phone",
+    "caption": "Far: 2.4. Close: 5.",
+    "narration": "Far from the router, pick two point four. Close by, grab the speed of five.",
+    "seconds": 4.7,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   }
+  ],
+  "fact_flags": [
+   "Scene 4: a higher carrier frequency does not by itself carry more data; the speed comes from the 5 GHz band's extra spectrum and wider chann",
+   "Scene 6 caption: 'two walls later, almost gone' overstates it; 5 GHz often still works through two walls, so it now says walls weaken the si"
+  ],
+  "characters": "",
+  "genre": "versus",
+  "headline": "",
+  "subline": ""
+ },
+ "written": "2026-12-11T03:48Z"
+}

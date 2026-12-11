@@ -1,0 +1,301 @@
+{
+ "seq": 8,
+ "genre": "family",
+ "idea": "A father secretly repairs his daughter's broken school shoes every night with glue and thread, until she finds his own shoes held together the same way.",
+ "storyboard": {
+  "logline": "A tired father wants to keep his daughter's torn school shoe going without her knowing, but when she catches him sewing at midnight she finds his own shoes are falling apart, so the two start mending each other's shoes together.",
+  "beats": [
+   "Every midnight, a father secretly glues and stitches his daughter's torn school shoe.",
+   "So each morning Meera finds the sole fixed again and shouts in surprise.",
+   "But her father acts like he knows nothing, though his eyes are red from lost sleep.",
+   "But on the way to school the sole rips open again, flapping like a laughing mouth.",
+   "So Meera hides the torn shoe under her bed so her father won't worry.",
+   "But that night her father finds it with a torch, while Meera lies awake watching.",
+   "So she follows him and peeks through the door crack: he is sewing her shoe.",
+   "But then she sees his own shoes, held together with the same glue and thread.",
+   "So she sits beside him, threads a needle and says it is his shoes' turn.",
+   "So now, every midnight, father and daughter mend each other's shoes side by side."
+  ],
+  "title": "पापा हर रात बेटी के फटे जूते सीते थे",
+  "description": "हर रात बारह बजे, एक पापा चुपके से बेटी के फटे स्कूल जूते सीते थे।\nसुबह मीरा को अपने जूते हर बार ठीक मिलते, पर उसे पता नहीं था कैसे।\nएक रात वो जागकर देखती है, और फिर उसकी नज़र पापा के अपने जूतों पर पड़ती है।\nबाप-बेटी के प्यार की ये छोटी सी हिंदी कहानी दिल छू लेगी।\nऐसी ही और कहानियों के लिए चैनल को subscribe करें।",
+  "hashtags": [
+   "#हिंदीकहानी",
+   "#HindiStory",
+   "#FatherDaughter",
+   "#पापा",
+   "#FamilyStory"
+  ],
+  "tags": [
+   "hindi kahani",
+   "हिंदी कहानी",
+   "family story",
+   "father daughter story",
+   "पापा की कहानी",
+   "baap beti ki kahani",
+   "बाप बेटी का प्यार",
+   "papa ka pyar",
+   "hindi animated story",
+   "cartoon story in hindi",
+   "short hindi story",
+   "dad sacrifice story",
+   "school shoes story",
+   "father fixes daughter shoes"
+  ],
+  "social_caption": "रोज़ रात पापा चुपके से बेटी के फटे जूते सीते थे...\nफिर एक रात बेटी ने पापा के अपने जूते देख लिए।\nअपने पापा को टैग करो ❤️\n#हिंदीकहानी #HindiStory #FatherDaughter #पापा #FamilyStory #बापबेटी #HindiKahani #AnimatedStory #DadLove",
+  "thumbnail_prompt": "Vertical image, same 2D cartoon style: B with big teary eyes and a trembling smile, hugging A's heavily patched brown shoe to her chest, the shoe covered in crooked stitches, glue blobs and a toe hole; A behind her under a warm hanging lamp, glasses slipping, surprised and touched; simple warm room with one turquoise accent wall, clean empty space at the top for text.",
+  "thumbnail_text": "LOOK AT HIS SHOES",
+  "style": "2D hand-drawn cartoon illustration, bold clean black outlines, flat cel-shaded colours, bright saturated palette, simple expressive characters with big eyes, flat hand-drawn animated TV series look",
+  "grade": "warm",
+  "music_mood": "warm",
+  "ending": "अपने पापा के जूते कभी गौर से देखना।",
+  "cast": [
+   {
+    "id": "A",
+    "name": "tired father",
+    "look": "cartoon man about 40, slim and slightly stooped, warm brown skin, short black curly hair with one grey streak at the front, thin moustache, big kind dark eyes, signature round wire glasses always slipping down his nose; faded light-blue collared work shirt with rolled-up sleeves, plain grey trousers; his own shoes are big brown leather shoes, worn out and patched"
+   },
+   {
+    "id": "B",
+    "name": "school daughter",
+    "look": "cartoon girl about 9, small and lively, light-brown skin, two puffy black pigtails tied with bright yellow ribbons, big round brown eyes, signature gap in her front teeth; white short-sleeve school shirt, navy blue pinafore dress, white socks, small black school shoes"
+   }
+  ],
+  "locations": [
+   {
+    "id": "L1",
+    "look": "small simple home main room: one wooden table with two chairs, a single round hanging lamp above it, a plain wall clock with hands only, one turquoise accent wall, a front door with a straw shoe mat beside it, a doorway to a bedroom; clean uncluttered modern-day home"
+   },
+   {
+    "id": "L2",
+    "look": "dusty light-brown path to school between low green bushes, open blue sky, a small plain school building far in the distance, bright morning"
+   },
+   {
+    "id": "L3",
+    "look": "tiny bedroom: one small wooden bed with a yellow blanket, a little window, plain cream walls, a wooden floor, simple and uncluttered"
+   }
+  ],
+  "scenes": [
+   {
+    "shot": "wide",
+    "image_prompt": "A hunched over the wooden table under the hanging lamp at midnight, tongue poking out in deep concentration, pulling a long white thread through the torn sole of a small black school shoe, a glue tube and a thread spool beside him, the wall clock hands at twelve",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "single warm lamp pool from above, dark blue night around the edges",
+    "camera": "zoom_in",
+    "music": "calm",
+    "query": "sewing shoe at night",
+    "caption": "ये राज़ कब तक छुपेगा?",
+    "narration": "हर रात बारह बजे, पापा चुपके से अपनी बेटी के जूते सीते थे।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "sewing by hand",
+    "ambience": "night crickets",
+    "hush": false,
+    "seconds": 4.3,
+    "move": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "B by the front door shoe mat in the morning, holding her small black school shoe high, its sole neatly stitched, eyes huge and mouth wide open shouting with joy; A in the background at the table holding a tea cup, glancing away",
+    "cast": [
+     "B",
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "bright golden morning sunlight from the left window",
+    "camera": "pan_right",
+    "music": "calm",
+    "query": "girl happy school shoes",
+    "caption": "जादू? या कोई और?",
+    "narration": "सुबह मीरा ने देखा, कल का फटा तला फिर जुड़ गया था।",
+    "dialogue": "पापा, मेरे जूते फिर ठीक हैं!",
+    "dialogue_voice": "girl",
+    "sfx": "",
+    "ambience": "morning birds",
+    "hush": false,
+    "seconds": 5.8,
+    "move": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "A at the table pretending innocence with a big cheeky wink and a too-innocent smile over his tea cup, but his eyes are red-rimmed and droopy with dark circles, a tiny white thread still stuck to his sleeve",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "soft golden morning light, gentle shadows",
+    "camera": "zoom_in",
+    "music": "build",
+    "query": "tired father morning tea",
+    "caption": "रातें जागकर कटती हैं",
+    "narration": "पापा अनजान बनकर मुस्कुराए, पर उनकी आँखें नींद से लाल थीं।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "cup on table",
+    "ambience": "morning birds",
+    "hush": false,
+    "seconds": 3.7,
+    "move": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "B running fast on the dusty school path between green bushes, pigtails flying, the sole of her small black shoe just beginning to peel loose at the toe",
+    "cast": [
+     "B"
+    ],
+    "location": "L2",
+    "lighting": "bright clear morning sun, crisp shadows",
+    "camera": "pan_left",
+    "music": "build",
+    "query": "girl running school path",
+    "caption": "बस, फिर से नहीं!",
+    "narration": "पर स्कूल के रास्ते में, दौड़ते-दौड़ते तला फिर से मुँह खोलकर हँसने लगा।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "running footsteps",
+    "ambience": "kids playing",
+    "hush": false,
+    "seconds": 4.3,
+    "move": "B skidding to a stop on the same dusty path, her shoe's sole now flapping wide open like a cartoon mouth with a goofy laughing face, B clutching her cheeks in dismay"
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "B kneeling beside her bed in the evening, guiltily pushing the torn black shoe under the bed, biting her lip, worried eyes; a small thought bubble above her shows A rubbing his tired back",
+    "cast": [
+     "B"
+    ],
+    "location": "L3",
+    "lighting": "soft orange evening light from the small window",
+    "camera": "zoom_in",
+    "music": "build",
+    "query": "girl hiding shoe under bed",
+    "caption": "पापा पहले ही बहुत थके हैं",
+    "narration": "मीरा ने जूता पलंग के नीचे छुपाया, पापा को परेशान नहीं करना था।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "",
+    "ambience": "",
+    "hush": false,
+    "seconds": 4.3,
+    "move": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "A on his knees at night shining a small torch under the bed, its beam landing on the hidden torn black shoe, his hand reaching toward it; behind him B lies under the yellow blanket with eyes closed as if asleep",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L3",
+    "lighting": "dark blue night, one bright torch beam, faint moonlight from the window",
+    "camera": "pan_right",
+    "music": "tension",
+    "query": "flashlight under bed night",
+    "caption": "आज पता लगाना है",
+    "narration": "रात को पापा ने टॉर्च से जूता ढूँढ निकाला, पर मीरा जाग रही थी।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "flashlight click",
+    "ambience": "night crickets",
+    "hush": false,
+    "seconds": 4.6,
+    "move": "A pulling the torn shoe out into the torch beam with a soft knowing smile, while behind him B under the yellow blanket now has one eye wide open, secretly watching"
+   },
+   {
+    "shot": "over-the-shoulder",
+    "image_prompt": "from behind B peeking through the crack of the half-open bedroom doorway, A sits under the hanging lamp sewing her small black shoe, his lamp shadow on the turquoise wall huge like a hero with a cape; B's one visible eye wide with wonder",
+    "cast": [
+     "B",
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "warm lamp glow through the door crack, dark hallway in front",
+    "camera": "zoom_in",
+    "music": "silence",
+    "query": "child peeking through door",
+    "caption": "तो जादूगर पापा हैं!",
+    "narration": "दरवाज़े की दरार से मीरा ने देखा, पापा उसका जूता सी रहे थे।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "door creak",
+    "ambience": "night crickets",
+    "hush": false,
+    "seconds": 4.3,
+    "move": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "A's feet under the lamp-lit table in his own big brown shoes, patched with the same crooked white thread stitches and glue blobs as the small black shoe in his hands, a toe hole showing; in the doorway behind, B's face peeking with a curious look",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L1",
+    "lighting": "dim warm lamp spill on the shoes, deep blue shadows around",
+    "camera": "pan_up",
+    "music": "peak",
+    "query": "worn patched shoes feet",
+    "caption": "",
+    "narration": "फिर उसकी नज़र पापा के अपने जूतों पर पड़ी। वही गोंद, वही धागा।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "",
+    "ambience": "night crickets",
+    "hush": true,
+    "seconds": 4.3,
+    "move": "same framing: B's face in the doorway now changed to shock, both hands pressed over her mouth, eyes filling with tears as she stares at A's patched shoes"
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "B sitting down next to A at the lamp-lit table, holding up a threaded needle, speaking with mouth open and a brave gap-toothed smile, A's big patched brown shoe on the table; A turned toward her, eyes glistening in surprise",
+    "cast": [
+     "B",
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "warm lamp light from above, soft glow on both faces",
+    "camera": "zoom_in",
+    "music": "release",
+    "query": "girl holding needle father",
+    "caption": "अब राज़ दो लोगों का",
+    "narration": "मीरा चुपचाप आकर पापा के पास बैठी और सुई उठाकर बोली",
+    "dialogue": "आज आपके जूतों की बारी, पापा।",
+    "dialogue_voice": "girl",
+    "sfx": "",
+    "ambience": "night crickets",
+    "hush": false,
+    "seconds": 5.5,
+    "move": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "same framing as the first shot: the wooden table under the hanging lamp at midnight, A and B side by side, A stitching B's small black shoe and B stitching A's big patched brown shoe, both grinning at each other, the wall clock hands at twelve",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L1",
+    "lighting": "single warm lamp pool from above, dark blue night around the edges",
+    "camera": "zoom_out",
+    "music": "release",
+    "query": "family sewing together night",
+    "caption": "",
+    "narration": "प्यार हमेशा नए जूते नहीं खरीद पाता, पर हर फटा तला ज़रूर जोड़ देता है।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "clock ticking",
+    "ambience": "night crickets",
+    "hush": false,
+    "seconds": 4.9,
+    "move": ""
+   }
+  ],
+  "characters": "",
+  "genre": "family",
+  "headline": "",
+  "subline": ""
+ },
+ "written": "2026-12-11T04:02Z"
+}

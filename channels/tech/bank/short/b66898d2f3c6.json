@@ -1,0 +1,264 @@
+{
+ "seq": 16,
+ "genre": "explainer",
+ "idea": "How a large language model squeezes onto an ordinary laptop: quantization shrinks each of its billions of weights from 16-bit to about 4-bit numbers, so a model that once needed a data center fits in your own RAM.",
+ "storyboard": {
+  "logline": "How does a giant AI chatbot run on an ordinary laptop with no internet? Quantization rounds each of its billions of weights from 16 bits to about 4, making the model four times smaller so it fits in everyday laptop memory.",
+  "beats": [
+   "Hook: an ordinary laptop runs a giant AI chatbot with the internet switched off.",
+   "Inside, the AI is just billions of tiny numbers called weights.",
+   "Each weight is normally stored in sixteen bits, a very precise number.",
+   "Seven billion weights at two bytes each make fourteen gigabytes, too much for most laptops.",
+   "Quantization rounds each weight to the nearest of just sixteen levels, which is four bits.",
+   "Each small group of weights shares one scale number that stretches the levels to fit.",
+   "Repeated billions of times, every long number shrinks to a tiny one.",
+   "The guide checks the answers: rounding barely changes them.",
+   "Sixteen bits down to four is four times smaller: fourteen gigabytes becomes about four.",
+   "The four gigabyte model slips into an ordinary laptop's memory with room to spare.",
+   "Echo of the hook: same giant brain, rounder numbers, now living on your desk."
+  ],
+  "title": "Big AI Models Run Offline on Laptops With 4-Bit Math",
+  "description": "Big AI models now run offline on an ordinary laptop, and 4-bit quantization is why.\nAn AI language model is billions of numbers called weights, usually stored in 16 bits each.\nQuantization rounds each weight to just 16 levels, which is 4 bits, with one scale number per small group.\nA seven billion weight model drops from about 14 GB to about 4 GB, small enough for normal laptop RAM.\nSubscribe to Discovery Mosti TECH for tech explained simply.",
+  "hashtags": [
+   "#LocalAI",
+   "#Quantization",
+   "#AI",
+   "#LLM",
+   "#TechExplained"
+  ],
+  "tags": [
+   "AI",
+   "local AI",
+   "run AI on laptop",
+   "offline AI chatbot",
+   "large language model",
+   "LLM explained",
+   "what is quantization",
+   "4-bit quantization",
+   "AI model weights",
+   "how much RAM for AI",
+   "run LLM locally",
+   "AI model size",
+   "16-bit vs 4-bit",
+   "how AI fits on a laptop"
+  ],
+  "social_caption": "A giant AI chatbot just ran on a plain laptop with the internet off.\nThe trick? Rounding billions of numbers from 16 bits down to 4, so the model gets four times smaller. 💻\n#LocalAI #AI #Quantization #LLM #TechExplained #MachineLearning #OfflineAI #Laptop #LearnTech #DiscoveryMostiTECH",
+  "thumbnail_prompt": "Vertical frame: A, the small white egg-shaped robot with the glowing orange antenna bulb, points in delight at a huge glowing teal crate made of countless light dots that is visibly shrinking into a small bright orange cube, which slides into an open chunky unbranded laptop on a simple desk. Strong teal background with orange accents, the technology big and centered, clean empty space at the top, no text or logos.",
+  "thumbnail_text": "FOUR TIMES SMALLER",
+  "style": "3D animated cartoon, stylized characters with big expressive eyes and simple rounded shapes, bold readable silhouettes, vibrant saturated colours, soft warm lighting, polished animated family film look",
+  "grade": "teal_orange",
+  "music_mood": "curious",
+  "ending": "Same smart brain, just rounder numbers.",
+  "cast": [
+   {
+    "id": "A",
+    "name": "curious guide robot",
+    "look": "small knee-high cartoon robot with a glossy white egg-shaped body and rounded edges, a teal glass visor face with two big round glowing cyan eyes, one thin antenna topped with a glowing orange bulb as its signature feature, short stubby white arms with rounded orange mitten hands, two small orange wheels instead of feet, a thin orange stripe around its middle"
+   }
+  ],
+  "locations": [
+   {
+    "id": "L1",
+    "look": "bright minimal home desk in the daytime: a smooth pale wooden desk against a soft teal wall, one chunky unbranded silver-gray cartoon laptop, a small potted green plant, a dark unplugged network cable dangling off the desk edge, clean uncluttered background, no text or logos"
+   },
+   {
+    "id": "L2",
+    "look": "cartoon cutaway world inside the laptop's AI model: a deep navy space with a faint teal grid floor, endless rows of small glowing teal dots connected by thin light lines, a few orange accent glows, clean and diagram-like, no text"
+   },
+   {
+    "id": "L3",
+    "look": "simple diagram stage: a smooth pale cream floor and wall curving into one seamless backdrop, a single strong orange accent color, soft shadows, nothing else in the background, no text"
+   }
+  ],
+  "scenes": [
+   {
+    "shot": "medium",
+    "image_prompt": "An open chunky unbranded laptop fills the frame, a big glowing chat window of colorful speech bubbles with simple picture icons pouring out of its screen, the unplugged network cable dangling beside it, robot A peeking over the laptop with wide amazed eyes",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "bright soft daylight from the left, glowing teal light from the screen on the robot",
+    "camera": "zoom_in",
+    "music": "calm",
+    "query": "laptop AI chatbot",
+    "caption": "A giant AI, zero internet",
+    "narration": "This laptop runs a giant AI chatbot, with the internet totally switched off.",
+    "seconds": 4.1,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "Cutaway view diving into the laptop: a vast glowing brain-shaped cloud made of billions of tiny teal light dots, each dot a small glowing number dial, connected by thin light lines stretching far into the distance",
+    "cast": [],
+    "location": "L2",
+    "lighting": "cool teal glow from the dots, soft orange rim light at the edges",
+    "camera": "pan_right",
+    "music": "calm",
+    "query": "glowing data network",
+    "caption": "The brain: billions of weights",
+    "narration": "So how? Inside, that AI is just billions of tiny numbers called weights.",
+    "seconds": 4.1,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "extreme close-up",
+    "image_prompt": "One single glowing weight pulled out and stretched into a long horizontal bar made of sixteen bright teal light segments in a row, each segment lit, floating in the dark grid space",
+    "cast": [],
+    "location": "L2",
+    "lighting": "bright teal glow from the bar, dark navy surroundings",
+    "camera": "zoom_in",
+    "music": "build",
+    "query": "glowing light bar",
+    "caption": "16 bits per weight",
+    "narration": "Each weight is normally stored in sixteen bits, a super precise number.",
+    "seconds": 3.8,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "A towering glowing teal crate packed with countless light dots stands beside a small cartoon laptop whose tiny memory chip slot glows orange, the crate far too big to fit, the laptop leaning back under its shadow",
+    "cast": [],
+    "location": "L3",
+    "lighting": "soft top light, long shadow from the giant crate over the laptop",
+    "camera": "zoom_out",
+    "music": "tension",
+    "query": "giant box small laptop",
+    "caption": "7 billion weights, 14 gigabytes",
+    "narration": "Seven billion weights at two bytes each? Fourteen gigabytes. Too much for most laptops.",
+    "seconds": 4.4,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "A glowing staircase with exactly sixteen orange steps, small teal light dots floating in the gaps between the steps, each dot hovering just above the nearest step",
+    "cast": [],
+    "location": "L3",
+    "lighting": "warm orange glow from the steps, soft even fill light",
+    "camera": "pan_up",
+    "music": "build",
+    "query": "glowing staircase levels",
+    "caption": "Quantization: snap to 16 levels",
+    "narration": "So each weight gets rounded to the nearest of just sixteen levels. That's four bits.",
+    "seconds": 4.7,
+    "move": "The same sixteen-step orange staircase in the same framing, every teal light dot now snapped down and resting exactly on its nearest step, little spark trails fading behind each one, no dots left floating in the gaps",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "A small cluster of glowing teal weight dots sitting on a short ladder of sixteen levels, one larger glowing orange dial hovering above the cluster, stretching the ladder taller with light beams so the levels fit the dots",
+    "cast": [],
+    "location": "L2",
+    "lighting": "orange glow from the dial above, teal glow from the dots below",
+    "camera": "zoom_in",
+    "music": "build",
+    "query": "glowing dial dots",
+    "caption": "One scale per small group",
+    "narration": "Each small group of weights shares one scale number, stretching the levels to fit.",
+    "seconds": 4.4,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "A long glowing conveyor belt carries endless long sixteen-segment teal light bars into a rounded cartoon machine, and short four-segment orange light bars stream out the other side by the billions",
+    "cast": [],
+    "location": "L2",
+    "lighting": "teal glow on the input side, warm orange glow on the output side",
+    "camera": "pan_left",
+    "music": "tension",
+    "query": "conveyor belt machine",
+    "caption": "",
+    "narration": "Repeat that billions of times, and every long number shrinks to a tiny one.",
+    "seconds": 4.4,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "Robot A at the desk holding up two floating speech bubbles from the laptop side by side, both showing the same simple picture of a sun and a tree, nearly identical, the robot tilting its head with delighted surprise",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "bright daylight from the left, soft teal screen glow",
+    "camera": "zoom_in",
+    "music": "silence",
+    "query": "robot comparing bubbles",
+    "caption": "Tiny accuracy loss",
+    "narration": "Doesn't rounding ruin it? Barely. The answers come out almost the same.",
+    "seconds": 3.8,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "A huge glowing teal crate packed with light dots stands in the center, two big orange press plates closing in on it from both sides",
+    "cast": [],
+    "location": "L3",
+    "lighting": "bright even light, strong orange glow from the small cube",
+    "camera": "zoom_out",
+    "music": "peak",
+    "query": "box compression shrink",
+    "caption": "14 gigabytes become about 4",
+    "narration": "Sixteen bits down to four is four times smaller. Fourteen gigabytes becomes about four.",
+    "seconds": 4.4,
+    "move": "The same framing: the orange press plates pushed together, the crate now squeezed into a small bright orange cube one quarter its former size, a faint glowing outline still showing the original huge crate around it",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "Cutaway of the open laptop showing its memory chip inside with a large dim empty slot, the small glowing orange cube hovering just above the slot",
+    "cast": [],
+    "location": "L1",
+    "lighting": "warm orange glow from the cube, teal light spreading across the chip",
+    "camera": "zoom_in",
+    "music": "peak",
+    "query": "laptop memory chip",
+    "caption": "",
+    "narration": "Four gigabytes slips right into an ordinary laptop's memory, with room to spare.",
+    "seconds": 4.1,
+    "move": "The same cutaway framing: the orange cube has slid neatly down into the memory chip, filling only part of it with glowing empty space left over, the whole chip now lit bright teal",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "Same framing as the opening: the open chunky laptop pouring out colorful chat bubbles, the unplugged cable dangling beside it, the laptop body slightly see-through showing the small glowing orange cube inside, robot A peeking over it and beaming",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "bright soft daylight from the left, teal screen glow and orange glow from the cube inside",
+    "camera": "zoom_out",
+    "music": "release",
+    "query": "laptop AI offline",
+    "caption": "4-bit brain, fully offline",
+    "narration": "Same giant brain, just rounder numbers. And now it fits right on your desk.",
+    "seconds": 4.4,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   }
+  ],
+  "fact_flags": [],
+  "characters": "",
+  "genre": "explainer",
+  "headline": "",
+  "subline": ""
+ },
+ "written": "2026-12-11T04:16Z"
+}

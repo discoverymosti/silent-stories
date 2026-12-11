@@ -1,0 +1,315 @@
+{
+ "seq": 14,
+ "genre": "survival",
+ "idea": "A young shepherd caught in a sudden mountain snowstorm keeps his three lambs alive through the night inside a hollow he digs with his hands.",
+ "storyboard": {
+  "logline": "A twelve-year-old shepherd boy wants to bring his three lambs home, but a sudden snowstorm buries the mountain path, so he digs a snow hollow with his bare hands and keeps all four of them alive until sunrise.",
+  "beats": [
+   "Hook: at midnight a boy stands in a roaring blizzard clutching three lambs. Will they last until morning?",
+   "Hours earlier he leads the lambs up for fresh grass, but a dark cloud creeps over the peak.",
+   "So the wind turns, and within minutes the path home disappears under snow.",
+   "But the smallest lamb collapses from the cold, so he tucks it inside his coat and comforts it.",
+   "Holding it, he remembers his grandfather's lesson that a house of snow stays warm.",
+   "So he claws into a deep drift with bare, burning hands.",
+   "So the lambs huddle inside the hollow, and his own back becomes the door against the wind.",
+   "But at three in the morning the smallest lamb stops moving, so he begs it to wake.",
+   "So he warms it with his breath for hours, and at the first sunlight the lamb sneezes.",
+   "He climbs out into the sun with all three lambs alive: the snow that tried to kill them saved them."
+  ],
+  "title": "बर्फ़ीले तूफ़ान में लड़के ने हाथों से खोदकर बचाए तीन मेमने",
+  "description": "बर्फ़ीले तूफ़ान में फँसा एक बारह साल का चरवाहा, तीन मेमने और एक लंबी रात।\nदोपहर की धूप में वो पहाड़ पर घास चराने गया था, पर पाँच मिनट में घर का रास्ता बर्फ़ में खो गया।\nदादाजी की एक पुरानी सीख याद करके उसने नंगे हाथों से बर्फ़ में छोटा सा घर खोदा।\nरात के तीन बजे सबसे छोटे मेमने ने हिलना बंद कर दिया, फिर क्या हुआ, ख़ुद देखिए।\nऐसी ही आवाज़ में सुनाई गई हिंदी कहानियों के लिए चैनल को subscribe करें।",
+  "hashtags": [
+   "#हिंदीकहानी",
+   "#SurvivalStory",
+   "#HindiStory",
+   "#बर्फ़ीलातूफ़ान",
+   "#CartoonStory"
+  ],
+  "tags": [
+   "hindi kahani",
+   "हिंदी कहानी",
+   "survival story",
+   "survival story in hindi",
+   "बर्फ़ीला तूफ़ान",
+   "snowstorm survival",
+   "shepherd boy story",
+   "चरवाहा लड़का",
+   "मेमने की कहानी",
+   "snow cave survival",
+   "hindi cartoon story",
+   "animated short story",
+   "mountain blizzard story",
+   "bachon ki kahani",
+   "DiscoveryMosti"
+  ],
+  "social_caption": "आधी रात, बर्फ़ीला तूफ़ान, और तीन मेमने जिनकी जान एक बच्चे के हाथ में थी।\nउसने बर्फ़ से ही अपना घर बना लिया ❄️\n#हिंदीकहानी #HindiStory #SurvivalStory #बर्फ़ीलातूफ़ान #CartoonStory #AnimatedStory #ShepherdBoy #कहानी #DiscoveryMosti",
+  "thumbnail_prompt": "A kneeling in a roaring blizzard, hugging all three lambs B tight against his mustard coat, face fierce and determined with snowflakes on his red cap, a small glowing hollow dug into the snowbank behind him, strong teal storm with one warm orange glow, clean empty dark-blue sky at the top for text, vertical frame",
+  "thumbnail_text": "ALIVE BY MORNING?",
+  "style": "2D hand-drawn cartoon illustration, bold clean black outlines, flat cel-shaded colours, bright saturated palette, simple expressive characters with big eyes, flat hand-drawn animated TV series look",
+  "grade": "teal_orange",
+  "music_mood": "tense",
+  "ending": "हिम्मत हो तो तूफ़ान भी घर बनता है",
+  "cast": [
+   {
+    "id": "A",
+    "name": "young shepherd boy",
+    "look": "cartoon boy about twelve years old, slim and small, warm brown skin, messy black hair poking out from a bright red knitted wool cap with a white pompom, big dark brown eyes, rosy cheeks, signature small gap between his front teeth, long thick mustard-yellow wool coat with wooden toggle buttons, grey knitted scarf, brown trousers, worn brown leather boots, no gloves"
+   },
+   {
+    "id": "B",
+    "name": "three lambs",
+    "look": "three small fluffy white cartoon lambs with round woolly cloud-like bodies, thin black legs, big shiny black eyes and pink noses; the smallest one has one black ear and a tiny brass bell on a blue cord around its neck"
+   },
+   {
+    "id": "C",
+    "name": "grandfather",
+    "look": "cartoon old man with deep brown wrinkled skin, long white beard, kind squinting eyes, thick white eyebrows, brown wool cloak with a hood, appears only inside a round thought bubble"
+   }
+  ],
+  "locations": [
+   {
+    "id": "L1",
+    "look": "high open mountain pasture in a heavy snowstorm at dusk and night, swirling white snow, dark teal-blue sky, deep snowdrifts, simple jagged peaks fading into the blizzard"
+   },
+   {
+    "id": "L2",
+    "look": "same high mountain pasture on a sunny afternoon, bright green grass patches, a few round grey rocks, white-capped peaks, clear blue sky with one dark storm cloud peeking over the tallest peak"
+   },
+   {
+    "id": "L3",
+    "look": "small round hollow dug inside a deep snowdrift, smooth curved white-blue snow walls, low ceiling, packed snow floor, shown as a cartoon cutaway with the storm visible above the surface"
+   },
+   {
+    "id": "L4",
+    "look": "snowy mountain ridge at sunrise, fresh smooth snow glittering, clear pale sky turning golden orange, a small dug-out hollow in the snowbank, peaks glowing pink"
+   }
+  ],
+  "scenes": [
+   {
+    "shot": "wide",
+    "image_prompt": "At midnight A stands knee-deep in snow in a howling blizzard, clutching all three lambs B against his chest, wide fierce eyes squinting into the wind, cap and scarf whipping sideways",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L1",
+    "lighting": "cold blue storm light, swirling snow, faint glow on the boy's face",
+    "camera": "zoom_in",
+    "music": "build",
+    "query": "boy blizzard night lambs",
+    "caption": "क्या ये रात कटेगी?",
+    "narration": "आधी रात, बर्फ़ीला तूफ़ान, एक छोटा लड़का और तीन मेमने। सुबह तक बचेंगे?",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "lamb bleating",
+    "ambience": "blizzard wind",
+    "hush": false,
+    "seconds": 4.32,
+    "move": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "A walks up the sunny pasture smiling, leading the three lambs B, which nibble the bright green grass around his feet, while behind them a dark storm cloud peeks over the tallest peak",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L2",
+    "lighting": "bright warm afternoon sun from the left, crisp shadows",
+    "camera": "pan_right",
+    "music": "calm",
+    "query": "lambs grazing mountain pasture",
+    "caption": "पर बादल चुपचाप आ रहे हैं",
+    "narration": "कुछ घंटे पहले वो अपने तीन मेमनों को हरी घास चराने ऊपर लाया था।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "sheep bell",
+    "ambience": "mountain breeze",
+    "hush": false,
+    "seconds": 4.62,
+    "move": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "A walks along a faint trail through the pasture with the three lambs B at his legs as the wind suddenly swings around and the first thick snow begins swirling across the path",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L1",
+    "lighting": "flat grey-blue whiteout light, heavy falling snow",
+    "camera": "zoom_out",
+    "music": "build",
+    "query": "path disappears snowstorm",
+    "caption": "गाँव तीन घंटे नीचे है",
+    "narration": "फिर हवा पलटी, और पाँच मिनट में रास्ता बर्फ़ में ग़ायब हो गया।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "wind gust",
+    "ambience": "blizzard wind",
+    "hush": false,
+    "seconds": 4.32,
+    "move": "A has stopped, one hand shielding his eyes, jaw dropped in shock, staring into a solid white wall of snow where the trail has completely vanished, the three lambs B pressed tight against his legs"
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "The smallest lamb B with the black ear shivers and collapses into the snow; A kneels beside it, reaching down with both hands, mouth open speaking softly to it, eyebrows worried, the other two lambs huddled at his side",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L1",
+    "lighting": "cold blue light with a soft warm glow on the boy's face",
+    "camera": "zoom_in",
+    "music": "build",
+    "query": "boy holding shivering lamb",
+    "caption": "ठंड बढ़ती जा रही है",
+    "narration": "छोटा मेमना काँपकर गिर पड़ा, उसने उसे कोट में भर लिया।",
+    "dialogue": "डर मत, मैं हूँ ना।",
+    "dialogue_voice": "boy",
+    "sfx": "",
+    "ambience": "blizzard wind",
+    "hush": false,
+    "seconds": 5.21,
+    "move": "A has scooped the smallest lamb B up and tucked it inside his mustard coat, only its black-eared head peeking out under his chin, his mouth still open murmuring to it, the other two lambs pressed against him"
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "A looks up with eyes suddenly wide and a hopeful gasp, a round thought bubble above him shows grandfather C smiling inside a cozy glowing snow cave, the lambs B peeking from his coat",
+    "cast": [
+     "A",
+     "B",
+     "C"
+    ],
+    "location": "L1",
+    "lighting": "cold blue storm light, warm orange glow inside the thought bubble",
+    "camera": "pan_up",
+    "music": "build",
+    "query": "snow cave shelter",
+    "caption": "डर नहीं, दिमाग़ चलाओ",
+    "narration": "तभी दादाजी की बात याद आई: बर्फ़ का घर गरम होता है।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "",
+    "ambience": "blizzard wind",
+    "hush": false,
+    "seconds": 4.03,
+    "move": ""
+   },
+   {
+    "shot": "extreme close-up",
+    "image_prompt": "A's bare red raw hands claw deep into a tall snowdrift, flinging snow back, his gritted teeth and determined squinting eyes visible at the edge of the frame",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "cold blue light, snow sparkling in the dark",
+    "camera": "zoom_in",
+    "music": "tension",
+    "query": "hands digging snow",
+    "caption": "हाथ सुन्न, हौसला गरम",
+    "narration": "बर्फ़ में उसकी उँगलियाँ जल रही थीं, पर वो खोदता रहा, खोदता रहा।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "digging snow",
+    "ambience": "blizzard wind",
+    "hush": false,
+    "seconds": 4.32,
+    "move": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "Cartoon cutaway of the snowdrift: the blizzard rages on the surface above, while below inside the small hollow the three lambs B huddle together and A sits curled with his back filling the entrance, blocking the wind with a brave clenched face",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L3",
+    "lighting": "dark blue storm above, soft warm orange glow inside the hollow",
+    "camera": "pan_left",
+    "music": "tension",
+    "query": "snow shelter cross section",
+    "caption": "",
+    "narration": "अंदर तीनों मेमने सटकर बैठे, और उसकी पीठ दरवाज़ा बन गई।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "",
+    "ambience": "muffled wind",
+    "hush": false,
+    "seconds": 3.74,
+    "move": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "A cradles the limp smallest lamb B with the black ear against his cheek, eyes shut tight and tears freezing, mouth wide open calling to it, his breath a warm cloud over its face",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L3",
+    "lighting": "dim cold blue light, faint warm rim light on the boy",
+    "camera": "zoom_in",
+    "music": "silence",
+    "query": "boy hugging lamb crying",
+    "caption": "सबसे लंबी रात",
+    "narration": "रात के तीन बजे, छोटे मेमने ने हिलना बंद कर दिया।",
+    "dialogue": "उठ जा छोटू, सुबह आएगी!",
+    "dialogue_voice": "boy",
+    "sfx": "heartbeat",
+    "ambience": "muffled wind",
+    "hush": true,
+    "seconds": 5.21,
+    "move": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "Inside the snow hollow A, eyes tired, breathes a warm cloud of breath onto the still smallest lamb B in his arms, as a golden morning sunbeam slips through a crack in the snow wall onto them, the other two lambs asleep beside him",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L3",
+    "lighting": "bright golden sunbeam cutting through cool blue shadow",
+    "camera": "zoom_out",
+    "music": "peak",
+    "query": "sunbeam snow cave lamb",
+    "caption": "",
+    "narration": "उसने घंटों उसे अपनी साँसों से गरम रखा, और सुबह की धूप में, मेमना छींका!",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "animal sneeze",
+    "ambience": "muffled wind",
+    "hush": true,
+    "seconds": 4.91,
+    "move": "The smallest lamb B has opened its eyes and sneezes a tiny puff in the sunbeam, while A bursts into laughter with happy tears and the other two lambs perk their heads up"
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "A stands knee-deep in fresh glittering snow on the sunrise ridge, arms raised high in triumph with a huge gap-toothed grin, all three lambs B leaping around him, the dug-out snow hollow that sheltered them right behind them",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L4",
+    "lighting": "warm golden sunrise from behind the peaks, glittering snow",
+    "camera": "zoom_out",
+    "music": "release",
+    "query": "snowy ridge sunrise joy",
+    "caption": "एक रात, चार ज़िंदगियाँ",
+    "narration": "और सुबह, चारों ज़िंदा थे। जिस बर्फ़ ने मारना चाहा था, उसी ने बचा लिया।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "lamb bleating",
+    "ambience": "gentle wind",
+    "hush": false,
+    "seconds": 4.91,
+    "move": ""
+   }
+  ],
+  "characters": "",
+  "genre": "survival",
+  "headline": "",
+  "subline": ""
+ },
+ "written": "2026-12-11T04:24Z"
+}

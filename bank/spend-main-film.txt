@@ -1,0 +1,11 @@
+2026-12-11T03:43Z | claude claude-opus-5-5 | 1.3021
+2026-12-11T03:46Z | claude claude-opus-5-5 | 0.1777
+2026-12-11T03:47Z | claude claude-opus-5-5 | 0.2458
+2026-12-11T03:56Z | claude claude-opus-5-5 | 1.3022
+2026-12-11T04:06Z | claude claude-opus-5-5 | 0.7636
+2026-12-11T04:07Z | claude claude-opus-5-5 | 0.2039
+2026-12-11T04:08Z | claude claude-opus-5-5 | 0.2482
+2026-12-11T04:17Z | claude claude-opus-5-5 | 1.3021
+2026-12-11T04:25Z | claude claude-opus-5-5 | 1.0113
+2026-12-11T04:26Z | claude claude-opus-5-5 | 0.1779
+2026-12-11T04:27Z | claude claude-opus-5-5 | 0.2781

@@ -1,0 +1,310 @@
+{
+ "seq": 5,
+ "genre": "fact",
+ "idea": "Synchronous fireflies in select dark forests naturally coordinate their bioluminescent blinks, lighting up entire tree canopies in perfectly timed pulses.",
+ "storyboard": {
+  "logline": "A tiny young firefly wants to be seen among thousands, but his blinks are out of time and a girl's torch blinds him, until he learns to copy his neighbours, joins the forest-wide flash, and in the shared darkness a female on the ground blinks back.",
+  "beats": [
+   "A girl on a night trail gasps as thousands of fireflies light the whole forest at once, so she wonders why.",
+   "But every light goes out at the same instant, so she nervously switches on her torch.",
+   "But the beam blinds a tiny firefly, so he stops glowing and shouts at her to turn it off.",
+   "So the dark returns and he blinks again, but alone and out of time, so nobody notices him.",
+   "So he watches his neighbour's flash and counts, nudging his blink to match.",
+   "So the secret shows: there is no leader, every firefly just copies the one beside it.",
+   "So the rhythm spreads tree to tree until the whole hill pulses like one heart.",
+   "But then all go dark together, so the tiny firefly holds his breath and stares down.",
+   "So, in that shared darkness, one small light on the ground blinks back: a female answering.",
+   "So he dives toward her as the forest flashes again over the girl, because they shine together so one answer can be seen."
+  ],
+  "title": "हज़ारों जुगनू एक साथ चमकते हैं, बिना किसी लीडर के",
+  "description": "कुछ जंगलों में हज़ारों जुगनू एक ही पल में चमकते और एक साथ बुझते हैं।\nहर जुगनू बस अपने बगल वाले की चमक देखकर अपना टाइम ठीक करता है, कोई लीडर नहीं होता।\nसब एक साथ बुझते हैं ताकि ज़मीन पर बैठी मादा जुगनू का जवाब अंधेरे में साफ दिखे।\nये नज़ारा साल में बस कुछ हफ्तों के लिए दिखता है, और तेज़ टॉर्च इसे बिगाड़ सकती है।\nऐसी ही आवाज़ में सुनाई गई कहानियों और फैक्ट्स के लिए चैनल सब्सक्राइब करें।",
+  "hashtags": [
+   "#जुगनू",
+   "#SynchronousFireflies",
+   "#Fireflies",
+   "#हिंदीफैक्ट्स",
+   "#NatureFacts"
+  ],
+  "tags": [
+   "nature facts",
+   "fireflies",
+   "synchronous fireflies",
+   "जुगनू",
+   "जुगनू क्यों चमकते हैं",
+   "jugnu kyon chamakte hain",
+   "fireflies blinking together",
+   "firefly synchronization",
+   "bioluminescence",
+   "hindi facts",
+   "amazing facts in hindi",
+   "जंगल के रोचक तथ्य",
+   "rochak tathya",
+   "animal facts hindi",
+   "fireflies mating signal"
+  ],
+  "social_caption": "हज़ारों जुगनू, एक ही पल में चमक, और फिर एक साथ घना अंधेरा।\nकोई लीडर नहीं, बस बगल वाले की नकल। और उस अंधेरे की असली वजह? वीडियो में देखो ✨\n#जुगनू #Fireflies #SynchronousFireflies #NatureFacts #हिंदीफैक्ट्स #Bioluminescence #AnimalFacts #रोचकतथ्य #HindiShorts",
+  "thumbnail_prompt": "Vertical frame: B stands on the night trail L1, jaw dropped and eyes huge, arms flung wide, as every tree around her lights up yellow-green at the same instant; in the bottom foreground A glows bright and big, grinning proudly with his bent antenna; clean deep navy sky with empty space at the top, one strong yellow-green accent colour",
+  "thumbnail_text": "WHOLE FOREST BLINKS",
+  "style": "2D hand-drawn cartoon illustration, bold clean black outlines, flat cel-shaded colours, bright saturated palette, simple expressive characters with big eyes, flat hand-drawn animated TV series look",
+  "grade": "cool",
+  "music_mood": "curious",
+  "ending": "अकेले नहीं, साथ चमको तो कोई जवाब देगा",
+  "cast": [
+   {
+    "id": "A",
+    "name": "young firefly",
+    "look": "tiny cartoon firefly beetle, chubby round body, glossy black head with a bright orange-red shield cap, huge round white eyes with black pupils, one bent left antenna with a little kink as his signature, dark brown wing cases with thin yellow edges, six thin black legs, lemon yellow-green glowing tail lantern"
+   },
+   {
+    "id": "B",
+    "name": "girl hiker",
+    "look": "ten-year-old girl, slim and small, warm brown skin, short curly black hair held back by a bright yellow headband as her signature, big dark brown eyes, teal hooded rain jacket, grey knee-length shorts, red sneakers, carrying a small silver flashlight"
+   },
+   {
+    "id": "C",
+    "name": "ground firefly",
+    "look": "tiny cartoon firefly slightly smaller than A, slim body, glossy black head with a soft pink shield cap, big round eyes with long lashes, two curly antennae as her signature, pale tan wing cases, soft mint-green glowing tail lantern"
+   }
+  ],
+  "locations": [
+   {
+    "id": "L1",
+    "look": "night forest trail: narrow brown dirt path between tall dark tree trunks with round leafy canopies, deep navy-blue sky, soft low mist, simple flat shapes, one accent colour of yellow-green firefly glow"
+   },
+   {
+    "id": "L2",
+    "look": "inside the dark tree canopy at night: one large broad green leaf on a thin branch in the foreground, other leaves as simple dark-green silhouettes, deep navy background, tiny yellow-green dots of light far away"
+   },
+   {
+    "id": "L3",
+    "look": "forest floor at night: curled green ferns, brown fallen leaves and soft moss, deep blue shadows, simple uncluttered shapes, faint yellow-green glow from above"
+   },
+   {
+    "id": "L4",
+    "look": "hilltop lookout at night: smooth grey rock in the foreground, a valley of rolling forested hills below with round dark-green treetops, deep navy sky with a few stars"
+   }
+  ],
+  "scenes": [
+   {
+    "shot": "wide",
+    "image_prompt": "B stands small on the dark trail looking up at the tall trees, which are still dark with only a few faint yellow-green dots, an instant before thousands of fireflies flash on together",
+    "cast": [
+     "B"
+    ],
+    "location": "L1",
+    "lighting": "bright yellow-green glow from the canopy all around, navy shadows",
+    "camera": "zoom_out",
+    "music": "calm",
+    "query": "synchronous fireflies forest",
+    "caption": "ये एक साथ क्यों चमकते हैं?",
+    "narration": "इन जंगलों में हज़ारों जुगनू एक साथ जलते हैं, जैसे किसी ने स्विच दबाया हो।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "",
+    "ambience": "night crickets",
+    "hush": false,
+    "seconds": 4.9,
+    "move": "the same trail and framing: every tree around B now lights up yellow-green with thousands of firefly flashes at the same instant, as if a switch was flipped, and B stands jaw dropped and eyes huge, arms flung wide"
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "the whole forest is suddenly pitch dark, every firefly out at once; B, eyebrows shot up in nervous fright, grips her silver flashlight with her thumb on the switch, still off",
+    "cast": [
+     "B"
+    ],
+    "location": "L1",
+    "lighting": "near-total darkness, one harsh white flashlight beam lighting her face from below",
+    "camera": "zoom_in",
+    "music": "tension",
+    "query": "hiker flashlight night",
+    "caption": "हर बार, लगभग एक साथ",
+    "narration": "अगले ही पल, सब एक साथ बुझ गए। घबराकर उसने टॉर्च जला ली।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "flashlight click",
+    "ambience": "night crickets",
+    "hush": false,
+    "seconds": 4.3,
+    "move": "the same framing: B has clicked the flashlight on and a harsh white beam shoots up into the dark trees, lighting her frightened face from below"
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "A sits on the big leaf caught in a harsh white flashlight beam, his tail lantern switched off, shielding his eyes with two front legs, mouth wide open shouting crossly",
+    "cast": [
+     "A"
+    ],
+    "location": "L2",
+    "lighting": "harsh white beam from the lower left, deep navy behind",
+    "camera": "zoom_in",
+    "music": "build",
+    "query": "firefly on leaf",
+    "caption": "तेज़ रोशनी इन्हें उलझा देती है",
+    "narration": "पर रोशनी पड़ते ही नन्हा जुगनू चमकना भूल गया, और चिढ़कर बोला...",
+    "dialogue": "अरे दीदी, लाइट बंद करो!",
+    "dialogue_voice": "creature",
+    "sfx": "",
+    "ambience": "night crickets",
+    "hush": false,
+    "seconds": 5.2,
+    "move": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "in the dark canopy, dozens of fireflies sit dark and still on the leaves while A alone glows bright on his leaf, looking around sheepishly with an awkward grin, nobody turning to look",
+    "cast": [
+     "A"
+    ],
+    "location": "L2",
+    "lighting": "dark navy canopy, a single yellow-green glow from A",
+    "camera": "pan_right",
+    "music": "build",
+    "query": "single firefly glowing",
+    "caption": "अकेली चमक, कोई नहीं देखता",
+    "narration": "अंधेरा लौटा, तो वो फिर चमका, पर बेचारा सबसे अलग, गलत टाइम पर!",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "magic twinkle",
+    "ambience": "night crickets",
+    "hush": false,
+    "seconds": 4.3,
+    "move": ""
+   },
+   {
+    "shot": "over-the-shoulder",
+    "image_prompt": "seen over the glowing back of another firefly on the next leaf, A leans forward with eyes narrowed in focus, tapping one tiny leg in the air as he counts out loud, mouth open, his tail lantern flickering to match",
+    "cast": [
+     "A"
+    ],
+    "location": "L2",
+    "lighting": "soft yellow-green glow from the neighbour firefly in the foreground, navy background",
+    "camera": "pan_left",
+    "music": "build",
+    "query": "firefly close up",
+    "caption": "थोड़ा जल्दी, थोड़ा धीरे",
+    "narration": "तो उसने बगल वाले जुगनू की चमक देखी और गिनने लगा...",
+    "dialogue": "एक, दो, तीन... अब!",
+    "dialogue_voice": "creature",
+    "sfx": "",
+    "ambience": "night crickets",
+    "hush": false,
+    "seconds": 4.9,
+    "move": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "cartoon cutaway: a long row of fireflies along a branch, A among them, each linked to the next only by a glowing dotted arrow, lighting up one after another in a wave, while at the front a tiny conductor's stand stands empty with a dropped baton",
+    "cast": [
+     "A"
+    ],
+    "location": "L2",
+    "lighting": "chain of yellow-green glows along the branch, navy background",
+    "camera": "pan_right",
+    "music": "build",
+    "query": "fireflies on branch",
+    "caption": "बस बगल वाले पर नज़र",
+    "narration": "कमाल देखो, कोई लीडर नहीं! हर जुगनू बस पड़ोसी की नकल करता है।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "dominoes falling",
+    "ambience": "night crickets",
+    "hush": false,
+    "seconds": 4.3,
+    "move": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "on the hilltop rock, B stands small in the foreground watching as yellow-green light glows in only the nearest treetops of the valley below, the rest of the hills still dark",
+    "cast": [
+     "B"
+    ],
+    "location": "L4",
+    "lighting": "rolling yellow-green glow across the valley, starry navy sky",
+    "camera": "zoom_out",
+    "music": "build",
+    "query": "glowing forest valley night",
+    "caption": "",
+    "narration": "पेड़ से पेड़ होते हुए, पूरी पहाड़ी एक दिल की तरह धड़कने लगी।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "wind through trees",
+    "ambience": "night wind",
+    "hush": false,
+    "seconds": 4.3,
+    "move": "the same framing: the wave of yellow-green light has rolled tree after tree across the whole valley, every hill pulsing bright together like a heartbeat, and B has raised both arms in joy"
+   },
+   {
+    "shot": "extreme close-up",
+    "image_prompt": "A in total darkness, his glow switched off, cheeks puffed as he holds his breath, huge eyes staring downward, his bent antenna trembling",
+    "cast": [
+     "A"
+    ],
+    "location": "L2",
+    "lighting": "almost black, faint navy rim light on his eyes",
+    "camera": "zoom_in",
+    "music": "silence",
+    "query": "dark forest night",
+    "caption": "इसी अंधेरे का इंतज़ार है",
+    "narration": "फिर सब साथ बुझे। हमारा जुगनू सांस रोके नीचे झांक रहा था।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "heartbeat",
+    "ambience": "night crickets",
+    "hush": true,
+    "seconds": 4.0,
+    "move": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "A perched on the tip of a tall fern, mouth wide open with joy, pointing down with one leg at C on a moss patch below, who blinks a small mint-green light up at him in the darkness",
+    "cast": [
+     "A",
+     "C"
+    ],
+    "location": "L3",
+    "lighting": "deep blue darkness, one small mint-green glow from C lighting the moss",
+    "camera": "zoom_in",
+    "music": "peak",
+    "query": "firefly on fern",
+    "caption": "",
+    "narration": "तभी, ज़मीन से एक नन्ही चमक ने जवाब दिया, एक मादा जुगनू ने!",
+    "dialogue": "वो रही!",
+    "dialogue_voice": "creature",
+    "sfx": "sparkle chime",
+    "ambience": "night crickets",
+    "hush": false,
+    "seconds": 4.9,
+    "move": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "every tree above the trail glows yellow-green at the same instant, while below in the dark at the edge of the path A glides down glowing toward C, whose small mint-green answering light shines up from the ground",
+    "cast": [
+     "A",
+     "C"
+    ],
+    "location": "L1",
+    "lighting": "bright yellow-green glow from the canopy all around, navy shadows",
+    "camera": "zoom_out",
+    "music": "release",
+    "query": "fireflies glowing trees",
+    "caption": "प्यार ढूंढने का सबसे रोशन तरीका",
+    "narration": "सब साथ चमकते हैं, साथ रुकते हैं, ताकि अंधेरे में एक जवाब दिख जाए।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "",
+    "ambience": "night crickets",
+    "hush": false,
+    "seconds": 4.6,
+    "move": ""
+   }
+  ],
+  "fact_flags": [
+   "Scene 2 caption: 'बिल्कुल एक साथ' (perfectly together) overstates it; firefly synchrony is close but not perfect, so changed to 'लगभग एक साथ"
+  ],
+  "characters": "",
+  "genre": "fact",
+  "headline": "",
+  "subline": ""
+ },
+ "written": "2026-12-11T03:52Z"
+}

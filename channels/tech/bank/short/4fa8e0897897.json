@@ -1,0 +1,250 @@
+{
+ "seq": 20,
+ "genre": "explainer",
+ "idea": "How Bluetooth earbuds stay connected in a crowded train full of other devices: classic Bluetooth audio hops between 79 radio channels about 1,600 times every second, dodging interference.",
+ "storyboard": {
+  "logline": "Why doesn't music on Bluetooth earbuds break up in a train packed with gadgets? Classic Bluetooth audio leaps across 79 thin radio channels up to 1,600 times a second, skips busy ones and resends lost bits, so interference barely touches the sound.",
+  "beats": [
+   "Hook: in a packed train full of glowing gadgets, a rider's earbuds play music without a single skip.",
+   "Most of those gadgets fire radio signals into the same narrow slice of airwaves, Wi-Fi included.",
+   "Bluetooth cuts that slice into 79 thin channels, like lanes on a highway.",
+   "Classic Bluetooth audio does not stay in one lane; it keeps leaping from lane to lane.",
+   "It leaps up to 1,600 times every second, faster than a blink.",
+   "The phone sets the hopping pattern and the earbuds follow it in perfect step.",
+   "When Wi-Fi jams one lane, only one quick hop lands in the mess.",
+   "The devices notice which lanes stay busy and stop using them for a while.",
+   "If a bit of sound still gets lost, it is sent again too fast to notice.",
+   "Aha: back on the train, the music wins because it never sits still long enough to get hit."
+  ],
+  "title": "Bluetooth Earbuds Hop Channels 1,600 Times a Second",
+  "description": "Bluetooth earbuds keep your music playing in a train packed with signals. Here's the trick.\nClassic Bluetooth audio splits its radio band into 79 thin channels and hops between them up to 1,600 times a second.\nYour phone and earbuds follow the same hopping pattern, skip busy channels and resend lost bits.\nThat's how wireless audio survives Wi-Fi interference and crowds full of devices.\nSubscribe to Discovery Mosti TECH for tech explained simply.",
+  "hashtags": [
+   "#Bluetooth",
+   "#Earbuds",
+   "#HowItWorks",
+   "#TechExplained"
+  ],
+  "tags": [
+   "bluetooth",
+   "how bluetooth works",
+   "bluetooth earbuds",
+   "wireless earbuds",
+   "bluetooth interference",
+   "frequency hopping",
+   "bluetooth frequency hopping",
+   "adaptive frequency hopping",
+   "79 bluetooth channels",
+   "2.4 GHz band",
+   "bluetooth vs wifi interference",
+   "why bluetooth audio cuts out",
+   "wireless audio explained",
+   "tech explained simply"
+  ],
+  "social_caption": "A train full of phones, watches and Wi-Fi, and your earbuds still don't skip a beat. The secret: your music jumps between 79 radio lanes up to 1,600 times a second. 🎧\n#Bluetooth #Earbuds #WirelessAudio #HowItWorks #TechExplained #FrequencyHopping #TechFacts #LearnOnTikTok #ScienceIsCool #DiscoveryMostiTECH",
+  "thumbnail_prompt": "Vertical image: A in her mustard-yellow hoodie on the packed subway train (L1), one glowing teal earbud shown huge in the foreground, a bright zigzag trail of teal glowing dots bursting out of it and leaping across many thin neon lanes that fan out across the frame, other passengers' phones glowing softly in the blurred background, A's big amber eyes wide with delight, clean empty soft-blue space at the top for text, no logos, no readable text",
+  "thumbnail_text": "79 RADIO LANES",
+  "style": "3D animated cartoon, stylized characters with big expressive eyes and simple rounded shapes, bold readable silhouettes, vibrant saturated colours, soft warm lighting, polished animated family film look",
+  "grade": "teal_orange",
+  "music_mood": "curious",
+  "ending": "Your music wins by never standing still.",
+  "cast": [
+   {
+    "id": "A",
+    "name": "train commuter",
+    "look": "young woman in her mid-twenties, slim, average height, warm medium-brown skin, short curly black hair, big round amber eyes, signature glowing teal round earbuds in both ears, mustard-yellow hoodie, dark blue jeans, white sneakers"
+   }
+  ],
+  "locations": [
+   {
+    "id": "L1",
+    "look": "inside a modern subway train car in daytime, pale gray seats and silver poles, big windows with soft blue blur outside, cartoon passengers of varied ethnicities holding chunky unbranded phones and smartwatches with small glowing screens, simple uncluttered shapes, teal accent color, no signs or text"
+   },
+   {
+    "id": "L2",
+    "look": "abstract radio highway space: deep navy background, a wide flat band of many thin parallel neon lanes stretching into the distance over a soft glowing grid floor, teal and orange glow accents, clean and diagram-like, no text"
+   },
+   {
+    "id": "L3",
+    "look": "clean minimal studio backdrop with a soft light-teal gradient wall and floor, used for big cutaway views of chunky unbranded phones and earbuds showing circuit boards and tiny antennas, no logos, no text"
+   }
+  ],
+  "scenes": [
+   {
+    "shot": "close-up",
+    "image_prompt": "A's glowing teal earbud big in the foreground, tiny music notes floating out of it, A smiling with eyes closed, behind her a packed train car where dozens of passengers' phones and smartwatches glow",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "cool daylight from the windows, soft teal rim light on the earbud",
+    "camera": "zoom_in",
+    "music": "calm",
+    "query": "commuter earbuds train",
+    "caption": "Packed train. Music rarely skips.",
+    "narration": "This train's packed with buzzing gadgets, yet her music rarely skips a beat. Here's how.",
+    "seconds": 4.7,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "the whole train car seen from above, every phone, smartwatch and earbud, plus a small unbranded Wi-Fi box on the ceiling, shooting out streams of glowing colored dots that all crowd into one thin shimmering ribbon of air running down the middle of the car",
+    "cast": [],
+    "location": "L1",
+    "lighting": "bright even daylight, glowing dots casting colored highlights",
+    "camera": "pan_right",
+    "music": "build",
+    "query": "wireless signals crowded train",
+    "caption": "One small band, many signals",
+    "narration": "Many gadgets here shout radio signals into one narrow slice of airwaves, Wi-Fi included.",
+    "seconds": 4.4,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "a single thin shimmering ribbon of glowing air stretched across the radio highway, just starting to split at its near end into a few thin parallel neon strips",
+    "cast": [],
+    "location": "L2",
+    "lighting": "neon teal glow from the lanes against the dark navy space",
+    "camera": "zoom_out",
+    "music": "build",
+    "query": "neon highway lanes abstract",
+    "caption": "Split into 79 thin lanes",
+    "narration": "So Bluetooth chops that slice into seventy-nine thin channels, like lanes on a highway.",
+    "seconds": 4.4,
+    "move": "the same ribbon in the same framing now fully sliced along its whole length into many thin parallel neon lanes, like a road divided into dozens of narrow glowing strips",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "a single bright teal glowing dot carrying a tiny music note mid-leap in the air above the neon lanes, lifting off from one lane with a short glowing trail behind it",
+    "cast": [],
+    "location": "L2",
+    "lighting": "teal glow on the dot, soft orange highlights on the lanes",
+    "camera": "pan_left",
+    "music": "build",
+    "query": "glowing dot jumping lanes",
+    "caption": "",
+    "narration": "But your music doesn't stay in one lane. It keeps leaping from lane to lane.",
+    "seconds": 4.7,
+    "move": "the same teal dot in the same framing has landed in a different lane several lanes over, a fresh glowing hop arc linking the old lane to the new one",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "extreme close-up",
+    "image_prompt": "a chunky cartoon stopwatch with no numbers floating over the neon lanes, its hand barely moved while the teal music dot has already left a dense blur of hundreds of zigzag hops behind it",
+    "cast": [],
+    "location": "L2",
+    "lighting": "bright teal streaks with motion glow, dark navy behind",
+    "camera": "zoom_in",
+    "music": "build",
+    "query": "stopwatch fast motion",
+    "caption": "Up to 1,600 jumps per second",
+    "narration": "Up to sixteen hundred jumps every second. That's way faster than you can blink.",
+    "seconds": 4.4,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "cutaway views of a chunky unbranded phone on the left and an oversized earbud on the right, inside each a glowing chip shows the same zigzag hop path of teal dots, the two paths matching exactly, linked by a dashed glowing arc",
+    "cast": [],
+    "location": "L3",
+    "lighting": "soft studio light from the top, teal glow from the chips",
+    "camera": "pan_right",
+    "music": "tension",
+    "query": "phone circuit cutaway",
+    "caption": "Both follow one shared pattern",
+    "narration": "The phone sets the hopping pattern, and the earbuds follow it, jump for jump.",
+    "seconds": 4.4,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "one neon lane filled with a jagged orange static cloud from Wi-Fi, a single tiny teal dot crashes into it with a small spark, while the very next teal dot already speeds along a clean neighboring lane",
+    "cast": [],
+    "location": "L2",
+    "lighting": "harsh orange flicker from the static, cool teal glow on the clean lane",
+    "camera": "pan_left",
+    "music": "tension",
+    "query": "electric static spark",
+    "caption": "",
+    "narration": "If Wi-Fi jams some lanes, only the hops landing there hit the mess.",
+    "seconds": 4.1,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "the full spread of neon lanes, several lanes filled with orange static now dimmed and blocked by glowing barriers, the teal music dots weaving only through the clear lanes",
+    "cast": [],
+    "location": "L2",
+    "lighting": "dim orange on blocked lanes, bright teal on the clear ones",
+    "camera": "zoom_out",
+    "music": "silence",
+    "query": "road barriers lanes",
+    "caption": "Busy lanes get skipped",
+    "narration": "Better still, they notice which lanes stay busy and stop using them for a while.",
+    "seconds": 4.7,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "cutaway of an oversized earbud receiving a stream of teal dots with one empty gap, a fresh replacement dot zooming in from the edge of the frame toward the gap",
+    "cast": [],
+    "location": "L3",
+    "lighting": "soft studio light, bright teal glow where the dot snaps in",
+    "camera": "zoom_in",
+    "music": "peak",
+    "query": "earbud cutaway data stream",
+    "caption": "Lost bits get sent again",
+    "narration": "And if a scrap of sound still gets lost, it's sent again, too fast to notice.",
+    "seconds": 4.9,
+    "move": "the same earbud in the same framing, the replacement dot now snapped into the gap so the teal stream is complete, smooth music notes flowing out of the speaker",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "A's glowing teal earbud big in the foreground on the packed train, faint teal zigzag hop trails circling it, tiny music notes floating out, A smiling with eyes closed while passengers' phones glow behind her",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "cool daylight from the windows, soft teal rim light on the earbud",
+    "camera": "zoom_out",
+    "music": "release",
+    "query": "commuter earbuds train",
+    "caption": "A moving target is hard to hit",
+    "narration": "So in a crowded train, your music wins by never sitting still long enough to get hit.",
+    "seconds": 5.2,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   }
+  ],
+  "fact_flags": [
+   "Scene 1: 'never skips' is absolute; Bluetooth audio can still drop out on crowded trains, so softened to 'rarely'.",
+   "Scene 2: Not most gadgets use the 2.4 GHz band (e.g. cellular radios), so 'Most' became 'Many'.",
+   "Scene 5 caption: 1,600 hops/s is the maximum, and audio links often hop less, so added 'Up to'.",
+   "Scene 6 caption: The hopping pattern is not secret; it comes from the phone's address and clock, so 'secret' became 'shared'.",
+   "Scene 7: A Wi-Fi channel covers about twenty Bluetooth channels, so it jams several lanes, not one, and more than one hop can land there."
+  ],
+  "characters": "",
+  "genre": "explainer",
+  "headline": "",
+  "subline": ""
+ },
+ "written": "2026-12-11T04:26Z"
+}

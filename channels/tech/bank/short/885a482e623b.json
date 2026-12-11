@@ -1,0 +1,268 @@
+{
+ "seq": 21,
+ "genre": "tip",
+ "idea": "Your phone camera can copy text straight out of the real world: point it at a sign, menu or document, then use Live Text on iPhone or Google Lens on Android to select the words and paste or translate them instantly.",
+ "storyboard": {
+  "logline": "Can your phone really copy words straight off a sign, menu or page? Yes: point the camera, use Live Text on iPhone or Google Lens on Android, select the words, then paste or translate them in seconds.",
+  "beats": [
+   "Hook: a phone camera aimed at a cafe menu board pulls glowing words right off the board.",
+   "The problem: retyping a long Wi-Fi password by hand is slow and one typo breaks it.",
+   "Step one: open the camera and aim it at printed words, with no photo needed.",
+   "Inside the phone, glowing dots trace letter shapes and turn them into real letters.",
+   "On iPhone the feature is Live Text: tap the small text icon in the corner.",
+   "On Android the same trick is Google Lens, found in the camera or the Google app.",
+   "Slide a finger across the lines to highlight just the words you want.",
+   "Tap copy and the words fly into notes, an email or a message.",
+   "Tap translate instead and a menu in an unknown script switches into English.",
+   "The aha: every sign, page and label in the world is already copyable text.",
+   "Back at the cafe menu, the guide points the camera again and the words lift off, looping to the start."
+  ],
+  "title": "Copy Text From Anything With Your Phone Camera",
+  "description": "Your phone camera can copy text straight off signs, menus and documents in seconds.\nOn iPhone it's called Live Text, and on Android it's Google Lens.\nPoint your camera, select the words, then paste them anywhere or translate them instantly.\nNo more retyping Wi-Fi passwords, addresses or notes by hand.\nSubscribe to Discovery Mosti TECH for tech explained simply.",
+  "hashtags": [
+   "#LiveText",
+   "#GoogleLens",
+   "#PhoneTips",
+   "#TechTips"
+  ],
+  "tags": [
+   "phone tips",
+   "smartphone tricks",
+   "copy text from image",
+   "copy text with phone camera",
+   "live text iphone",
+   "how to use live text",
+   "google lens",
+   "google lens copy text",
+   "google lens translate",
+   "translate menu with camera",
+   "scan text with phone",
+   "android camera tricks",
+   "iphone camera tricks",
+   "copy text from photo",
+   "text recognition phone"
+  ],
+  "social_caption": "Your phone camera can copy words right off a sign, menu or page.\nLive Text on iPhone, Google Lens on Android: point, select, paste or translate. 📷\n#PhoneTips #TechTips #LiveText #GoogleLens #iPhoneTips #AndroidTips #SmartphoneHacks #TravelTips #Productivity #DiscoveryMostiTECH",
+  "thumbnail_prompt": "Vertical image: A holds a big chunky unbranded phone toward a chalkboard menu covered in abstract chalk squiggles, bright glowing letter-shaped lights peel off the board and stream in a curved arrow into the phone screen, A's screen-face eyes wide with delight, teal background with one strong orange glow, clean empty space at the top, no readable text, no logos",
+  "thumbnail_text": "NO MORE RETYPING",
+  "style": "3D animated cartoon, stylized characters with big expressive eyes and simple rounded shapes, bold readable silhouettes, vibrant saturated colours, soft warm lighting, polished animated family film look",
+  "grade": "teal_orange",
+  "music_mood": "curious",
+  "ending": "Stop typing. Start pointing.",
+  "cast": [
+   {
+    "id": "A",
+    "name": "curious guide robot",
+    "look": "small friendly cartoon robot about knee-high, round glossy white body with teal panels, round head with a dark screen face showing two big glowing cyan oval eyes, one short antenna topped with a glowing orange bulb (signature feature), stubby arms with three-finger hands, a bright orange scarf around its neck, short rounded legs"
+   }
+  ],
+  "locations": [
+   {
+    "id": "L1",
+    "look": "sunny corner cafe front, plain cream wall with a large blank chalkboard menu board covered in abstract white chalk squiggles with no readable letters, small round wooden table, one potted plant, teal striped awning as accent, bright late morning"
+   },
+   {
+    "id": "L2",
+    "look": "clean minimal tabletop studio, smooth pale gray surface, soft gradient background from white to light teal, one strong orange accent light, bright daytime"
+   },
+   {
+    "id": "L3",
+    "look": "cutaway digital space inside a chunky cartoon phone, deep navy background with a soft glowing teal grid, simple circuit lines, floating glowing dots and arrows"
+   },
+   {
+    "id": "L4",
+    "look": "simple cartoon city street at midday, pastel buildings with many blank shop signs, street plates and posters covered only in abstract squiggle lines, wide sidewalk, clear blue sky, a few stylized pedestrians of varied ethnicities far in the background"
+   }
+  ],
+  "scenes": [
+   {
+    "shot": "medium",
+    "image_prompt": "A holds a big chunky unbranded phone up toward the chalkboard menu; glowing squiggle-shaped lights begin to peel off the board and drift toward the phone screen, A's eyes wide with curiosity",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "bright morning sun from the right, soft warm shadows",
+    "camera": "zoom_in",
+    "music": "calm",
+    "query": "phone scanning sign",
+    "caption": "Your camera copies this sign",
+    "narration": "Your phone camera can lift words right off a sign, and most people never notice.",
+    "seconds": 4.7,
+    "move": "Same framing: the glowing squiggle lights have flown fully into the phone screen, which now shows them as neat glowing lines, a bare dark patch left on the chalkboard, A leaning back with mouth open in amazement",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "Two cartoon thumbs typing fast on a generic phone keyboard, a long string of password dots on screen, a red X error bubble popping up, a small router with glowing wifi waves and a squiggle-covered sticker beside it",
+    "cast": [],
+    "location": "L2",
+    "lighting": "soft white key light, orange accent glow from behind",
+    "camera": "pan_right",
+    "music": "calm",
+    "query": "typing on phone",
+    "caption": "",
+    "narration": "Retyping a Wi-Fi password by hand is slow, and one typo ruins it.",
+    "seconds": 4.1,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "over-the-shoulder",
+    "image_prompt": "View from behind a cartoon hand holding a chunky unbranded phone aimed at a printed page on the table, the page's squiggle lines shown live on the phone screen with a soft scanning glow, no shutter button pressed",
+    "cast": [],
+    "location": "L2",
+    "lighting": "even soft daylight from above, orange rim light",
+    "camera": "zoom_in",
+    "music": "build",
+    "query": "scanning document phone",
+    "caption": "Step one: no photo needed",
+    "narration": "Step one is easy. Open your camera and point it at printed words.",
+    "seconds": 4.1,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "extreme close-up",
+    "image_prompt": "Cutaway inside the phone: glowing teal dots trace the curves of big abstract blocky glyph shapes, arrows lead from the dot outlines to clean solid glowing glyph blocks snapping into a neat row",
+    "cast": [],
+    "location": "L3",
+    "lighting": "glowing teal light from the grid, orange highlights on the letters",
+    "camera": "pan_left",
+    "music": "build",
+    "query": "text recognition animation",
+    "caption": "Shapes become real letters",
+    "narration": "Behind the scenes, your phone reads the shapes and figures out every letter.",
+    "seconds": 4.1,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "A chunky unbranded teal phone shows a document in its camera view, yellow brackets frame the squiggle text, and a cartoon fingertip taps a small glowing icon with three short lines in the bottom corner of the screen",
+    "cast": [],
+    "location": "L2",
+    "lighting": "soft white key light, orange glow on the tapping fingertip",
+    "camera": "zoom_in",
+    "music": "build",
+    "query": "finger tapping phone",
+    "caption": "iPhone: Live Text",
+    "narration": "On iPhone, it's called Live Text. Tap the small text icon in the corner.",
+    "seconds": 4.4,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "A different chunky unbranded purple phone standing upright, its camera screen opening a round lens-shaped scanning circle that spreads glowing highlight boxes over the squiggle lines of a nearby printed page",
+    "cast": [],
+    "location": "L2",
+    "lighting": "soft daylight, bright orange accent light from the left",
+    "camera": "pan_right",
+    "music": "build",
+    "query": "smartphone camera scanning",
+    "caption": "Android: Google Lens",
+    "narration": "On Android, open Google Lens in your camera or the Google app.",
+    "seconds": 3.8,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "extreme close-up",
+    "image_prompt": "A cartoon fingertip rests at the start of glowing squiggle lines on a phone screen, a short bright teal highlight band just beginning beneath it with a round drag handle at each end",
+    "cast": [],
+    "location": "L2",
+    "lighting": "soft screen glow, warm orange rim on the finger",
+    "camera": "pan_right",
+    "music": "tension",
+    "query": "selecting text touchscreen",
+    "caption": "",
+    "narration": "Now slide your finger across the lines you want, like highlighting a message.",
+    "seconds": 4.1,
+    "move": "Same framing: the fingertip has slid to the end of the line, the teal highlight band now stretches across the full row of squiggle lines, the second drag handle following the finger",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "Highlighted glowing words leap out of a phone and fly along bright orange arrows into three floating cartoon windows: a notepad, an envelope and a chat bubble, each filling with glowing lines",
+    "cast": [],
+    "location": "L3",
+    "lighting": "teal glow from below, orange arrows lighting the path",
+    "camera": "zoom_out",
+    "music": "tension",
+    "query": "data flowing digital",
+    "caption": "Paste it anywhere",
+    "narration": "Tap copy, and the words drop into your notes, an email, or a text.",
+    "seconds": 4.4,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "A chunky unbranded phone hovering over a paper menu on the cafe table, the phone screen showing the menu's curly unfamiliar squiggle script, a glowing translate tile about to flip",
+    "cast": [],
+    "location": "L1",
+    "lighting": "warm morning sun on the table, teal glow from the screen",
+    "camera": "zoom_in",
+    "music": "silence",
+    "query": "phone translating menu",
+    "caption": "Translate in one tap",
+    "narration": "Traveling? Tap translate instead, and a menu you can't read becomes one you can.",
+    "seconds": 4.4,
+    "move": "Same framing: the curly script on the screen has flipped like tiles into simple clean glowing lines, a small swirl of light marking the change over the menu",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "The whole street lights up: every shop sign, poster, street plate and bus stop panel glows with a teal selection outline and little drag handles, as if the entire city is ready to be copied",
+    "cast": [],
+    "location": "L4",
+    "lighting": "bright midday sun, teal glowing outlines with orange handles",
+    "camera": "pan_up",
+    "music": "peak",
+    "query": "city street signs",
+    "caption": "The whole world becomes copyable",
+    "narration": "Here's the big idea: most signs, pages, and labels around you are already copyable text.",
+    "seconds": 4.7,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "A at the cafe table with a small keyboard lying in front of it, A's hand passing over the keyboard and reaching for the chunky unbranded phone instead, the phone's camera lens glowing, chalkboard menu behind, A smiling",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "bright morning sun from the right, soft warm shadows",
+    "camera": "zoom_in",
+    "music": "release",
+    "query": "reaching for phone",
+    "caption": "Point, tap, copy, done",
+    "narration": "So next time you reach for the keyboard, reach for your camera instead.",
+    "seconds": 4.1,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   }
+  ],
+  "fact_flags": [
+   "Scene 10: softened 'every sign, page, and label' to 'most' because text recognition can fail on handwriting, stylized fonts or poor lighting"
+  ],
+  "characters": "",
+  "genre": "tip",
+  "headline": "",
+  "subline": ""
+ },
+ "written": "2026-12-11T04:28Z"
+}
