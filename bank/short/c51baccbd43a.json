@@ -1,0 +1,297 @@
+{
+ "seq": 24,
+ "genre": "relatable",
+ "idea": "A proud dad finishes building a flat-pack wardrobe and finds one mysterious leftover screw, so he takes the whole thing apart and rebuilds it three times, until his toddler pulls the screw out of her toy box, where she has been hiding a whole collection.",
+ "storyboard": {
+  "logline": "A proud dad finishes a flat-pack wardrobe, finds one leftover screw and rebuilds the whole thing three times to find where it belongs, until his toddler daughter opens her toy box and shows she has been collecting every spare screw all along.",
+  "beats": [
+   "The dad finishes the wardrobe, but one tiny screw is left over, so he freezes in horror.",
+   "So he studies the manual like an exam paper, but every hole already has a screw.",
+   "But a spare screw must mean something is loose, so he tears the whole wardrobe apart.",
+   "So he rebuilds it, counting every screw, but the same screw is left over again.",
+   "So he tries a second time late at night, but he is so sleepy he fits the doors upside down.",
+   "So he rebuilds it a third time until sunrise, but he falls asleep with the screw in his fist.",
+   "But when he wakes up, his fist is empty, so the useless screw is now the most important thing.",
+   "So he panics and lifts the whole sofa, shouting for his missing screw.",
+   "But his toddler opens her toy box and holds up the screw, and the box is full of them.",
+   "So he finally laughs in front of his wardrobe, because every box has a spare screw and every home has a little thief."
+  ],
+  "title": "एक फ़ालतू पेंच, पापा ने अलमारी तीन बार दोबारा बनाई",
+  "description": "एक फ़ालतू पेंच के लिए पापा ने नई अलमारी तीन बार खोलकर दोबारा बनाई।\nमैनुअल का हर पन्ना पढ़ा, रात दो बजे दरवाज़े उल्टे लगा दिए, फिर भी वही पेंच हर बार बचता रहा।\nसुबह होते ही पेंच मुट्ठी से गायब हुआ और पापा ने पूरा सोफ़ा सिर पर उठा लिया।\nआख़िर में दो साल की बेटी ने खिलौनों का डिब्बा खोला, जिसमें दर्जनों पेंच छुपे थे।\nऐसी ही मज़ेदार नैरेटेड हिंदी कहानियों के लिए चैनल को सब्सक्राइब करें।",
+  "hashtags": [
+   "#हिंदीकहानी",
+   "#FunnyDad",
+   "#RelatableComedy",
+   "#पापा",
+   "#HindiStory"
+  ],
+  "tags": [
+   "hindi kahani",
+   "funny hindi story",
+   "हिंदी कहानी",
+   "relatable comedy",
+   "papa ki kahani",
+   "funny dad story",
+   "पापा और बेटी",
+   "flat pack furniture fail",
+   "leftover screw",
+   "अलमारी बनाना",
+   "furniture assembly funny",
+   "toddler hides screws",
+   "dad rebuilds wardrobe",
+   "bacche ki shararat",
+   "cartoon story hindi"
+  ],
+  "social_caption": "एक बचा हुआ पेंच, और पापा ने पूरी अलमारी तीन बार खोल डाली।\nअसली चोर निकली घर की सबसे छोटी सदस्य, खिलौनों के डिब्बे के साथ 😂\n#हिंदीकहानी #HindiStory #FunnyDad #पापा #RelatableComedy #DadLife #ToddlerLife #बचपन #CartoonStory #FamilyComedy",
+  "thumbnail_prompt": "Vertical image: A in the foreground holding one tiny silver screw at arm's length, eyes bulging, mouth screaming, hair tuft standing straight up, wooden wardrobe planks flying apart behind him with comic action lines; in the lower corner B peeks out from her open star-painted toy box overflowing with shiny screws, grinning mischievously; simple pale cream background with one bright teal accent, clean empty space at the top for text.",
+  "thumbnail_text": "SHE HAD THEM ALL",
+  "style": "2D hand-drawn cartoon, thick black outlines, flat bright colours, simple rounded characters with big round white eyes and small pupils, wildly exaggerated faces and poses (screaming mouths, bulging eyes, flailing arms), comic action lines and impact bursts, funny animated web-series look",
+  "grade": "warm",
+  "music_mood": "curious",
+  "ending": "हर घर में एक छोटी पेंच चोर",
+  "cast": [
+   {
+    "id": "A",
+    "name": "proud dad",
+    "look": "cartoon man in his mid-thirties, tall and lanky with long noodle arms, warm brown skin, thick black hair with one stubborn tuft sticking straight up, bushy black mustache, big round white eyes with small pupils, a yellow pencil always tucked behind his right ear as signature, wears a bright orange t-shirt, blue jeans and green flip-flops"
+   },
+   {
+    "id": "B",
+    "name": "toddler daughter",
+    "look": "cartoon two-year-old girl, tiny round and chubby, light-brown skin, short black hair gathered into one sprout ponytail on top of her head tied with a red bobble as signature, big round white eyes with small pupils, rosy cheeks, wears purple dungarees over a white t-shirt and red socks"
+   }
+  ],
+  "locations": [
+   {
+    "id": "L1",
+    "look": "small modern bedroom, plain cream walls, light wooden floor, one large window on the left, a tall new light-pine flat-pack wardrobe with bright teal doors as the single accent colour, almost no other furniture; time of day changes through the window from afternoon to night to sunrise"
+   },
+   {
+    "id": "L2",
+    "look": "simple modern living room, pale blue walls, a mustard-yellow sofa with round cushions, plain grey rug, one standing lamp, uncluttered, daytime"
+   },
+   {
+    "id": "L3",
+    "look": "toddler's play corner, soft pastel pink wall, round pink rug, a wooden toy box painted with simple stars and no text, a few stacked toy blocks, morning light"
+   }
+  ],
+  "scenes": [
+   {
+    "shot": "medium",
+    "image_prompt": "A stands in front of the finished teal-door wardrobe holding one tiny silver screw up at arm's length between finger and thumb, eyes bulging, mouth screaming, hair tuft shooting straight up, screwdriver dropping from his other hand, impact burst around the screw",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "warm afternoon window light from the left, soft shadows",
+    "camera": "zoom_in",
+    "music": "calm",
+    "query": "man holding screw",
+    "caption": "बस एक फ़ालतू पेंच?",
+    "narration": "एक छोटा सा पेंच बचा, और मेरे पापा ने अलमारी तीन बार दोबारा बनाई।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "small metal clink",
+    "ambience": "",
+    "hush": false,
+    "seconds": 4.6,
+    "move": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "A sits cross-legged with his nose pressed into a giant open instruction booklet full of wordless diagrams, eyes darting wildly, sweat drops flying, the tiny screw balanced on his knee; behind him the assembled teal-door wardrobe shows every screw hole neatly filled, none empty",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "warm afternoon window light from the left, soft shadows",
+    "camera": "pan_up",
+    "music": "calm",
+    "query": "reading assembly instructions",
+    "caption": "हर पन्ना, तीन बार",
+    "narration": "मैनुअल ऐसे पढ़ा जैसे बोर्ड का पेपर हो, पर कोई छेद खाली नहीं।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "page flipping",
+    "ambience": "",
+    "hush": false,
+    "seconds": 4.3,
+    "move": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "A grips his screwdriver with a fierce determined grimace, pressing it into the first hinge of the standing teal-door wardrobe, the tiny leftover screw on the floor at his feet",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "warm late afternoon light from the left, bright and even",
+    "camera": "zoom_out",
+    "music": "build",
+    "query": "disassembling wardrobe furniture",
+    "caption": "रिस्क नहीं ले सकते",
+    "narration": "बचा पेंच मतलब कुछ ढीला है, तो पापा ने पूरी अलमारी खोल डाली।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "wood planks falling",
+    "ambience": "",
+    "hush": false,
+    "seconds": 4.3,
+    "move": "A leaps mid-air holding his screwdriver like a sword as the whole wardrobe bursts apart around him, teal doors, shelves and planks flying through the air with action lines, the tiny screw still on the floor"
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "The wardrobe stands rebuilt behind A, a neat counted row of screws laid out on the floor beside him; at the end of the row the same tiny screw has a cartoon face with a smug grin; A is on his knees pointing at it, jaw dropped to the floor, steam puffing from his ears",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "golden evening window light from the left, long soft shadows",
+    "camera": "pan_right",
+    "music": "build",
+    "query": "counting screws floor",
+    "caption": "राउंड एक: फिर वही पेंच",
+    "narration": "इस बार एक-एक पेंच गिनकर लगाया, फिर भी वही पेंच मुस्कुराकर बच गया।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "",
+    "ambience": "",
+    "hush": false,
+    "seconds": 4.3,
+    "move": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "At night, dark sky in the window, A yawns enormously with droopy half-closed eyes, screwdriver drooping in his hand, beside the wardrobe now leaning crookedly with its teal doors fitted upside down and handles at the bottom, the screw still glinting on the floor",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "cool blue moonlight through the window, one warm lamp glow",
+    "camera": "pan_left",
+    "music": "build",
+    "query": "tired man night assembly",
+    "caption": "राउंड दो, आधी नींद में",
+    "narration": "दूसरी बार रात दो बजे, नींद में पापा ने दरवाज़े उल्टे लगा दिए।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "wall clock ticking",
+    "ambience": "",
+    "hush": false,
+    "seconds": 4.3,
+    "move": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "Sunrise glows orange through the window as A sits fast asleep slumped against the wobbly rebuilt wardrobe covered in tape, mouth wide open with drool, snoring bubbles floating up, hair a wild mess, one fist clenched tightly around the screw on his chest",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "soft pink and golden sunrise light through the window",
+    "camera": "zoom_in",
+    "music": "tension",
+    "query": "man asleep sunrise",
+    "caption": "राउंड तीन, हिम्मत ख़त्म",
+    "narration": "तीसरी बार बनाते-बनाते सुबह हो गई, पापा पेंच मुट्ठी में दबाए सो गए।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "snoring",
+    "ambience": "",
+    "hush": false,
+    "seconds": 4.3,
+    "move": ""
+   },
+   {
+    "shot": "extreme close-up",
+    "image_prompt": "In morning light A's eyes are just blinking open, drowsy calm face, his fist resting on his chest slowly uncurling in the foreground",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "bright morning light from the left, sharp shadows",
+    "camera": "zoom_in",
+    "music": "silence",
+    "query": "waking up empty hand",
+    "caption": "",
+    "narration": "आँख खुली तो मुट्ठी खाली! जो पेंच फ़ालतू था, वही सबसे ज़रूरी हो गया।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "",
+    "ambience": "",
+    "hush": true,
+    "seconds": 4.6,
+    "move": "A's open empty palm fills the foreground while his face behind it freezes in shock, eyes popping out on cartoon springs, pupils tiny, sweat bursts flying"
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "A lifts the entire mustard-yellow sofa high above his head, cushions flying everywhere, mouth wide open shouting, frantic bulging eyes, legs wobbling under the weight",
+    "cast": [
+     "A"
+    ],
+    "location": "L2",
+    "lighting": "bright even morning daylight, soft shadows",
+    "camera": "zoom_out",
+    "music": "tension",
+    "query": "man lifting sofa",
+    "caption": "अब पेंच कम पड़ गया",
+    "narration": "पापा ने पूरा सोफ़ा सिर पर उठा लिया, और घबराकर चिल्लाए...",
+    "dialogue": "मेरा पेंच किसने लिया?",
+    "dialogue_voice": "man",
+    "sfx": "heavy furniture scrape",
+    "ambience": "",
+    "hush": false,
+    "seconds": 4.9,
+    "move": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "B kneels at her closed star-painted wooden toy box, both little hands lifting the lid, mouth open as she speaks with a big innocent grin",
+    "cast": [
+     "B"
+    ],
+    "location": "L3",
+    "lighting": "soft warm morning light from above, gentle glow on the screws",
+    "camera": "pan_up",
+    "music": "peak",
+    "query": "toddler opening toy box",
+    "caption": "",
+    "narration": "तभी दो साल की बच्ची ने खिलौनों का डिब्बा खोला। वो मैं थी।",
+    "dialogue": "पापा, और चाहिए?",
+    "dialogue_voice": "girl",
+    "sfx": "metal screws rattling",
+    "ambience": "",
+    "hush": false,
+    "seconds": 5.2,
+    "move": "The lid is flung fully open, the toy box overflowing with dozens of shiny screws, B proudly holding one screw up toward the viewer, mouth still open speaking, little sparkle bursts around the box"
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "A stands in front of the finished teal-door wardrobe holding one tiny screw up at arm's length in the same pose as the opening, but now laughing with happy tears, B on his hip giggling and sneakily reaching to grab the screw",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L1",
+    "lighting": "warm afternoon window light from the left, soft shadows",
+    "camera": "zoom_out",
+    "music": "release",
+    "query": "father daughter laughing",
+    "caption": "पापा अब पेंच नहीं गिनते",
+    "narration": "हर अलमारी में एक पेंच फ़ालतू आता है, और हर घर में एक छोटी चोर।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "",
+    "ambience": "",
+    "hush": false,
+    "seconds": 4.9,
+    "move": ""
+   }
+  ],
+  "characters": "",
+  "genre": "relatable",
+  "headline": "",
+  "subline": ""
+ },
+ "written": "2026-12-11T05:01Z"
+}
