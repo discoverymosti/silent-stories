@@ -1,0 +1,251 @@
+{
+ "seq": 28,
+ "genre": "explainer",
+ "idea": "How Bluetooth earbuds stay connected in a crowded room: classic Bluetooth hops among 79 radio channels up to 1,600 times per second, dodging interference from Wi-Fi and other devices.",
+ "storyboard": {
+  "logline": "How do Bluetooth earbuds keep playing in a room packed with signals? Phone and earbuds hop together across 79 narrow channels up to 1,600 times a second, resend anything lost and skip busy channels, so no noise can stay in their way.",
+  "beats": [
+   "Hook: in a packed cafe full of phones and signals, the guide robot's earbuds keep playing without a single dropout.",
+   "The problem: Wi-Fi, phones and microwaves all crowd into the same invisible radio band.",
+   "Bluetooth splits that band into 79 narrow channels, like lanes on a highway.",
+   "Phone and earbuds never stay in one lane; the sound keeps jumping to new lanes.",
+   "The jumps are incredibly fast: up to 1,600 per second, hundreds in one blink.",
+   "They stay in sync because both follow the same secret hop pattern the phone sets.",
+   "Sometimes a hop lands on a noisy channel and one small sound packet gets smashed.",
+   "The lost packet is simply sent again on the next hop, on a different channel.",
+   "The aha, part one: phone and earbuds learn which channels stay noisy, usually where Wi-Fi is, and skip them.",
+   "The aha, part two: back in the cafe, the music weaves through the crowd because a signal that never sits still can't be caught."
+  ],
+  "title": "Bluetooth Earbuds Hop Channels Up to 1,600 Times a Second",
+  "description": "Your Bluetooth earbuds keep playing in a packed room, even with Wi-Fi everywhere.\nClassic Bluetooth splits the 2.4 GHz radio band into 79 narrow channels.\nYour phone and earbuds hop between them up to 1,600 times a second, following one shared pattern.\nLost sound packets get resent, and channels crowded by Wi-Fi get skipped with adaptive frequency hopping.\nSubscribe to Discovery Mosti TECH for tech explained simply.",
+  "hashtags": [
+   "#Bluetooth",
+   "#HowItWorks",
+   "#TechExplained",
+   "#WirelessEarbuds"
+  ],
+  "tags": [
+   "bluetooth",
+   "how bluetooth works",
+   "bluetooth earbuds",
+   "wireless earbuds",
+   "bluetooth explained",
+   "frequency hopping",
+   "adaptive frequency hopping",
+   "bluetooth vs wifi interference",
+   "2.4 GHz band",
+   "why bluetooth doesn't cut out",
+   "bluetooth 79 channels",
+   "bluetooth 1600 hops per second",
+   "how wireless headphones work",
+   "tech explained simply"
+  ],
+  "social_caption": "Your earbuds play in a packed cafe full of Wi-Fi without missing a beat 🎧\nThe trick: they jump between 79 tiny radio channels up to 1,600 times a second and skip the noisy ones.\n#Bluetooth #HowItWorks #TechExplained #WirelessEarbuds #Earbuds #WiFi #TechFacts #LearnOnInstagram #ScienceExplained #DiscoveryMostiTech",
+  "thumbnail_prompt": "A small round robot (A) beside a giant chunky cutaway earbud, its eyes wide with delight, pointing at a glowing blue dot that zigzags across many bright neon lanes and dodges big orange noise clouds, deep navy-teal background, clean empty teal space at the top, generic unbranded devices, no text, no logos",
+  "thumbnail_text": "79 RADIO LANES",
+  "style": "3D animated cartoon, stylized characters with big expressive eyes and simple rounded shapes, bold readable silhouettes, vibrant saturated colours, soft warm lighting, polished animated family film look",
+  "grade": "teal_orange",
+  "music_mood": "curious",
+  "ending": "Never sitting still is the whole trick.",
+  "cast": [
+   {
+    "id": "A",
+    "name": "robot guide",
+    "look": "small friendly round robot about knee-high, egg-shaped glossy white shell with teal side panels, short stubby arms and legs, big round glowing cyan screen eyes, single thin antenna topped with a glowing orange ball (signature feature), small chunky orange wireless earbuds in round ear sockets, a teal neckerchief tied at the front"
+   }
+  ],
+  "locations": [
+   {
+    "id": "L1",
+    "look": "bright modern cartoon cafe at midday, simple rounded wooden tables, soft cream walls with one teal accent wall, a small generic unbranded wireless router on a shelf, a microwave behind the counter, a relaxed crowd of stylized people of varied ethnicities with phones and laptops, uncluttered and readable, no text or logos"
+   },
+   {
+    "id": "L2",
+    "look": "abstract glowing diagram world of radio space, deep navy-teal background with a faint grid, the radio band drawn as a giant wide highway of thin neon lanes stretching to the horizon, data drawn as glowing dots and arrows, orange accent for noise, no text or numbers"
+   },
+   {
+    "id": "L3",
+    "look": "clean minimal studio stage with a soft light-gray to white gradient background and a glossy floor, one warm orange accent light, made for big chunky generic unbranded device close-ups and cutaways, no text or logos"
+   }
+  ],
+  "scenes": [
+   {
+    "shot": "wide",
+    "image_prompt": "A sits at a cafe table wearing its orange earbuds, a chunky generic phone beside it sending a steady stream of glowing music notes into the earbuds, while dozens of colorful wavy signal lines from people's phones, laptops and the router crisscross the air all around",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "bright midday window light from the left, soft shadows",
+    "camera": "zoom_in",
+    "music": "calm",
+    "query": "busy cafe phones",
+    "caption": "Packed room, music keeps playing",
+    "narration": "Fifty people, fifty phones, signals everywhere, and your earbuds still keep the music playing.",
+    "seconds": 4.1,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "Colorful signal waves rise from the router, several phones and the microwave behind the counter and all squeeze into one single glowing ribbon floating over the cafe, the ribbon bulging and overcrowded",
+    "cast": [],
+    "location": "L1",
+    "lighting": "soft daylight with a teal glow from the ribbon",
+    "camera": "pan_up",
+    "music": "build",
+    "query": "wireless signals crowded",
+    "caption": "Everyone shares one radio band",
+    "narration": "Here's the catch. Wi-Fi, phones, even microwaves all shout on the same radio band.",
+    "seconds": 4.4,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "The glowing ribbon unrolls into a giant highway split into dozens of thin parallel neon lanes stretching to the horizon, a tiny chunky phone at the near end and a tiny earbud at the far end",
+    "cast": [],
+    "location": "L2",
+    "lighting": "cool neon glow from the lanes, dark navy surroundings",
+    "camera": "pan_right",
+    "music": "build",
+    "query": "neon highway lanes",
+    "caption": "79 narrow channels",
+    "narration": "So Bluetooth slices that band into seventy-nine skinny channels, like lanes on a giant highway.",
+    "seconds": 4.7,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "A glowing blue dot carrying a tiny music note leaves the phone and travels along one thin neon lane, its edge already tilting toward the neighboring lane on its way to the earbud",
+    "cast": [],
+    "location": "L2",
+    "lighting": "cool neon lane glow with a bright blue highlight on the dot",
+    "camera": "pan_left",
+    "music": "build",
+    "query": "data hopping channels animation",
+    "caption": "",
+    "narration": "Your phone and earbuds never stay in one lane. They keep jumping to new ones.",
+    "seconds": 4.7,
+    "move": "The same blue dot has leapt sideways out of its lane into a different lane further over, a short glowing arrow trail marking the jump behind it, still heading toward the earbud",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "The blue dot's zigzag becomes a dense blur of hundreds of tiny jumps across the lanes, all happening beside a giant cartoon eye caught halfway through a single blink",
+    "cast": [],
+    "location": "L2",
+    "lighting": "high-contrast neon glow, motion streaks of blue light",
+    "camera": "zoom_in",
+    "music": "build",
+    "query": "fast light streaks",
+    "caption": "1,600 hops per second",
+    "narration": "And fast! Up to sixteen hundred jumps a second, hundreds in a single blink.",
+    "seconds": 4.4,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "A chunky generic phone beams a glowing dotted path pattern with a tiny ticking clock icon over to a chunky earbud, and the earbud now floats the exact same dotted pattern above itself, a glowing line linking the two",
+    "cast": [],
+    "location": "L3",
+    "lighting": "soft white studio light with an orange rim light",
+    "camera": "pan_right",
+    "music": "build",
+    "query": "phone earbuds sync",
+    "caption": "Both share one hop pattern",
+    "narration": "How do the earbuds keep up? Both follow one shared hop pattern your phone sets.",
+    "seconds": 4.7,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "The blue dot drops toward one lane just as a big orange wave of noise surges into that same lane, the dot still whole and glowing",
+    "cast": [],
+    "location": "L2",
+    "lighting": "harsh orange flash against cool navy glow",
+    "camera": "zoom_in",
+    "music": "tension",
+    "query": "signal noise collision",
+    "caption": "Noise hits one hop",
+    "narration": "Sometimes a jump lands on a noisy channel, and a tiny sound packet gets smashed.",
+    "seconds": 4.7,
+    "move": "The orange noise wave has flooded the lane and the blue dot has cracked apart into scattered sparks inside the orange glow",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "Beside the orange-flooded lane with sparks from the smashed dot, a fresh copy of the blue dot leaves the phone and hops onto a different, calm, clear lane, gliding safely toward the earbud",
+    "cast": [],
+    "location": "L2",
+    "lighting": "clean studio light, soft green glow from inside the earbud",
+    "camera": "zoom_out",
+    "music": "silence",
+    "query": "data packet resend animation",
+    "caption": "",
+    "narration": "No big deal. That packet just gets sent again on the next hop, on a different channel.",
+    "seconds": 4.7,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "A stands at the edge of the glowing highway, raising its arm toward a wide block of lanes sitting under heavy orange noise clouds, while the blue dot hops across the whole highway including those noisy lanes",
+    "cast": [
+     "A"
+    ],
+    "location": "L2",
+    "lighting": "cool neon glow, warm orange haze over the blocked lanes",
+    "camera": "pan_right",
+    "music": "peak",
+    "query": "blocked lanes traffic cones",
+    "caption": "Busy channels get skipped",
+    "narration": "Even smarter, they notice which channels stay noisy, usually where Wi-Fi lives, and skip them completely.",
+    "seconds": 4.9,
+    "move": "A points with delight as the noisy block of lanes is now dimmed and fenced off with glowing barrier cones, and the blue dot hops happily only across the bright clear lanes",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "Back at the cafe table, A grooves along to its music as a bright blue zigzag path weaves smoothly through the crowd of crisscrossing signal waves from the phone straight into its orange earbuds",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "bright midday window light from the left, soft shadows, blue glow on the path",
+    "camera": "zoom_out",
+    "music": "release",
+    "query": "cafe music earbuds",
+    "caption": "Never still, hard to catch",
+    "narration": "Noise has a hard time catching a signal that never sits still. Your music dodges the crowd.",
+    "seconds": 5.2,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   }
+  ],
+  "fact_flags": [
+   "Scene 1: softened the absolute 'zero dropouts' and 'every note'. Bluetooth audio can still drop out in heavy interference.",
+   "Scene 6: removed 'secret'. The hop pattern is a shared pseudo-random sequence derived from the phone's address and clock, not a secret or se",
+   "Scene 8: changed 'somewhere quieter' to 'on a different channel'. The next hop is a different frequency, but it is not guaranteed to be quie",
+   "Scene 10: softened the absolute 'no noise can catch' and 'never caught'. Hopping reduces interference but does not make the signal immune to"
+  ],
+  "characters": "",
+  "genre": "explainer",
+  "headline": "",
+  "subline": ""
+ },
+ "written": "2026-12-11T04:47Z"
+}
