@@ -1,0 +1,251 @@
+{
+ "seq": 2,
+ "genre": "tip",
+ "idea": "Copy text straight out of any photo or screenshot with your phone's built-in text recognition (Live Text on iPhone, Google Lens on Android), no typing needed.",
+ "storyboard": {
+  "logline": "Can you lift words straight out of a photo without typing them? Yes: Live Text on iPhone and Google Lens on Android read the letters in any picture, so you just hold, select, copy and paste.",
+  "beats": [
+   "Hook: every photo on your phone hides text you can copy, and most people never notice.",
+   "The everyday pain: retyping a long Wi-Fi password from a screenshot and getting it wrong.",
+   "How it works: the phone spots letter shapes in a picture and turns them into real text.",
+   "iPhone step one: it's called Live Text, so open the photo in the Photos app.",
+   "iPhone step two: touch and hold a word, drag the handles, tap Copy.",
+   "Android step one: it's Google Lens, so open the photo in Google Photos and tap Lens.",
+   "Android step two: tap the words, stretch the selection, hit Copy, with zero typing.",
+   "Bonus reveal: point the camera at a sign and the phone reads the words live.",
+   "Payoff: paste the copied text into any message, note or email.",
+   "Aha and loop: next time you see words in a photo, don't type them, grab them."
+  ],
+  "title": "Copy Text From Photos on Your Phone With Zero Typing",
+  "description": "Copy text from any photo or screenshot on your phone with zero typing.\niPhone's Live Text and Android's Google Lens read the words inside your pictures.\nTouch and hold, select the words, tap Copy, then paste into any message, note or email.\nIt even works live through your camera on signs and menus.\nSubscribe to Discovery Mosti TECH for tech explained simply.",
+  "hashtags": [
+   "#LiveText",
+   "#GoogleLens",
+   "#PhoneTips",
+   "#iPhoneTips",
+   "#AndroidTips"
+  ],
+  "tags": [
+   "phone tips",
+   "smartphone tricks",
+   "copy text from image",
+   "copy text from photo",
+   "copy text from screenshot",
+   "image to text on phone",
+   "live text iphone",
+   "how to use live text",
+   "google lens copy text",
+   "google photos lens",
+   "android text recognition",
+   "extract text from picture",
+   "iphone hidden features",
+   "android hidden features"
+  ],
+  "social_caption": "Stop retyping words from screenshots and photos.\nYour phone can read them for you: Live Text on iPhone, Google Lens on Android. Hold, select, copy, paste ✨\n#LiveText #GoogleLens #PhoneTips #iPhoneTips #AndroidTips #TechTips #Productivity #SmartphoneHacks #LifeHacks #TechExplained",
+  "thumbnail_prompt": "Vertical image: a giant chunky unbranded smartphone in the center showing a photo of a cafe menu board, rows of abstract unreadable text lines peeling off the screen as glowing teal tiles and flying upward like confetti, robot A beside the phone grabbing one glowing tile with a delighted wide-eyed face, plain pastel teal background with a bright orange accent glow, clean empty space at the top of the frame",
+  "thumbnail_text": "SCREENSHOTS BECOME NOTES",
+  "style": "3D animated cartoon, stylized characters with big expressive eyes and simple rounded shapes, bold readable silhouettes, vibrant saturated colours, soft warm lighting, polished animated family film look",
+  "grade": "teal_orange",
+  "music_mood": "curious",
+  "ending": "Stop typing what your phone can read.",
+  "cast": [
+   {
+    "id": "A",
+    "name": "guide robot",
+    "look": "small friendly cartoon robot about knee high, round egg-shaped body of glossy white plastic with bright orange panels on the chest and feet, one big round screen face showing two large expressive teal glowing eyes, a single springy antenna topped with a glowing orange ball as its signature feature, short bendy arms with three-finger mitten hands, no clothes"
+   }
+  ],
+  "locations": [
+   {
+    "id": "L1",
+    "look": "bright minimal tabletop scene: smooth light wood desk against a soft pastel teal wall, one orange accent lamp, uncluttered, clean daytime light"
+   },
+   {
+    "id": "L2",
+    "look": "abstract cutaway world inside a phone screen: deep navy space with faint teal circuit lines, glowing teal data dots and orange arrows floating, simple diagram-like look"
+   },
+   {
+    "id": "L3",
+    "look": "sunny modern neighborhood cafe counter in daytime, warm wood and white tiles, a large dark chalkboard menu on the wall covered in abstract unreadable chalk squiggles, a few potted plants, orange accent cups"
+   }
+  ],
+  "scenes": [
+   {
+    "shot": "close-up",
+    "image_prompt": "A big chunky unbranded smartphone lying on the desk showing a photo of a menu, rows of abstract unreadable text lines lifting off the screen as glowing teal tiles, robot A peeking over the phone edge with wide curious eyes and its antenna glowing",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "soft daylight from the left, warm orange rim glow from the lamp",
+    "camera": "zoom_in",
+    "music": "calm",
+    "query": "smartphone text glowing",
+    "caption": "Your photos hold copyable text",
+    "narration": "Many photos on your phone hide text you can copy, and many people never notice.",
+    "seconds": 4.7,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "extreme close-up",
+    "image_prompt": "A thumb pecking at a tiny on-screen keyboard while a screenshot above shows a long string of abstract unreadable password symbols, a big red X error bubble popping up over the typed field",
+    "cast": [],
+    "location": "L1",
+    "lighting": "bright cool screen glow, soft shadows",
+    "camera": "pan_right",
+    "music": "calm",
+    "query": "typing on phone keyboard",
+    "caption": "",
+    "narration": "Like that Wi-Fi password in a screenshot you squint at, retype, and still get wrong.",
+    "seconds": 4.7,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "Cutaway view inside a phone: a photo of blurry letter blobs is scanned by a sweep of glowing teal dots, orange arrows carry each blob into a neat row of clean, crisp text blocks on the other side",
+    "cast": [],
+    "location": "L2",
+    "lighting": "glowing teal light from the data dots, orange highlights on the arrows",
+    "camera": "pan_left",
+    "music": "build",
+    "query": "digital scan animation",
+    "caption": "Letter shapes become real text",
+    "narration": "But your phone can spot letter shapes in a picture and turn them into real text.",
+    "seconds": 4.7,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "A hand holding a generic white smartphone at the cafe counter, its photo gallery grid open, a finger tapping a thumbnail of the chalkboard menu so it expands to full screen",
+    "cast": [],
+    "location": "L3",
+    "lighting": "warm morning sun through the window, soft shadows",
+    "camera": "zoom_in",
+    "music": "build",
+    "query": "phone photo gallery",
+    "caption": "iPhone: Live Text",
+    "narration": "On iPhone, it's called Live Text. Just open the photo in your Photos app.",
+    "seconds": 4.4,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "extreme close-up",
+    "image_prompt": "A fingertip pressing and holding on one word in a line of abstract unreadable text in a photo on the screen, only that single word highlighted blue with two small round drag handles at its ends",
+    "cast": [],
+    "location": "L1",
+    "lighting": "bright screen glow with a soft orange edge light",
+    "camera": "zoom_in",
+    "music": "build",
+    "query": "selecting text touchscreen",
+    "caption": "Hold, drag, tap Copy",
+    "narration": "Touch and hold a word, drag the little handles over what you need, and tap Copy.",
+    "seconds": 4.9,
+    "move": "The same fingertip has dragged the right handle across the whole line, the entire line now highlighted blue between the two handles, and a small glowing Copy bubble has popped up above it with the finger tapping it",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "A different generic teal smartphone held over the cafe counter showing a photo of a recipe card, a finger tapping a round camera-lens-shaped button at the bottom of the screen, a ring of glowing dots spreading over the photo",
+    "cast": [],
+    "location": "L3",
+    "lighting": "warm window light from the right, gentle highlights",
+    "camera": "pan_up",
+    "music": "build",
+    "query": "tapping phone screen",
+    "caption": "Android: Google Lens",
+    "narration": "On Android, it's Google Lens. Open the photo in Google Photos and tap Lens.",
+    "seconds": 4.4,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "Giant lines of abstract unreadable text floating in the phone's inner world, a selection highlight stretching across three lines, a big glowing Copy button being pressed, the highlighted words dissolving into teal dots that fly into a small clipboard icon",
+    "cast": [],
+    "location": "L2",
+    "lighting": "teal glow from the highlighted text, orange spark on the button",
+    "camera": "zoom_out",
+    "music": "tension",
+    "query": "copy paste animation",
+    "caption": "",
+    "narration": "Tap the words you want, stretch the selection, and hit Copy. Zero typing.",
+    "seconds": 4.1,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "Robot A raising a generic phone toward the big chalkboard menu sign on the cafe wall, the phone's live camera view showing the chalkboard plainly with no highlight, robot A's face calm and focused, antenna dim",
+    "cast": [
+     "A"
+    ],
+    "location": "L3",
+    "lighting": "bright warm daylight, yellow glow from the phone screen",
+    "camera": "pan_left",
+    "music": "silence",
+    "query": "phone camera pointing sign",
+    "caption": "Works in the live camera",
+    "narration": "Here's the wild part: point your camera at a sign and it reads the words live.",
+    "seconds": 4.9,
+    "move": "Robot A in the same spot, a glowing yellow frame has snapped around the chalk words on the phone's live camera view, robot A leaning back with delighted wide eyes and its antenna sparking",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "A stream of glowing teal text dots pouring out of a photo and splitting into three paths, landing in a chat message bubble, a notes page and an email envelope, each filling up with neat text lines",
+    "cast": [],
+    "location": "L2",
+    "lighting": "bright teal glow with orange sparkles where the dots land",
+    "camera": "pan_right",
+    "music": "peak",
+    "query": "data flowing animation",
+    "caption": "Paste it into any app",
+    "narration": "Then paste it anywhere: a message, a note, an email. Your thumbs finally get a break.",
+    "seconds": 4.9,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "The same big chunky smartphone lying on the desk showing the menu photo, rows of abstract unreadable text lines lifting off as glowing teal tiles, robot A beside it reaching its open mitten hand up toward one floating glowing tile, eager smile",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "soft daylight from the left, warm orange rim glow from the lamp",
+    "camera": "zoom_out",
+    "music": "release",
+    "query": "grabbing phone text",
+    "caption": "Grab text from pictures with text",
+    "narration": "So next time you see words in a photo, don't type them. Just grab them.",
+    "seconds": 4.7,
+    "move": "Robot A's mitten hand has closed around the glowing tile, pulling it to its chest, a big happy grin on its face and its antenna glowing bright",
+    "dialogue": "",
+    "dialogue_voice": ""
+   }
+  ],
+  "fact_flags": [
+   "Scene 1: not every photo contains text, and 'most people' is an unverifiable statistic, so the line was softened to 'Many photos' and 'many ",
+   "Scene 3: text recognition doesn't work on 'any' picture because it needs clear, legible text, so this became 'a picture'.",
+   "Scene 10 caption: 'Every picture becomes text' was overstated, so it now reads 'pictures with text'."
+  ],
+  "characters": "",
+  "genre": "tip",
+  "headline": "",
+  "subline": ""
+ },
+ "written": "2026-12-11T03:38Z"
+}
