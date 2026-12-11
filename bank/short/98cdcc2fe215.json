@@ -1,0 +1,294 @@
+{
+ "seq": 34,
+ "genre": "suspense",
+ "idea": "A deep-sea diver's torch dies inside a dark shipwreck, and hundreds of glowing dots slowly close in around her, until they turn out to be glowing fish that light her path back to the surface.",
+ "storyboard": {
+  "logline": "A deep-sea diver exploring a sunken ship must get out before her air runs out, but her torch dies in the black corridors and hundreds of glowing dots close in, until they turn out to be tiny glowing fish that light her way back out.",
+  "beats": [
+   "Zara swims deep into a sunken ship's dark corridor, unaware that tiny glowing dots are blinking open behind her.",
+   "But her air gauge needle drops into the red, so she has to turn back now.",
+   "But the moment she turns, her torch flickers and dies, leaving her in total black.",
+   "So she shakes and slaps the torch and begs it to work, but it stays dead and she has lost the way.",
+   "But then two lights blink on in the dark ahead, then ten, then twenty.",
+   "So within seconds hundreds of glowing dots surround her from every side.",
+   "So, trapped, she presses her back to the rusty wall and raises the dead torch like a sword.",
+   "But instead of an attack, something softly touches her mask, and she opens her eyes and whispers.",
+   "The dots are tiny glowing fish, lining up into a shining path toward the way out.",
+   "So she follows them out of the wreck, and the glowing fish twinkle in the dark doorway behind her."
+  ],
+  "title": "गोताखोर की टॉर्च बुझी, अँधेरे में सैकड़ों चमकती बिंदियाँ",
+  "description": "गोताखोर ज़ारा की टॉर्च डूबे जहाज़ के अंदर बुझ गई, और हवा बस दस मिनट की बची थी।\nघुप अँधेरे में पहले दो, फिर सैकड़ों चमकती बिंदियाँ धीरे-धीरे उसे घेरने लगीं।\nसमुंदर की गहराई में सेट एक सस्पेंस भरी हिंदी कार्टून कहानी, आख़िरी पल के मोड़ के साथ।\nऐसी ही आवाज़ में सुनाई गई कहानियों के लिए चैनल को सब्सक्राइब करें।",
+  "hashtags": [
+   "#हिंदीकहानी",
+   "#HindiStory",
+   "#SuspenseStory",
+   "#DeepSea",
+   "#कार्टूनकहानी"
+  ],
+  "tags": [
+   "hindi kahani",
+   "हिंदी कहानी",
+   "suspense story",
+   "सस्पेंस कहानी",
+   "cartoon story hindi",
+   "कार्टून कहानी",
+   "deep sea diver",
+   "गोताखोर की कहानी",
+   "shipwreck story",
+   "डूबा जहाज़",
+   "glowing fish",
+   "चमकती मछलियाँ",
+   "underwater suspense",
+   "dark shipwreck diver",
+   "samundar ki kahani"
+  ],
+  "social_caption": "डूबे जहाज़ में टॉर्च बुझ गई, हवा बस दस मिनट की बची थी...\nऔर अँधेरे में सैकड़ों चमकती बिंदियाँ उसकी तरफ़ बढ़ने लगीं।\nआख़िर तक देखिए, जवाब आपको चौंका देगा 🌊\n#हिंदीकहानी #HindiStory #SuspenseStory #DeepSea #Shipwreck #कार्टूनकहानी #UnderwaterWorld #GlowingFish #StoryTime #Animation",
+  "thumbnail_prompt": "A pressed flat against the rusty wall of the pitch-black ship corridor, eyes huge with fear behind her round mask, dead torch raised like a sword, hundreds of glowing aqua dots surrounding her in the dark navy water, one orange accent from her suit, clean empty dark space at the top of the vertical frame",
+  "thumbnail_text": "SHE'S NOT ALONE",
+  "style": "2D hand-drawn cartoon illustration, bold clean black outlines, flat cel-shaded colours, bright saturated palette, simple expressive characters with big eyes, flat hand-drawn animated TV series look",
+  "grade": "cool",
+  "music_mood": "tense",
+  "ending": "हर अँधेरे में कोई रोशनी छुपी होती है",
+  "cast": [
+   {
+    "id": "A",
+    "name": "deep-sea diver",
+    "look": "cartoon woman about 30, slim athletic build, warm brown skin, short curly black hair peeking from a teal hood, big expressive dark-brown eyes behind a large round clear diving mask, signature bright orange stripe running down both arms and legs of her teal wetsuit, bright orange fins, yellow air tank on her back with a round air gauge on a black hose, holds a chunky silver handheld torch"
+   },
+   {
+    "id": "B",
+    "name": "glowing fish",
+    "look": "tiny round coin-sized cartoon fish with soft glowing aqua-green bodies, huge friendly black eyes, little fluttering see-through fins and one brighter glowing dot on the forehead; from far away they look only like glowing aqua dots; they always appear in a big school of hundreds"
+   }
+  ],
+  "locations": [
+   {
+    "id": "L1",
+    "look": "outside a huge old sunken cargo ship lying tilted on the deep sand sea floor, rusty rust-orange iron hull with a dark open doorway, deep blue water, soft shafts of pale blue sunlight from far above, a few swaying sea plants, simple uncluttered background"
+   },
+   {
+    "id": "L2",
+    "look": "inside the sunken ship's lower corridor: narrow tilted passage, rusty iron walls with round dark portholes, a few hanging cables, floating specks, almost black navy-blue water, simple uncluttered shapes, the diver's orange is the only strong accent colour"
+   }
+  ],
+  "scenes": [
+   {
+    "shot": "wide",
+    "image_prompt": "A swims forward down the tilted dark corridor, torch beam pointing ahead, focused and curious, while behind her back dozens of tiny glowing aqua dots blink open in the blackness that she cannot see",
+    "cast": [
+     "A"
+    ],
+    "location": "L2",
+    "lighting": "single narrow torch beam ahead, deep navy darkness, faint aqua glow behind her",
+    "camera": "zoom_in",
+    "music": "calm",
+    "query": "diver inside shipwreck",
+    "caption": "उसे अभी पता नहीं",
+    "narration": "डूबे जहाज़ के अंदर ज़ारा अकेली तैर रही थी... या उसे ऐसा लगता था।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "underwater bubbles",
+    "ambience": "underwater",
+    "hush": false,
+    "seconds": 4.6,
+    "move": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "A lifts her round air gauge to her mask, eyes wide with worry, the needle dropping into the red zone, bubbles rising from her mouthpiece",
+    "cast": [
+     "A"
+    ],
+    "location": "L2",
+    "lighting": "torch light bouncing off the gauge glass, red glint from the needle, dark surroundings",
+    "camera": "zoom_in",
+    "music": "build",
+    "query": "diving air gauge",
+    "caption": "अब लौटना ही होगा",
+    "narration": "ऑक्सीजन की सुई लाल पर आ गई। बस दस मिनट की हवा बची थी।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "alarm beep",
+    "ambience": "underwater",
+    "hush": false,
+    "seconds": 4.6,
+    "move": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "A twists around in the dark corridor to swim back, her torch beam flickering weakly and stuttering in front of her, her eyes beginning to widen",
+    "cast": [
+     "A"
+    ],
+    "location": "L2",
+    "lighting": "near total darkness, a last dying flicker of torch light, faint rim light on her mask",
+    "camera": "zoom_out",
+    "music": "tension",
+    "query": "diver torch flickering",
+    "caption": "",
+    "narration": "वो मुड़ी ही थी कि उसकी टॉर्च टिमटिमाई... और पूरी तरह बुझ गई।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "switch click",
+    "ambience": "underwater",
+    "hush": true,
+    "seconds": 4.3,
+    "move": "same framing, the torch is completely dead and the beam is gone, only A's startled wide eyes and the faint outline of her mask remain visible in a sea of black"
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "A frantically slaps the dead torch against her palm, mouth open behind her mask as she shouts at it, panicked eyes darting left and right at identical dark passages",
+    "cast": [
+     "A"
+    ],
+    "location": "L2",
+    "lighting": "very dim, only a faint blue glow on her face and the orange stripes of her suit",
+    "camera": "pan_left",
+    "music": "tension",
+    "query": "panicked diver darkness",
+    "caption": "रास्ता किधर था?",
+    "narration": "उसने टॉर्च को झटका, ठोका, पर अँधेरा टस से मस नहीं हुआ।",
+    "dialogue": "जल जा, प्लीज़!",
+    "dialogue_voice": "woman",
+    "sfx": "",
+    "ambience": "underwater",
+    "hush": false,
+    "seconds": 4.9,
+    "move": ""
+   },
+   {
+    "shot": "over-the-shoulder",
+    "image_prompt": "from behind A's shoulder, she leans back in fright as just two glowing aqua dots blink on in the black corridor ahead",
+    "cast": [
+     "A"
+    ],
+    "location": "L2",
+    "lighting": "pitch black lit only by small soft aqua points of light",
+    "camera": "zoom_in",
+    "music": "tension",
+    "query": "glowing lights dark water",
+    "caption": "ये आँखें हैं क्या?",
+    "narration": "तभी सामने अँधेरे में दो रोशनियाँ जलीं, फिर दस, फिर बीस।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "",
+    "ambience": "underwater",
+    "hush": false,
+    "seconds": 3.7,
+    "move": "same framing, around the first two dots ten more and then twenty glowing aqua dots have blinked on, filling the corridor ahead, A pressed further back in fright"
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "cartoon cutaway view of the whole dark corridor: tiny A frozen in the middle with arms pulled in, while an enormous ring of hundreds of glowing aqua dots closes in on her from every side",
+    "cast": [
+     "A"
+    ],
+    "location": "L2",
+    "lighting": "deep darkness filled with hundreds of soft aqua glowing points, A lit faintly from all sides",
+    "camera": "zoom_out",
+    "music": "tension",
+    "query": "swarm of lights underwater",
+    "caption": "",
+    "narration": "देखते ही देखते सैकड़ों चमकती बिंदियाँ उसे हर तरफ़ से घेरने लगीं।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "deep rumble",
+    "ambience": "underwater",
+    "hush": false,
+    "seconds": 4.0,
+    "move": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "A presses her back flat against the rusty iron wall, eyes squeezed shut, holding the dead torch out like a sword, glowing aqua dots reflected in her mask glass",
+    "cast": [
+     "A"
+    ],
+    "location": "L2",
+    "lighting": "aqua glow growing brighter from the front, rusty wall in shadow behind her",
+    "camera": "pan_right",
+    "music": "tension",
+    "query": "scared diver close up",
+    "caption": "भागने की जगह नहीं",
+    "narration": "ज़ारा दीवार से चिपक गई और बुझी टॉर्च तलवार की तरह तान ली।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "metal creak",
+    "ambience": "underwater",
+    "hush": false,
+    "seconds": 4.3,
+    "move": ""
+   },
+   {
+    "shot": "extreme close-up",
+    "image_prompt": "A's face behind the mask as a soft glowing point gently bumps the glass; one eye pops open wide and her trembling mouth opens to whisper",
+    "cast": [
+     "A"
+    ],
+    "location": "L2",
+    "lighting": "soft aqua glow pressed right against the mask glass, everything else black",
+    "camera": "zoom_in",
+    "music": "silence",
+    "query": "diver mask close up",
+    "caption": "कुछ बहुत पास है",
+    "narration": "फिर किसी चीज़ ने उसके मास्क को छुआ, और वो काँपकर बोली...",
+    "dialogue": "क... कौन है?",
+    "dialogue_voice": "woman",
+    "sfx": "",
+    "ambience": "underwater",
+    "hush": false,
+    "seconds": 4.9,
+    "move": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "the corridor fills with light: hundreds of tiny round glowing fish with big friendly eyes swirl loosely around A, who floats in the middle with jaw dropped in amazement",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L2",
+    "lighting": "bright aqua-green glow filling the corridor, rusty walls lit up warm orange-brown",
+    "camera": "pan_up",
+    "music": "peak",
+    "query": "bioluminescent fish school",
+    "caption": "",
+    "narration": "वो राक्षस नहीं, नन्ही चमकती मछलियाँ थीं! और वो एक कतार में रास्ता दिखा रही थीं।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "shimmer chime",
+    "ambience": "underwater",
+    "hush": true,
+    "seconds": 5.2,
+    "move": "same framing, the glowing fish have lined up into one shining river of light curving up toward the exit, and A now wears a huge delighted grin"
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "a line of glowing fish streams out of the dark doorway of the sunken ship and up toward the sunlight, with A swimming right behind them following their trail of light out of the ship",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L1",
+    "lighting": "pale blue sunbeams from above, soft aqua glow from the dark doorway below",
+    "camera": "zoom_out",
+    "music": "release",
+    "query": "diver following glowing fish",
+    "caption": "रोशनी वाले नन्हे दोस्त",
+    "narration": "ज़ारा उनके पीछे-पीछे बाहर निकल आई। कभी-कभी जो अँधेरे में डराता है, वही रास्ता दिखाता है।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "",
+    "ambience": "underwater",
+    "hush": false,
+    "seconds": 5.2,
+    "move": ""
+   }
+  ],
+  "characters": "",
+  "genre": "suspense",
+  "headline": "",
+  "subline": ""
+ },
+ "written": "2026-12-11T05:36Z"
+}
