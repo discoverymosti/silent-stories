@@ -185,6 +185,7 @@ SOUND_RULES = """SOUND RULES (a film's sound design: the voice and the score, pl
 - "ambience": the background of the place, 1-3 English words, e.g. "rain", "busy market", "night
   crickets", "city traffic", "forest birds", "classroom", "wind", "sea waves"; "" for an indoor quiet room.
   Scenes in the same place keep the same ambience.
+"""
 HUSH_RULE = """- "hush": true for the 1 to 3 strongest moments (a shock, a reveal, a heartbreak, the turning point),
   where the music falls away and only the voice and the world are heard; false everywhere else.
 """
