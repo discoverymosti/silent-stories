@@ -1,0 +1,250 @@
+{
+ "seq": 7,
+ "genre": "explainer",
+ "idea": "How a local AI model squeezes onto your laptop: quantization shrinks each of its billions of numbers from 16 bits down to about 4, cutting memory use roughly fourfold so a chatbot can run with no internet at all.",
+ "storyboard": {
+  "logline": "A chatbot answers on a laptop with the internet off; the viewer learns that quantization shrinks each of its billions of numbers from sixteen bits to about four, so the model fits in laptop memory and runs right there.",
+  "beats": [
+   "A laptop with Wi-Fi switched off still answers chat questions.",
+   "The chatbot's brain is billions of numbers stored in one big file.",
+   "Each number normally takes sixteen bits, like sixteen on-off switches.",
+   "Seven billion numbers at sixteen bits is about fourteen gigabytes, too big for most laptops.",
+   "Quantization rounds each number to one of sixteen levels, which needs only four bits.",
+   "Numbers are kept in small groups, and each group stores one scale number to stay accurate.",
+   "The file shrinks about four times, from fourteen to roughly four gigabytes.",
+   "The tiny rounding errors barely change the answers.",
+   "The smaller model now fits in the laptop's memory, and its own chip does the thinking.",
+   "Back at the offline laptop: shrink the numbers, keep the smarts, no internet needed."
+  ],
+  "title": "Local AI Runs Offline by Shrinking Its Numbers to 4 Bits",
+  "description": "Local AI runs right on your laptop with no internet, thanks to one clever trick.\nAI models store billions of numbers, usually at 16 bits each, which takes a huge amount of memory.\nQuantization rounds each number to about 4 bits, shrinking the model roughly four times so it fits in laptop RAM.\nThe answers stay nearly as good, and your offline chatbot does all its thinking on your own computer.\nSubscribe to Discovery Mosti TECH for tech explained simply.",
+  "hashtags": [
+   "#LocalAI",
+   "#Quantization",
+   "#OfflineAI",
+   "#AIExplained",
+   "#TechExplained"
+  ],
+  "tags": [
+   "artificial intelligence",
+   "local AI",
+   "run AI offline",
+   "offline chatbot",
+   "AI on laptop",
+   "local LLM",
+   "how to run LLM locally",
+   "AI quantization explained",
+   "4-bit quantization",
+   "what is quantization",
+   "model compression",
+   "LLM memory requirements",
+   "AI without internet",
+   "how AI models work",
+   "tech explained simply"
+  ],
+  "social_caption": "Your laptop can run a chatbot with the Wi-Fi off.\nThe trick: shrink each of its billions of numbers from 16 bits to about 4, so the whole model fits in memory. 💡\n#LocalAI #Quantization #OfflineAI #AI #ArtificialIntelligence #LLM #MachineLearning #TechExplained #TechTips #DiscoveryMostiTECH",
+  "thumbnail_prompt": "Vertical image: robot A pointing with delighted wide eyes at a big open cutaway laptop; inside, a huge swollen glowing file block made of teal dots squeezes down into a small bright orange block that slides neatly into a memory chip slot; a Wi-Fi symbol floating above the laptop is crossed out in orange; clean deep navy empty space at the top of the frame, no text, no logos",
+  "thumbnail_text": "NO WIFI NEEDED",
+  "style": "3D animated cartoon, stylized characters with big expressive eyes and simple rounded shapes, bold readable silhouettes, vibrant saturated colours, soft warm lighting, polished animated family film look",
+  "grade": "teal_orange",
+  "music_mood": "curious",
+  "ending": "Shrink the numbers, keep the smarts.",
+  "cast": [
+   {
+    "id": "A",
+    "name": "curious robot guide",
+    "look": "small friendly robot about the size of a house cat, round egg-shaped body of glossy white plastic, big round glowing teal eyes on a dark face screen, stubby rounded arms and short legs, a single thin antenna with a glowing orange ball on the tip as its signature feature, a bright orange stripe across its chest, no text or logos"
+   }
+  ],
+  "locations": [
+   {
+    "id": "L1",
+    "look": "bright minimal room in daytime, plain light teal wall, simple wooden desk, one chunky generic unbranded silver laptop with a rounded body, a small green potted plant, soft sunlight, uncluttered background, no text or logos"
+   },
+   {
+    "id": "L2",
+    "look": "abstract inside-the-AI data space, deep navy background with a faint teal grid, glowing teal data dots and bold orange accent arrows, clean and uncluttered, no readable text"
+   },
+   {
+    "id": "L3",
+    "look": "giant cutaway interior of a laptop, an oversized green circuit board landscape with glowing teal traces, chunky rectangular memory chip slots and one big square processor chip, bright orange accent highlights, simple and uncluttered, no logos or text"
+   }
+  ],
+  "scenes": [
+   {
+    "shot": "medium",
+    "image_prompt": "Chunky unbranded laptop big in frame on the desk, a Wi-Fi symbol above its screen crossed out in orange, yet round glowing chat bubbles made of simple shapes keep popping out of the screen; robot A beside it points at the crossed-out Wi-Fi symbol with wide amazed eyes",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "bright soft daylight from a window on the left, gentle shadows",
+    "camera": "zoom_in",
+    "music": "calm",
+    "query": "laptop offline chatbot",
+    "caption": "No internet. Chatbot still answers.",
+    "narration": "My Wi-Fi is off, yet the chatbot on this laptop still answers every single question.",
+    "seconds": 4.7,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "A giant cartoon brain built entirely from billions of tiny glowing teal beads, streams of beads pouring from it into one huge chunky glowing file block",
+    "cast": [],
+    "location": "L2",
+    "lighting": "cool teal glow from the beads, orange rim light on the file block",
+    "camera": "zoom_out",
+    "music": "calm",
+    "query": "glowing data particles",
+    "caption": "Its brain: billions of numbers",
+    "narration": "A chatbot's brain is really just billions of numbers packed into one big file.",
+    "seconds": 4.4,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "extreme close-up",
+    "image_prompt": "One single glowing bead pulled from the brain and cracked open like a capsule, revealing a neat row of sixteen tiny chunky on-off switches, some lit orange, some dark",
+    "cast": [],
+    "location": "L2",
+    "lighting": "bright orange glow from the lit switches against the navy dark",
+    "camera": "zoom_in",
+    "music": "build",
+    "query": "binary switches closeup",
+    "caption": "Each number: 16 bits",
+    "narration": "Normally, each of those numbers is stored with sixteen bits, like sixteen tiny on-off switches.",
+    "seconds": 4.7,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "Inside the laptop, a huge swollen glowing file block made of countless teal dots presses against a small memory chip slot far too small for it, the slot straining and the block bulging over its edges",
+    "cast": [],
+    "location": "L3",
+    "lighting": "harsh orange warning glow around the overflowing block, teal circuit glow below",
+    "camera": "pan_up",
+    "music": "tension",
+    "query": "computer memory chip",
+    "caption": "About 14 GB: too big",
+    "narration": "For a seven billion number model, that's about fourteen gigabytes, too much for most laptops.",
+    "seconds": 4.7,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "A glowing staircase ruler with sixteen bright steps; a wobbly teal number bead floats between two steps, a long row of sixteen tiny switches still attached beneath it",
+    "cast": [],
+    "location": "L2",
+    "lighting": "crisp teal light on the staircase, orange flash where the bead snaps into place",
+    "camera": "pan_right",
+    "music": "build",
+    "query": "data rounding animation",
+    "caption": "Quantization: 16 bits become 4",
+    "narration": "Quantization rounds each number to one of just sixteen levels, and that needs only four bits.",
+    "seconds": 4.9,
+    "move": "The same glowing sixteen-step staircase ruler; the teal number bead has snapped down onto the nearest step and sits still, and its long row of sixteen switches has collapsed into just four chunky switches",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "Rows of small four-switch number beads sorted into little glowing trays, each tray carrying one bigger golden dial on its handle that can stretch the whole tray's beads back to their true size",
+    "cast": [],
+    "location": "L2",
+    "lighting": "warm golden glow from the dials, soft teal fill on the trays",
+    "camera": "pan_left",
+    "music": "silence",
+    "query": "sorting glowing blocks",
+    "caption": "One scale number per group",
+    "narration": "To stay accurate, numbers go in small groups, and each group keeps one scale number.",
+    "seconds": 4.7,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "Inside the laptop, the huge swollen teal file block hovers above the small memory chip slot, far too big to fit, its edges bulging",
+    "cast": [],
+    "location": "L3",
+    "lighting": "bright burst of orange light as the block clicks in, teal circuit glow",
+    "camera": "zoom_out",
+    "music": "peak",
+    "query": "file compression animation",
+    "caption": "",
+    "narration": "So the whole file shrinks about four times, from fourteen gigabytes to roughly four.",
+    "seconds": 4.4,
+    "move": "The same view inside the laptop: the file block has squeezed down like an accordion to a quarter of its size, now a bright orange compact block that sits inside the memory chip slot with room to spare",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "Two glowing chat bubbles side by side built from simple colored shapes, almost identical; a big magnifying glass hovers over them showing only a few specks of rounding dust drifting off one bubble",
+    "cast": [],
+    "location": "L2",
+    "lighting": "soft even teal light, small orange sparkle on the drifting specks",
+    "camera": "pan_right",
+    "music": "release",
+    "query": "chat bubbles comparison",
+    "caption": "Tiny errors, nearly same answers",
+    "narration": "Best part: those tiny rounding errors barely change the answers, so it stays nearly as smart.",
+    "seconds": 4.9,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "over-the-shoulder",
+    "image_prompt": "Over robot A's shoulder: the compact orange model block sits snugly in the memory slot, the first glowing arrows of data leaving it toward the big square processor chip, which is still dim; A watches with arms at its sides",
+    "cast": [
+     "A"
+    ],
+    "location": "L3",
+    "lighting": "pulsing orange light from the processor, teal glow along the circuit traces",
+    "camera": "zoom_in",
+    "music": "peak",
+    "query": "processor chip glowing",
+    "caption": "",
+    "narration": "Now it fits right in your laptop's memory, and its own chip does all the thinking.",
+    "seconds": 4.9,
+    "move": "Same over-the-shoulder framing: glowing data arrows now race from the memory slot into the big square processor chip, which pulses bright orange as it works; A has raised both arms high in delight",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "Same framing as the opening: the chunky unbranded laptop on the desk with the crossed-out orange Wi-Fi symbol above it, round glowing chat bubbles popping from the screen, robot A beside it giving a happy thumbs up with its antenna ball glowing",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "bright soft daylight from a window on the left, gentle shadows",
+    "camera": "zoom_out",
+    "music": "release",
+    "query": "laptop on desk",
+    "caption": "Smaller numbers, still smart",
+    "narration": "Shrink the numbers, keep the smarts, and your chatbot runs without the internet.",
+    "seconds": 4.1,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   }
+  ],
+  "fact_flags": [
+   "Scene 10: 'never needs the internet' is too absolute because the model file must be downloaded first. Reworded to say it runs without the in"
+  ],
+  "characters": "",
+  "genre": "explainer",
+  "headline": "",
+  "subline": ""
+ },
+ "written": "2026-12-11T03:51Z"
+}
