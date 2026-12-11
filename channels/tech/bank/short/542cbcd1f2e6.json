@@ -1,0 +1,252 @@
+{
+ "seq": 33,
+ "genre": "product",
+ "idea": "What satellite SOS on newer smartphones does: with no cell signal at all, the phone guides you to aim at a passing satellite and sends a compressed emergency text through space to rescuers.",
+ "storyboard": {
+  "logline": "How can a phone with zero bars and no Wi-Fi still call for help? It skips the cell tower, sends a tiny compressed text to a satellite, and the satellite passes it down to emergency services.",
+  "beats": [
+   "A phone in a remote canyon shows zero bars, yet it is about to text for help.",
+   "Normally a phone needs a cell tower, and the nearest tower is too far away.",
+   "So the phone looks up to satellites circling far above Earth.",
+   "First, the user taps answers to quick emergency questions on the screen.",
+   "The screen then guides the user to point the phone at the satellite, with a clear view of the sky.",
+   "The phone squeezes the answers and location into a tiny message because the satellite link is slow.",
+   "The tiny packet travels up through open sky to the satellite, and trees can block it.",
+   "The satellite relays the message down to a big dish called a ground station.",
+   "From there it is passed to emergency services, who see the location and what is wrong.",
+   "The answer: zero bars does not mean zero help, because the phone talks to space."
+  ],
+  "title": "Satellite SOS on Phones Sends Help With Zero Bars",
+  "description": "Satellite SOS lets newer phones text for help with zero bars and no Wi-Fi.\nWhen there's no cell tower in range, the phone guides you to aim at a satellite in the sky.\nIt asks quick emergency questions and squeezes your answers and location into a tiny text.\nThe satellite relays it to a ground station, then on to emergency services.\nSubscribe to Discovery Mosti TECH for tech explained simply.",
+  "hashtags": [
+   "#SatelliteSOS",
+   "#EmergencySOS",
+   "#SmartphoneTech",
+   "#TechExplained"
+  ],
+  "tags": [
+   "satellite sos",
+   "emergency sos via satellite",
+   "satellite texting phone",
+   "phone with no signal",
+   "how satellite sos works",
+   "emergency text no cell service",
+   "smartphone satellite messaging",
+   "hiking safety phone",
+   "off grid emergency text",
+   "satellite phone feature",
+   "no bars emergency help",
+   "phone satellite connection",
+   "tech explained simply",
+   "new smartphone features"
+  ],
+  "social_caption": "Zero bars, no Wi-Fi, and your phone can still text for help.\nIt skips the cell tower and sends a tiny message through space to emergency services. 🛰️\n#SatelliteSOS #EmergencySOS #SmartphoneTech #TechExplained #HikingSafety #OffGrid #PhoneTips #SpaceTech #TechTips",
+  "thumbnail_prompt": "Vertical image: A stands in a deep orange desert canyon at dusk, holding a chunky unbranded phone with a bright orange case high toward the sky, a thick glowing teal beam of dots shooting from the phone straight up to a stylized cartoon satellite with big solar panels, A looking up with wide delighted eyes, phone screen glowing teal with no readable text, the satellite and beam big and clear, clean open dusky teal sky with empty space at the top",
+  "thumbnail_text": "NO TOWER NEEDED",
+  "style": "3D animated cartoon, stylized characters with big expressive eyes and simple rounded shapes, bold readable silhouettes, vibrant saturated colours, soft warm lighting, polished animated family film look",
+  "grade": "teal_orange",
+  "music_mood": "curious",
+  "ending": "Zero bars doesn't mean zero help.",
+  "cast": [
+   {
+    "id": "A",
+    "name": "hiker guide",
+    "look": "cartoon young adult woman, slim and small, medium-brown skin, short curly black hair, big round amber eyes, signature bright yellow knit beanie, teal zip-up hiking jacket, gray hiking pants, brown boots, small orange backpack, always holding a chunky unbranded phone with a bright orange case"
+   }
+  ],
+  "locations": [
+   {
+    "id": "L1",
+    "look": "remote desert canyon at dusk, smooth rounded orange rock walls, sandy floor, a few small green shrubs and one lone tree, wide open teal-purple sky with first stars, no buildings or towers nearby"
+   },
+   {
+    "id": "L2",
+    "look": "outer space above a stylized cartoon Earth, deep navy background, bright blue oceans and green land curving below, chunky cartoon satellites with big teal solar panels, soft glowing orbit lines"
+   },
+   {
+    "id": "L3",
+    "look": "flat open plain at twilight with a giant white rounded satellite dish ground station, small tidy white emergency center building with a teal roof beside it, simple clean horizon"
+   },
+   {
+    "id": "L4",
+    "look": "clean bright teal studio backdrop with a soft gradient, empty and uncluttered, used for big close-ups and cutaways of a chunky unbranded phone with a bright orange case"
+   }
+  ],
+  "scenes": [
+   {
+    "shot": "close-up",
+    "image_prompt": "A chunky unbranded phone with a bright orange case fills the frame, held in A's hand, its signal icon showing zero bars drawn as four empty gray bars, a big pulsing teal help button glowing on screen, A's curious face softly behind it, canyon walls and dusk sky beyond",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "soft orange dusk light from the right, teal glow from the phone screen on A's face",
+    "camera": "zoom_in",
+    "music": "calm",
+    "query": "phone no signal",
+    "caption": "Zero bars. Help still goes out.",
+    "narration": "This phone has zero bars and no Wi-Fi, yet it's about to text for help.",
+    "seconds": 4.7,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "Diagram-like view of the canyon from high above: a tiny glowing phone dot on the canyon floor, a cartoon cell tower far away on the horizon sending out teal signal rings that fade and break apart long before reaching the phone, a red dashed gap between them",
+    "cast": [],
+    "location": "L1",
+    "lighting": "even dusk light, glowing teal rings and a red accent on the gap",
+    "camera": "pan_right",
+    "music": "calm",
+    "query": "cell tower signal",
+    "caption": "Cell towers only reach so far",
+    "narration": "Normally your phone needs a cell tower, and out here the nearest one's too far.",
+    "seconds": 4.7,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "Cartoon satellites with big teal solar panels circling above a curved stylized Earth on glowing orbit lines, a thin dotted teal line reaching down from one satellite to a tiny glowing orange phone dot in a desert canyon far below",
+    "cast": [],
+    "location": "L2",
+    "lighting": "bright sunlight from the left on the satellites, soft blue glow from Earth",
+    "camera": "pan_up",
+    "music": "build",
+    "query": "satellite orbiting earth",
+    "caption": "No tower? Phone looks to space.",
+    "narration": "So it looks up instead, to satellites circling Earth way up in space above your head.",
+    "seconds": 4.9,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "The chunky orange-cased phone screen fills the frame showing three big round tappable icon cards with no text: a bandaged arm, a car, and a lost-person map pin, a cartoon fingertip hovering just above the bandaged arm icon, about to tap it",
+    "cast": [],
+    "location": "L4",
+    "lighting": "clean bright studio light, teal screen glow",
+    "camera": "zoom_in",
+    "music": "build",
+    "query": "finger tapping smartphone",
+    "caption": "",
+    "narration": "First you tap answers to quick questions, like what happened and who's hurt.",
+    "seconds": 4.1,
+    "move": "The same phone screen and framing: the cartoon fingertip now presses down on the bandaged arm icon, which glows bright teal and pops slightly larger while the car and map pin icons dim",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "A stands on the canyon floor holding the orange-cased phone low at chest height, a big glowing teal arrow on the screen pointing up and to the left, a small cartoon satellite gliding across the starry dusk sky in that direction, A's eyes wide as she starts to turn toward it",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "dusk light from behind, teal screen glow lighting A's face",
+    "camera": "zoom_out",
+    "music": "build",
+    "query": "hiker aiming phone sky",
+    "caption": "Needs a clear view of sky",
+    "narration": "Satellites are tiny targets in a huge sky, so your screen shows exactly where to point.",
+    "seconds": 4.9,
+    "move": "Same place and framing: A has turned and raised the orange-cased phone high toward the satellite, the arrow on the screen replaced by a glowing teal ring locked onto the satellite, A beaming with delight",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "extreme close-up",
+    "image_prompt": "Cutaway inside the orange-cased phone: glowing icon cards and a map pin flow into a cartoon funnel machine that squeezes them down into one tiny bright teal dot, a little cartoon snail beside it as a symbol of the slow link",
+    "cast": [],
+    "location": "L4",
+    "lighting": "bright studio light, glowing teal accents inside the cutaway",
+    "camera": "zoom_in",
+    "music": "tension",
+    "query": "data compression animation",
+    "caption": "Squeezed tiny for a slow link",
+    "narration": "Then it squeezes those answers and your location tiny, because satellite links are super slow.",
+    "seconds": 4.7,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "The tiny glowing teal dot shoots up from the phone on the canyon floor through the open dusk sky along a dotted path to a cartoon satellite, while a second faint path aimed at a leafy tree at the canyon edge stops dead against its thick branches",
+    "cast": [],
+    "location": "L1",
+    "lighting": "deep dusk sky, bright teal glow on the rising dot",
+    "camera": "pan_up",
+    "music": "tension",
+    "query": "open sky canyon",
+    "caption": "",
+    "narration": "That little packet needs open sky, so thick trees can slow or block it.",
+    "seconds": 4.1,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "The glowing teal dot beams down from a cartoon satellite in the twilight sky toward a giant white satellite dish on the plain, the dish still dark and waiting, the dot halfway down its path",
+    "cast": [],
+    "location": "L3",
+    "lighting": "twilight sky, bright teal glow where the beam hits the dish",
+    "camera": "pan_left",
+    "music": "silence",
+    "query": "satellite dish ground station",
+    "caption": "Relayed down to a ground station",
+    "narration": "The satellite bounces it right back down to a big dish called a ground station.",
+    "seconds": 4.7,
+    "move": "Same dish and framing: the teal dot has landed in the dish's center, the giant white dish now glowing with bright teal rings spreading out from it",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "A glowing teal line runs from the giant dish into the small white emergency center building with a teal roof, above which a big floating holographic map appears with a pulsing orange pin in a desert canyon and a bandaged arm icon beside it",
+    "cast": [],
+    "location": "L3",
+    "lighting": "twilight with bright teal hologram glow and orange accent on the pin",
+    "camera": "zoom_out",
+    "music": "peak",
+    "query": "emergency dispatch center",
+    "caption": "Help sees your location and answers",
+    "narration": "From there it's passed to emergency services, who see where you are and what's wrong.",
+    "seconds": 4.7,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "Same framing as the opening: the orange-cased phone big in A's hand, still showing zero bars, but now a big green check mark glows on screen, A smiling widely behind it, a small cartoon satellite twinkling in the dusk sky above",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "soft orange dusk light from the right, green and teal glow from the phone on A's face",
+    "camera": "zoom_out",
+    "music": "release",
+    "query": "phone message sent",
+    "caption": "Skip the tower, talk to space",
+    "narration": "So zero bars doesn't mean zero help. Your phone skips the tower and talks to space.",
+    "seconds": 4.9,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   }
+  ],
+  "fact_flags": [
+   "Scene 7: 'zips up through open sky, so trees can block it' was illogical; reworded to say it needs open sky and thick trees can slow or bloc"
+  ],
+  "characters": "",
+  "genre": "product",
+  "headline": "",
+  "subline": ""
+ },
+ "written": "2026-12-11T05:00Z"
+}

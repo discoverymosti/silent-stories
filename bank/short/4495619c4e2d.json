@@ -1,0 +1,303 @@
+{
+ "seq": 19,
+ "genre": "romance",
+ "idea": "A tin rooster weathervane and a tin fish weathervane on neighbouring rooftops spend years spinning in every wind, always just missing each other's gaze, until one wild storm finally swings them nose to nose and the sunrise lights up two blushing pieces of rusty metal.",
+ "storyboard": {
+  "logline": "A tin rooster weathervane longs to meet the eyes of the tin fish on the next roof, but for twenty years the wind always turns them apart, until a wild storm bends his rod and the sunrise finds them nose to nose and blushing.",
+  "beats": [
+   "A tin rooster on a red roof leans toward the tin fish next door, but the wind spins her away the same instant.",
+   "So every morning he strains to turn toward her, but the wind pushes him the other way.",
+   "But what he never sees is that the fish secretly peeks at him whenever he turns away.",
+   "So the years pass in snow and rust, and their eyes still never meet.",
+   "But one evening black clouds roll in and the biggest storm ever hits the rooftops.",
+   "So the wind spins the rooster like a top, and he cries out, scared he will break before he sees her.",
+   "But a lightning crack and a huge gust bend his iron rod over the gap toward her roof.",
+   "So at dawn the wind finally stops, but the rooster is too scared to open his eyes.",
+   "But when he opens them, the fish is an inch from his beak, and he stammers his first hello in twenty years.",
+   "So the sunrise lights up two blushing pieces of rusty tin, facing each other at last, no matter where the wind blows."
+  ],
+  "title": "टीन का मुर्गा और मछली: बीस साल बाद तूफ़ान ने मिलाया",
+  "description": "टीन का मुर्गा और टीन की मछली, पड़ोसी छतों पर बीस साल से एक नज़र को तरसते रहे।\nहर सुबह हवा मुर्गे को उल्टा घुमा देती, और मछली चुपके से उसे देखती रहती।\nफिर एक रात सबसे बड़ा तूफ़ान आया, और बिजली ने मुर्गे की छड़ मछली की ओर झुका दी।\nसुबह की धूप में दो ज़ंग लगे टुकड़े शर्म से लाल हो गए।\nऐसी ही प्यारी हिंदी कहानियों के लिए चैनल सब्सक्राइब करें।",
+  "hashtags": [
+   "#हिंदीकहानी",
+   "#HindiStory",
+   "#LoveStory",
+   "#प्रेमकहानी",
+   "#CartoonStory"
+  ],
+  "tags": [
+   "hindi kahani",
+   "हिंदी कहानी",
+   "love story hindi",
+   "प्रेम कहानी",
+   "cute love story",
+   "cartoon love story",
+   "animated short story",
+   "weathervane story",
+   "टीन का मुर्गा",
+   "मुर्गा और मछली की कहानी",
+   "rooster and fish love story",
+   "toofan wali kahani",
+   "romantic cartoon shorts",
+   "hindi animated story",
+   "sweet love story shorts"
+  ],
+  "social_caption": "बीस साल, दो पड़ोसी छतें, और एक भी नज़र नहीं मिली।\nफिर एक तूफ़ान आया और सुबह की धूप में टीन का मुर्गा और मछली आमने-सामने थे ❤️\n#हिंदीकहानी #HindiStory #LoveStory #प्रेमकहानी #CartoonStory #AnimatedStory #CuteLove #RomanceStory #ShortStory #StoryTime",
+  "thumbnail_prompt": "Vertical image: tin rooster weathervane A and tin fish weathervane B on their neighbouring rooftops, nose to nose, both with huge shining eyes and bright pink glowing cheeks, A's bent iron rod leaning over the gap, golden sunrise bursting between them, a few rain drops sparkling, simple warm orange sky with clean empty space at the top.",
+  "thumbnail_text": "FINALLY NOSE TO NOSE",
+  "style": "2D hand-drawn cartoon illustration, bold clean black outlines, flat cel-shaded colours, bright saturated palette, simple expressive characters with big eyes, flat hand-drawn animated TV series look",
+  "grade": "warm",
+  "music_mood": "warm",
+  "ending": "हर तूफ़ान उजाड़ता नहीं, कुछ जोड़ता भी है",
+  "cast": [
+   {
+    "id": "A",
+    "name": "tin rooster weathervane",
+    "look": "small flat cut-tin rooster weathervane come alive, old but spry, silvery-grey tin body with orange-brown rust freckles, tall red-painted comb chipped at the tip, big round white cartoon eyes with black pupils and expressive brows, small yellow-painted beak, signature: one bent tail feather curled like a question mark, mounted on a thin black iron rod above a plain four-arrow compass cross with no letters, on a terracotta-red roof"
+   },
+   {
+    "id": "B",
+    "name": "tin fish weathervane",
+    "look": "flat cut-tin fish weathervane come alive, slim gently curved body, pale copper tin with soft teal-green patina patches, big round eyes with long painted black lashes, small round pink mouth, signature: fan-shaped tail with three scalloped points and a tiny pink painted fin like a bow, mounted on a thin black iron rod on a sky-blue tiled roof"
+   }
+  ],
+  "locations": [
+   {
+    "id": "L1",
+    "look": "two neighbouring small village houses, one with a terracotta-red tiled roof and one with a sky-blue tiled roof, ridges close together with a narrow gap between them, short brick chimneys, wide pale sky with a few round white clouds, daytime, turquoise sky as the accent colour"
+   },
+   {
+    "id": "L2",
+    "look": "the same red and blue rooftops at night in a wild storm, dark purple-grey swirling clouds, slanting rain, bright white lightning flashes, roof tiles shining wet"
+   },
+   {
+    "id": "L3",
+    "look": "the same red and blue rooftops at dawn after the storm, calm air, wet tiles sparkling, soft pink-gold sky with a big orange sun rising between the two roofs"
+   }
+  ],
+  "scenes": [
+   {
+    "shot": "wide",
+    "image_prompt": "A on the red roof leans hard toward B with big hopeful eyes and wings of tin stretched out, while B on the blue roof spins away in the wind at the same instant, her tail toward him, a curl of wind lines between them",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L1",
+    "lighting": "bright midday sun from above, crisp short shadows",
+    "camera": "zoom_in",
+    "music": "calm",
+    "query": "rooftop weathervane wind",
+    "caption": "क्या ये कभी आमने-सामने होंगे?",
+    "narration": "बीस साल से टीन का एक मुर्गा, पड़ोसन मछली से बस एक नज़र चाहता है।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "metal creak",
+    "ambience": "wind",
+    "hush": false,
+    "seconds": 4.9,
+    "move": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "Early morning, A on the red roof strains with cheeks puffed and eyes squeezed, turning his whole tin body toward the blue roof, his beak pointing at the blue roof, as swirling wind lines start curling around his tail feather",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "soft golden morning light from the right, long gentle shadows",
+    "camera": "pan_right",
+    "music": "calm",
+    "query": "weathervane turning wind",
+    "caption": "मुर्गा हार नहीं मानता",
+    "narration": "हर सुबह वो उसकी तरफ़ घूमता, पर हवा उसे उल्टा मोड़ देती।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "wind gust",
+    "ambience": "wind",
+    "hush": false,
+    "seconds": 4.0,
+    "move": "The same framing a moment later: the swirling wind lines have shoved A all the way around on his rod, so his beak now points away from the blue roof, his curled tail feather flapping and his face frustrated"
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "B secretly peeks over her scalloped tail at A's turned back on the red roof, her lashes fluttering and a faint pink blush on her copper cheek, a small shy smile",
+    "cast": [
+     "B",
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "warm afternoon light from the left, soft rim glow on the tin",
+    "camera": "zoom_in",
+    "music": "build",
+    "query": "shy glance cartoon",
+    "caption": "उसे भी इंतज़ार है",
+    "narration": "पर मज़े की बात? जब वो मुँह फेरता, मछली चुपके से उसे देखती।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "",
+    "ambience": "wind",
+    "hush": false,
+    "seconds": 4.3,
+    "move": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "Snow falls on both rooftops, A and B wear little caps of snow, new rust spots spread on their tin, both sigh with drooping eyes while still facing opposite ways",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L1",
+    "lighting": "cool soft winter daylight, flat pale glow, gentle blue shadows",
+    "camera": "pan_left",
+    "music": "build",
+    "query": "snow on rooftops",
+    "caption": "सर्दियाँ आती हैं, जाती हैं",
+    "narration": "सालों बर्फ़ गिरी, दोनों पर ज़ंग चढ़ गई, पर नज़रें नहीं मिलीं।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "",
+    "ambience": "wind",
+    "hush": false,
+    "seconds": 4.0,
+    "move": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "Huge dark purple storm clouds roll over the two roofs, A and B both look up with wide frightened eyes and open mouths as the first heavy rain drops hit the tiles",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L2",
+    "lighting": "dim stormy dusk, cold purple light, dramatic dark sky",
+    "camera": "pan_up",
+    "music": "tension",
+    "query": "storm clouds rolling",
+    "caption": "आज की हवा अलग है",
+    "narration": "फिर एक शाम आसमान काला पड़ गया, और आया सबसे बड़ा तूफ़ान।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "thunder rumble",
+    "ambience": "rain storm",
+    "hush": false,
+    "seconds": 4.0,
+    "move": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "A spins like a top in the howling rain, a blur of motion lines, his iron rod rattling, eyes huge with fear and beak wide open as he shouts into the storm",
+    "cast": [
+     "A"
+    ],
+    "location": "L2",
+    "lighting": "dark storm light with cold blue flashes from the left",
+    "camera": "zoom_out",
+    "music": "tension",
+    "query": "spinning in storm",
+    "caption": "बीस साल की आस, दाँव पर",
+    "narration": "हवा ने उसे लट्टू सा घुमाया, और मुर्गा डर से चीख़ पड़ा...",
+    "dialogue": "रुको! उसे देखा तक नहीं!",
+    "dialogue_voice": "creature",
+    "sfx": "metal rattling",
+    "ambience": "rain storm",
+    "hush": false,
+    "seconds": 5.5,
+    "move": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "A giant white lightning bolt splits the sky as a massive gust slams into A's straight iron rod on the red roof, the rod just starting to bend toward the gap, B on the blue roof gasping with wide eyes",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L2",
+    "lighting": "blinding white lightning flash from above, sharp black silhouettes",
+    "camera": "zoom_in",
+    "music": "tension",
+    "query": "lightning over rooftops",
+    "caption": "",
+    "narration": "तभी बिजली कड़की, और एक झोंके ने उसकी छड़ मछली की ओर झुका दी।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "lightning crack",
+    "ambience": "rain storm",
+    "hush": true,
+    "seconds": 4.6,
+    "move": "The same framing a moment later: A's iron rod is bent far sideways over the gap, tipping A right toward the blue roof so he hangs close to B, B's eyes even wider as he swings in front of her"
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "In the still pale dawn, A hangs on his bent rod with his eyes squeezed tightly shut and shoulders hunched, trembling, a single raindrop dripping from his chipped comb",
+    "cast": [
+     "A"
+    ],
+    "location": "L3",
+    "lighting": "soft pale blue pre-dawn light, faint pink glow at the edge",
+    "camera": "zoom_in",
+    "music": "silence",
+    "query": "calm after storm",
+    "caption": "आँखें खोले या नहीं?",
+    "narration": "भोर में हवा थम गई, पर मुर्गे की आँखें खोलने की हिम्मत नहीं हुई।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "",
+    "ambience": "morning birds",
+    "hush": true,
+    "seconds": 4.6,
+    "move": ""
+   },
+   {
+    "shot": "extreme close-up",
+    "image_prompt": "A's eyes just fluttering open, beak open as he stammers a shy hello, with B's face just an inch from his beak, her lashed eyes wide in surprise, their noses almost touching",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L3",
+    "lighting": "first warm golden sunrise light from behind, glowing rims on both faces",
+    "camera": "zoom_out",
+    "music": "peak",
+    "query": "two faces nose touching",
+    "caption": "",
+    "narration": "आँखें खोलीं, तो चोंच से बस एक इंच दूर, वो थी। मुर्गा हकलाया...",
+    "dialogue": "बीस साल बाद... नमस्ते।",
+    "dialogue_voice": "creature",
+    "sfx": "soft metal clink",
+    "ambience": "morning birds",
+    "hush": false,
+    "seconds": 5.5,
+    "move": "The same framing a moment later: A's eyes are now fully wide open staring straight into B's eyes, his beak still open mid-stammer, and B's surprised face softening into a small smile"
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "The same two rooftops as the opening, now A and B face each other nose to nose over the gap, both rusty tin cheeks glowing bright pink, smiling shyly, the orange sun rising right between them and a soft breeze unable to turn them apart",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L3",
+    "lighting": "rich golden sunrise backlight, warm pink glow over everything",
+    "camera": "zoom_out",
+    "music": "release",
+    "query": "sunrise over rooftops",
+    "caption": "अब हवा जिधर चाहे, बहे",
+    "narration": "सूरज निकला, दोनों शर्म से लाल थे। कभी-कभी प्यार को बस एक तूफ़ान चाहिए।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "",
+    "ambience": "morning birds",
+    "hush": false,
+    "seconds": 4.6,
+    "move": ""
+   }
+  ],
+  "characters": "",
+  "genre": "romance",
+  "headline": "",
+  "subline": ""
+ },
+ "written": "2026-12-11T04:42Z"
+}

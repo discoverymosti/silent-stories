@@ -1,0 +1,263 @@
+{
+ "seq": 30,
+ "genre": "list",
+ "idea": "5 free AI tools that run entirely offline on your own computer (Ollama, LM Studio, llama.cpp, Whisper for speech-to-text and Stable Diffusion for images) that can replace paid AI subscriptions costing about $20 a month.",
+ "storyboard": {
+  "logline": "Can free AI on your own computer replace a twenty-dollar monthly subscription? Yes: five free tools run chat, speech-to-text and images offline, privately, and save about $240 a year.",
+  "beats": [
+   "Five free AI tools on a laptop promise to replace a paid AI subscription.",
+   "Most people pay about $20 a month, and that bill never ends.",
+   "#1 Ollama: one command installs a chatbot on your own computer.",
+   "#2 LM Studio: the same idea in a free app, with no typing needed.",
+   "#3 llama.cpp: the lightweight engine that runs AI on ordinary chips.",
+   "#4 Whisper: speech and recordings become written text, for free.",
+   "#5 Stable Diffusion: describe a picture and your computer paints it.",
+   "Unplug the Wi-Fi and all five tools keep working.",
+   "Aha: nothing you type or say ever leaves your computer.",
+   "Sum-up: zero dollars a month, $240 a year saved, back to the laptop from the start."
+  ],
+  "title": "Free Offline AI Tools That Replace a $20 Subscription",
+  "description": "These free offline AI tools run on your own computer and can replace a $20 monthly AI plan.\nOllama, LM Studio and llama.cpp run smart chatbots locally, with no cloud account needed.\nWhisper turns speech into text and Stable Diffusion makes images, both free on your own PC.\nOnce downloaded they work without internet, so your data stays private.\nSubscribe to Discovery Mosti TECH for tech explained simply.",
+  "hashtags": [
+   "#OfflineAI",
+   "#FreeAITools",
+   "#LocalAI",
+   "#Ollama",
+   "#StableDiffusion"
+  ],
+  "tags": [
+   "free ai tools",
+   "offline ai",
+   "local ai",
+   "run ai on your computer",
+   "free chatgpt alternative",
+   "ai without internet",
+   "ollama",
+   "lm studio",
+   "llama.cpp",
+   "whisper speech to text",
+   "stable diffusion free",
+   "private ai on pc",
+   "cancel ai subscription",
+   "free alternatives to paid ai",
+   "local llm for beginners"
+  ],
+  "social_caption": "Five free AI tools that run on your own computer, even with the Wi-Fi off.\nChat, transcribe and make images without a monthly bill, and your data stays with you.\nSave this for later 💡\n#OfflineAI #FreeAITools #LocalAI #Ollama #LMStudio #Whisper #StableDiffusion #TechTips #AItools #DiscoveryMostiTECH",
+  "thumbnail_prompt": "Vertical image, close-up: a chunky generic gray laptop open on a light wood desk, screen glowing teal, five big glowing tool icons bursting out of it (a chat bubble, a clicking cursor window, a small gear engine, a microphone, a paintbrush), a monthly bill card with a dollar sign torn in half in front, a small white Wi-Fi router with its cord unplugged and lights off beside it, robot A pointing at the laptop with wide delighted eyes, clean plain teal background space at the top, no text, no logos.",
+  "thumbnail_text": "NO INTERNET, NO BILL",
+  "style": "3D animated cartoon, stylized characters with big expressive eyes and simple rounded shapes, bold readable silhouettes, vibrant saturated colours, soft warm lighting, polished animated family film look",
+  "grade": "teal_orange",
+  "music_mood": "uplifting",
+  "ending": "Your computer was smart enough all along.",
+  "cast": [
+   {
+    "id": "A",
+    "name": "curious guide robot",
+    "look": "small round cartoon robot about knee-high, glossy white egg-shaped shell with teal side panels, one big round cyan screen face showing two large oval eyes, signature single bendy antenna topped with a glowing orange bulb, stubby arms with rounded mitten hands, rolls on one short wheel base, wears a small orange scarf, same look in every scene"
+   }
+  ],
+  "locations": [
+   {
+    "id": "L1",
+    "look": "bright modern home desk corner in daytime: light wood desk, plain white wall with one teal accent stripe, a small window with soft daylight, a chunky generic gray laptop with no logos, a small potted plant, a small white Wi-Fi router with blinking green lights, uncluttered"
+   },
+   {
+    "id": "L2",
+    "look": "cartoon cutaway interior of the laptop: clean teal-blue space, chunky stylized chips and a cabinet-like storage drive, wires as glowing tubes, data drawn as orange glowing dots and arrows, simple diagram-like layout"
+   },
+   {
+    "id": "L3",
+    "look": "clean minimal studio backdrop with a soft teal-to-deep-blue gradient, smooth floor with soft shadows, one orange accent spotlight, nothing else in the background"
+   }
+  ],
+  "scenes": [
+   {
+    "shot": "close-up",
+    "image_prompt": "A chunky generic gray laptop open on the desk fills the frame, five small glowing tool icons (chat bubble, cursor window, gear engine, microphone, paintbrush) rising out of its screen, a monthly bill card with a dollar sign tearing in half in front of it, robot A peeking over the laptop edge with wide amazed eyes",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "bright daylight from the window on the left, soft shadows, teal screen glow",
+    "camera": "zoom_in",
+    "music": "calm",
+    "query": "laptop on desk",
+    "caption": "5 free tools save up to $240",
+    "narration": "Five free AI tools on your own computer can stand in for that monthly AI subscription.",
+    "seconds": 4.75,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "A big open cartoon wallet with gold coins streaming out in an arc up into a floating gray cloud, beside it a large wall calendar flipping its pages, each page dropping one more coin into the stream",
+    "cast": [],
+    "location": "L3",
+    "lighting": "orange spotlight from above, soft teal ambient light",
+    "camera": "pan_right",
+    "music": "build",
+    "query": "coins leaving wallet",
+    "caption": "",
+    "narration": "Popular AI plans cost about twenty dollars a month, and that bill never stops.",
+    "seconds": 4.1,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "Cutaway inside the laptop: at the top a single glowing keyboard key is just being pressed down, sending a glowing arrow toward a glowing chat bubble brain cube waiting at the top of a chute that leads down to the empty storage cabinet",
+    "cast": [],
+    "location": "L2",
+    "lighting": "glowing teal interior light, orange data dots as highlights",
+    "camera": "pan_up",
+    "music": "build",
+    "query": "typing command terminal",
+    "caption": "#1 Ollama replaces paid chatbots",
+    "narration": "Number one, Ollama. Type one command, and a chatbot moves onto your computer.",
+    "seconds": 4.1,
+    "move": "Same cutaway one moment later: the key is fully pressed, the glowing chat bubble brain cube has slid down the chute and settled inside the storage cabinet, which now lights up with orange data dots flowing out of it",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "Robot A frowning and pushing a chunky keyboard aside with one hand, while with the other hand it guides a giant cartoon mouse cursor onto a glowing brain cube card on the shelves of a big friendly floating app window; the clicked card lights up and pops open a chat bubble",
+    "cast": [
+     "A"
+    ],
+    "location": "L3",
+    "lighting": "orange accent spotlight on the window, soft teal background glow",
+    "camera": "zoom_in",
+    "music": "build",
+    "query": "clicking app chat",
+    "caption": "#2 LM Studio, no code needed",
+    "narration": "Number two, LM Studio. Hate typing? This free app lets you just click and chat.",
+    "seconds": 4.7,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "extreme close-up",
+    "image_prompt": "A tiny glowing gear engine spinning on top of an ordinary processor chip, pumping orange data dots into a brain cube; beside it an empty slot with a dotted outline where a big graphics card would go",
+    "cast": [],
+    "location": "L2",
+    "lighting": "warm orange glow from the engine, cool teal surroundings",
+    "camera": "zoom_in",
+    "music": "build",
+    "query": "computer processor chip closeup",
+    "caption": "#3 llama.cpp runs on ordinary chips",
+    "narration": "Number three, llama dot cpp, a lightweight engine that runs AI without a fancy graphics card.",
+    "seconds": 4.9,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "Robot A speaking with mouth open into a chunky cartoon microphone, a small audio recording file icon dropping in beside it; sound waves as glowing dots flow into a generic laptop, and out the other side come neat rows of blank text bars filling a sheet of paper",
+    "cast": [
+     "A"
+    ],
+    "location": "L3",
+    "lighting": "orange spotlight from the right, soft teal rim light",
+    "camera": "pan_left",
+    "music": "build",
+    "query": "speech to text microphone",
+    "caption": "#4 Whisper replaces paid transcription",
+    "narration": "Number four, Whisper. Talk or drop in a recording, and it turns speech into text.",
+    "seconds": 4.4,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "Cutaway inside the laptop: a small idea bubble with a simple sketch of a mountain and sun feeds a stream of orange dots into a canvas on an easel, where a fuzzy cloud of colorful noise dots fills the whole canvas",
+    "cast": [],
+    "location": "L2",
+    "lighting": "teal interior light with a warm orange sunset glow from the canvas",
+    "camera": "zoom_out",
+    "music": "tension",
+    "query": "AI image generation canvas",
+    "caption": "#5 Stable Diffusion: free image maker",
+    "narration": "Number five, Stable Diffusion. Describe a picture, and it paints it right on your machine.",
+    "seconds": 4.7,
+    "move": "Same cutaway one moment later: the colorful noise dots on the canvas have resolved into a clear cartoon mountain sunset picture matching the idea bubble, the easel glowing softly",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "Robot A's hand gripping the power cord of the small white Wi-Fi router on the desk, the router's green lights still blinking, the laptop beside it glowing with five tool icons active above its screen",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "slightly dimmed room, bright teal glow from the laptop as the main light",
+    "camera": "pan_right",
+    "music": "silence",
+    "query": "unplugging wifi router",
+    "caption": "",
+    "narration": "Here's the wild part. Once they're downloaded, unplug your Wi-Fi, and they all keep working.",
+    "seconds": 4.7,
+    "move": "Same wide shot one moment later: robot A holds the pulled-out cord in the air, the router's lights are off and grayed out, while the laptop still glows with all five tool icons active and orange data dots circling inside its screen",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "Robot A hugs the laptop with a delighted face while a glowing teal shield bubble surrounds them; orange data dots from the laptop bounce off the inside of the bubble, while a gray cloud with curious peeking eyes hovers outside the window, unable to see in",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "warm daylight from the window, teal glow from the shield bubble",
+    "camera": "zoom_in",
+    "music": "peak",
+    "query": "private data laptop security",
+    "caption": "Your data stays on your computer",
+    "narration": "So what you type or say is processed on your own computer. No cloud company reading along.",
+    "seconds": 4.4,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "The same chunky gray laptop open on the desk filling the frame, the five glowing tool icons now orbiting calmly above its screen, the torn halves of the monthly bill lying on the desk next to a neat stack of saved gold coins, robot A sitting on the laptop edge giving a happy thumbs up",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "bright daylight from the window on the left, soft shadows, teal screen glow",
+    "camera": "zoom_out",
+    "music": "release",
+    "query": "laptop with coins",
+    "caption": "No monthly subscription fee",
+    "narration": "Up to two hundred forty dollars a year saved. Turns out your own computer can do a lot.",
+    "seconds": 5.2,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   }
+  ],
+  "headline": "5 Free AI Tools",
+  "subline": "that work offline",
+  "fact_flags": [
+   "Scene 1: 'replace' overstates it; local models are usually less capable than paid frontier models and need decent hardware, so softened to '",
+   "Scene 1 caption: the $240 saving assumes a $20 monthly plan, so changed to 'up to'.",
+   "Scene 2: 'Most people pay' is unsupported because many people use free tiers; reworded to say popular plans cost about $20.",
+   "Scene 3 caption: 'replaces paid chatbots' overstates local model quality; reworded to describe what Ollama does.",
+   "Scene 6: Whisper is accurate but not perfect, so 'types every word' was softened to 'turns speech into text'.",
+   "Scene 6 caption: 'replaces paid transcription' was an overclaim; reworded to describe what Whisper does.",
+   "Scene 7: changed 'any picture' to 'a picture' because results are not guaranteed for every description.",
+   "Scene 9: 'nothing ever leaves' and 'never leaves home' are absolute; some apps may check for updates or send telemetry, so reworded to say p"
+  ],
+  "characters": "",
+  "genre": "list"
+ },
+ "written": "2026-12-11T04:52Z"
+}

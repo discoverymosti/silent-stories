@@ -1,0 +1,248 @@
+{
+ "seq": 26,
+ "genre": "explainer",
+ "idea": "How your phone's night mode turns a dark scene bright: the camera fires a rapid burst of frames, lines them up, and averages them so the random noise cancels out while the real details stay.",
+ "storyboard": {
+  "logline": "How does a phone turn an almost pitch-dark room into a bright, clean photo? It fires a rapid burst of frames, lines them up, and averages them, so the random noise cancels out while the real details stay.",
+  "beats": [
+   "A robot holds a phone in a nearly pitch-dark room, and the screen shows a bright, sharp photo.",
+   "Inside the phone, only a few specks of light reach the tiny sensor.",
+   "Brightening that one dim shot fills it with random grainy speckles called noise.",
+   "So night mode fires a rapid burst of frames instead of one.",
+   "Shaky hands leave every frame slightly shifted from the last.",
+   "The chip matches edges and slides every frame back into line.",
+   "For each pixel, the chip averages that same spot across all the frames.",
+   "Averaging just four frames cuts the noise to about half.",
+   "The aha: noise lands in random spots and cancels out, while the real details stay put and add up.",
+   "Back in the dark room, the bright photo is revealed as a stack of dim frames teaming up."
+  ],
+  "title": "Phone Night Mode Stacks Dim Photos Into One Bright Shot",
+  "description": "Your phone's night mode turns a pitch-dark room bright, and it's pure math.\nNight mode fires a rapid burst of frames instead of a single photo.\nThe chip lines up every frame, then averages each pixel so random noise cancels out.\nThat's computational photography: many dim shots teaming up into one clean picture.\nSubscribe to Discovery Mosti TECH for tech explained simply.",
+  "hashtags": [
+   "#NightMode",
+   "#PhoneCamera",
+   "#ComputationalPhotography",
+   "#TechExplained"
+  ],
+  "tags": [
+   "night mode",
+   "phone camera",
+   "how night mode works",
+   "night mode explained",
+   "low light photography phone",
+   "computational photography",
+   "image stacking",
+   "photo noise reduction",
+   "burst photos",
+   "how phone cameras work",
+   "camera sensor noise",
+   "frame averaging",
+   "night photos on phone",
+   "smartphone camera tech"
+  ],
+  "social_caption": "Your phone's night mode doesn't take one photo. It takes a whole burst, lines them up and averages them until the noise disappears.\nMany dim frames, one bright picture 📸\n#NightMode #PhoneCamera #ComputationalPhotography #TechExplained #LowLightPhotography #CameraTech #HowItWorks #SmartphoneTips #TechFacts #LearnOnShorts",
+  "thumbnail_prompt": "A holding a chunky unbranded phone up close in a dark living room, its screen glowing with a bright, clean photo of the room; behind the phone a fan of dim grainy translucent frames glows in teal and orange, merging into the bright screen; A's cyan eyes wide with delight; clean dark navy empty space at the top of the vertical frame",
+  "thumbnail_text": "NOISE CANCELS OUT",
+  "style": "3D animated cartoon, stylized characters with big expressive eyes and simple rounded shapes, bold readable silhouettes, vibrant saturated colours, soft warm lighting, polished animated family film look",
+  "grade": "teal_orange",
+  "music_mood": "curious",
+  "ending": "Dark scene, many frames, one bright photo.",
+  "cast": [
+   {
+    "id": "A",
+    "name": "curious guide robot",
+    "look": "small knee-high cartoon robot with a round head and egg-shaped body, glossy white shell with teal side panels, two big round glowing cyan eye-screens, one orange antenna with a glowing orange ball tip as its signature feature, stubby rounded arms with three-finger hands, short sturdy legs, wears a small orange scarf"
+   }
+  ],
+  "locations": [
+   {
+    "id": "L1",
+    "look": "simple modern apartment living room at night, almost pitch dark, deep navy shadows, a rounded grey couch, a potted plant, a window with a faint teal city glow, lamp switched off, uncluttered"
+   },
+   {
+    "id": "L2",
+    "look": "abstract cutaway space inside a phone camera, smooth dark navy gradient background with a faint glowing teal grid, clean and empty, bright orange accent glows"
+   },
+   {
+    "id": "L3",
+    "look": "giant stylized cartoon phone chip surface seen up close, dark navy plate with glowing teal circuit lanes, rounded orange processing blocks, clean and uncluttered"
+   }
+  ],
+  "scenes": [
+   {
+    "shot": "medium",
+    "image_prompt": "A stands in the nearly dark living room holding up a chunky unbranded phone, its screen showing a bright, clean, colorful photo of the same dark room, A's cyan eyes wide with amazement",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "almost dark room, bright glow from the phone screen lighting A's face, faint teal window light",
+    "camera": "zoom_in",
+    "music": "calm",
+    "query": "phone night photo",
+    "caption": "Almost no light. Bright photo anyway.",
+    "narration": "My living room's almost pitch dark, yet my phone just took this bright, sharp photo.",
+    "seconds": 4.7,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "extreme close-up",
+    "image_prompt": "cutaway of a tiny camera sensor shown as a big grid of empty square cups, only a few glowing orange light specks dropping into a handful of the cups while most stay dark",
+    "cast": [],
+    "location": "L2",
+    "lighting": "dark navy surroundings, small orange glows from the light specks",
+    "camera": "zoom_in",
+    "music": "calm",
+    "query": "camera sensor closeup",
+    "caption": "Sensor starves for light",
+    "narration": "In the dark, only a few specks of light reach the tiny sensor.",
+    "seconds": 3.8,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "a single floating photo frame of the dark living room, dim and murky, a glowing orange slider beside it set at the low end, its handle about to be pushed upward, only a few faint grainy speckles in the picture",
+    "cast": [],
+    "location": "L2",
+    "lighting": "soft teal backlight behind the frame, orange glow from the slider",
+    "camera": "pan_right",
+    "music": "build",
+    "query": "grainy noisy photo",
+    "caption": "Brightening one shot adds noise",
+    "narration": "Crank up the brightness on one shot, and you get grainy speckles. That's called noise.",
+    "seconds": 4.4,
+    "move": "the same floating photo frame and orange slider, the slider handle now pushed all the way up, the picture of the living room now much brighter and filled with colorful grainy speckles scattered all over it",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "a chunky unbranded phone floating in dark space, its camera lens flashing as the very first translucent dim photo frame shoots out of it",
+    "cast": [],
+    "location": "L2",
+    "lighting": "teal rim light on the phone, orange glow trailing behind the flying frames",
+    "camera": "pan_left",
+    "music": "build",
+    "query": "rapid camera burst",
+    "caption": "Night mode fires a rapid burst",
+    "narration": "So night mode doesn't take one picture. It fires off a rapid burst, frame after frame.",
+    "seconds": 4.9,
+    "move": "the same floating phone in the same framing, now a long fanned line of many translucent dim photo frames streaming out of its camera like flying cards, each frame with its own grainy speckles",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "a loose stack of the same translucent photo frames, each one slightly shifted and tilted from the one below, with a cartoon outline of a wobbling hand and curved orange motion arrows showing the shake",
+    "cast": [],
+    "location": "L2",
+    "lighting": "soft teal glow through the translucent frames, orange motion arrows glowing",
+    "camera": "zoom_out",
+    "music": "build",
+    "query": "shaky hands camera",
+    "caption": "",
+    "narration": "But your hands shake a little, so every frame lands slightly off from the last one.",
+    "seconds": 4.9,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "on the giant chip surface, a messy pile of shifted, tilted photo frames of the room, glowing teal guide lines linking the matching edges of the couch and window from frame to frame, orange robotic arms gripping the frames' corners",
+    "cast": [],
+    "location": "L3",
+    "lighting": "bright teal circuit glow from below, warm orange highlights on the arms",
+    "camera": "pan_up",
+    "music": "tension",
+    "query": "computer chip animation",
+    "caption": "Chip lines up every frame",
+    "narration": "The phone's chip spots matching edges and slides every frame neatly back into line.",
+    "seconds": 4.4,
+    "move": "the same chip surface and framing, the orange robotic arms have slid every frame into one perfectly neat aligned stack, the teal guide lines now straight and lined up through all the matching couch and window edges",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "extreme close-up",
+    "image_prompt": "a single glowing pixel column drilling straight down through the neat stack of frames, each frame's pixel shown as a glowing dot of slightly different brightness, all the dots flowing down into one smooth averaged orange dot at the bottom",
+    "cast": [],
+    "location": "L3",
+    "lighting": "focused teal beam through the stack, orange glow at the merged dot",
+    "camera": "pan_up",
+    "music": "tension",
+    "query": "pixel data glowing",
+    "caption": "Each pixel averaged across frames",
+    "narration": "Now, for every single pixel, it averages that same spot across all the frames.",
+    "seconds": 4.4,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "side by side: on the left one grainy frame covered in dense speckles, on the right four frames merging into one picture of the room with only half as many, fainter speckles, a glowing orange arrow pointing from left to right",
+    "cast": [],
+    "location": "L2",
+    "lighting": "even teal backlight, orange glow on the arrow",
+    "camera": "pan_right",
+    "music": "silence",
+    "query": "image noise reduction",
+    "caption": "Four frames, half the noise",
+    "narration": "And it really works. Average just four frames, and the noise drops to about half.",
+    "seconds": 4.7,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "a row of aligned frames where the colorful speckles sit in different random spots on each frame and fade away as they merge, while the outline of the couch and plant is in the same place on every frame and glows brighter and sharper; small A at the corner pointing at it with delight",
+    "cast": [
+     "A"
+    ],
+    "location": "L2",
+    "lighting": "bright teal glow on the strengthening outlines, fading orange sparkles where noise disappears",
+    "camera": "zoom_in",
+    "music": "peak",
+    "query": "noise cancel visual",
+    "caption": "Noise is random, details are not",
+    "narration": "Here's the trick: noise lands in random spots each time and cancels out, but aligned details stay put.",
+    "seconds": 5.5,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "A in the nearly dark living room holding up the phone with the bright, clean photo on screen, a fan of dim translucent frames glowing behind the screen and folding into it, A's cyan eyes smiling",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "almost dark room, bright glow from the phone screen lighting A's face, faint teal window light",
+    "camera": "zoom_out",
+    "music": "release",
+    "query": "night mode photo",
+    "caption": "",
+    "narration": "So that bright night photo is really a stack of dim ones, teaming up.",
+    "seconds": 4.4,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   }
+  ],
+  "fact_flags": [
+   "Scene 9: 'real details never move' is an absolute that fails for moving subjects; softened to say details stay put once frames are aligned."
+  ],
+  "characters": "",
+  "genre": "explainer",
+  "headline": "",
+  "subline": ""
+ },
+ "written": "2026-12-11T04:42Z"
+}

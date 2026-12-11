@@ -1,0 +1,325 @@
+{
+ "seq": 22,
+ "genre": "survival",
+ "idea": "A young camel separated from its caravan in a roaring desert sandstorm remembers the bright star its mother always walked toward, follows it through the cold night, and at dawn spots the caravan's lanterns glowing over the next dune.",
+ "storyboard": {
+  "logline": "A young camel lost in a desert sandstorm wants to find his mother and caravan, but the freezing night and endless shifting dunes nearly make him give up, until he follows the bright star his mother always walked toward and finds the caravan's lanterns at dawn.",
+  "beats": [
+   "A sandstorm swallows the caravan, and the young camel is suddenly alone.",
+   "So he calls for his mother with all his strength, but the wind eats his voice.",
+   "But no answer comes, so he runs blindly and the shifting dunes carry him farther away.",
+   "But when the storm finally stops, it leaves him in a freezing, pitch-dark night.",
+   "So his legs shake and he sinks onto the sand, ready to give up.",
+   "But as he lowers his head, he notices one star shining brighter than all the rest.",
+   "So he remembers his mother walking toward that same star every night, telling him to follow it.",
+   "So he pushes himself up, because now he has a direction.",
+   "But the sand is deep and cold, so he keeps his eyes locked on the star, step after step.",
+   "So at first light he reaches a dune top and spots the caravan's lanterns glowing beyond it.",
+   "So his mother races up to him, and the star has led him home."
+  ],
+  "title": "रेगिस्तान में खोया ऊँट का बच्चा, एक तारे से घर पहुँचा",
+  "description": "रेगिस्तान के रेतीले तूफ़ान में एक छोटा ऊँट अपने काफ़िले से बिछड़ गया।\nपूरी ठंडी रात वो उसी चमकते तारे के पीछे चला, जिसकी ओर उसकी माँ हर रात चलती थी।\nसुबह की पहली रोशनी में उसे अगले टीले के पार काफ़िले की लालटेनें दिखीं।\nएक छोटी सी याद ने उसकी जान बचा ली, ये सर्वाइवल कार्टून कहानी आख़िर तक देखिए।\nऐसी और आवाज़ में सुनाई कहानियों के लिए DiscoveryMosti को सब्सक्राइब करें।",
+  "hashtags": [
+   "#हिंदीकहानी",
+   "#HindiStory",
+   "#SurvivalStory",
+   "#ऊँट",
+   "#CartoonStory"
+  ],
+  "tags": [
+   "hindi kahani",
+   "हिंदी कहानी",
+   "cartoon story",
+   "survival story",
+   "ऊँट की कहानी",
+   "camel story",
+   "baby camel",
+   "desert sandstorm",
+   "रेगिस्तान की कहानी",
+   "oont ki kahani",
+   "lost camel finds mother",
+   "follow the star story",
+   "hindi cartoon kahani",
+   "short animated story",
+   "moral kahani hindi"
+  ],
+  "social_caption": "रेतीले तूफ़ान में छोटा ऊँट अपनी माँ से बिछड़ गया।\nपूरी ठंडी रात उसने सिर्फ़ एक तारे का पीछा किया, और सुबह जो दिखा... ⭐\n#हिंदीकहानी #HindiStory #SurvivalStory #ऊँट #CamelStory #CartoonStory #DesertStory #BedtimeStory #AnimatedShorts #DiscoveryMosti",
+  "thumbnail_prompt": "Vertical image: A, the young camel calf, standing knee-deep in deep blue moonlit sand dunes, frost on his lashes, huge shining eyes wide with hope, gazing up at one enormous glowing white-gold star in the upper corner whose light falls on his face, his red tassel collar bright against the cool blue night, clean dark empty sky space across the top of the frame",
+  "thumbnail_text": "FOLLOW THE STAR",
+  "style": "2D hand-drawn cartoon illustration, bold clean black outlines, flat cel-shaded colours, bright saturated palette, simple expressive characters with big eyes, flat hand-drawn animated TV series look",
+  "grade": "teal_orange",
+  "music_mood": "uplifting",
+  "ending": "जो रोशनी याद रखे, वो खोता नहीं",
+  "cast": [
+   {
+    "id": "A",
+    "name": "young camel calf",
+    "look": "cartoon young camel calf, small and gangly with long wobbly knobbly legs, soft sandy-beige fur, one small fluffy hump, huge round dark-brown eyes with long lashes, a tuft of curly fur sticking up on top of his head, signature bright red woven collar with dangling tassels and a tiny brass bell around his neck"
+   },
+   {
+    "id": "B",
+    "name": "mother camel",
+    "look": "cartoon adult female camel, tall and graceful, warm caramel-brown fur, one big rounded hump, gentle kind dark eyes with long lashes, signature turquoise and orange woven blanket with fringe draped over her back, red tassel halter matching her calf's collar"
+   }
+  ],
+  "locations": [
+   {
+    "id": "L1",
+    "look": "open desert dunes in the afternoon during a raging sandstorm, towering walls of swirling orange sand, pale hazy sun barely visible, simple rolling dune shapes, burnt orange as the single strong accent colour"
+   },
+   {
+    "id": "L2",
+    "look": "empty desert dunes at night after the storm, smooth deep blue and indigo sand, black-blue sky with small stars and one enormous bright white-gold star low over the horizon, frost glinting on the sand, very cold and still"
+   },
+   {
+    "id": "L3",
+    "look": "desert dune crest at sunrise, soft pink and gold sky, peach-coloured dunes, below the crest a resting caravan of camels and travellers of varied ethnicities holding warm glowing amber lanterns, the big star fading in the morning sky"
+   },
+   {
+    "id": "L4",
+    "look": "memory of a calm desert night with a caravan walking in a line across silver dunes, warm soft dreamy glow with blurred golden edges, the same enormous bright white-gold star high ahead in a deep blue sky"
+   }
+  ],
+  "scenes": [
+   {
+    "shot": "wide",
+    "image_prompt": "A walks close beside B on an open dune as a towering orange wall of swirling sand rolls over them both, B's tall shape already half-blurred in the flying dust next to A",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L1",
+    "lighting": "hazy orange light from the storm, pale sun disc behind sand, deep orange shadows",
+    "camera": "zoom_in",
+    "music": "build",
+    "query": "camels in sandstorm",
+    "caption": "काफ़िला कहाँ है?",
+    "narration": "एक पल पहले माँ साथ थी, और अगले ही पल सिर्फ़ रेत।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "howling sandstorm wind",
+    "ambience": "sandstorm",
+    "hush": false,
+    "seconds": 3.7,
+    "move": "Same framing: the spot beside A is now only swirling orange sand, B completely gone, A rearing up in panic with legs splayed and mouth wide open, staring at the empty space where his mother was"
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "A's face with eyes squeezed half shut against flying sand, mouth stretched wide open calling out, ears blown back, his red tassel collar and tiny bell whipping in the wind",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "dim orange storm light, sand streaks cutting across the face",
+    "camera": "zoom_in",
+    "music": "tension",
+    "query": "sand blowing wind",
+    "caption": "रेत हर आवाज़ निगलती है",
+    "narration": "तूफ़ान में घिरा, डरा हुआ छोटा ऊँट पूरी ताक़त से पुकार उठा।",
+    "dialogue": "माँ! तुम कहाँ हो?",
+    "dialogue_voice": "creature",
+    "sfx": "",
+    "ambience": "sandstorm",
+    "hush": false,
+    "seconds": 5.2,
+    "move": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "A gallops blindly down a dune with wobbling legs and terrified wide eyes, while the dunes around him ripple and slide like giant waves, carrying him farther away",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "swirling orange haze, harsh side light from the hidden sun",
+    "camera": "pan_right",
+    "music": "tension",
+    "query": "running across sand dunes",
+    "caption": "टीले भी जगह बदलते हैं",
+    "narration": "कोई जवाब नहीं। वो भागा, पर हर टीला उसे दूर ले गया।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "running footsteps on sand",
+    "ambience": "sandstorm",
+    "hush": false,
+    "seconds": 4.0,
+    "move": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "Tiny A stands alone in a vast silent sea of deep blue dunes, shoulders hunched and shivering, breath puffing in white clouds, frost sparkling on the empty sand with no tracks anywhere",
+    "cast": [
+     "A"
+    ],
+    "location": "L2",
+    "lighting": "cold blue moonlight from above, long soft shadows",
+    "camera": "zoom_out",
+    "music": "tension",
+    "query": "desert dunes at night",
+    "caption": "कोई निशान नहीं बचता",
+    "narration": "तूफ़ान थमा, पर अब रात थी, बर्फ़ जैसी ठंडी, घना अंधेरा।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "",
+    "ambience": "night wind",
+    "hush": false,
+    "seconds": 3.7,
+    "move": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "A stands on the cold sand with trembling, buckling legs, ears drooping flat, eyelids heavy, frost forming on his curly head tuft",
+    "cast": [
+     "A"
+    ],
+    "location": "L2",
+    "lighting": "faint cold blue light, deep shadows around the body",
+    "camera": "pan_left",
+    "music": "tension",
+    "query": "tired camel lying down",
+    "caption": "ठंड और बढ़ती है",
+    "narration": "टाँगें काँपीं। वो रेत पर बैठ गया, हार मानने वाला था।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "",
+    "ambience": "night wind",
+    "hush": false,
+    "seconds": 3.7,
+    "move": "Same framing: A's legs have folded and he has sunk down onto the frosty sand, belly on the ground, head hanging low, eyes nearly closed"
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "A lies on the dark frosty dunes with his head lowered to the sand, while one enormous white-gold star blazes low in the black-blue sky above him",
+    "cast": [
+     "A"
+    ],
+    "location": "L2",
+    "lighting": "bright white-gold starlight from the upper left cutting through deep blue night",
+    "camera": "pan_up",
+    "music": "build",
+    "query": "bright star desert night",
+    "caption": "",
+    "narration": "तभी उसने ऊपर देखा। एक तारा सबसे ज़्यादा चमक रहा था।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "soft magical twinkle",
+    "ambience": "night wind",
+    "hush": true,
+    "seconds": 3.7,
+    "move": "Same framing: A has lifted his head high, huge astonished eyes fixed on the enormous white-gold star, its golden light shining across the dunes onto his face"
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "In a glowing memory, B walks calmly with the caravan under the same huge bright star, turning her head down to little A at her side, mouth open speaking warmly, while A gazes up at her with shining eyes",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L4",
+    "lighting": "soft warm golden glow with dreamy blurred edges, starlight from above",
+    "camera": "zoom_in",
+    "music": "calm",
+    "query": "camel caravan night",
+    "caption": "माँ की सबसे पुरानी सीख",
+    "narration": "उसे याद आया, हर रात माँ इसी तारे की ओर चलकर कहती थी...",
+    "dialogue": "उस तारे के पीछे चलो, बेटा।",
+    "dialogue_voice": "woman",
+    "sfx": "",
+    "ambience": "calm night",
+    "hush": false,
+    "seconds": 5.8,
+    "move": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "A pushes himself up onto shaky legs, chest out, eyebrows set in a fierce determined frown, shaking frost off his fur and turning to face the bright star",
+    "cast": [
+     "A"
+    ],
+    "location": "L2",
+    "lighting": "golden starlight on his face, cold blue night behind",
+    "camera": "pan_up",
+    "music": "build",
+    "query": "camel standing up",
+    "caption": "अब डर नहीं, दिशा है",
+    "narration": "तो वो उठ खड़ा हुआ। ठंड कड़क थी, पर अब रास्ता था।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "camel snort",
+    "ambience": "night wind",
+    "hush": false,
+    "seconds": 4.0,
+    "move": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "A leans forward into a step, sand up to his knees, frost on his lashes, the bright star reflected as a tiny sparkle in both of his huge determined eyes",
+    "cast": [
+     "A"
+    ],
+    "location": "L2",
+    "lighting": "cold blue night with a warm golden glint of starlight in the eyes",
+    "camera": "pan_left",
+    "music": "silence",
+    "query": "walking in deep sand",
+    "caption": "घंटों तक, बस आगे",
+    "narration": "पैर रेत में धँसते रहे, पर नज़र तारे से नहीं हटी।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "footsteps in deep sand",
+    "ambience": "night wind",
+    "hush": false,
+    "seconds": 3.7,
+    "move": ""
+   },
+   {
+    "shot": "over-the-shoulder",
+    "image_prompt": "From behind A on a dune crest at sunrise, A bursts upright with mouth wide open in a joyful shout, looking down at a caravan of camels and travellers of varied ethnicities holding glowing amber lanterns on the next dune",
+    "cast": [
+     "A"
+    ],
+    "location": "L3",
+    "lighting": "first golden sunrise light from the horizon, warm lantern glow below",
+    "camera": "zoom_out",
+    "music": "peak",
+    "query": "desert sunrise caravan",
+    "caption": "",
+    "narration": "सुबह की पहली रोशनी में, अगले टीले पर लालटेनें झिलमिला रही थीं।",
+    "dialogue": "वो रहा मेरा काफ़िला!",
+    "dialogue_voice": "creature",
+    "sfx": "distant camel bells",
+    "ambience": "desert morning",
+    "hush": true,
+    "seconds": 5.2,
+    "move": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "B gallops up the peach-coloured dune toward A with sand spraying from her hooves, A running to meet her with a joyful face, the big star fading in the pink and gold sky above them",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L3",
+    "lighting": "bright golden sunrise backlight, warm rim light on both camels",
+    "camera": "zoom_in",
+    "music": "release",
+    "query": "camel mother calf reunion",
+    "caption": "तारा घर तक लाता है",
+    "narration": "माँ दौड़कर आई। माँ की सिखाई रोशनी कभी भटकने नहीं देती।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "camel bellow",
+    "ambience": "desert morning",
+    "hush": false,
+    "seconds": 3.85,
+    "move": ""
+   }
+  ],
+  "characters": "",
+  "genre": "survival",
+  "headline": "",
+  "subline": ""
+ },
+ "written": "2026-12-11T04:53Z"
+}

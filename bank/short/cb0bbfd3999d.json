@@ -1,0 +1,337 @@
+{
+ "seq": 21,
+ "genre": "sci-fi",
+ "idea": "@robo Tara asks Robo Chacha to 'break the ice' with the shy new neighbours, so he marches over with a hammer and smashes their prize ice sculpture, and Tara's panic turns to relief when the frozen-faced family bursts out laughing and invites them in.",
+ "storyboard": {
+  "logline": "Twelve-year-old mechanic Tara wants to befriend her shy new neighbours, but her literal-minded oil-drum robot hears 'break the ice' and smashes their prize ice swan; the stunned family bursts out laughing, invites them in, and the whole hot lane gets iced sherbet.",
+  "beats": [
+   "Robo Chacha swings a giant hammer at the neighbours' prize ice swan while Tara dives in horror.",
+   "It began because the shy new neighbours hide from every hello, so Tara wants to make friends.",
+   "So Tara tells her home-made robot, Robo Chacha, to 'break the ice'.",
+   "But Robo Chacha takes the words literally and spots the only real ice nearby: the family's prize ice swan.",
+   "So he builds a fridge-sized, rocket-powered hammer for the job.",
+   "But before Tara understands, he races down the hot lane toward the neighbours.",
+   "So Tara grabs the hammer to stop him, but that only spins him like a top.",
+   "So the whirling hammer smashes the prize swan into a glittering storm of ice.",
+   "But the neighbour family freezes stone-faced in the doorway, and Tara stops breathing.",
+   "But the little son giggles, the whole family bursts out laughing, and the father invites them in.",
+   "So the whole lane shares icy sherbet, and Robo Chacha proudly crushes ice in the same pose as the start."
+  ],
+  "title": "Robo Chacha: पड़ोसियों का बर्फ़ का हंस तोड़ दिया",
+  "description": "Robo Chacha ने 'बर्फ़ तोड़ो' सुना और पड़ोसियों का इनाम वाला बर्फ़ का हंस ही तोड़ डाला!\nतारा, बारह साल की मैकेनिक, शर्मीले नए पड़ोसियों से दोस्ती करना चाहती थी।\nपर उसका तेल के ड्रम से बना रोबोट हर बात शब्दों के हिसाब से ही करता है, और उसने रॉकेट वाला हथौड़ा बना लिया।\nफिर जो हुआ, उससे पूरी गली को तपती गर्मी में ठंडा शरबत मिल गया।\nऐसी ही मज़ेदार हिंदी कहानियों के लिए चैनल सब्सक्राइब करें!",
+  "hashtags": [
+   "#RoboChacha",
+   "#RoboChacha",
+   "#हिंदीकहानी",
+   "#HindiStory",
+   "#SciFiComedy",
+   "#रोबोट"
+  ],
+  "tags": [
+   "hindi kahani",
+   "हिंदी कहानी",
+   "cartoon story hindi",
+   "robot cartoon",
+   "robot comedy",
+   "sci-fi comedy",
+   "funny robot story",
+   "Robo Chacha",
+   "रोबो चाचा",
+   "break the ice",
+   "बर्फ़ तोड़ो",
+   "ice sculpture smash",
+   "new neighbours story",
+   "robot kahani hindi",
+   "animated short story"
+  ],
+  "social_caption": "तारा ने बोला 'बर्फ़ तोड़ो', और Robo Chacha सच में हथौड़ा लेकर पड़ोसियों के बर्फ़ के हंस पर टूट पड़ा!\nफिर जो हुआ, उससे पूरी गली की दोस्ती हो गई 😂\n#RoboChacha #रोबोचाचा #हिंदीकहानी #HindiStory #RobotComedy #CartoonStory #SciFi #FunnyRobot #Neighbours #KidsInventor",
+  "thumbnail_prompt": "A swinging a fridge-sized rocket-powered hammer over a tall shining ice swan with a blue prize ribbon, headlamp eyes blazing, B leaping mid-air with a horrified open mouth and the spanner flying from her ear, C frozen wide-eyed in a red doorway behind, ice sparkles in the air, clean bright blue sky as empty space at the top, vertical frame",
+  "thumbnail_text": "BREAK THE ICE?!",
+  "style": "2D hand-drawn cartoon illustration, bold clean black outlines, flat cel-shaded colours, bright saturated palette, simple expressive characters with big eyes, flat hand-drawn animated TV series look",
+  "grade": "golden",
+  "music_mood": "curious",
+  "ending": "कभी-कभी दोस्ती के लिए बर्फ़ तोड़नी पड़ती है।",
+  "cast": [
+   {
+    "id": "A",
+    "name": "robot Robo Chacha",
+    "look": "tall, boxy home-made robot built from a dented blue oil drum, with a square head made from an old radio, two round yellow headlamp eyes, a moustache of bent wire, arms of flexible silver pipe and one bicycle wheel instead of legs"
+   },
+   {
+    "id": "B",
+    "name": "young mechanic Tara",
+    "look": "twelve-year-old girl with a short ponytail and a grease smudge on one cheek, in oversized orange mechanic's dungarees over a white t-shirt, a spanner tucked behind her ear"
+   },
+   {
+    "id": "C",
+    "name": "shy neighbour family",
+    "look": "a family of three always shown together: a tall slim father with dark brown skin, short black hair and round glasses in a mint-green short-sleeve shirt and grey trousers; a mother with light olive skin and curly brown hair held by a yellow headband, in a plain yellow dress; and a small six-year-old son with big curly black hair and a red-and-white striped t-shirt with blue shorts"
+   }
+  ],
+  "locations": [
+   {
+    "id": "L1",
+    "look": "Tara's cluttered home garage workshop, present day, wooden workbench, tools hanging on a pegboard, scrap metal and spare oil drums, warm wood and grey tones with one bright orange toolbox as accent, a big open window showing the pale blue house next door, sunny summer afternoon"
+   },
+   {
+    "id": "L2",
+    "look": "the new neighbours' small front yard on a blazing summer afternoon, short green lawn, low white fence, pale blue house with a bright red front door, a wooden display table in the middle of the lawn, clear bright blue sky"
+   },
+   {
+    "id": "L3",
+    "look": "a narrow sunny residential lane in a modern town, two rows of small colourful flat-roofed houses with potted plants, pale cracked road with heat shimmer, bright blue sky, hot summer afternoon"
+   }
+  ],
+  "scenes": [
+   {
+    "shot": "wide",
+    "image_prompt": "A swings a fridge-sized rocket-powered hammer high over a tall shining ice swan with a blue prize ribbon standing on the display table, headlamp eyes blazing with determination; B dives forward mid-air with arms stretched out, mouth wide in horror, spanner flying from behind her ear",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L2",
+    "lighting": "blazing golden afternoon sun from above, sparkling highlights on the ice",
+    "camera": "zoom_in",
+    "music": "calm",
+    "query": "ice sculpture swan",
+    "caption": "दोस्ती या दुश्मनी?",
+    "narration": "दोस्ती के लिए एक रोबोट पड़ोसियों का बर्फ़ का हंस तोड़ने चला!",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "metal whoosh",
+    "ambience": "summer cicadas",
+    "hush": false,
+    "seconds": 4.0,
+    "move": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "B stands at her gate waving with a huge hopeful smile, while C peek out from behind the curtains of their pale blue house across the lane and duck away in shy panic",
+    "cast": [
+     "B",
+     "C"
+    ],
+    "location": "L3",
+    "lighting": "bright warm sunlight from the right, short crisp shadows",
+    "camera": "pan_right",
+    "music": "calm",
+    "query": "shy neighbours window",
+    "caption": "तारा बस दोस्ती चाहती है",
+    "narration": "नए पड़ोसी इतने शर्मीले थे कि किसी से हेलो तक नहीं बोलते।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "",
+    "ambience": "summer cicadas",
+    "hush": false,
+    "seconds": 4.0,
+    "move": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "B, mouth open mid-command, points firmly toward the neighbours' house through the workshop window, while A snaps to attention beside her with a pipe-arm salute and headlamp eyes flashing on",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L1",
+    "lighting": "warm window light from the left, soft workshop shadows",
+    "camera": "zoom_in",
+    "music": "build",
+    "query": "robot salute workshop",
+    "caption": "बहुत आसान काम... है ना?",
+    "narration": "तो तारा ने अपने बनाए रोबोट, रोबो चाचा, को काम दिया।",
+    "dialogue": "चाचा, बर्फ़ तोड़ो!",
+    "dialogue_voice": "girl",
+    "sfx": "robot beeping",
+    "ambience": "",
+    "hush": false,
+    "seconds": 4.6,
+    "move": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "B smiles and mimes friendly chatting with talking hand gestures, while beside her A ignores her, his round yellow headlamp eyes glowing wide at the glittering ice swan with a blue ribbon seen through the workshop window, his bent-wire moustache curling up with excitement",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L1",
+    "lighting": "yellow glow from the headlamp eyes, warm window light behind",
+    "camera": "zoom_in",
+    "music": "build",
+    "query": "robot staring at ice",
+    "caption": "इनाम जीतने वाला हंस",
+    "narration": "तारा का मतलब था बातचीत, पर रोबो चाचा को दिखी सिर्फ़ असली बर्फ़।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "",
+    "ambience": "",
+    "hush": false,
+    "seconds": 4.3,
+    "move": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "A gleefully welds springs, a spare oil drum and a sputtering rocket booster onto a giant fridge-sized hammer that towers twice his height, sparks fountaining everywhere, tools flying off the pegboard",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "bright orange sparks lighting the workshop, warm daylight from the window",
+    "camera": "pan_up",
+    "music": "build",
+    "query": "welding sparks workshop",
+    "caption": "मिशन: बर्फ़ तोड़ो",
+    "narration": "तो उसने झटपट बना डाला फ्रिज जितना बड़ा, रॉकेट वाला हथौड़ा।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "welding sparks",
+    "ambience": "",
+    "hush": false,
+    "seconds": 3.7,
+    "move": ""
+   },
+   {
+    "shot": "over-the-shoulder",
+    "image_prompt": "Over B's shoulder as she starts to run with a horrified face and outstretched hand, A rolls off down the hot sunny lane on his bicycle wheel, the giant rocket hammer on his shoulder, just a few steps ahead of her",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L3",
+    "lighting": "harsh golden afternoon sun, heat shimmer on the road",
+    "camera": "pan_left",
+    "music": "tension",
+    "query": "chasing down sunny street",
+    "caption": "रोको उसे, अभी!",
+    "narration": "तारा कुछ समझती, उससे पहले रोबो चाचा तपती धूप में निकल पड़ा।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "bicycle wheel spinning",
+    "ambience": "summer cicadas",
+    "hush": false,
+    "seconds": 4.0,
+    "move": "Over B's shoulder in the same hot sunny lane, B now sprints with her hand still outstretched, while A is far down the road, a small figure with the rocket hammer, leaving a long trail of dust in the heat shimmer"
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "B grabs the hammer handle with both hands to stop A, who stands upright on his bicycle wheel in the yard, hammer raised, headlamp eyes surprised",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L2",
+    "lighting": "bright golden sun, motion streaks in the air",
+    "camera": "zoom_out",
+    "music": "tension",
+    "query": "spinning top blur",
+    "caption": "मदद ने बात बिगाड़ी",
+    "narration": "तारा ने हथौड़ा पकड़ा, पर उल्टा चाचा लट्टू जैसा घूमने लगा।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "metal spinning whir",
+    "ambience": "summer cicadas",
+    "hush": false,
+    "seconds": 3.7,
+    "move": "A now spins like a top on his bicycle wheel, the hammer whirling in a blur, and B flies horizontally through the air still clinging to the handle, eyes squeezed shut"
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "The whirling hammer swings in just inches from the intact, tall shining ice swan with its blue prize ribbon on the display table, A and B spinning around the handle in the sunny yard",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L2",
+    "lighting": "sunlight sparkling through flying ice, rainbow glints",
+    "camera": "zoom_out",
+    "music": "peak",
+    "query": "ice sculpture shattering",
+    "caption": "",
+    "narration": "और फिर धड़ाम! इनाम वाला हंस हज़ारों चमकते टुकड़ों में बिखर गया।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "ice shattering",
+    "ambience": "summer cicadas",
+    "hush": false,
+    "seconds": 4.0,
+    "move": "The ice swan bursts into a giant glittering storm of thousands of ice shards raining over the whole yard, the empty display table bare, the blue prize ribbon fluttering through the air, A and B tumbling in the sparkle"
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "C stand frozen stiff in their red doorway with stone faces, eyes huge, ice flakes in their hair; in the foreground B covers her face with both hands and peeks through her fingers in pure panic, holding her breath",
+    "cast": [
+     "B",
+     "C"
+    ],
+    "location": "L2",
+    "lighting": "soft golden light, cool blue glints from the melting ice",
+    "camera": "zoom_in",
+    "music": "silence",
+    "query": "shocked family frozen",
+    "caption": "गए काम से",
+    "narration": "पड़ोसी परिवार पत्थर-सा जम गया, और तारा की साँस अटक गई।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "",
+    "ambience": "summer cicadas",
+    "hush": true,
+    "seconds": 3.7,
+    "move": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "The little son of C giggles first, then the mother and father of C double over in belly laughs, and the father, mouth wide open, holds the red door open and waves B and A inside",
+    "cast": [
+     "A",
+     "B",
+     "C"
+    ],
+    "location": "L2",
+    "lighting": "warm golden sun, cheerful bright highlights",
+    "camera": "pan_right",
+    "music": "peak",
+    "query": "family laughing door",
+    "caption": "",
+    "narration": "तभी छोटा बेटा खिलखिलाया, पूरा परिवार हँस पड़ा, और पापा बोले।",
+    "dialogue": "आओ, अंदर आओ!",
+    "dialogue_voice": "man",
+    "sfx": "door opening",
+    "ambience": "summer cicadas",
+    "hush": false,
+    "seconds": 4.6,
+    "move": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "In the sunny lane, A stands proudly beside a big silver bucket of ice shards with the giant hammer on his shoulder, mouth open in a proud cry, wire moustache curled; B and C laugh while handing glasses of icy pink sherbet to a happy crowd of lane neighbours of many ethnicities who sip their cold drinks",
+    "cast": [
+     "A",
+     "B",
+     "C"
+    ],
+    "location": "L3",
+    "lighting": "blazing golden afternoon sun, sparkling highlights on the ice and glasses",
+    "camera": "zoom_out",
+    "music": "release",
+    "query": "street party cold drinks",
+    "caption": "गर्मी का सबसे ठंडा दिन",
+    "narration": "फिर पूरी गली ने बर्फ़ का शरबत पिया, और चाचा अकड़कर बोला।",
+    "dialogue": "बर्फ़ टूटी, दोस्ती जुड़ी!",
+    "dialogue_voice": "man",
+    "sfx": "ice clinking in glass",
+    "ambience": "summer cicadas",
+    "hush": false,
+    "seconds": 5.2,
+    "move": ""
+   }
+  ],
+  "series": "Robo Chacha",
+  "characters": "",
+  "genre": "sci-fi",
+  "headline": "",
+  "subline": ""
+ },
+ "written": "2026-12-11T04:50Z"
+}

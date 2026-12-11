@@ -1,0 +1,313 @@
+{
+ "seq": 38,
+ "genre": "fact",
+ "idea": "A pod of humpback whales swims in a slow spiral beneath a school of fish, blowing a ring of bubbles that works like a net, then all the whales burst up through the middle together with their mouths wide open: this real hunting trick is called bubble-net feeding.",
+ "storyboard": {
+  "logline": "A hungry pod of humpback whales wants to catch a huge school of fast silver fish, but the fish scatter whenever one whale lunges alone, so the whales team up, trap the fish inside a spiralling wall of bubbles and burst up together to swallow thousands in one gulp.",
+  "beats": [
+   "Hook: whales burst up through a ring of bubbles with mouths full of fish, but how do they pull this off?",
+   "So we rewind a few minutes: the pod is hungry, and a huge school of fish shines above them.",
+   "But when one whale lunges alone, the fast fish scatter and she gets only a mouthful of water.",
+   "So the whole pod teams up and quietly dives deep below the school.",
+   "So one whale lets out a booming call, signalling the team to start.",
+   "So another whale swims in a slow spiral, blowing bubbles from her blowhole.",
+   "But the fish think the rising bubbles are a solid wall, so they panic and will not cross it.",
+   "So the ring shrinks and the fish squeeze into one shining ball, while the whales wait below.",
+   "So, with the fish packed tight, all the whales rush up together with mouths wide open.",
+   "So the answer lands: this real trick is called bubble-net feeding, and it only works together."
+  ],
+  "title": "हम्पबैक व्हेल बुलबुलों के जाल से करती हैं शिकार",
+  "description": "हम्पबैक व्हेल मिलकर बुलबुलों का जाल बनाती हैं, और एक घूँट में हज़ारों मछलियाँ!\nएक व्हेल ज़ोर की आवाज़ लगाकर टीम को इशारा देती है, दूसरी गोल-गोल घूमकर बुलबुले छोड़ती है।\nमछलियाँ बुलबुलों को दीवार समझकर एक गेंद बन जाती हैं, फिर सारी व्हेल नीचे से ऊपर लपकती हैं।\nइसे बबल-नेट फीडिंग कहते हैं, और ये समंदर में सच में होता है।\nऐसे ही मज़ेदार फैक्ट्स और कहानियों के लिए चैनल को सब्सक्राइब करें!",
+  "hashtags": [
+   "#हम्पबैकव्हेल",
+   "#BubbleNetFeeding",
+   "#WhaleFacts",
+   "#हिंदीफैक्ट्स",
+   "#OceanFacts"
+  ],
+  "tags": [
+   "whale facts",
+   "humpback whale",
+   "bubble net feeding",
+   "humpback whale hunting",
+   "हम्पबैक व्हेल",
+   "व्हेल",
+   "व्हेल कैसे शिकार करती है",
+   "whale kaise shikar karti hai",
+   "samundar ke rahasya",
+   "animal facts in hindi",
+   "amazing animal facts hindi",
+   "जानवरों के रोचक तथ्य",
+   "ocean facts",
+   "whale teamwork",
+   "bubble net"
+  ],
+  "social_caption": "व्हेल बुलबुलों से जाल बनाती हैं, और मछलियाँ उसे दीवार समझ बैठती हैं!\nफिर पूरी टीम एक साथ नीचे से ऊपर... एक घूँट में हज़ारों मछलियाँ 🐋\n#हम्पबैकव्हेल #BubbleNetFeeding #WhaleFacts #हिंदीफैक्ट्स #OceanFacts #AnimalFacts #जानवरोंकीदुनिया #NatureFacts #समंदर",
+  "thumbnail_prompt": "Vertical image: A bursting straight up through a glowing ring of white bubbles on the sea surface, mouth stretched wide open and full of shining silver fish, eyes huge with joy, B rising beside her, water spray flying, white seabirds flapping in surprise, clean pale sky with empty space at the top",
+  "thumbnail_text": "THOUSANDS IN ONE GULP",
+  "style": "2D hand-drawn cartoon illustration, bold clean black outlines, flat cel-shaded colours, bright saturated palette, simple expressive characters with big eyes, flat hand-drawn animated TV series look",
+  "grade": "cool",
+  "music_mood": "curious",
+  "ending": "अकेले मुश्किल, साथ मिलकर सब मुमकिन।",
+  "cast": [
+   {
+    "id": "A",
+    "name": "bubble-blower humpback",
+    "look": "cartoon humpback whale, young adult, long rounded body, dark blue-grey back, white pleated throat grooves, very long white flippers, big friendly round black eyes with white highlights, signature white star-shaped patch on top of her head right beside the blowhole"
+   },
+   {
+    "id": "B",
+    "name": "caller humpback",
+    "look": "cartoon humpback whale, older and bigger, heavy rounded body, slate-grey skin with small pale barnacle bumps on the chin, big determined eyes under heavy brow lines, signature notch cut into the right side of her tail fluke and a pale scar stripe along her left side"
+   },
+   {
+    "id": "C",
+    "name": "little silver fish",
+    "look": "cartoon herring, tiny slim body, shiny silver sides with a bright blue back, huge round worried eyes, small open mouth, signature tiny bright orange top fin"
+   }
+  ],
+  "locations": [
+   {
+    "id": "L1",
+    "look": "cold open sea surface in daytime, calm grey-blue water with gentle waves, pale bright overcast sky, a few white seabirds hovering, simple flat horizon, no land"
+   },
+   {
+    "id": "L2",
+    "look": "underwater open sea at mid-depth, deep teal-blue water, bright sunbeams slanting down from the shimmering surface above, darker navy blue fading below, clean empty background, shining silver fish as the accent colour"
+   },
+   {
+    "id": "L3",
+    "look": "cartoon cutaway cross-section of the open sea, a wavy surface line near the top with pale sky above, clean teal-blue underwater gradient below, everything shown side-on like a diagram, white bubbles as the accent colour"
+   }
+  ],
+  "scenes": [
+   {
+    "shot": "wide",
+    "image_prompt": "A and B burst up together through a glowing ring of white bubbles on the sea surface, mouths stretched wide open and overflowing with silver fish, water spraying high, seabirds flapping away in surprise",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L1",
+    "lighting": "bright overcast daylight, cool soft highlights on wet skin",
+    "camera": "zoom_in",
+    "music": "calm",
+    "query": "humpback whales feeding",
+    "caption": "ये कैसे मुमकिन है?",
+    "narration": "एक घूँट में हज़ारों मछलियाँ! ये हम्पबैक व्हेल आख़िर ऐसा करती कैसे हैं?",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "whale breach splash",
+    "ambience": "sea waves",
+    "hush": false,
+    "seconds": 4.3,
+    "move": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "A and B swim side by side in cold water with droopy hungry eyes, little wavy hunger lines around A's belly, both gazing up longingly at a huge shining school of silver fish above them",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L2",
+    "lighting": "sunbeams slanting down from the surface, cool blue shadows below",
+    "camera": "pan_right",
+    "music": "calm",
+    "query": "humpback whales swimming underwater",
+    "caption": "कुछ मिनट पहले...",
+    "narration": "चलो थोड़ा पीछे चलते हैं। ठंडे समंदर में व्हेल का झुंड भूखा है।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "stomach growl",
+    "ambience": "underwater",
+    "hush": false,
+    "seconds": 4.3,
+    "move": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "A lunges alone with her mouth wide open toward a tight cluster of silver fish, C right in front of her jaws, fish still bunched together, A's eyes eager",
+    "cast": [
+     "A",
+     "C"
+    ],
+    "location": "L2",
+    "lighting": "flickering sunbeams from above, bright silver glints on the fish",
+    "camera": "zoom_in",
+    "music": "build",
+    "query": "whale lunging at fish",
+    "caption": "अकेले शिकार मुश्किल है",
+    "narration": "पर मछलियाँ बड़ी तेज़ हैं। अकेली व्हेल झपटती है, तो अक्सर मुँह में बस पानी!",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "water whoosh",
+    "ambience": "underwater",
+    "hush": false,
+    "seconds": 4.6,
+    "move": "Same framing a moment later: the silver fish have scattered in every direction like sparks, C zipping away past A's eye, A's mouth closed on nothing but water, her eyes crossed in comic disappointment"
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "A and B dive together side by side in a tight line deep below the shining fish school, bodies tilted downward, moving quietly with eyes narrowed in determination",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L2",
+    "lighting": "light fading from teal above to dark navy below, soft rim light on the whales' backs",
+    "camera": "pan_left",
+    "music": "build",
+    "query": "whales diving deep underwater",
+    "caption": "अब बनता है प्लान",
+    "narration": "तो पूरा झुंड मिलकर चुपचाप मछलियों के नीचे गहराई में उतर जाता है।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "",
+    "ambience": "underwater",
+    "hush": false,
+    "seconds": 4.3,
+    "move": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "B throws her head up with her mouth wide open, booming a loud call like a captain, big cartoon sound-wave rings spreading upward through the water toward the distant fish",
+    "cast": [
+     "B"
+    ],
+    "location": "L2",
+    "lighting": "deep blue light with a bright beam falling on B's face",
+    "camera": "zoom_in",
+    "music": "build",
+    "query": "humpback whale calling underwater",
+    "caption": "इसे 'फीडिंग कॉल' कहते हैं",
+    "narration": "फिर एक व्हेल ज़ोर की आवाज़ लगाती है, जैसे कप्तान हो।",
+    "dialogue": "सब तैयार? अब शुरू करो!",
+    "dialogue_voice": "giant",
+    "sfx": "whale call",
+    "ambience": "underwater",
+    "hush": false,
+    "seconds": 5.2,
+    "move": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "Side-on cutaway: A swims in a slow upward spiral beneath the fish school, a trail of white bubbles streaming from her blowhole and rising into a curling spiral curtain around the fish",
+    "cast": [
+     "A"
+    ],
+    "location": "L3",
+    "lighting": "even bright daylight from above, white bubbles glowing",
+    "camera": "pan_up",
+    "music": "tension",
+    "query": "whale blowing bubble net",
+    "caption": "",
+    "narration": "अब दूसरी व्हेल गोल-गोल घूमती है, साँस के छेद से बुलबुले छोड़ते हुए।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "bubbles rising",
+    "ambience": "underwater",
+    "hush": false,
+    "seconds": 4.3,
+    "move": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "C presses her fins against a shimmering wall of rising bubbles as if it were solid, eyes huge with panic, mouth wide open shouting, crowds of other silver fish bumping into the bubbles behind her",
+    "cast": [
+     "C"
+    ],
+    "location": "L2",
+    "lighting": "sparkling light through the bubbles, cool blue shadows",
+    "camera": "zoom_in",
+    "music": "tension",
+    "query": "fish trapped by bubbles",
+    "caption": "सिर्फ़ हवा, फिर भी पिंजरा",
+    "narration": "मज़े की बात, मछलियाँ इन बुलबुलों को पक्की दीवार समझ बैठती हैं।",
+    "dialogue": "हाय! मैं तो फँस गई!",
+    "dialogue_voice": "creature",
+    "sfx": "",
+    "ambience": "underwater",
+    "hush": false,
+    "seconds": 5.5,
+    "move": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "Side-on cutaway: a wide ring of rising white bubbles surrounds loosely spread silver fish just under the surface, while far below in the dark the faint shapes of A and B stare upward with wide, waiting eyes",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L3",
+    "lighting": "bright surface glow on the fish ball, deep dark blue below",
+    "camera": "zoom_out",
+    "music": "silence",
+    "query": "bait ball forming underwater",
+    "caption": "नीचे कोई इंतज़ार कर रहा है",
+    "narration": "घेरा छोटा होता जाता है, मछलियाँ सिमटकर एक गेंद बन जाती हैं।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "",
+    "ambience": "underwater",
+    "hush": true,
+    "seconds": 4.3,
+    "move": "Same framing a moment later: the bubble ring has shrunk tight and the fish are squeezed into one dense shining silver ball just under the surface, A and B still waiting below with eyes fixed on it"
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "A and B push off upward together side by side from the deep, jaws just starting to open, the shining fish ball high above them, eyes fierce with excitement",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L2",
+    "lighting": "blazing sunbeams from the surface straight onto their open mouths",
+    "camera": "pan_up",
+    "music": "peak",
+    "query": "whales rising mouths open",
+    "caption": "",
+    "narration": "अब यही मौका है! सारी व्हेल एक साथ ऊपर लपकती हैं, मुँह खुला!",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "big water rush",
+    "ambience": "underwater",
+    "hush": false,
+    "seconds": 4.3,
+    "move": "Same framing a moment later: A and B have rocketed straight up right beneath the fish ball, mouths stretched impossibly wide, throat pleats ballooning, fish pouring into their open jaws"
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "A and B burst up together through the glowing bubble ring on the sea surface, mouths overflowing with silver fish, A winking with a happy grin at B, water spraying high and seabirds swooping in",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L1",
+    "lighting": "bright overcast daylight, cool sparkling spray",
+    "camera": "zoom_out",
+    "music": "release",
+    "query": "bubble net feeding whales",
+    "caption": "ये सच में होता है",
+    "narration": "इस असली तरकीब को बबल-नेट फीडिंग कहते हैं। मिलकर ये शिकार और आसान हो जाता है।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "big splash",
+    "ambience": "sea waves",
+    "hush": false,
+    "seconds": 4.9,
+    "move": ""
+   }
+  ],
+  "fact_flags": [
+   "Scene 3: a lone humpback does not always come up empty, because humpbacks also feed successfully alone. Softened to 'often' and 'hard alone'",
+   "Scene 5 caption: whether the call is a 'team signal' is not established. Replaced with the documented name 'feeding call'.",
+   "Scene 10: humpbacks also bubble-net feed alone, so 'only together do they eat' is false. Changed to 'together it becomes easier'."
+  ],
+  "characters": "",
+  "genre": "fact",
+  "headline": "",
+  "subline": ""
+ },
+ "written": "2026-12-11T05:51Z"
+}

@@ -1,0 +1,309 @@
+{
+ "seq": 39,
+ "genre": "heartwarming",
+ "idea": "An old ferryman on a misty river rows a little girl across for free every school morning for years, and on the day she graduates she returns to find his leaky boat gone, then pulls a cloth off the brand-new boat she built for him with her first salary.",
+ "storyboard": {
+  "logline": "A little girl is rowed across a misty river for free every school morning by an old ferryman she can never pay; when his leaky boat finally sinks, she comes back on her graduation day and gives him a brand-new boat bought with her first salary.",
+  "beats": [
+   "Every school morning, an old ferryman rows a little girl across the misty river for free.",
+   "But his old boat leaks, so he laughs and keeps scooping the water out with a tin can.",
+   "So one day she offers him her piggy-bank coins, but he pushes them back and asks only that she study.",
+   "So she studies, and years later she leaves for college in the city while he waves from his empty boat.",
+   "But she never forgets, so every night in the city she secretly draws plans for a boat.",
+   "So on graduation day she runs straight back to the jetty, but his old boat is gone.",
+   "So she finds him at his hut with a broken oar, because the old boat sank in the rains.",
+   "But she just smiles and leads him to something big hidden under a cloth by the water.",
+   "So she pulls off the cloth, and he sees a brand-new boat paid for with her first salary.",
+   "So the next morning he rows her across the misty river again, this time in the new boat."
+  ],
+  "title": "बूढ़े मल्लाह को बच्ची ने दी नई नाव, पहली सैलरी से",
+  "description": "बूढ़े मल्लाह बाबा ने सालों तक एक बच्ची को हर सुबह मुफ़्त में स्कूल के लिए नदी पार कराई।\nउनकी टपकती नाव में बैठकर वो पढ़ी, बड़ी हुई और आगे पढ़ने शहर चली गई।\nडिग्री वाले दिन वो लौटी तो पुरानी नाव बारिश में डूब चुकी थी, पर उसके पास एक सरप्राइज़ था।\nएक छोटी सी नेकी की दिल छू लेने वाली एनिमेटेड हिंदी कहानी।\nऐसी और कहानियों के लिए चैनल को सब्सक्राइब करें।",
+  "hashtags": [
+   "#हिंदीकहानी",
+   "#HindiStory",
+   "#HeartwarmingStory",
+   "#नेकी",
+   "#AnimatedStory"
+  ],
+  "tags": [
+   "hindi kahani",
+   "हिंदी कहानी",
+   "heartwarming story",
+   "kindness story",
+   "नेकी की कहानी",
+   "animated story hindi",
+   "moral story in hindi",
+   "old ferryman story",
+   "boatman story",
+   "मल्लाह की कहानी",
+   "naav wala baba",
+   "girl gifts new boat",
+   "first salary gift",
+   "pehli salary kahani",
+   "kindness comes back"
+  ],
+  "social_caption": "सालों तक बाबा ने एक बच्ची से किराया नहीं लिया, बस कहा: पढ़-लिखकर बड़ी बनो।\nफिर एक दिन उनकी नाव डूब गई... और वो बच्ची लौट आई, पहली सैलरी के साथ। 🚣\n#हिंदीकहानी #HindiStory #नेकी #HeartwarmingStory #KindnessMatters #AnimatedStory #दिलछूलेनेवाली #FeelGood #StoryTime",
+  "thumbnail_prompt": "Vertical 2D cartoon: A (old ferryman) with jaw dropped and happy tears, both hands on his cheeks, as C (grown-up girl in a dark blue graduation gown) laughs and whips a big orange cloth off a brand-new shining turquoise rowboat with an orange stripe at the edge of a misty river, warm orange sunrise glow, clean pale mist space at the top of the frame",
+  "thumbnail_text": "HER FIRST SALARY",
+  "style": "2D hand-drawn cartoon illustration, bold clean black outlines, flat cel-shaded colours, bright saturated palette, simple expressive characters with big eyes, flat hand-drawn animated TV series look",
+  "grade": "golden",
+  "music_mood": "warm",
+  "ending": "नेकी डूबती नहीं, लौटकर आती है।",
+  "cast": [
+   {
+    "id": "A",
+    "name": "old ferryman",
+    "look": "cartoon elderly man about 70, thin and wiry, slightly hunched, warm dark-brown skin, bald head with a fringe of white hair, bushy white eyebrows, short white beard, big kind dark eyes with smile wrinkles; signature faded red cloth scarf knotted around his neck; patched sky-blue loose cotton shirt with rolled sleeves, grey trousers rolled to the knee, barefoot"
+   },
+   {
+    "id": "B",
+    "name": "little schoolgirl",
+    "look": "cartoon girl about 7, small and skinny, light-brown skin, big round black eyes, gap-toothed grin, black hair in two puffy pigtails tied with bright yellow ribbons (signature); green school pinafore over a white short-sleeved shirt, oversized red backpack, black shoes"
+   },
+   {
+    "id": "C",
+    "name": "grown-up girl",
+    "look": "the same girl as B now about 22, slim and tall, light-brown skin, big round black eyes, dimpled smile, black hair in one long braid tied with a bright yellow ribbon (signature); mustard-yellow long tunic over white trousers; on graduation day a dark blue graduation gown worn over it"
+   }
+  ],
+  "locations": [
+   {
+    "id": "L1",
+    "look": "misty river crossing at dawn, timeless rural setting: wide calm grey-green river, soft white mist on the water, tall reeds, a weathered wooden jetty with one leaning wooden post and rope, faint hills in the mist, warm orange sunrise glow as the single accent colour; the ferryman's small old wooden rowboat with peeling brown paint and patches"
+   },
+   {
+    "id": "L2",
+    "look": "tiny rented city room at night: plain wooden desk piled with books, a warm desk lamp, a window showing deep blue night sky with distant city lights, bare cream walls"
+   },
+   {
+    "id": "L3",
+    "look": "the ferryman's small mud-and-thatch hut on the riverbank in the morning: one wooden front step, an old lantern hanging by the door, a mossy tree beside it, white mist behind, warm orange sunrise glow"
+   }
+  ],
+  "scenes": [
+   {
+    "shot": "wide",
+    "image_prompt": "A leans hard into the oars with a big grin, rowing the small old patched rowboat through thick white mist; B sits at the front hugging her red backpack, swinging her legs and laughing, orange sunrise glowing behind them",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L1",
+    "lighting": "soft golden sunrise glow from behind, mist diffusing the light",
+    "camera": "zoom_in",
+    "music": "calm",
+    "query": "misty river rowboat",
+    "caption": "बदले में वो क्या देगी?",
+    "narration": "हर सुबह, बूढ़े बाबा एक बच्ची को मुफ़्त में नदी पार कराते थे।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "oar splash",
+    "ambience": "river",
+    "hush": false,
+    "seconds": 4.3,
+    "move": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "Inside the old boat: water spurts up through a small hole in the floor, B lifts her shoes high with wide startled eyes, while A, laughing, dips a dented tin can into the pooled water on the boat floor",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L1",
+    "lighting": "warm low sunrise light from the left, sparkles on the water",
+    "camera": "pan_right",
+    "music": "calm",
+    "query": "bailing water old boat",
+    "caption": "नाव टूटी, हौसला नहीं",
+    "narration": "उनकी नाव टपकती थी, पर बाबा हँसकर डिब्बे से पानी फेंकते रहते।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "water splash",
+    "ambience": "river",
+    "hush": false,
+    "seconds": 4.0,
+    "move": "Same boat, same framing: A swings the full tin can over the side, a splash of water arcing out into the river, A laughing with head thrown back, B giggling with her shoes still lifted"
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "B holds out a small palm full of coins from her little clay piggy bank, with a serious, pleading face; A, mouth open speaking kindly, gently folds her little fingers back over the coins and pushes her hand back toward her, oars resting in the boat",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L1",
+    "lighting": "golden side light from the right, soft mist behind",
+    "camera": "zoom_in",
+    "music": "build",
+    "query": "child offering coins",
+    "caption": "एक वादा, सिक्कों से भारी",
+    "narration": "एक दिन उसने गुल्लक के सिक्के आगे किए, तो बाबा बोले...",
+    "dialogue": "पढ़-लिखकर बड़ी बनो, यही किराया है।",
+    "dialogue_voice": "old_man",
+    "sfx": "coins jingling",
+    "ambience": "river",
+    "hush": false,
+    "seconds": 5.5,
+    "move": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "C, now grown, stands on the far jetty with a small suitcase, turning back to wave with a teary smile; A stands alone in the empty old boat on the misty river, waving his arm high for a long time",
+    "cast": [
+     "A",
+     "C"
+    ],
+    "location": "L1",
+    "lighting": "warm morning light, long soft shadows across the mist",
+    "camera": "pan_left",
+    "music": "build",
+    "query": "waving goodbye river",
+    "caption": "पहली बार, नाव खाली लौटती है",
+    "narration": "सालों बाद वो पढ़ने शहर चली गई; बाबा देर तक हाथ हिलाते रहे।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "",
+    "ambience": "river",
+    "hush": false,
+    "seconds": 4.3,
+    "move": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "C at her desk late at night under the warm lamp, tongue poking out in concentration, secretly drawing a detailed pencil blueprint of a rowboat on a large sheet among her books, a small secret smile on her face",
+    "cast": [
+     "C"
+    ],
+    "location": "L2",
+    "lighting": "warm desk lamp light from the left, cool blue night from the window",
+    "camera": "zoom_in",
+    "music": "build",
+    "query": "drawing boat blueprint night",
+    "caption": "हर रात, एक ही सपना",
+    "narration": "शहर की रातों में वो चुपके से एक नाव का नक्शा बनाती रही।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "pencil writing",
+    "ambience": "city night",
+    "hush": false,
+    "seconds": 4.3,
+    "move": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "C in a dark blue graduation gown, cap in hand, runs excitedly onto the jetty with gown flying and a big smile, heading toward the leaning post where only a snapped rope dangles over empty water and the old boat is gone",
+    "cast": [
+     "C"
+    ],
+    "location": "L1",
+    "lighting": "pale golden sunrise behind thick mist, quiet soft light",
+    "camera": "zoom_out",
+    "music": "tension",
+    "query": "graduate running riverbank",
+    "caption": "",
+    "narration": "डिग्री वाले दिन वो भागकर घाट आई, पर बाबा की नाव गायब थी।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "",
+    "ambience": "river",
+    "hush": true,
+    "seconds": 4.3,
+    "move": "Same jetty, same framing: C skids to a stop at the leaning post, smile gone, jaw dropped and eyes wide, staring at the snapped rope dangling over the empty water"
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "A sits slumped on the wooden step of his hut holding a snapped oar, sad eyes looking down; a small cartoon thought cloud above his head shows his old boat sinking in heavy rain; C in her graduation gown kneels beside him with a hand on his shoulder",
+    "cast": [
+     "A",
+     "C"
+    ],
+    "location": "L3",
+    "lighting": "soft warm morning light from the right, gentle shade under the thatch",
+    "camera": "pan_right",
+    "music": "tension",
+    "query": "old man sad hut",
+    "caption": "अब बच्चे स्कूल कैसे जाएँगे?",
+    "narration": "बाबा टूटा चप्पू लिए बैठे थे। पुरानी नाव बारिश में डूब गई थी।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "",
+    "ambience": "river",
+    "hush": false,
+    "seconds": 4.3,
+    "move": ""
+   },
+   {
+    "shot": "over-the-shoulder",
+    "image_prompt": "Over C's shoulder: beaming, she pulls A by the hand along the misty riverbank toward a huge boat-shaped bump hidden under a big orange cloth at the water's edge; A follows, puzzled, bushy eyebrows raised high",
+    "cast": [
+     "A",
+     "C"
+    ],
+    "location": "L1",
+    "lighting": "golden sunrise light breaking through the mist ahead of them",
+    "camera": "pan_left",
+    "music": "silence",
+    "query": "covered boat riverbank",
+    "caption": "उसकी पहली तनख़्वाह कहाँ गई?",
+    "narration": "पर वो मुस्कुराई, और बाबा को एक ढकी हुई चीज़ तक ले गई।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "footsteps on wooden dock",
+    "ambience": "river",
+    "hush": false,
+    "seconds": 4.3,
+    "move": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "C grips the corner of the big orange cloth covering a boat-shaped bump with both hands, laughing with mouth open speaking; A stands beside her, curious, leaning in",
+    "cast": [
+     "A",
+     "C"
+    ],
+    "location": "L1",
+    "lighting": "bright golden sunburst from behind the boat, sparkles on the fresh paint",
+    "camera": "zoom_out",
+    "music": "peak",
+    "query": "unveiling covered boat",
+    "caption": "",
+    "narration": "उसने कपड़ा खींचा, बाबा की आँखें फटी रह गईं। वो हँसकर बोली...",
+    "dialogue": "आपका किराया, बाबा, पहली तनख़्वाह से!",
+    "dialogue_voice": "woman",
+    "sfx": "cloth whoosh",
+    "ambience": "river",
+    "hush": true,
+    "seconds": 5.8,
+    "move": "Same place, same framing: C has yanked the orange cloth away, it flies through the air, revealing a brand-new shining turquoise rowboat with an orange stripe; A's jaw drops, hands on his cheeks, eyes huge with happy tears; C laughs, mouth open speaking"
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "Echo of the first shot: A leans into the oars with a big grin, rowing the new turquoise boat through the same thick white mist; C in her graduation gown sits at the front exactly where the little girl once sat, swinging her legs and laughing, orange sunrise glowing behind them",
+    "cast": [
+     "A",
+     "C"
+    ],
+    "location": "L1",
+    "lighting": "soft golden sunrise glow from behind, mist diffusing the light",
+    "camera": "zoom_out",
+    "music": "release",
+    "query": "rowing boat sunrise",
+    "caption": "वही नदी, वही सवारी, नई नाव",
+    "narration": "उस सुबह बाबा ने उसे फिर नदी पार कराया। नेकी डूबती नहीं, लौट आती है।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "oar splash",
+    "ambience": "river",
+    "hush": false,
+    "seconds": 4.9,
+    "move": ""
+   }
+  ],
+  "characters": "",
+  "genre": "heartwarming",
+  "headline": "",
+  "subline": ""
+ },
+ "written": "2026-12-11T05:55Z"
+}

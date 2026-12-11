@@ -1,0 +1,271 @@
+{
+ "seq": 31,
+ "genre": "hacks",
+ "idea": "3 quick Google search tricks anyone can try: put words in quotes to find the exact phrase, add a minus sign to exclude a word, and type site: plus a website name to search only that site.",
+ "storyboard": {
+  "logline": "Which tiny tricks make Google show exactly what you want? Quotes find an exact phrase, a minus sign removes a word, and site: searches just one website.",
+  "beats": [
+   "Hook: three Google search tricks most people never use, each takes seconds.",
+   "The problem: normal search grabs words loosely and scatters them in any order.",
+   "Trick one: type quotation marks around the whole phrase in the search bar.",
+   "The quotes lock the words together, so Google hunts for that exact phrase in order.",
+   "Trick two: searching jaguar mixes wild cat results with car results.",
+   "A minus sign right before car, with no space, makes the car pages disappear.",
+   "Trick three: type site colon, a website address, no space, then your words.",
+   "Google ignores the rest of the internet and digs through only that one website.",
+   "The best part: all three tricks stack into one single search.",
+   "Aha: the huge messy pile of results shrinks to the pages you actually wanted.",
+   "Loop: back at the giant search bar, Google always had the answer, now you know how to ask."
+  ],
+  "title": "Google Search Tricks Most People Never Use",
+  "description": "These 3 Google search tricks find exactly what you need in seconds.\nPut words in quotes to search an exact phrase, like song lyrics.\nAdd a minus sign before a word to remove it from your results.\nType site: plus a website address to search only that one site.\nSubscribe to Discovery Mosti TECH for tech explained simply.",
+  "hashtags": [
+   "#GoogleSearch",
+   "#SearchTips",
+   "#TechHacks",
+   "#GoogleTricks"
+  ],
+  "tags": [
+   "google search tips",
+   "google tricks",
+   "search tips",
+   "tech hacks",
+   "how to search google",
+   "google search operators",
+   "exact phrase search",
+   "search with quotes",
+   "exclude words from google search",
+   "minus sign google search",
+   "google site search",
+   "site operator google",
+   "search faster",
+   "internet tips",
+   "computer tips"
+  ],
+  "social_caption": "Stop scrolling through endless results. Quotes, a minus sign and site: make Google show exactly what you want in seconds. 🔍\n#GoogleSearch #SearchTips #TechHacks #GoogleTricks #TechTips #LifeHacks #ProductivityTips #InternetTips #LearnTech",
+  "thumbnail_prompt": "A floating beside a giant glowing search bar, pointing at two huge glowing orange quotation marks and a bright minus sign orbiting it, a messy pile of blank result cards shrinking into one single glowing card, simple pale teal background with clean empty space at the top, vertical composition",
+  "thumbnail_text": "FIND ANYTHING FASTER",
+  "style": "3D animated cartoon, stylized characters with big expressive eyes and simple rounded shapes, bold readable silhouettes, vibrant saturated colours, soft warm lighting, polished animated family film look",
+  "grade": "teal_orange",
+  "music_mood": "curious",
+  "ending": "Three tiny symbols, way better results.",
+  "headline": "3 Search Tricks",
+  "subline": "most people never try",
+  "cast": [
+   {
+    "id": "A",
+    "name": "curious robot guide",
+    "look": "small friendly cartoon robot about the size of a toaster, rounded egg-shaped glossy white body with teal panels, one big round dark screen face showing two large expressive glowing blue eyes, a single thin antenna topped with a glowing orange bulb as its signature feature, short stubby white arms with round teal hands, hovers on a small glowing teal hover ring instead of legs, wears a short bright orange scarf"
+   }
+  ],
+  "locations": [
+   {
+    "id": "L1",
+    "look": "clean minimal cartoon studio space, smooth pale teal floor and backdrop fading to soft white, one giant chunky rounded white search bar floating in the center with a blinking orange cursor, bright daytime feel, no text or logos"
+   },
+   {
+    "id": "L2",
+    "look": "stylized inside-the-internet space, endless soft pale teal void with floating rounded blank result cards in white and light gray, thin glowing orange data lines and dots drifting between them, no text"
+   },
+   {
+    "id": "L3",
+    "look": "close cartoon desk scene, smooth light wooden desk, chunky generic unbranded laptop with a rounded white screen showing a simple blank search bar, oversized rounded keyboard keys in white with teal accents, plain soft teal wall behind, no logos or readable text"
+   },
+   {
+    "id": "L4",
+    "look": "cartoon city of the internet seen from above at dusk, hundreds of small rounded buildings each shaped like a tiny browser window in soft gray and teal, simple roads of glowing dots between them, deep teal sky, no text or logos"
+   }
+  ],
+  "scenes": [
+   {
+    "shot": "wide",
+    "image_prompt": "robot guide A hovering beside the giant floating search bar with a blinking orange cursor, pointing up at three glowing symbols floating in a row above it (a pair of big quotation marks, an orange minus sign, a small teal browser-window puzzle piece), a small cartoon stopwatch beside them with its hand barely moved",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "bright soft top light, gentle warm rim light, soft shadows",
+    "camera": "zoom_in",
+    "music": "calm",
+    "query": "robot search bar tricks",
+    "caption": "3 search tricks many skip",
+    "narration": "Three Google search tricks many people never use, and each one takes seconds.",
+    "seconds": 4.11,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "three blank colored word tiles fly out of a search bar, split apart and scatter randomly onto many floating result cards in jumbled, mixed-up order, orange arrows pointing in every direction",
+    "cast": [],
+    "location": "L2",
+    "lighting": "soft even cool light with glowing orange accents",
+    "camera": "pan_right",
+    "music": "calm",
+    "query": "scattered cards floating",
+    "caption": "The problem: loose matches",
+    "narration": "Normally, Google grabs your words loosely and mixes them up in any order.",
+    "seconds": 4.11,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "extreme close-up",
+    "image_prompt": "a chunky keyboard key glowing orange as it is pressed, two giant glowing quotation marks pop out of it and fly toward the laptop screen, wrapping around a row of blank word tiles inside the search bar",
+    "cast": [],
+    "location": "L3",
+    "lighting": "warm desk lamp light from the left, orange glow from the key",
+    "camera": "zoom_in",
+    "music": "build",
+    "query": "typing keyboard closeup",
+    "caption": "#1 Put words in quotes",
+    "narration": "Trick one: type quotation marks around your whole phrase in the search bar.",
+    "seconds": 4.11,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "two giant glowing quotation marks clamp a row of word tiles into one solid locked chain with little music notes floating around it, a beam pulls forward only the few result cards bearing the same linked chain and music notes, glowing, while all other cards drift away and fade",
+    "cast": [],
+    "location": "L2",
+    "lighting": "cool ambient light with a bright orange beam in the center",
+    "camera": "zoom_out",
+    "music": "build",
+    "query": "exact match song lyrics",
+    "caption": "",
+    "narration": "Now Google hunts for those exact words, in order. Great for song lyrics.",
+    "seconds": 4.11,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "floating result cards all jumbled together, half showing a cartoon spotted wild jungle cat, half showing a sleek unbranded cartoon sports car, both kinds mixed in a messy cluster",
+    "cast": [],
+    "location": "L2",
+    "lighting": "soft cool light, slight orange glow behind the cards",
+    "camera": "pan_left",
+    "music": "build",
+    "query": "jaguar cat and car",
+    "caption": "#2 Add a minus sign",
+    "narration": "Trick two: searching jaguar mixes up the wild cat and the fancy car.",
+    "seconds": 4.11,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "a big glowing orange minus sign zooming in toward a messy cluster of floating result cards, half showing a spotted wild cat and half showing a sleek unbranded sports car",
+    "cast": [],
+    "location": "L2",
+    "lighting": "cool light with a bright orange flash from the minus sign",
+    "camera": "zoom_in",
+    "music": "build",
+    "query": "minus sign deleting",
+    "caption": "Drop unwanted results",
+    "narration": "Type a minus right before car, with no space, and car pages disappear.",
+    "seconds": 4.11,
+    "move": "the orange minus sign has struck the cluster, every sports car card bursting into sparkling orange dust, only the spotted wild cat cards left floating neatly in place",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "a glowing teal puzzle piece shaped like a tiny browser window with a colon symbol on it snaps onto the front of the search bar on the laptop screen, blank word tiles lining up right after it",
+    "cast": [],
+    "location": "L3",
+    "lighting": "warm desk lamp from the left, teal glow from the screen",
+    "camera": "pan_up",
+    "music": "build",
+    "query": "laptop screen glowing",
+    "caption": "#3 Search one site only",
+    "narration": "Trick three: type site colon, then a website address, no space, then your words.",
+    "seconds": 4.39,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "bird's-eye view of a huge city of tiny browser-window buildings, all dimmed to gray except one building lit by a bright orange spotlight beam from the sky, glowing dots streaming out of only that building",
+    "cast": [],
+    "location": "L4",
+    "lighting": "dusk teal ambient light, one strong orange spotlight",
+    "camera": "zoom_out",
+    "music": "tension",
+    "query": "city spotlight night",
+    "caption": "",
+    "narration": "Google skips the rest of the internet and digs through just that website.",
+    "seconds": 4.11,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "glowing quotation marks, an orange minus sign and the teal browser-window puzzle piece flying side by side toward the giant floating search bar, just about to reach it",
+    "cast": [],
+    "location": "L1",
+    "lighting": "soft studio light with bright orange and teal sparks",
+    "camera": "zoom_in",
+    "music": "silence",
+    "query": "puzzle pieces clicking together",
+    "caption": "Combine all three at once",
+    "narration": "And the best part? You can stack all three tricks in one search.",
+    "seconds": 4.11,
+    "move": "all three symbols have clicked into the giant search bar side by side at once, sparks bursting at the joints and the bar glowing orange",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "a towering messy pile of hundreds of blank result cards looming in the void, robot guide A beside it looking up at it with drooping antenna",
+    "cast": [
+     "A"
+    ],
+    "location": "L2",
+    "lighting": "cool ambient light with a warm golden glow from the three cards",
+    "camera": "zoom_out",
+    "music": "peak",
+    "query": "messy pile shrinking",
+    "caption": "Less scrolling, better answers",
+    "narration": "Suddenly that huge messy pile of results shrinks to the pages you actually wanted.",
+    "seconds": 4.39,
+    "move": "the pile has collapsed and shrunk into a small neat stack of three glowing cards, robot guide A throwing its stubby arms up in delight, antenna bulb flashing",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "same giant floating search bar with a blinking orange cursor as the opening, robot guide A hovering beside it in the same spot, now a single glowing result card floating out neatly instead of an avalanche, A smiling at it",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "bright soft top light, gentle warm rim light, soft shadows",
+    "camera": "zoom_out",
+    "music": "release",
+    "query": "search bar computer",
+    "caption": "Search smarter, not longer",
+    "narration": "Google often had the answer in there. Now you know exactly how to ask.",
+    "seconds": 4.39,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   }
+  ],
+  "fact_flags": [
+   "Scene 1: 'most people never use' and 'most skip' are unverifiable statistics; softened to 'many'.",
+   "Scene 11: 'Google always had the answer' is an absolute claim that isn't always true; softened to 'often'."
+  ],
+  "characters": "",
+  "genre": "hacks"
+ },
+ "written": "2026-12-11T04:55Z"
+}

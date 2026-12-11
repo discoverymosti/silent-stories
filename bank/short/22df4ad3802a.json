@@ -1,0 +1,321 @@
+{
+ "seq": 36,
+ "genre": "motivational",
+ "idea": "A small, rusty tugboat that the giant cargo ships always laugh at is the only boat that can reach the biggest of them when it runs aground in a narrow canal, and it pulls the giant free while the whole harbour cheers.",
+ "storyboard": {
+  "logline": "A small rusty tugboat, mocked by the giant cargo ships, wants to prove she matters, but she is tiny and her rope once snapped; after a year of lonely night practice she is the only boat that fits the narrow canal and pulls the stranded giant free while the harbour cheers.",
+  "beats": [
+   "Hook: the tiny rusty tugboat strains on a rope against a ship a thousand times bigger, and nobody knows if she can do it.",
+   "But the story starts with laughter: every morning the giant ships mock her rust and her size.",
+   "So she tries to tow a big ship to prove them wrong, but her rope snaps and the laughter grows.",
+   "But she refuses to quit, so every night for a year she drags heavy logs alone.",
+   "But one morning the biggest, proudest ship gets stuck sideways in a narrow canal.",
+   "So the big strong tugboats rush in, but the canal is too thin and they jam at the entrance.",
+   "So the little tugboat everyone laughed at steps forward and says her size is the answer.",
+   "So she slips through a gap no one else fits and reaches the giant's bow.",
+   "But when she ties on and pulls with all her might, the giant does not move at all.",
+   "So she puts every night of practice into one last pull, and the giant slides free.",
+   "So the whole harbour cheers and the giant bows to her, the same rope picture as the start, now a victory."
+  ],
+  "title": "छोटी टगबोट ने फँसे विशाल जहाज़ को खींच निकाला",
+  "description": "छोटी टगबोट पर बड़े जहाज़ रोज़ हँसते थे, फिर एक दिन उसी ने सबसे बड़े जहाज़ को बचाया।\nजंग लगी इस छोटी नाव की रस्सी पहली ही कोशिश में टूट गई और पूरा बंदरगाह हँस पड़ा।\nउसने हार नहीं मानी और पूरे एक साल हर रात अकेले भारी लट्ठे खींचकर अभ्यास किया।\nजब सबसे बड़ा कार्गो जहाज़ तंग नहर में फँसा, तो सिर्फ़ वही उस तक पहुँच पाई।\nऐसी ही प्रेरक हिंदी कहानियों के लिए चैनल सब्सक्राइब करें।",
+  "hashtags": [
+   "#हिंदीकहानी",
+   "#MotivationalStory",
+   "#HindiStory",
+   "#प्रेरककहानी",
+   "#CartoonStory"
+  ],
+  "tags": [
+   "hindi kahani",
+   "हिंदी कहानी",
+   "motivational story",
+   "motivational story in hindi",
+   "प्रेरक कहानी",
+   "cartoon story hindi",
+   "inspirational short story",
+   "never give up story",
+   "chhoti naav ki kahani",
+   "टगबोट की कहानी",
+   "tugboat story",
+   "ship stuck in canal",
+   "tugboat pulls giant ship",
+   "animated motivational short"
+  ],
+  "social_caption": "जिस छोटी टगबोट पर सब हँसते थे, उसी ने सबसे बड़े जहाज़ को बचाया।\nयाद रखना, छोटा होना कमज़ोर होना नहीं होता 💪\n#हिंदीकहानी #HindiStory #MotivationalStory #प्रेरककहानी #NeverGiveUp #CartoonStory #Inspiration #KahaniTime #Tugboat",
+  "thumbnail_prompt": "Vertical image: tiny rusty tugboat A in the narrow canal L2, window-eyes squeezed with fierce determination, black smoke bursting from its yellow-banded stack, a rope pulled tight toward the towering bow of giant ship B, whose huge window-eyes are wide with shock; tiny diverse crowd on the golden sand banks with hands on heads; clean bright pale blue sky space at the top.",
+  "thumbnail_text": "TINY BUT MIGHTY",
+  "style": "2D hand-drawn cartoon illustration, bold clean black outlines, flat cel-shaded colours, bright saturated palette, simple expressive characters with big eyes, flat hand-drawn animated TV series look",
+  "grade": "teal_orange",
+  "music_mood": "uplifting",
+  "ending": "जिस पर दुनिया हँसे, वही दुनिया बचाए।",
+  "cast": [
+   {
+    "id": "A",
+    "name": "little tugboat",
+    "look": "a small old cartoon tugboat with a living face, short round stubby hull, faded red paint with orange rust patches, white cabin whose two round porthole windows are big expressive brown eyes, a wide expressive mouth on the front of the bow, one short black smokestack with a bright yellow band (signature feature), a patched black rubber tyre fender on each side, a coiled tan rope on its small deck"
+   },
+   {
+    "id": "B",
+    "name": "giant cargo ship",
+    "look": "an enormous cartoon cargo ship with a living face, a hundred times longer and taller than the tugboat, tall dark navy blue hull, towering bright white bridge whose two huge square windows are grey-blue eyes, white railings above them shaped like bushy eyebrows (signature feature), a wide mouth along the bow above the waterline, deck stacked with plain red, blue and green containers with no markings, proud puffed-out bow"
+   }
+  ],
+  "locations": [
+   {
+    "id": "L1",
+    "look": "busy modern harbour by day, calm turquoise water, concrete docks, a few huge plain cargo ships lined up, tall cranes painted bright yellow as the one accent colour, clear pale blue sky, simple uncluttered background"
+   },
+   {
+    "id": "L2",
+    "look": "a long, very narrow straight canal between steep golden sand banks, bright turquoise water as the accent colour, flat simple desert horizon, clear pale blue midday sky, room on the banks for a crowd"
+   },
+   {
+    "id": "L3",
+    "look": "quiet empty corner of the harbour at night, dark blue still water, a big round pale moon, one orange lamp post on a wooden dock, heavy brown logs floating tied with chains"
+   }
+  ],
+  "scenes": [
+   {
+    "shot": "wide",
+    "image_prompt": "In the narrow canal, tiny rusty tugboat A leans forward with eyes squeezed and teeth gritted, black smoke puffing from its yellow-banded stack, a rope stretched tight up to the towering bow of giant ship B high above; diverse harbour workers on the sand banks gasp with hands on their heads",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L2",
+    "lighting": "bright midday sun from above, crisp short shadows",
+    "camera": "zoom_in",
+    "music": "calm",
+    "query": "tugboat towing cargo ship",
+    "caption": "क्या छोटी नाव जीतेगी?",
+    "narration": "ये छोटी, जंग लगी टगबोट हज़ार गुना बड़ा जहाज़ खींच रही है!",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "rope creaking",
+    "ambience": "canal wind",
+    "hush": false,
+    "seconds": 4.0,
+    "move": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "Morning at the dock: giant ship B leans its huge bow down over tiny rusty tugboat A, mouth wide open, clearly calling out a mocking taunt; A shrinks back with drooping eyes and an embarrassed frown while other big ships chuckle behind",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L1",
+    "lighting": "soft morning sun from the right, warm highlights on the water",
+    "camera": "pan_left",
+    "music": "calm",
+    "query": "tugboat beside cargo ship",
+    "caption": "छोटी है, तो कमज़ोर है?",
+    "narration": "कहानी हँसी से शुरू होती है। हर सुबह बड़े जहाज़ चिढ़ाते थे।",
+    "dialogue": "देखो, जंग लगा खिलौना!",
+    "dialogue_voice": "giant",
+    "sfx": "ship horn",
+    "ambience": "harbour seagulls",
+    "hush": false,
+    "seconds": 5.2,
+    "move": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "Tugboat A strains forward, a tan rope stretched tight between its stern and a plain grey cargo ship, the rope fraying in the middle, A's eyes squeezed with effort",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "bright daylight from the left, hard little shadows",
+    "camera": "zoom_in",
+    "music": "build",
+    "query": "tow rope snapping",
+    "caption": "हँसी और तेज़ होती है",
+    "narration": "एक दिन उसने जहाज़ खींचना चाहा, पर उसकी रस्सी ही टूट गई।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "rope snap",
+    "ambience": "harbour seagulls",
+    "hush": false,
+    "seconds": 4.0,
+    "move": "Same framing a moment later: the rope has snapped in a burst of frayed fibres, the loose ends whipping through the air; A jolts backward with huge shocked eyes and open mouth while the grey ship guffaws"
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "Under a big moon, tugboat A strains alone, dragging a long chain of heavy floating logs across the dark water, sweat drops flying, eyes narrowed with stubborn determination, a thin trail of smoke rising",
+    "cast": [
+     "A"
+    ],
+    "location": "L3",
+    "lighting": "cool moonlight from above with an orange glow from the lamp post",
+    "camera": "pan_right",
+    "music": "build",
+    "query": "harbour at night",
+    "caption": "हर रात, पूरे एक साल",
+    "narration": "पर उसने हार नहीं मानी। रातों को अकेले भारी लट्ठे खींचती रही।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "",
+    "ambience": "night water",
+    "hush": false,
+    "seconds": 4.0,
+    "move": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "Giant ship B is wedged diagonally across the narrow canal, bow buried in one sand bank and stern in the other, its huge window-eyes bulging in panic and sweat drops on its hull, a long line of small waiting ships stuck behind it",
+    "cast": [
+     "B"
+    ],
+    "location": "L2",
+    "lighting": "harsh bright midday sun, strong contrast on the sand",
+    "camera": "zoom_out",
+    "music": "tension",
+    "query": "ship stuck canal",
+    "caption": "",
+    "narration": "फिर एक सुबह, वही हँसने वाला जहाज़ तंग नहर में फँस गया।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "metal groaning",
+    "ambience": "canal wind",
+    "hush": true,
+    "seconds": 4.0,
+    "move": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "Two big burly dark green tugboats are jammed shoulder to shoulder at the narrow canal entrance, faces red and frustrated, pushing and unable to squeeze in, water splashing around them",
+    "cast": [],
+    "location": "L2",
+    "lighting": "bright midday sun from the left, short shadows",
+    "camera": "pan_left",
+    "music": "tension",
+    "query": "tugboats in water",
+    "caption": "उम्मीद डूब रही है",
+    "narration": "बड़ी टगबोटें दौड़ीं, पर पतली नहर में कोई घुस न पाई।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "",
+    "ambience": "canal wind",
+    "hush": false,
+    "seconds": 3.7,
+    "move": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "Tiny tugboat A pushes forward between the two jammed green tugboats, bow puffed out, eyes bright and confident, mouth open mid-speech with a brave little smile, while the big tugboats stare down at it in surprise",
+    "cast": [
+     "A"
+    ],
+    "location": "L2",
+    "lighting": "golden sun from behind A, bright rim light",
+    "camera": "zoom_in",
+    "music": "build",
+    "query": "small boat brave",
+    "caption": "आज छोटा होना ही ताक़त",
+    "narration": "सब हैरान थे, जब वही छोटी टगबोट मुस्कुराकर आगे आई और बोली",
+    "dialogue": "रास्ता पतला है, मैं भी!",
+    "dialogue_voice": "creature",
+    "sfx": "",
+    "ambience": "canal wind",
+    "hush": false,
+    "seconds": 5.5,
+    "move": ""
+   },
+   {
+    "shot": "over-the-shoulder",
+    "image_prompt": "Over the shoulder of giant ship B looking down: tiny tugboat A zips like a fish through a thin strip of water along the sand bank, a white spray trail behind it, heading straight for B's bow; B's eyebrow railing shoots up in astonishment at the frame edge",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L2",
+    "lighting": "bright midday sun, sparkling turquoise water",
+    "camera": "pan_right",
+    "music": "tension",
+    "query": "boat speeding water",
+    "caption": "जहाँ कोई न पहुँचा",
+    "narration": "वो पतली सी दरार से फिसलती हुई, सीधे जहाज़ तक पहुँच गई।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "water splash",
+    "ambience": "canal wind",
+    "hush": false,
+    "seconds": 4.0,
+    "move": "Same framing a moment later: tugboat A has arrived and bumps gently against the base of B's bow, spray settling around it, A looking up at B with a determined grin"
+   },
+   {
+    "shot": "extreme close-up",
+    "image_prompt": "Tugboat A's face strains to the limit, cheeks puffed and eyes squeezed shut, black smoke and sparks bursting from its yellow-banded stack, the rope on its deck pulled tight as a guitar string, the giant bow of ship B behind not moving at all",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L2",
+    "lighting": "hot sun from above, dark smoke shadow across A's face",
+    "camera": "zoom_in",
+    "music": "silence",
+    "query": "tugboat pulling tight rope",
+    "caption": "क्या आज फिर रस्सी टूटेगी?",
+    "narration": "उसने रस्सी बाँधकर पूरा ज़ोर लगाया, पर जहाज़ ज़रा भी नहीं हिला।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "engine sputtering",
+    "ambience": "canal wind",
+    "hush": true,
+    "seconds": 4.0,
+    "move": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "Tugboat A digs in on churning white water, eyes squeezed with one last mighty effort, the rope taut to giant ship B whose bow is still buried in the sand bank, B's eyes worried",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L2",
+    "lighting": "brilliant golden sunlight bursting from behind, glowing spray",
+    "camera": "pan_up",
+    "music": "peak",
+    "query": "ship pulled free aground",
+    "caption": "",
+    "narration": "फिर सारी रातों की मेहनत एक झटके में लगी, और जहाज़ आज़ाद!",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "water rushing",
+    "ambience": "canal wind",
+    "hush": false,
+    "seconds": 4.0,
+    "move": "Same framing a moment later: A surges forward on a huge white wave, eyes wide with triumph, as B's bow lifts free from the sand bank in a burst of sand and water, B's eyes popping wide in amazement"
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "Back in the harbour, tiny tugboat A floats proudly in front of the towering bow of giant ship B; B bows its huge bow down low with a grateful smile while the other big cargo ships toot happily and diverse dock workers under the yellow cranes jump, cheer and throw hats in the air",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L1",
+    "lighting": "warm golden afternoon sun, soft long shadows",
+    "camera": "zoom_out",
+    "music": "release",
+    "query": "harbour crowd cheering",
+    "caption": "जो हँसते थे, वही नाचते हैं",
+    "narration": "पूरा बंदरगाह झूम उठा। याद रखना, छोटा होना कमज़ोर होना नहीं होता।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "crowd cheering",
+    "ambience": "canal wind",
+    "hush": false,
+    "seconds": 4.3,
+    "move": ""
+   }
+  ],
+  "characters": "",
+  "genre": "motivational",
+  "headline": "",
+  "subline": ""
+ },
+ "written": "2026-12-11T05:43Z"
+}

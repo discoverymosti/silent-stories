@@ -1,0 +1,317 @@
+{
+ "seq": 41,
+ "genre": "sci-fi",
+ "idea": "@robo Tara tells Robo Chacha to 'make the bed', so he takes apart the dining table, the chairs and the front door to build a brand-new bed, just as her parents walk in for dinner.",
+ "storyboard": {
+  "logline": "Twelve-year-old mechanic Tara asks her home-made oil-drum robot to simply make the bed, but he takes the words literally and pulls apart the dining table, the chairs and the front door to build a giant new bed just as her parents walk in for dinner, and the huge bed ends up hosting a dinner for the whole lane.",
+  "beats": [
+   "Tired Tara orders Robo Chacha to 'make the bed', but he hears 'build a bed' and lifts the dining table overhead.",
+   "So he turns his fingers into drills and unscrews the table legs while Tara facepalms with her bedsheet.",
+   "But a bed needs legs and sides, so he snaps all four chairs apart too.",
+   "So Tara sees the clock and remembers her parents are due for dinner, and she shouts at him to hurry.",
+   "But 'hurry' sends him into turbo mode, so he rips off the front door for a headboard.",
+   "So the bed grows so huge that it slides out of the house and into the lane.",
+   "But just then Mum and Dad walk in with dinner pots and find no table, no chairs and no door.",
+   "So Tara squeezes her eyes shut, waiting for the scolding, while Robo Chacha proudly gives a thumbs-up.",
+   "But with nowhere else to put the food, the pots go onto the giant bed, so the smell pulls the whole lane out with plates.",
+   "So the whole lane eats together on the bed, and Robo Chacha lifts the pot high and says his proud line."
+  ],
+  "title": "Robo Chacha: रोबोट ने टेबल और दरवाज़े से बिस्तर बनाया",
+  "description": "Robo Chacha से तारा ने कहा 'बिस्तर बना दो', और रोबोट ने सच में नया बिस्तर बना डाला!\nबारह साल की मैकेनिक तारा का तेल के ड्रम से बना रोबोट हर बात शब्द-दर-शब्द मानता है।\nउसने डाइनिंग टेबल, चारों कुर्सियाँ और घर का दरवाज़ा खोलकर इतना बड़ा बिस्तर बनाया कि वो गली तक पहुँच गया।\nऔर ठीक तभी मम्मी-पापा खाना लेकर घर लौटे।\nऐसी ही मज़ेदार हिंदी कहानियों के लिए चैनल को सब्सक्राइब करें।",
+  "hashtags": [
+   "#RoboChacha",
+   "#RoboChacha",
+   "#हिंदीकहानी",
+   "#HindiStory",
+   "#RobotComedy",
+   "#SciFiCartoon"
+  ],
+  "tags": [
+   "hindi kahani",
+   "हिंदी कहानी",
+   "robot comedy",
+   "funny robot story",
+   "robo chacha",
+   "robot cartoon hindi",
+   "रोबोट की कहानी",
+   "cartoon kahani",
+   "sci fi short story",
+   "animated hindi story",
+   "बच्चों की कहानी",
+   "funny hindi cartoon",
+   "robot ne bistar banaya",
+   "make the bed robot"
+  ],
+  "social_caption": "तारा ने बस इतना कहा, 'चाचा, बिस्तर बना दो!' 🤖\nऔर रोबोट ने टेबल, कुर्सियाँ और दरवाज़ा जोड़कर नया बिस्तर ही बना डाला।\nआख़िर में पूरी गली की दावत उसी बिस्तर पर हुई!\n#RoboChacha #हिंदीकहानी #HindiStory #RobotComedy #SciFiCartoon #CartoonStory #FunnyRobot #हिंदीकार्टून #KidsStory",
+  "thumbnail_prompt": "Vertical image: A stands on a giant bed built from a wooden tabletop, chair legs and a bright red front door as headboard, proudly holding a chair leg above his radio head with yellow headlamp eyes beaming; B beside him grabs her ponytail with both hands, eyes huge and jaw dropped; C and D in the background doorway frozen with steaming cooking pots, mouths wide open; warm evening light, clean plain warm background space at the top.",
+  "thumbnail_text": "PARENTS WALK IN!",
+  "style": "2D hand-drawn cartoon illustration, bold clean black outlines, flat cel-shaded colours, bright saturated palette, simple expressive characters with big eyes, flat hand-drawn animated TV series look",
+  "grade": "warm",
+  "music_mood": "curious",
+  "ending": "शब्द सोचकर बोलो, रोबोट सब सुन रहा है!",
+  "cast": [
+   {
+    "id": "A",
+    "name": "robot Robo Chacha",
+    "look": "tall, boxy home-made robot built from a dented blue oil drum, with a square head made from an old radio, two round yellow headlamp eyes, a moustache of bent wire, arms of flexible silver pipe and one bicycle wheel instead of legs"
+   },
+   {
+    "id": "B",
+    "name": "young mechanic Tara",
+    "look": "twelve-year-old girl with a short ponytail and a grease smudge on one cheek, in oversized orange mechanic's dungarees over a white t-shirt, a spanner tucked behind her ear"
+   },
+   {
+    "id": "C",
+    "name": "Tara's mum",
+    "look": "cartoon woman in her late thirties, medium height and slightly round, warm brown skin, curly black hair in a high bun, big dark eyes, small gold hoop earrings as her signature feature, long teal tunic over grey trousers, flat brown sandals"
+   },
+   {
+    "id": "D",
+    "name": "Tara's dad",
+    "look": "cartoon man in his forties, tall and thin, light olive skin, short black beard with grey streaks, big round black glasses as his signature feature, mustard-yellow sweater vest over a white shirt, dark blue trousers"
+   }
+  ],
+  "locations": [
+   {
+    "id": "L1",
+    "look": "Tara's small family dining room in a simple modern-day home, cream walls, red-tiled floor, a single bright red front door in the back wall as the strong accent colour, one hanging round lamp, a plain round wall clock with hands and no numbers, early evening"
+   },
+   {
+    "id": "L2",
+    "look": "a narrow neighbourhood lane outside Tara's home at dusk, small two-storey houses painted pastel pink, mint and yellow, warm string lights zig-zagging overhead, potted plants by doorsteps, deep blue evening sky as the accent colour"
+   }
+  ],
+  "scenes": [
+   {
+    "shot": "medium",
+    "image_prompt": "In the dining room, B points her spanner at A, holding a pillow in her other hand, mouth wide open as she shouts an order. A stands at attention beside the wooden dining table and chairs, yellow headlamp eyes lighting up eagerly as he listens.",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L1",
+    "lighting": "warm hanging-lamp light from above, soft shadows",
+    "camera": "zoom_in",
+    "music": "calm",
+    "query": "girl commanding robot",
+    "caption": "एक छोटा सा काम... या आफ़त?",
+    "narration": "तारा ने अपने रोबोट को वो हुक्म दिया, जिसने पूरा घर उलट दिया।",
+    "dialogue": "चाचा, बिस्तर बना दो!",
+    "dialogue_voice": "girl",
+    "sfx": "metal clank",
+    "ambience": "",
+    "hush": false,
+    "seconds": 5.5,
+    "move": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "A's silver pipe fingers spin like drill bits, unscrewing a dining table leg as screws fly through the air. Behind him, B slaps her forehead, holding a crumpled bedsheet.",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L1",
+    "lighting": "warm lamp light, bright highlights on metal",
+    "camera": "pan_right",
+    "music": "build",
+    "query": "robot unscrewing table",
+    "caption": "हर शब्द का सीधा मतलब",
+    "narration": "तारा का मतलब था चादर ठीक करना, पर चाचा टेबल खोलने लगा।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "power drill",
+    "ambience": "",
+    "hush": false,
+    "seconds": 4.0,
+    "move": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "A whirls on his bicycle wheel in the middle of the room, snapping four wooden chairs apart. Chair legs and backs fly around him in a cartoon tornado. B dives with arms out to catch a falling chair leg, eyes wide.",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L1",
+    "lighting": "warm lamp light, motion streaks, soft shadows",
+    "camera": "zoom_out",
+    "music": "build",
+    "query": "chairs taken apart",
+    "caption": "रोबोट का पक्का हिसाब",
+    "narration": "बिस्तर को पैर भी चाहिए, तो चारों कुर्सियाँ भी खुल गईं।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "wood cracking",
+    "ambience": "",
+    "hush": false,
+    "seconds": 3.7,
+    "move": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "B glances at the wall clock with its hands nearly at seven, sweat drops flying. Her hands are cupped around her wide-open mouth as she yells at A, who stands among wooden parts snapping a salute, headlamp eyes flashing.",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L1",
+    "lighting": "warm lamp light with a slight orange glow on the clock",
+    "camera": "pan_left",
+    "music": "tension",
+    "query": "girl shouting hurry",
+    "caption": "सात बजने में पाँच मिनट",
+    "narration": "तभी याद आया, मम्मी-पापा खाने के वक़्त लौटने वाले हैं! तारा चिल्लाई...",
+    "dialogue": "चाचा, जल्दी करो!",
+    "dialogue_voice": "girl",
+    "sfx": "clock ticking",
+    "ambience": "",
+    "hush": false,
+    "seconds": 4.9,
+    "move": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "A blurs with speed lines in turbo mode, both pipe arms gripping the edges of the bright red front door, the first sparks bursting from its hinges. B stands nearby, staring in alarm.",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L1",
+    "lighting": "warm lamp light with bright white spark flashes",
+    "camera": "zoom_in",
+    "music": "peak",
+    "query": "robot ripping door",
+    "caption": "",
+    "narration": "जल्दी सुनते ही चाचा टर्बो में आया, और सिरहाने के लिए दरवाज़ा उखाड़ लाया!",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "wood splintering",
+    "ambience": "",
+    "hush": false,
+    "seconds": 4.6,
+    "move": "Same wide framing: the red front door is torn completely off its hinges and flips through the air above A in a burst of sparks, leaving an empty doorframe. B ducks with both hands over her head, jaw dropped."
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "A gigantic bed made of the tabletop, chair legs and the red front door as headboard pokes out of the empty doorway and stretches far down the lane. A stands on top, hammering happily, while B clings to a bedpost with her mouth hanging open.",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L2",
+    "lighting": "dusk blue sky with warm string-light glow",
+    "camera": "pan_right",
+    "music": "tension",
+    "query": "giant bed street",
+    "caption": "रोबोट अब भी नहीं रुकता",
+    "narration": "बिस्तर इतना बड़ा बना कि कमरे से निकलकर सीधा गली तक जा पहुँचा।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "hammering",
+    "ambience": "quiet street",
+    "hush": false,
+    "seconds": 4.3,
+    "move": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "C and D step into the empty doorframe where the red door used to be, each smiling and holding a steaming cooking pot, just starting to look into the dining room. The room is bare, with no table, no chairs, only sawdust and screw holes on the floor.",
+    "cast": [
+     "C",
+     "D"
+    ],
+    "location": "L1",
+    "lighting": "warm lamp light, long dramatic shadows",
+    "camera": "zoom_in",
+    "music": "tension",
+    "query": "parents shocked doorway",
+    "caption": "",
+    "narration": "तभी मम्मी-पापा खाना लेकर आए, न मेज़, न कुर्सी, न दरवाज़ा!",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "",
+    "ambience": "",
+    "hush": true,
+    "seconds": 3.7,
+    "move": "Same medium framing: C and D freeze in the doorframe, jaws dropped and eyes huge, their pots tilting in their hands as they stare at the bare, empty dining room."
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "B in the foreground, shoulders tense and eyes darting nervously. Behind her, C and D stand frowning with arms crossed beside their pots, and A proudly gives a thumbs-up with his pipe arm, headlamp eyes beaming.",
+    "cast": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "location": "L1",
+    "lighting": "warm lamp light, soft shadow across B's face",
+    "camera": "zoom_in",
+    "music": "silence",
+    "query": "nervous girl scolding",
+    "caption": "तीन... दो... एक...",
+    "narration": "तारा ने आँखें मींच लीं, अब तो महीने भर की डाँट पक्की!",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "",
+    "ambience": "",
+    "hush": true,
+    "seconds": 4.0,
+    "move": "Same close-up framing: B squeezes her eyes tightly shut, shoulders hunched up to her ears and teeth gritted, a big sweat drop on her forehead. C and D still frown behind her while A keeps his thumbs-up."
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "C and D set their steaming pots down on the giant bed in the lane. Wavy cartoon smell trails float to the pastel houses, where neighbours of many ages and backgrounds rush out holding plates, grinning and climbing onto the bed.",
+    "cast": [
+     "C",
+     "D"
+    ],
+    "location": "L2",
+    "lighting": "golden string-light glow against a deep blue dusk sky",
+    "camera": "pan_left",
+    "music": "peak",
+    "query": "neighbours street feast",
+    "caption": "एक बिस्तर, बीस मेहमान",
+    "narration": "मजबूरी में खाना बिस्तर पर रखा गया, और खुशबू से सारी गली खिंची चली आई।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "plates clinking",
+    "ambience": "quiet street",
+    "hush": false,
+    "seconds": 4.9,
+    "move": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "A stands on the giant bed raising a huge steaming cooking pot high above his radio head with both pipe arms, wire moustache curled up and radio speaker glowing as he speaks proudly. B beside him points at him with her spanner, laughing, while C, D and neighbours cheer around the bed.",
+    "cast": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "location": "L2",
+    "lighting": "warm string-light glow, golden highlights, deep blue sky",
+    "camera": "zoom_out",
+    "music": "release",
+    "query": "street party celebration",
+    "caption": "सबसे बड़ा बिस्तर, सबसे बड़ी दावत",
+    "narration": "गलत समझा हुक्म भी कभी पूरी गली को जोड़ देता है, और चाचा बोला...",
+    "dialogue": "बिस्तर भी, दावत भी!",
+    "dialogue_voice": "man",
+    "sfx": "",
+    "ambience": "quiet street",
+    "hush": false,
+    "seconds": 5.8,
+    "move": ""
+   }
+  ],
+  "series": "Robo Chacha",
+  "characters": "",
+  "genre": "sci-fi",
+  "headline": "",
+  "subline": ""
+ },
+ "written": "2026-12-11T06:03Z"
+}

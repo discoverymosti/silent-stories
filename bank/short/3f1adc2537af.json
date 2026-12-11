@@ -1,0 +1,324 @@
+{
+ "seq": 40,
+ "genre": "explainer",
+ "idea": "How chocolate is made by hand: cacao pods are split open, the white-coated beans ferment under banana leaves and dry in the sun, then they are roasted, cracked, ground into a glossy liquid, and tempered on cool marble until a single shiny bar snaps cleanly.",
+ "storyboard": {
+  "logline": "A cacao farmer and her daughter want to turn sticky white cacao seeds into a shiny chocolate bar by hand, but sour fermenting, rain-risky drying and fussy cooling can each ruin it, until patience on cool marble gives them one perfect, clean snap.",
+  "beats": [
+   "The farmer splits a cacao pod, but inside are slimy white seeds that look nothing like chocolate.",
+   "So she hides the seeds under banana leaves in a wooden box to wait six days.",
+   "But under the leaves the seeds heat up by themselves and ferment, and their flavour begins.",
+   "So when her daughter lifts the leaves, the brown seeds smell so sour she pinches her nose.",
+   "So the farmer dries them in the sun for a week, turning them daily, but one rain cloud could spoil everything.",
+   "So once dry, the seeds are roasted, and the whole workshop suddenly smells of chocolate.",
+   "But the roasted seeds still hide in shells, so the daughter blows the shells away and only bitter bits remain.",
+   "So the farmer grinds the bits on stone, and they melt into a glossy liquid from their own hidden butter.",
+   "But if the liquid cools the wrong way it turns dull, so she works it on cold marble and stops her daughter touching it.",
+   "So they pour it into a mould and hold their breath, because only one sound will tell them.",
+   "So the farmer snaps the bar, the clean crack proves it is perfect, and patience tastes sweetest."
+  ],
+  "title": "चॉकलेट हाथ से कैसे बनती है: सफ़ेद बीज से चमकती बार",
+  "description": "चॉकलेट हाथ से कैसे बनती है, ये चिपचिपे सफ़ेद बीज देखकर कोई नहीं मानेगा।\nकोको के बीज छह दिन केले के पत्तों तले खमीर उठाते हैं, फिर हफ़्ते भर धूप में सूखते हैं।\nफिर भुनाई, छिलके उड़ाना, पत्थर पर पिसाई और ठंडे मार्बल पर टेम्परिंग, हर कदम हाथ से।\nआखिर में बार की एक साफ़ कट्ट आवाज़ बताती है कि चॉकलेट सही बनी।\nऐसी ही आवाज़ में सुनाई गई कहानियों के लिए DiscoveryMosti को सब्सक्राइब करें।",
+  "hashtags": [
+   "#चॉकलेट",
+   "#HowChocolateIsMade",
+   "#HindiExplainer",
+   "#कोको",
+   "#Chocolate"
+  ],
+  "tags": [
+   "chocolate",
+   "चॉकलेट",
+   "how chocolate is made",
+   "चॉकलेट कैसे बनती है",
+   "chocolate kaise banti hai",
+   "handmade chocolate",
+   "cacao to chocolate",
+   "कोको बीज",
+   "cocoa beans fermentation",
+   "chocolate tempering",
+   "bean to bar chocolate",
+   "hindi explainer",
+   "hindi kahani animation",
+   "chocolate banane ka tarika",
+   "cartoon explainer hindi"
+  ],
+  "social_caption": "चिपचिपे सफ़ेद बीज से चमकती चॉकलेट तक, सब कुछ हाथ से।\nछह दिन खमीर, हफ़्ते भर धूप, और आखिर में एक साफ़ कट्ट 🍫\n#चॉकलेट #Chocolate #HowItsMade #कोको #CocoaBeans #Handmade #BeanToBar #HindiExplainer #DiscoveryMosti",
+  "thumbnail_prompt": "Vertical image, character A beaming with wide amazed eyes, holding a split cacao pod full of white slimy seeds in her left hand and a glossy snapped dark chocolate bar in her right hand, character B between them with jaw dropped and hands on cheeks, simple warm golden background with clean empty space at the top",
+  "thumbnail_text": "FROM SLIMY SEEDS?",
+  "style": "2D hand-drawn cartoon illustration, bold clean black outlines, flat cel-shaded colours, bright saturated palette, simple expressive characters with big eyes, flat hand-drawn animated TV series look",
+  "grade": "golden",
+  "music_mood": "curious",
+  "ending": "सब्र से बनती है असली चॉकलेट",
+  "cast": [
+   {
+    "id": "A",
+    "name": "cacao farmer",
+    "look": "cartoon woman about 40, medium height, sturdy rounded build, warm dark brown skin, short black curly hair mostly tucked under a bright orange headscarf knotted on top, big kind dark brown eyes, small gap between front teeth, signature bright orange headscarf and a wooden bead bracelet on her right wrist, green short-sleeved knee-length dress, mustard-yellow apron, brown sandals"
+   },
+   {
+    "id": "B",
+    "name": "farmer's daughter",
+    "look": "cartoon girl about 8, small and skinny, medium brown skin, two big puffy black pigtails tied with red ribbons, huge round curious brown eyes, freckles across her nose, sky-blue t-shirt, white shorts, red sneakers"
+   }
+  ],
+  "locations": [
+   {
+    "id": "L1",
+    "look": "shady tropical cacao grove, cacao trees with orange-yellow pods growing straight from their trunks, huge glossy banana leaves, a simple wooden box on the ground, soft green background with orange pod accents, warm dappled morning sunlight"
+   },
+   {
+    "id": "L2",
+    "look": "sunny open drying yard beside the grove, long raised bamboo racks covered with brown cacao beans, packed red earth, wide bright blue sky, midday sun"
+   },
+   {
+    "id": "L3",
+    "look": "small rustic chocolate workshop, whitewashed walls, wooden worktable, a cool white marble slab, black iron pan on a small clay wood stove, flat grinding stone, teal-blue window shutters as accent, warm golden afternoon window light"
+   }
+  ],
+  "scenes": [
+   {
+    "shot": "close-up",
+    "image_prompt": "A at face level grips a whole ripe orange-yellow cacao pod in both hands, a split running along its middle, thumbs pressing in to pull it apart, curious raised eyebrows",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "warm dappled morning sun through leaves, soft shadows",
+    "camera": "zoom_in",
+    "music": "calm",
+    "query": "opening cacao pod",
+    "caption": "इससे चॉकलेट? सच में?",
+    "narration": "ये चिपचिपे सफ़ेद बीज एक दिन चमकदार चॉकलेट बनेंगे, यकीन नहीं होता?",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "fruit splitting",
+    "ambience": "forest birds",
+    "hush": false,
+    "seconds": 4.0,
+    "move": "A has pulled the pod apart into two halves, sticky white-coated seeds glistening inside, her eyebrows shooting up in a huge surprised grin"
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "A kneels by a wooden box full of white seeds and tucks giant banana leaves over it with a sly finger-to-lips secret-keeping smile",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "soft dappled morning light, green shade",
+    "camera": "pan_left",
+    "music": "calm",
+    "query": "banana leaves cover",
+    "caption": "छह दिन का इंतज़ार",
+    "narration": "दीदी इन्हें केले के पत्तों तले छुपा देती हैं, जैसे कोई राज़।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "leaves rustling",
+    "ambience": "forest birds",
+    "hush": false,
+    "seconds": 4.0,
+    "move": ""
+   },
+   {
+    "shot": "extreme close-up",
+    "image_prompt": "cartoon cutaway view under the banana leaves: tiny seeds with sleepy faces glowing warm and sweating, little bubbles rising, the seeds slowly changing from white to purple to brown",
+    "cast": [],
+    "location": "L1",
+    "lighting": "warm orange glow from inside the box",
+    "camera": "zoom_in",
+    "music": "build",
+    "query": "fermenting cocoa beans",
+    "caption": "",
+    "narration": "अंदर बीजों का गूदा खुद गरम होकर खमीर उठाता है, यहीं स्वाद जन्म लेता है।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "bubbling liquid",
+    "ambience": "forest birds",
+    "hush": false,
+    "seconds": 4.3,
+    "move": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "B lifts a banana leaf off the box, wavy green smell lines rise from the brown seeds, she pinches her nose with a scrunched face and shouts with mouth wide open",
+    "cast": [
+     "B"
+    ],
+    "location": "L1",
+    "lighting": "bright morning sun breaking through leaves",
+    "camera": "zoom_out",
+    "music": "build",
+    "query": "girl pinching nose",
+    "caption": "खुशबू या बदबू?",
+    "narration": "छह दिन बाद बेटी पत्ते हटाती है, और नाक सिकोड़ लेती है।",
+    "dialogue": "छी, कितने खट्टे!",
+    "dialogue_voice": "girl",
+    "sfx": "",
+    "ambience": "forest birds",
+    "hush": false,
+    "seconds": 4.9,
+    "move": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "A rakes brown beans across long bamboo racks under a giant smiling sun, wiping sweat from her brow while glancing nervously at one small grey rain cloud on the far horizon",
+    "cast": [
+     "A"
+    ],
+    "location": "L2",
+    "lighting": "harsh bright midday sun, short shadows",
+    "camera": "pan_right",
+    "music": "build",
+    "query": "drying cocoa beans sun",
+    "caption": "बारिश से फफूँद का खतरा",
+    "narration": "हफ़्ते भर धूप में, दीदी रोज़ बीज पलटती हैं ताकि सड़ें नहीं।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "rake scraping",
+    "ambience": "wind",
+    "hush": false,
+    "seconds": 4.0,
+    "move": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "A stirs dark beans in a black iron pan on the clay stove while curling brown smell ribbons float across the room and lift B onto her tiptoes, eyes closed in a dreamy smile",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L3",
+    "lighting": "warm firelight from below plus golden window light",
+    "camera": "pan_up",
+    "music": "build",
+    "query": "roasting cocoa beans",
+    "caption": "अब आई असली खुशबू",
+    "narration": "कड़ाही में भुनते ही पूरा घर चॉकलेट की खुशबू से महक उठता है।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "fire crackling",
+    "ambience": "",
+    "hush": false,
+    "seconds": 4.3,
+    "move": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "B leans over a flat woven basket of cracked roasted beans mixed with papery shells, her cheeks puffed full of air, ready to blow",
+    "cast": [
+     "B"
+    ],
+    "location": "L3",
+    "lighting": "golden window light from the left",
+    "camera": "zoom_in",
+    "music": "build",
+    "query": "winnowing cacao nibs",
+    "caption": "मीठा? अभी बिल्कुल नहीं",
+    "narration": "बेटी छिलके फूँककर उड़ाती है, अंदर बचते हैं छोटे कड़वे टुकड़े।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "",
+    "ambience": "",
+    "hush": false,
+    "seconds": 3.7,
+    "move": "B blows hard over the basket, papery shells flying away like confetti, only small dark bitter bits left behind in the basket"
+   },
+   {
+    "shot": "extreme close-up",
+    "image_prompt": "A pushes a stone roller over the flat grinding stone, dry dark bits melting into a glossy chocolate river with tiny sparkling butter drops popping out, her wide-eyed amazed face reflected in the shiny surface",
+    "cast": [
+     "A"
+    ],
+    "location": "L3",
+    "lighting": "warm golden light glinting on the glossy surface",
+    "camera": "zoom_out",
+    "music": "build",
+    "query": "grinding chocolate stone",
+    "caption": "",
+    "narration": "पीसते ही ये पिघल जाते हैं, क्योंकि अंदर अपना मक्खन छुपा है।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "stone grinding",
+    "ambience": "",
+    "hush": false,
+    "seconds": 4.0,
+    "move": ""
+   },
+   {
+    "shot": "over-the-shoulder",
+    "image_prompt": "over B's shoulder, A spreads liquid chocolate back and forth on a cold white marble slab with a flat scraper and throws up her other hand to stop B's sneaking finger, mouth wide open mid-shout",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L3",
+    "lighting": "cool light on the marble, warm window glow behind",
+    "camera": "pan_left",
+    "music": "tension",
+    "query": "tempering chocolate marble",
+    "caption": "हर डिग्री ज़रूरी है",
+    "narration": "गलत ढंग से ठंडी हुई तो फीकी पड़ जाएगी, इसलिए ठंडा मार्बल।",
+    "dialogue": "रुको! अभी मत छूना।",
+    "dialogue_voice": "woman",
+    "sfx": "",
+    "ambience": "",
+    "hush": false,
+    "seconds": 5.2,
+    "move": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "A and B lean over a wooden mould of setting chocolate, both holding their breath with puffed cheeks, eyes huge, fingers crossed",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L3",
+    "lighting": "soft golden light, quiet still shadows",
+    "camera": "zoom_in",
+    "music": "silence",
+    "query": "chocolate in mould",
+    "caption": "बस एक आवाज़ बताएगी",
+    "narration": "साँचे में डालकर इंतज़ार, दोनों की साँसें अटकी हैं, सही बनी या नहीं?",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "",
+    "ambience": "",
+    "hush": true,
+    "seconds": 4.3,
+    "move": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "A at face level holds a whole glossy dark chocolate bar in both hands, thumbs pressed in the middle about to snap it, B beside her watching with hands clasped",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L3",
+    "lighting": "bright golden window light shining on the glossy bar",
+    "camera": "zoom_out",
+    "music": "peak",
+    "query": "breaking chocolate bar",
+    "caption": "",
+    "narration": "साफ़ कट्ट मतलब चॉकलेट परफ़ेक्ट बनी, सब्र का स्वाद सबसे मीठा।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "chocolate snap",
+    "ambience": "",
+    "hush": false,
+    "seconds": 3.7,
+    "move": "A has snapped the bar into two halves with a crisp clean break line, beaming with joy, while B drops her jaw with hands on her cheeks"
+   }
+  ],
+  "fact_flags": [
+   "Scene 3: it is the sugary pulp around the beans that ferments and heats up through microbes, not the beans themselves, so the line now says ",
+   "Scene 5 caption: a single rain does not automatically ruin the whole batch, though rewetting risks mold, so the absolute claim is softened."
+  ],
+  "characters": "",
+  "genre": "explainer",
+  "headline": "",
+  "subline": ""
+ },
+ "written": "2026-12-11T05:59Z"
+}

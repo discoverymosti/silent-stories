@@ -1,0 +1,305 @@
+{
+ "seq": 31,
+ "genre": "sci-fi",
+ "idea": "@robo Tara asks Robo Chacha to 'pull up a chair' for visiting Grandma, and he hauls every chair, sofa and bench in the village into their tiny kitchen.",
+ "storyboard": {
+  "logline": "When twelve-year-old mechanic Tara asks her word-for-word robot to pull up a chair for visiting Grandma, he hauls every seat in the village into her tiny kitchen, and her panicked fix makes it worse, until Grandma arrives with food for everyone and the chair-filled lane becomes one big shared lunch.",
+  "beats": [
+   "Hook: Tara's tiny kitchen is packed to the ceiling with the whole village's furniture, but how did one chair become all this?",
+   "Grandma is coming and Tara's hands are covered in dough, so she tells Robo Chacha to pull up a chair.",
+   "But Robo Chacha takes every word literally, so in his head 'chair' means every chair there is.",
+   "So he rolls into the lane and drags out the neighbour's sofa, sleeping cat and all.",
+   "But one sofa is not every chair, so he piles up school benches until the stack is taller than the houses.",
+   "So the tiny kitchen is crammed full and Tara can't breathe, with Grandma only minutes away.",
+   "So the panicking Tara shouts 'Throw everything out!', the worst words for a literal robot.",
+   "So he flings every chair into the lane, blocking it completely while the neighbours stare.",
+   "But just then Grandma arrives carrying a giant pot of food for the whole lane.",
+   "So the whole lane sits down together for the first time, and Robo Chacha proudly pulls up Grandma's chair."
+  ],
+  "title": "Robo Chacha: एक कुर्सी माँगी, पूरे गाँव की कुर्सियाँ आ गईं",
+  "description": "Robo Chacha रोबोट ने दादी के लिए एक कुर्सी की जगह गाँव की हर कुर्सी रसोई में भर दी!\nबारह साल की मैकेनिक तारा ने तेल के ड्रम से ये रोबोट बनाया है, जो हर बात शब्द-ब-शब्द मानता है।\nपड़ोसी का सोफ़ा, सोती बिल्ली और स्कूल की बेंचें तक घसीट लाया, और तारा की एक गलती ने गली ही बंद कर दी।\nफिर दादी के आते ही ये गड़बड़ पूरी गली की दावत बन गई।\nऐसी और मज़ेदार हिंदी कहानियों के लिए चैनल को सब्सक्राइब करें!",
+  "hashtags": [
+   "#RoboChacha",
+   "#RoboChacha",
+   "#हिंदीकहानी",
+   "#HindiStory",
+   "#RobotComedy",
+   "#SciFiCartoon"
+  ],
+  "tags": [
+   "hindi kahani",
+   "हिंदी कहानी",
+   "robot comedy",
+   "robot cartoon hindi",
+   "sci-fi cartoon",
+   "funny robot story",
+   "robo chacha",
+   "रोबो चाचा",
+   "robot ki kahani",
+   "रोबोट की कहानी",
+   "dadi ki kahani",
+   "funny hindi cartoon",
+   "robot takes words literally",
+   "kids sci-fi story hindi",
+   "animated short story"
+  ],
+  "social_caption": "तारा ने बस इतना कहा, दादी के लिए कुर्सी खींचो... और रोबो चाचा पूरे गाँव की कुर्सियाँ रसोई में ठूँस लाया! 🤖\nअंत में ये गड़बड़ पूरी गली के काम कैसे आई? देखिए पूरी कहानी।\n#RoboChacha #हिंदीकहानी #HindiStory #RobotComedy #SciFiCartoon #FunnyRobot #CartoonStory #KahaniTime #AnimatedShorts #FamilyFun",
+  "thumbnail_prompt": "Vertical 2D cartoon: A, the oil-drum robot with glowing yellow headlamp eyes and wire moustache, bursting through a tiny kitchen doorway balancing a towering wobbling stack of chairs, sofas and wooden benches far taller than the door, a ginger cat asleep on top; B squashed against the stove in front, eyes huge, jaw dropped, holding up one finger; bright turquoise kitchen door as accent, clean empty pale sky-blue space at the top of the frame for text.",
+  "thumbnail_text": "WHOLE VILLAGE INSIDE!",
+  "style": "2D hand-drawn cartoon illustration, bold clean black outlines, flat cel-shaded colours, bright saturated palette, simple expressive characters with big eyes, flat hand-drawn animated TV series look",
+  "grade": "warm",
+  "music_mood": "curious",
+  "ending": "एक कुर्सी माँगी, पूरी गली बैठ गई!",
+  "cast": [
+   {
+    "id": "A",
+    "name": "robot Robo Chacha",
+    "look": "tall, boxy home-made robot built from a dented blue oil drum, with a square head made from an old radio, two round yellow headlamp eyes, a moustache of bent wire, arms of flexible silver pipe and one bicycle wheel instead of legs"
+   },
+   {
+    "id": "B",
+    "name": "young mechanic Tara",
+    "look": "twelve-year-old girl with a short ponytail and a grease smudge on one cheek, in oversized orange mechanic's dungarees over a white t-shirt, a spanner tucked behind her ear"
+   },
+   {
+    "id": "C",
+    "name": "visiting grandmother",
+    "look": "short, round elderly woman about seventy, warm brown skin, silver hair in a neat bun, big round glasses, deep laugh lines, wearing a long green dress with a purple shawl over her shoulders and simple brown sandals"
+   }
+  ],
+  "locations": [
+   {
+    "id": "L1",
+    "look": "tiny whitewashed home kitchen, present day, small two-burner stove, shiny steel pots on a narrow shelf, one small window, a bright turquoise wooden door as the single accent colour, round wall clock with no numbers, late morning daylight"
+   },
+   {
+    "id": "L2",
+    "look": "narrow sunlit village lane of small plaster houses in soft cream and peach, potted green plants on doorsteps, packed earth path, clear blue sky, one bright turquoise door belonging to Tara's house as the accent colour, late morning"
+   }
+  ],
+  "scenes": [
+   {
+    "shot": "wide",
+    "image_prompt": "Tiny kitchen crammed to the ceiling with chairs, sofas, stools and wooden benches; A in the turquoise doorway shoving in one more bench, headlamp eyes beaming proudly; B wedged between a sofa and the stove, jaw dropped, holding up one finger",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L1",
+    "lighting": "bright warm window light from the left, soft shadows",
+    "camera": "zoom_out",
+    "music": "calm",
+    "query": "crowded room furniture",
+    "caption": "ये सब कैसे हुआ?",
+    "narration": "तारा ने एक कुर्सी माँगी, और रसोई में पूरे गाँव की कुर्सियाँ ठुँस गईं।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "wood creaking",
+    "ambience": "",
+    "hush": false,
+    "seconds": 4.6,
+    "move": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "B at the stove kneading a big ball of dough, hands covered in flour, turning her head and shouting with mouth wide open to A, who stands stiffly at attention beside one small wooden chair in an otherwise empty kitchen",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L1",
+    "lighting": "warm window light from the left, gentle steam glow from the stove",
+    "camera": "pan_right",
+    "music": "calm",
+    "query": "girl kneading dough",
+    "caption": "दादी आने में एक घंटा बाकी",
+    "narration": "दादी आने वाली थीं, और तारा के हाथ आटे में सने थे।",
+    "dialogue": "चाचा, दादी के लिए कुर्सी खींचो!",
+    "dialogue_voice": "girl",
+    "sfx": "sizzling pan",
+    "ambience": "",
+    "hush": false,
+    "seconds": 5.8,
+    "move": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "A's radio head filling the frame, yellow headlamp eyes flaring bright, wire moustache bristling, a big cartoon thought bubble above him packed with hundreds of chairs, sofas and benches",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "yellow glow from his headlamp eyes, warm kitchen light behind",
+    "camera": "zoom_in",
+    "music": "build",
+    "query": "robot eyes glowing",
+    "caption": "कुर्सी मतलब हर कुर्सी",
+    "narration": "तारा का बनाया रोबो चाचा हर बात बिल्कुल शब्द-ब-शब्द मानता है।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "robot beep",
+    "ambience": "",
+    "hush": false,
+    "seconds": 3.7,
+    "move": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "A rolling backwards on his bicycle wheel down the lane, dragging a flowery sofa out of a neighbour's open doorway with his pipe arms, a ginger cat curled up asleep on the cushions; inside the doorway a middle-aged East Asian man brushes his teeth with his back turned, unaware",
+    "cast": [
+     "A"
+    ],
+    "location": "L2",
+    "lighting": "bright late-morning sun from above, crisp short shadows",
+    "camera": "pan_left",
+    "music": "build",
+    "query": "dragging sofa outside",
+    "caption": "पड़ोसी को खबर तक नहीं",
+    "narration": "गली में सबसे पहले पड़ोसी का सोफ़ा गया, ऊपर सोती बिल्ली समेत।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "furniture dragging",
+    "ambience": "village birds",
+    "hush": false,
+    "seconds": 4.0,
+    "move": "Same lane and framing: the flowery sofa is now fully out of the doorway in the middle of the lane, A several metres further down pulling hard, the ginger cat still asleep on the cushions, the neighbour still brushing his teeth with his back turned in the now empty doorway"
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "A balancing on his single wheel under an impossible wobbling tower of school benches, sofas, stools and a swing that rises far above the rooftops, the ginger cat still asleep at the very top, A grinning with arms spread for balance",
+    "cast": [
+     "A"
+    ],
+    "location": "L2",
+    "lighting": "bright sunlight from behind, long tower shadow across the lane",
+    "camera": "pan_up",
+    "music": "build",
+    "query": "tall stack of chairs",
+    "caption": "",
+    "narration": "फिर तो स्कूल की बेंचें भी चढ़ गईं, घरों से ऊँचा ढेर!",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "metal clanking",
+    "ambience": "village birds",
+    "hush": false,
+    "seconds": 4.0,
+    "move": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "B climbing over the back of a sofa in the jam-packed kitchen, steel pots squashed flat under bench legs, her cheeks puffed and eyes bulging as she gasps for air, staring in panic at the round wall clock",
+    "cast": [
+     "B"
+    ],
+    "location": "L1",
+    "lighting": "dim warm light squeezing through gaps in the furniture, deep shadows",
+    "camera": "zoom_out",
+    "music": "tension",
+    "query": "girl panicking kitchen",
+    "caption": "दादी बस दस मिनट दूर",
+    "narration": "रसोई में पैर रखने की जगह नहीं बची, और तारा की साँस अटक गई।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "",
+    "ambience": "",
+    "hush": false,
+    "seconds": 4.6,
+    "move": "Same kitchen and framing: B has slid down and is now stuck wedged between the sofa back and a bench, only her head and one arm free, both hands clutching her chest, mouth gaping as she holds her breath, eyes still locked on the wall clock"
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "B's face red with panic, fists raised, mouth wide open shouting, the spanner flying off from behind her ear; behind her A salutes eagerly, headlamp eyes flashing",
+    "cast": [
+     "B",
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "harsh warm light from the window on her face, furniture shadows behind",
+    "camera": "zoom_in",
+    "music": "tension",
+    "query": "girl shouting angry",
+    "caption": "यहीं हुई सबसे बड़ी गलती",
+    "narration": "घबराई तारा ने वो कहा जो उसे नहीं कहना चाहिए था।",
+    "dialogue": "सब कुछ बाहर फेंको!",
+    "dialogue_voice": "girl",
+    "sfx": "",
+    "ambience": "",
+    "hush": false,
+    "seconds": 4.9,
+    "move": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "A leaning out of the turquoise door flinging chairs that arc through the air and land in long neat rows filling the whole lane end to end; neighbours step out of their doors frozen with jaws dropped: a tall African woman in a headwrap, a bearded Middle Eastern man, a small Latino boy",
+    "cast": [
+     "A"
+    ],
+    "location": "L2",
+    "lighting": "bright midday sun, flying chairs casting quick shadows",
+    "camera": "pan_right",
+    "music": "silence",
+    "query": "chairs filling street",
+    "caption": "अब गली में रास्ता नहीं",
+    "narration": "रोबो चाचा ने हर कुर्सी गली में उछाल दी, पड़ोसी हैरान रह गए।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "wood clatter",
+    "ambience": "village birds",
+    "hush": true,
+    "seconds": 4.3,
+    "move": "Same lane and framing: the airborne chairs have landed, the lane now completely filled with rows of chairs right up to the doorsteps, A's arms empty and raised in triumph in the turquoise doorway, the neighbours now clutching their heads in astonishment"
+   },
+   {
+    "shot": "over-the-shoulder",
+    "image_prompt": "From behind B's ponytail and shoulder, C appears at the far end of the chair-filled lane holding a giant steaming cooking pot in both arms, bursting into a big delighted laugh at the endless rows of chairs",
+    "cast": [
+     "B",
+     "C"
+    ],
+    "location": "L2",
+    "lighting": "golden sun behind C, steam glowing from the pot",
+    "camera": "zoom_in",
+    "music": "peak",
+    "query": "grandmother carrying pot",
+    "caption": "",
+    "narration": "तभी दादी आईं, पूरी गली के लिए खाने का बड़ा पतीला लेकर।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "",
+    "ambience": "village birds",
+    "hush": false,
+    "seconds": 4.0,
+    "move": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "Neighbours of all ages sit in long rows of mismatched chairs eating and laughing together; A in the centre lifts one chair high over his head and sets it down for C, speaker-grille mouth glowing as he proudly speaks; C serves from the big pot while B doubles over laughing, the ginger cat asleep on the sofa",
+    "cast": [
+     "A",
+     "B",
+     "C"
+    ],
+    "location": "L2",
+    "lighting": "warm golden midday sun, soft cheerful shadows",
+    "camera": "zoom_out",
+    "music": "release",
+    "query": "village street feast",
+    "caption": "पूरी गली, एक दावत",
+    "narration": "पहली बार पूरी गली ने साथ बैठकर खाया, और रोबो चाचा बोला...",
+    "dialogue": "कुर्सी खींची, पूरी गली के लिए!",
+    "dialogue_voice": "man",
+    "sfx": "crowd cheering",
+    "ambience": "village birds",
+    "hush": false,
+    "seconds": 5.8,
+    "move": ""
+   }
+  ],
+  "series": "Robo Chacha",
+  "characters": "",
+  "genre": "sci-fi",
+  "headline": "",
+  "subline": ""
+ },
+ "written": "2026-12-11T05:27Z"
+}

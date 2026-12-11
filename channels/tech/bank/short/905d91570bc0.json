@@ -1,0 +1,268 @@
+{
+ "seq": 27,
+ "genre": "explainer",
+ "idea": "How a reusable rocket booster flies itself home: waffle-shaped grid fins steer it through the air and its engines relight to brake from supersonic speed to a gentle touchdown or a tower catch.",
+ "storyboard": {
+  "logline": "How does a giant rocket booster falling from the edge of space get home with nobody flying it? A flip, three engine burns and tilting waffle-shaped grid fins, guided by a computer, slow it from faster than sound to a soft landing or a tower catch, so it can fly again.",
+  "beats": [
+   "A huge booster falls back toward its launch site with nobody on board.",
+   "Minutes after launch it separates from the rocket, still racing away faster than sound.",
+   "Small gas jets flip it around so its engines face forward.",
+   "Burn one: the engines relight and bend its path back toward the landing pad.",
+   "Four waffle-shaped grid fins unfold near the top.",
+   "Burn two: entering thicker air, the engines fire again to brake and avoid overheating.",
+   "The fins tilt and steer the rushing air like rudders.",
+   "A computer inside reads GPS and sensors nonstop and makes constant corrections.",
+   "Burn three: one final burn near the ground, timed perfectly, brings speed close to zero.",
+   "Four legs unfold and the booster settles softly onto the pad.",
+   "Bigger boosters get caught by the tower's arms, ready to refuel and fly again."
+  ],
+  "title": "Reusable Rocket Boosters Land Themselves: Here's How",
+  "description": "Reusable rocket boosters fall from the edge of space and land themselves, with no pilot.\nSee how a flip, three engine burns and waffle-shaped grid fins steer a booster home.\nA computer reads GPS and sensors nonstop to guide it to a soft landing or a tower catch.\nLanding rockets means the same booster can be refueled and flown again.\nSubscribe to Discovery Mosti TECH for tech explained simply.",
+  "hashtags": [
+   "#ReusableRocket",
+   "#RocketLanding",
+   "#SpaceTech",
+   "#HowItWorks"
+  ],
+  "tags": [
+   "rocket",
+   "space technology",
+   "how rockets work",
+   "reusable rocket",
+   "rocket booster landing",
+   "how do rockets land",
+   "rocket landing explained",
+   "grid fins",
+   "what are grid fins",
+   "booster landing burn",
+   "entry burn explained",
+   "rocket tower catch",
+   "self landing rocket",
+   "reusable rocket booster explained",
+   "rocket booster flies itself home"
+  ],
+  "social_caption": "A rocket booster falls from the edge of space and lands itself, with no pilot at all.\nOne flip, three engine burns and some waffle-shaped fins do the trick 🚀\n#ReusableRocket #RocketLanding #SpaceTech #HowItWorks #Rockets #Engineering #Science #TechExplained #SpaceExploration",
+  "thumbnail_prompt": "Vertical image: the tall slim white rocket booster with its orange band, descending engines-first with a bright orange flame, four dark-gray waffle-shaped grid fins clearly visible near the top and four black landing legs unfolding, big in the frame above a round landing pad at a seaside launch site at golden hour; small robot A at the bottom pointing up with wide glowing eyes; clean open teal sky at the top of the frame.",
+  "thumbnail_text": "ZERO PILOTS ONBOARD",
+  "style": "3D animated cartoon, stylized characters with big expressive eyes and simple rounded shapes, bold readable silhouettes, vibrant saturated colours, soft warm lighting, polished animated family film look",
+  "grade": "teal_orange",
+  "music_mood": "curious",
+  "ending": "The best rockets always come back home.",
+  "cast": [
+   {
+    "id": "A",
+    "name": "robot guide",
+    "look": "small knee-high cartoon robot, rounded egg-shaped glossy white body, dark screen face with two big glowing teal oval eyes, one bendy antenna topped with a small orange ball, stubby arms with three-finger hands, a bright orange stripe across its belly, rolls on a single black wheel"
+   }
+  ],
+  "locations": [
+   {
+    "id": "L1",
+    "look": "seaside launch site at golden hour: flat gray concrete ground with a round landing pad marked by a plain painted circle, a tall dark steel launch tower with two huge mechanical arms, calm teal ocean and warm orange sky behind, no signs or text"
+   },
+   {
+    "id": "L2",
+    "look": "edge of space high above Earth: deep navy-to-black sky, curved glowing blue horizon of the planet below, thin bright atmosphere line, sun glare from the side"
+   },
+   {
+    "id": "L3",
+    "look": "lower sky in bright daylight: clean saturated blue sky, a few soft white puffy clouds far below, simple uncluttered background"
+   },
+   {
+    "id": "L4",
+    "look": "clean cartoon diagram backdrop: soft teal gradient with a faint glowing grid, used for cutaway views, no text"
+   }
+  ],
+  "scenes": [
+   {
+    "shot": "medium",
+    "image_prompt": "High above the curved glowing Earth, the tall slim white rocket booster with one orange band, four dark-gray waffle-shaped grid fins folded near its top and folded black legs at its base, falls through the dark sky with no cockpit, no windows and no pilot anywhere on it; tiny robot A floats beside it, pointing in amazement at its empty top",
+    "cast": [
+     "A"
+    ],
+    "location": "L2",
+    "lighting": "golden low sun from the right, long soft shadows, warm rim light on the booster",
+    "camera": "zoom_in",
+    "music": "calm",
+    "query": "rocket booster falling space",
+    "caption": "This rocket flies itself home",
+    "narration": "This rocket booster is falling from the edge of space, and nobody's flying it.",
+    "seconds": 4.4,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "High above the curved Earth, the white booster with the orange band separates from the slimmer upper rocket stage, which flies on alone, while bright motion streaks behind the booster show it still racing forward",
+    "cast": [],
+    "location": "L2",
+    "lighting": "hard sunlight from the left, deep space shadows, glowing blue horizon",
+    "camera": "pan_left",
+    "music": "calm",
+    "query": "rocket stage separation",
+    "caption": "Several times faster than sound",
+    "narration": "Minutes after launch, it lets go, still racing away much faster than sound.",
+    "seconds": 4.1,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "The white booster with the orange band coasts nose-first through space above the curved Earth, small white puffs of gas shooting sideways from tiny nozzles near its top as it begins to tip over, its engine bells still pointing backward",
+    "cast": [],
+    "location": "L2",
+    "lighting": "crisp sunlight from the left, soft glow on the gas puffs",
+    "camera": "zoom_in",
+    "music": "build",
+    "query": "rocket flip maneuver space",
+    "caption": "Flip: engines lead the way",
+    "narration": "First, little puffs of gas flip it around, so its engines face forward.",
+    "seconds": 4.1,
+    "move": "The same white booster in the same framing has rotated end over end, its engine bells now pointing forward in its direction of travel and its top trailing behind, the small gas puffs from the nozzles fading away",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "The booster's engines relight with a bright orange flame, and a glowing dotted arrow shows its path bending in a big U-turn back toward a tiny coastline far below on the curved Earth",
+    "cast": [],
+    "location": "L2",
+    "lighting": "orange engine glow lighting the booster, cool blue planet light from below",
+    "camera": "pan_right",
+    "music": "build",
+    "query": "rocket engine burn",
+    "caption": "Burn one: aim for home",
+    "narration": "Then the engines relight, bending its whole path back toward the landing pad.",
+    "seconds": 4.1,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "Near the top of the white booster against a bright blue sky, four dark-gray waffle-shaped grid fins lie folded flat against the body, their square lattice cells catching the light",
+    "cast": [],
+    "location": "L3",
+    "lighting": "bright daylight from above, crisp shadows inside the fin cells",
+    "camera": "zoom_out",
+    "music": "build",
+    "query": "rocket grid fins deploy",
+    "caption": "",
+    "narration": "Next, four waffle-shaped grid fins swing out. They look odd, but they're genius.",
+    "seconds": 4.1,
+    "move": "The same four waffle-shaped grid fins in the same framing have swung outward and now stick straight out from the booster's body, their square lattice cells open to the rushing air",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "The booster plunges engines-first into thicker air, its engines blazing again, glowing orange air piling up in front of the flame while speed lines behind it shorten as it slows",
+    "cast": [],
+    "location": "L3",
+    "lighting": "intense orange glow at the bottom of the frame, bright blue sky light on top",
+    "camera": "pan_up",
+    "music": "build",
+    "query": "rocket reentry flames",
+    "caption": "Burn two: beat the heat",
+    "narration": "Hitting thicker air, the engines fire again, braking hard so it doesn't overheat.",
+    "seconds": 4.1,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "extreme close-up",
+    "image_prompt": "One giant waffle-shaped grid fin on the white booster tilts at an angle, glowing white air arrows flowing through its square cells and bending sideways, the booster's body behind it leaning into a turn like a ship steered by a rudder",
+    "cast": [],
+    "location": "L3",
+    "lighting": "bright daylight, glowing white arrows, soft teal rim light",
+    "camera": "zoom_in",
+    "music": "tension",
+    "query": "grid fin airflow steering",
+    "caption": "Tilted fins aim the fall",
+    "narration": "Each fin tilts and bends the rushing air, steering the booster like a rudder.",
+    "seconds": 4.4,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "Cutaway view inside the booster's top section: a chunky glowing computer box receives streams of glowing dots from a small satellite and tiny sensor boxes, then sends glowing arrows out to the grid fins and engines",
+    "cast": [],
+    "location": "L4",
+    "lighting": "soft teal backdrop glow, bright orange highlights on the data dots",
+    "camera": "zoom_in",
+    "music": "tension",
+    "query": "flight computer cutaway animation",
+    "caption": "No pilot, just split-second math",
+    "narration": "A computer inside reads GPS and sensors nonstop, fixing errors faster than any pilot.",
+    "seconds": 4.4,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "Just above the round landing pad, the booster fires a single engine in a bright focused flame, a dust ring blasting outward across the concrete as it drops slowly",
+    "cast": [],
+    "location": "L1",
+    "lighting": "golden sunset light from the right, bright white-orange flame glow from below",
+    "camera": "pan_up",
+    "music": "silence",
+    "query": "rocket landing burn",
+    "caption": "Burn three: speed near zero",
+    "narration": "Near the ground, it fires one last time. Timing this burn is everything.",
+    "seconds": 4.1,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "The base of the white booster hovers just above the painted landing pad circle on a small flame, its four black landing legs still folded flat against its body",
+    "cast": [],
+    "location": "L1",
+    "lighting": "warm golden sunset light, soft dust haze glowing orange",
+    "camera": "zoom_out",
+    "music": "peak",
+    "query": "rocket landing legs touchdown",
+    "caption": "",
+    "narration": "Four legs snap open, and it settles softly onto the pad, standing tall.",
+    "seconds": 4.1,
+    "move": "In the same framing, the four black landing legs have snapped open and their round feet rest softly on the landing pad circle, the flame cut off and a gentle puff of dust rolling outward as the booster stands tall",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "Same seaside launch site as the opening: the tall steel tower's two huge arms close around a bigger, wider silver booster and hold it in midair, the white booster standing on its legs on the pad nearby, tiny robot A on the ground cheering with both arms up",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "golden low sun from the right, long soft shadows, warm rim light on both boosters",
+    "camera": "zoom_out",
+    "music": "release",
+    "query": "rocket tower catch",
+    "caption": "Catch, refuel, fly again",
+    "narration": "Bigger ones get caught by the tower's arms, so the same booster can fly again.",
+    "seconds": 4.9,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   }
+  ],
+  "fact_flags": [
+   "Scene 11: few tower-caught boosters have flown again so far, so the narration now says the booster 'can fly again' instead of claiming repea"
+  ],
+  "characters": "",
+  "genre": "explainer",
+  "headline": "",
+  "subline": ""
+ },
+ "written": "2026-12-11T04:45Z"
+}

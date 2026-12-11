@@ -1,0 +1,334 @@
+{
+ "seq": 26,
+ "genre": "motivational",
+ "idea": "An eighty-year-old grandmother decides to learn to swim in the village pond while the children giggle at her floating tyre, practises every dawn, and on festival day she glides across the whole pond as the same children cheer from the bank.",
+ "storyboard": {
+  "logline": "An eighty-year-old grandmother wants to learn to swim, but the village children laugh at her red floating tyre and the pond keeps beating her, until months of dawn practice let her glide across the whole pond on festival day while the same children cheer.",
+  "beats": [
+   "Grandma ties a red floating tyre around her waist and wades into the village pond to learn to swim.",
+   "But the children on the bank burst out laughing, and a girl calls her a duck.",
+   "So, flustered, she kicks too hard, the tyre slips, and she swallows a mouthful of pond.",
+   "But instead of quitting, that evening she pumps the tyre full of air again while the children peek in.",
+   "So every morning, before the rooster even crows, she is back in the pond.",
+   "But she has no teacher, so she copies the real ducks the children compared her to.",
+   "So she keeps practising through rain, cold and aching knees for three months.",
+   "Until one dawn she feels strong enough, so she takes off the tyre and tells it goodbye.",
+   "So on festival day she steps in without the tyre, and a worried boy shouts that she will drown.",
+   "But she swims, slow and steady, all the way across the pond, with the ducks following her.",
+   "So the same children who laughed at her now cheer her from the bank."
+  ],
+  "title": "80 साल की दादी ने तैरना सीखा, पूरे तालाब के पार",
+  "description": "80 साल की दादी ने गाँव के तालाब में तैरना सीखा, जबकि बच्चे उनके लाल टायर पर हँसते थे।\nपहले ही दिन टायर फिसला और दादी ने खूब पानी पिया, पर अगली सुबह वो फिर तालाब में थीं।\nतीन महीने तक हर सुबह सूरज से पहले, बारिश और ठंड में भी, बतखें बनीं उनकी टीचर।\nमेले के दिन दादी बिना टायर उतरीं और पूरे गाँव के सामने तालाब पार किया।\nऐसी और नैरेटेड मोटिवेशनल कहानियों के लिए चैनल को सब्सक्राइब करें।",
+  "hashtags": [
+   "#हिंदीकहानी",
+   "#MotivationalStory",
+   "#HindiStory",
+   "#दादी",
+   "#NeverTooOld"
+  ],
+  "tags": [
+   "motivational story",
+   "hindi kahani",
+   "हिंदी कहानी",
+   "motivational story in hindi",
+   "dadi ki kahani",
+   "दादी की कहानी",
+   "grandma learns to swim",
+   "80 saal ki dadi",
+   "never too old to learn",
+   "seekhne ki koi umar nahi",
+   "सीखने की कोई उम्र नहीं",
+   "inspiring cartoon story",
+   "village pond story",
+   "hindi animated story",
+   "old age motivation"
+  ],
+  "social_caption": "अस्सी साल की दादी, एक लाल टायर, और हँसते हुए बच्चे।\nहर सुबह सूरज से पहले अभ्यास, और फिर मेले के दिन पूरा तालाब पार! 🏊\n#हिंदीकहानी #MotivationalStory #HindiStory #दादी #NeverTooOld #प्रेरणा #Inspiration #AnimatedStory #NeverGiveUp #सीखनेकीकोईउम्रनहीं",
+  "thumbnail_prompt": "Vertical image: A gliding across the bright blue-green pond without any tyre, mid swimming stroke, head up with a huge proud gap-toothed grin, round gold glasses sparkling, water splashes shining around her, a line of little ducks following behind her; B and C on the bank in the background leaping with arms raised, cheering with open mouths; colourful paper flags at the sides; clean, bright, empty sky space at the top of the frame.",
+  "thumbnail_text": "NEVER TOO OLD",
+  "style": "2D hand-drawn cartoon illustration, bold clean black outlines, flat cel-shaded colours, bright saturated palette, simple expressive characters with big eyes, flat hand-drawn animated TV series look",
+  "grade": "golden",
+  "music_mood": "uplifting",
+  "ending": "उम्र नहीं, इरादा तैरता है।",
+  "cast": [
+   {
+    "id": "A",
+    "name": "swimming grandmother",
+    "look": "Cartoon grandmother, eighty years old, short and small with a soft round body, warm brown skin with smile wrinkles, white hair in a neat round bun, big bright brown eyes behind round gold-rimmed glasses, a gap-toothed smile, signature look: white bun plus round gold glasses; wears a sleeveless teal cotton tunic to the knee over loose teal trousers, a thin silver bangle on her left wrist, barefoot."
+   },
+   {
+    "id": "B",
+    "name": "giggling girl",
+    "look": "Cartoon girl about nine years old, slim and lively, dark brown skin, many small braids tipped with yellow beads, big round black eyes, a missing front tooth, signature look: yellow-beaded braids; wears a bright yellow t-shirt and blue shorts, barefoot."
+   },
+   {
+    "id": "C",
+    "name": "cheeky boy",
+    "look": "Cartoon boy about ten years old, chubby with round cheeks, light tan skin, East Asian features, spiky black hair sticking straight up, big dark eyes, signature look: spiky hair and round cheeks; wears an orange and white striped t-shirt and green shorts, barefoot."
+   }
+  ],
+  "locations": [
+   {
+    "id": "L1",
+    "look": "Small round village pond at dawn, calm green-blue water with a few lily pads, a muddy brown bank with a short wooden post and a low bamboo fence, one leafy tree at the side, simple flat pink and orange sky, uncluttered background; the red floating tyre is the strong accent colour."
+   },
+   {
+    "id": "L2",
+    "look": "The same round village pond on festival day at bright midday, sparkling blue-green water, strings of colourful paper flags stretched over the water, simple flat silhouettes of villagers crowding the muddy bank, clear light blue sky, clean background with bright pink flags as the accent colour."
+   },
+   {
+    "id": "L3",
+    "look": "Grandmother's small courtyard in the evening, smooth orange-brown clay walls, a low woven cot, a glowing oil lantern on a ledge, a hand air pump on the dirt floor, purple evening sky above the wall, simple and uncluttered."
+   }
+  ],
+  "scenes": [
+   {
+    "shot": "wide",
+    "image_prompt": "A, an eighty-year-old grandmother with a bright red floating tyre tied around her waist, splashes knee-deep into the pond with both arms thrown up high and a fierce determined grin, water spraying around her; B and C on the bank freeze and point at her with wide eyes and open mouths.",
+    "cast": [
+     "A",
+     "B",
+     "C"
+    ],
+    "location": "L1",
+    "lighting": "soft golden dawn light from the right, long gentle shadows",
+    "camera": "zoom_in",
+    "music": "calm",
+    "query": "grandmother entering pond",
+    "caption": "इस उम्र में तैरना?",
+    "narration": "अस्सी साल की दादी, कमर पर लाल टायर, और सीधे तालाब में!",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "water splash",
+    "ambience": "morning birds",
+    "hush": false,
+    "seconds": 4.0,
+    "move": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "B and C roll on the muddy bank clutching their bellies with laughter; B points at the pond with her mouth wide open, shouting, while A bobs in her red tyre in the background with puffed, embarrassed cheeks.",
+    "cast": [
+     "A",
+     "B",
+     "C"
+    ],
+    "location": "L1",
+    "lighting": "warm dawn light from the left, soft shadows",
+    "camera": "pan_right",
+    "music": "calm",
+    "query": "children laughing pond",
+    "caption": "गाँव का नया तमाशा",
+    "narration": "किनारे पर बैठे बच्चे हँसी से लोटपोट हो गए, एक लड़की चिल्लाई",
+    "dialogue": "अरे, बतख दादी!",
+    "dialogue_voice": "girl",
+    "sfx": "children laughing",
+    "ambience": "morning birds",
+    "hush": false,
+    "seconds": 4.9,
+    "move": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "A kicks too hard in the pond, the red tyre slips up to her armpits and her head dips under the water, glasses sliding, arms flailing, bubbles rising around her.",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "bright dawn light from above, sparkling water highlights",
+    "camera": "zoom_in",
+    "music": "build",
+    "query": "old woman splashing water",
+    "caption": "पहला दिन, पहला गोता",
+    "narration": "पहले ही दिन टायर फिसला, और दादी ने आधा तालाब पी लिया।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "underwater bubbles",
+    "ambience": "morning birds",
+    "hush": false,
+    "seconds": 4.0,
+    "move": "Same framing one moment later: A bursts back up through the surface with cheeks bulging, a fountain of pond water shooting from her mouth, glasses crooked and eyes huge, the red tyre still stuck under her armpits."
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "In her courtyard, A, with a towel wrapped on her wet head, stomps hard on a hand air pump with a fierce frown as the red tyre swells fat and round; B and C peek over the clay wall with shocked faces.",
+    "cast": [
+     "A",
+     "B",
+     "C"
+    ],
+    "location": "L3",
+    "lighting": "warm orange lantern glow from the right, purple evening shadows",
+    "camera": "zoom_out",
+    "music": "build",
+    "query": "pumping tyre evening",
+    "caption": "हार मानना मना है",
+    "narration": "सबको लगा दादी हार मानेंगी, पर उन्होंने टायर में फिर हवा भरी।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "bicycle pump",
+    "ambience": "evening crickets",
+    "hush": false,
+    "seconds": 4.0,
+    "move": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "Under a dark blue sky with the last stars fading, A is already in the pond, kicking her legs hard in her red tyre with a focused grin, while a sleepy rooster on the fence post opens one eye in surprise and starts to crow too late.",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "cool blue pre-dawn light with a thin orange glow on the horizon",
+    "camera": "pan_left",
+    "music": "build",
+    "query": "pond before sunrise",
+    "caption": "रोज़, सूरज से पहले",
+    "narration": "अब रोज़ सुबह, मुर्गे से भी पहले, दादी तालाब में होतीं।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "rooster crowing",
+    "ambience": "morning birds",
+    "hush": false,
+    "seconds": 3.7,
+    "move": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "A mother duck leads a line of ducklings paddling in perfect rhythm, and A in her red tyre right behind them copies their kicks with her tongue poking out in concentration and eyebrows raised in delight.",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "soft pink morning light from the left, glossy water reflections",
+    "camera": "pan_right",
+    "music": "build",
+    "query": "ducks swimming pond",
+    "caption": "सबसे अनोखी स्विमिंग क्लास",
+    "narration": "बच्चों ने जिन्हें बतख कहा, अब असली बतखें ही उनकी टीचर थीं।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "duck quack",
+    "ambience": "morning birds",
+    "hush": false,
+    "seconds": 4.0,
+    "move": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "In pouring grey rain, A shivers in the pond with chattering teeth, cartoon pain stars popping around her knee, yet she grits her teeth and keeps kicking forward in her red tyre with a stubborn glare.",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "cool grey-blue rainy light, soft diffused shadows",
+    "camera": "zoom_in",
+    "music": "tension",
+    "query": "rain on pond",
+    "caption": "तीन महीने, बिना छुट्टी",
+    "narration": "बारिश हो या ठंड, घुटने दुखते रहे, पर दादी कभी नहीं रुकीं।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "",
+    "ambience": "rain",
+    "hush": false,
+    "seconds": 4.0,
+    "move": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "Standing chest-deep in the pond, A takes a deep breath with her chest puffed out, both hands gripping the red tyre still around her waist, mouth open as she talks down to it with a bold grin; the tyre has a droopy, sad cartoon face.",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "rich golden sunrise light from behind, glowing rim around her",
+    "camera": "zoom_in",
+    "music": "tension",
+    "query": "removing swim ring",
+    "caption": "",
+    "narration": "फिर एक सुबह दादी ने गहरी साँस ली, और टायर से बोलीं",
+    "dialogue": "बस, अब तेरी छुट्टी!",
+    "dialogue_voice": "old_woman",
+    "sfx": "",
+    "ambience": "morning birds",
+    "hush": true,
+    "seconds": 5.2,
+    "move": "Same framing one moment later: A has lifted the red tyre off over her head and holds it out at arm's length, mouth still open mid-sentence with a bold grin, water dripping from the tyre's sad droopy face."
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "Under colourful festival flags, A steps into the pond with no tyre, chin up and eyes locked on the far bank; in the foreground C grabs his cheeks with both hands, eyes bulging and mouth wide open as he shouts in panic, villagers gasping behind.",
+    "cast": [
+     "A",
+     "C"
+    ],
+    "location": "L2",
+    "lighting": "bright midday sun from above, crisp clean shadows",
+    "camera": "pan_left",
+    "music": "silence",
+    "query": "village festival crowd",
+    "caption": "आज असली इम्तिहान",
+    "narration": "मेले के दिन, पूरे गाँव के सामने, दादी बिना टायर उतरीं।",
+    "dialogue": "दादी, डूब जाओगी!",
+    "dialogue_voice": "boy",
+    "sfx": "crowd gasp",
+    "ambience": "village fair crowd",
+    "hush": true,
+    "seconds": 4.6,
+    "move": ""
+   },
+   {
+    "shot": "over-the-shoulder",
+    "image_prompt": "Over the shoulders of B and C on the bank, A begins to swim across the sparkling pond with slow, steady strokes and a calm happy smile, just leaving the near bank, the far bank still wide and distant, a line of ducks following behind her.",
+    "cast": [
+     "A",
+     "B",
+     "C"
+    ],
+    "location": "L2",
+    "lighting": "bright midday sun with glittering water highlights",
+    "camera": "pan_right",
+    "music": "peak",
+    "query": "elderly woman swimming",
+    "caption": "",
+    "narration": "पर दादी तैरीं, धीमे पर बिना रुके, पूरे तालाब के पार।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "",
+    "ambience": "village fair crowd",
+    "hush": false,
+    "seconds": 3.7,
+    "move": "Same framing later: A, still stroking slowly and steadily, reaches the far bank with a shining wake stretched across the whole pond behind her, the ducks trailing like a parade, B and C leaning forward in amazement."
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "Mirroring the first shot, A stands knee-deep at the pond edge with both arms thrown high in triumph and a huge gap-toothed grin, while B and C on the bank jump and clap wildly, B holding the red tyre over her head like a trophy, flags fluttering above.",
+    "cast": [
+     "A",
+     "B",
+     "C"
+    ],
+    "location": "L2",
+    "lighting": "warm golden afternoon sun from the right, long happy shadows",
+    "camera": "zoom_out",
+    "music": "release",
+    "query": "crowd cheering lake",
+    "caption": "हँसी अब तालियाँ बनी",
+    "narration": "वही बच्चे तालियाँ बजा रहे थे। सीखने की कोई उम्र नहीं होती।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "crowd cheering",
+    "ambience": "village fair crowd",
+    "hush": false,
+    "seconds": 4.0,
+    "move": ""
+   }
+  ],
+  "characters": "",
+  "genre": "motivational",
+  "headline": "",
+  "subline": ""
+ },
+ "written": "2026-12-11T05:08Z"
+}

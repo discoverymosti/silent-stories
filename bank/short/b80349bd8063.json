@@ -1,0 +1,302 @@
+{
+ "seq": 37,
+ "genre": "fact",
+ "idea": "Every autumn, monarch butterflies fly up to 4,000 kilometres to the same mountain forests in Mexico, even though none of them has ever been there before, because the butterflies that made the trip last year were their great-grandparents.",
+ "storyboard": {
+  "logline": "A newborn monarch butterfly wants to reach a mountain forest in Mexico she has never seen, but she has no map, no guide and four thousand kilometres of sky ahead, until she lands exactly where her great-grandmother rested a year before.",
+  "beats": [
+   "A tiny monarch butterfly flies toward a faraway mountain forest she has never seen.",
+   "But only weeks ago she was born in a meadow in Canada, knowing nothing of the world.",
+   "But autumn cold arrives, and no one is there to show her the way.",
+   "So she flies south anyway, and thousands of monarchs join her.",
+   "But she weighs less than a paper clip, and the road ahead looks endless.",
+   "So she uses a secret: she reads the sun like a compass and glides on warm air.",
+   "But two months of storms fray her wings, and still she keeps going.",
+   "So she finally reaches the mountains of Mexico, where whole trees glow orange with butterflies.",
+   "But why this forest? Because last year her great-grandmother wintered right here.",
+   "So, never taught by anyone, she lands home, because the way was inside her all along."
+  ],
+  "title": "मोनार्क तितलियाँ बिना देखे 4000 km दूर मेक्सिको पहुँचती हैं",
+  "description": "मोनार्क तितलियाँ हर साल 4000 किलोमीटर उड़कर उस जंगल पहुँचती हैं, जहाँ वो कभी नहीं गईं।\nकनाडा और अमेरिका में पैदा हुई ये नन्ही तितलियाँ बिना नक्शे, सूरज देखकर दक्षिण की ओर उड़ती हैं।\nपिछले साल इस जंगल में आई तितलियाँ इनकी परदादी थीं, बीच में तीन पीढ़ियाँ गुज़र चुकी हैं।\nऐसी ही सच्ची और हैरान करने वाली कहानियों के लिए चैनल को सब्सक्राइब करें।",
+  "hashtags": [
+   "#मोनार्कतितली",
+   "#MonarchButterfly",
+   "#हिंदीफैक्ट्स",
+   "#AmazingFacts",
+   "#NatureFacts"
+  ],
+  "tags": [
+   "monarch butterfly",
+   "butterfly migration",
+   "monarch butterfly migration",
+   "मोनार्क तितली",
+   "तितली का सफ़र",
+   "titli ka safar",
+   "monarch titli hindi",
+   "amazing animal facts",
+   "hindi facts",
+   "rochak tathya",
+   "nature facts hindi",
+   "animal migration",
+   "mexico butterfly forest",
+   "जानवरों के रोचक तथ्य",
+   "butterfly great grandparents migration"
+  ],
+  "social_caption": "मोनार्क तितली कभी मेक्सिको नहीं गई, फिर भी 4000 km उड़कर ठीक वहीं पहुँच जाती है 🦋\nपिछले साल वहाँ उसकी परदादी थीं। घर का रास्ता खून में होता है।\n#मोनार्कतितली #MonarchButterfly #NatureFacts #AmazingFacts #हिंदीफैक्ट्स #Butterfly #AnimalMigration #रोचकतथ्य #Wildlife",
+  "thumbnail_prompt": "A, wide-eyed with joyful tears, wings fully spread, landing on a fir branch thickly covered in orange butterflies, a soft glowing translucent B smiling proudly just behind her, misty blue mountains below, clean empty pale sky at the top for text, 2D hand-drawn cartoon style, bold outlines, bright golden colours",
+  "thumbnail_text": "GREAT-GRANDMA'S MAP",
+  "style": "2D hand-drawn cartoon illustration, bold clean black outlines, flat cel-shaded colours, bright saturated palette, simple expressive characters with big eyes, flat hand-drawn animated TV series look",
+  "grade": "golden",
+  "music_mood": "uplifting",
+  "ending": "रास्ता सिखाया नहीं जाता, विरासत में मिलता है।",
+  "cast": [
+   {
+    "id": "A",
+    "name": "young monarch butterfly",
+    "look": "small cartoon monarch butterfly, young female, bright orange wings with bold black veins and a row of white dots along the black wing edges, round black body, huge sparkling brown eyes with long lashes, two curly black antennae with tiny round tips, signature small heart-shaped white spot on her left upper wing, no clothes"
+   },
+   {
+    "id": "B",
+    "name": "great-grandmother monarch",
+    "look": "elderly cartoon monarch butterfly, slightly larger than A, faded pale orange wings with soft frayed edges, same black veins and white dots, gently drooping antennae, kind half-closed brown eyes with laugh lines, signature tiny round gold spectacles and the same heart-shaped white spot on her left upper wing, always drawn as a soft glowing translucent memory with a warm golden outline"
+   }
+  ],
+  "locations": [
+   {
+    "id": "L1",
+    "look": "open meadow in Canada at the turn from summer to autumn, tall green milkweed plants with broad leaves, golden grass, a few yellow leaves blowing, pale blue sky, cool morning light"
+   },
+   {
+    "id": "L2",
+    "look": "open sky high above wide golden plains and rolling green hills on the long journey south, big white puffy clouds, bright afternoon sun"
+   },
+   {
+    "id": "L3",
+    "look": "high mountain fir forest in central Mexico, tall dark green fir trees whose trunks and branches are thickly covered in clusters of orange butterflies, misty blue mountains behind, golden late-afternoon light"
+   }
+  ],
+  "scenes": [
+   {
+    "shot": "medium",
+    "image_prompt": "A in mid-flight high above wide golden plains, wings fully spread, eyes wide and determined, heading toward a faraway mountain forest glowing orange on the distant horizon",
+    "cast": [
+     "A"
+    ],
+    "location": "L2",
+    "lighting": "golden late-afternoon backlight, glowing wing edges",
+    "camera": "zoom_in",
+    "music": "calm",
+    "query": "monarch butterfly flying",
+    "caption": "उसे रास्ता किसने बताया?",
+    "narration": "ये नन्ही तितली चार हज़ार किलोमीटर उड़ेगी, उस जंगल तक जो कभी देखा नहीं।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "butterfly wings flutter",
+    "ambience": "forest birds",
+    "hush": false,
+    "seconds": 4.6,
+    "move": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "A pushing out of a split green chrysalis hanging under a milkweed leaf in the meadow, wings still crumpled and damp, blinking in amazement at the bright morning",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "soft cool morning light from the right, gentle shadows",
+    "camera": "zoom_out",
+    "music": "calm",
+    "query": "butterfly emerging chrysalis",
+    "caption": "दुनिया में बिल्कुल नई",
+    "narration": "वो कुछ हफ़्ते पहले ही कनाडा के एक मैदान में पैदा हुई थी।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "",
+    "ambience": "meadow wind",
+    "hush": false,
+    "seconds": 4.3,
+    "move": "A now fully out, clinging to the empty chrysalis shell under the same milkweed leaf, wings unfolded flat and wide open, orange and black pattern bright in the morning light"
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "A clinging to a swaying milkweed stalk as yellow leaves whip past, shivering, looking around the empty meadow and crying out with her mouth wide open",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "pale cold light, grey clouds rolling in",
+    "camera": "pan_left",
+    "music": "build",
+    "query": "autumn leaves wind",
+    "caption": "न नक्शा, न साथी",
+    "narration": "पर ठंड आ गई, और रास्ता दिखाने वाला कोई नहीं था।",
+    "dialogue": "अब मैं कहाँ जाऊँ?",
+    "dialogue_voice": "creature",
+    "sfx": "wind gust",
+    "ambience": "meadow wind",
+    "hush": false,
+    "seconds": 4.9,
+    "move": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "A grinning and flying in front of a huge river of thousands of orange monarch butterflies streaming south across the sky above golden plains",
+    "cast": [
+     "A"
+    ],
+    "location": "L2",
+    "lighting": "bright afternoon sun, crisp shadows on the plains",
+    "camera": "pan_right",
+    "music": "build",
+    "query": "butterfly migration swarm",
+    "caption": "रोज़ सौ किलोमीटर तक उड़ान",
+    "narration": "तो वो दक्षिण की ओर उड़ पड़ी, और हज़ारों तितलियाँ साथ हो लीं।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "many wings fluttering",
+    "ambience": "wind",
+    "hush": false,
+    "seconds": 4.3,
+    "move": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "A sitting on one pan of a tiny balance scale with a silver paper clip on the other pan, the paper clip side sinking lower, A gulping nervously, endless hills stretching far ahead",
+    "cast": [
+     "A"
+    ],
+    "location": "L2",
+    "lighting": "warm side light from the left, long soft shadows",
+    "camera": "zoom_in",
+    "music": "build",
+    "query": "butterfly paper clip",
+    "caption": "वज़न: आधा ग्राम",
+    "narration": "पर उसका वज़न पेपर क्लिप से भी कम है, और सफ़र इतना लंबा!",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "",
+    "ambience": "wind",
+    "hush": false,
+    "seconds": 4.3,
+    "move": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "A gliding high in the sky with her head tilted up toward the bright sun, a glowing golden line running from the sun to her eyes and bending to point south across the plains below",
+    "cast": [
+     "A"
+    ],
+    "location": "L2",
+    "lighting": "radiant golden sunbeams from above, glowing air swirls",
+    "camera": "pan_up",
+    "music": "build",
+    "query": "butterfly flying sun",
+    "caption": "",
+    "narration": "लेकिन उसके पास एक राज़ है, वो सूरज देखकर दिशा पहचानती है।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "magic sparkle",
+    "ambience": "wind",
+    "hush": false,
+    "seconds": 4.0,
+    "move": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "A battling through driving rain and dark storm clouds, wing edges frayed, teeth gritted, pushing forward toward faint blue mountains ahead",
+    "cast": [
+     "A"
+    ],
+    "location": "L2",
+    "lighting": "dark stormy light with a flash of lightning, a thin glow on the far mountains",
+    "camera": "pan_left",
+    "music": "tension",
+    "query": "storm clouds rain",
+    "caption": "मंज़िल अब पास है",
+    "narration": "दो महीने वो उड़ती रही, आँधी में, थके पंखों से, पर रुकी नहीं।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "thunder",
+    "ambience": "wind",
+    "hush": false,
+    "seconds": 4.3,
+    "move": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "A, tiny in the frame, gliding calmly into a misty mountain valley before giant fir trees completely covered in millions of orange butterflies",
+    "cast": [
+     "A"
+    ],
+    "location": "L3",
+    "lighting": "golden late-afternoon light pouring through mist, trees glowing orange",
+    "camera": "zoom_out",
+    "music": "silence",
+    "query": "monarch butterflies fir trees",
+    "caption": "",
+    "narration": "मेक्सिको के पहाड़ों में, पूरे पेड़ करोड़ों तितलियों से नारंगी हो चुके थे।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "",
+    "ambience": "forest birds",
+    "hush": true,
+    "seconds": 4.3,
+    "move": "A, tiny in the same frame, frozen in midair with her jaw dropped and eyes wide, staring at the giant fir trees covered in millions of orange butterflies"
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "A on a fir branch looking up with teary, amazed eyes as glowing translucent B appears beside her on the same branch, smiling warmly and speaking with her mouth open",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L3",
+    "lighting": "soft warm golden glow around B, misty background",
+    "camera": "zoom_in",
+    "music": "peak",
+    "query": "butterflies on branch",
+    "caption": "बीच में कई पीढ़ियाँ",
+    "narration": "पर यही जगह क्यों? क्योंकि पिछले साल इसी जंगल में उसके पुरखे रुके थे।",
+    "dialogue": "आ गई, मेरी परपोती!",
+    "dialogue_voice": "old_woman",
+    "sfx": "wind chimes",
+    "ambience": "forest birds",
+    "hush": false,
+    "seconds": 5.8,
+    "move": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "A hovering just above a fir branch thick with orange butterfly clusters, wings fully spread, legs reaching down, a faint glowing golden trail behind her tracing the long route she flew",
+    "cast": [
+     "A"
+    ],
+    "location": "L3",
+    "lighting": "golden late-afternoon backlight, glowing wing edges",
+    "camera": "zoom_out",
+    "music": "release",
+    "query": "butterfly landing branch",
+    "caption": "पुरखों का रास्ता, नई पीढ़ी के पंख",
+    "narration": "किसी ने सिखाया नहीं, फिर भी पहुँच गई। घर का रास्ता खून में होता है।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "butterfly wings flutter",
+    "ambience": "forest birds",
+    "hush": false,
+    "seconds": 4.9,
+    "move": "A now settled on the same fir branch among the orange butterfly clusters, wings folded together, beaming with joy, the faint glowing golden trail still behind her"
+   }
+  ],
+  "fact_flags": [
+   "Scene 9: 'great-grandmother' conflicts with the 'three generations in between' caption, and the generation count varies by year. Changed to ",
+   "Scene 9 caption: the number of generations between migrations varies, so changed 'three generations' to 'many generations'.",
+   "Scene 10 caption: replaced the great-grandmother/great-granddaughter wording with ancestors/new generation, since the exact generation gap v"
+  ],
+  "characters": "",
+  "genre": "fact",
+  "headline": "",
+  "subline": ""
+ },
+ "written": "2026-12-11T05:47Z"
+}

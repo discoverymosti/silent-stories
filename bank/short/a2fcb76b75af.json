@@ -1,0 +1,319 @@
+{
+ "seq": 30,
+ "genre": "explainer",
+ "idea": "How paper is made by hand: old cotton rags are beaten into a soupy pulp, a craftsman dips a wooden mesh frame and lifts out a thin wet layer, then the sheets are pressed between felt and hung up to dry into crisp paper.",
+ "storyboard": {
+  "logline": "An old paper maker wants to show his doubtful granddaughter that a torn cotton shirt can become paper, but the rags must first be beaten into soup and lifted out of water on a thin mesh, and by morning she pulls down a crisp sheet that crackles in her hands.",
+  "beats": [
+   "Hook: the old paper maker holds up a torn cotton shirt and promises it will become paper.",
+   "So he tears the cotton rags into strips over a tub of water, because cotton has strong fibres.",
+   "But the strips are still cloth, so he beats them with a heavy mallet for hours.",
+   "So the cloth breaks apart and millions of tiny fibres float free like soup.",
+   "So he pours the pulp into a big vat, but his granddaughter thinks it is just dirty water.",
+   "But he only smiles and dips a wooden frame with a fine mesh into the vat.",
+   "So when he lifts it, the water drains away and a thin sheet of fibres stays on the mesh.",
+   "But the sheets are still soaking wet, so he squeezes them between wool felts in a press.",
+   "So the pressed sheets hang on ropes, and the wind dries them all night while she waits.",
+   "So at sunrise she pulls down a sheet, it crackles, and she leaps with joy.",
+   "So the old man holds up the crisp paper just like the torn shirt, as she brings him the next rag."
+  ],
+  "title": "कागज़ कैसे बनता है: पुराने फटे कपड़ों से, हाथों से",
+  "description": "पुराने सूती कपड़ों से कागज़ कैसे बनता है? देखिए हाथ से कागज़ बनने का पूरा सफ़र।\nएक बुज़ुर्ग कारीगर फटे कपड़ों को घंटों कूटकर उनका गाढ़ा सफ़ेद घोल बनाते हैं।\nफिर लकड़ी के फ्रेम वाली जाली से पतली परत उठाते हैं, ऊनी कंबलों में दबाते हैं और रस्सी पर सुखाते हैं।\nसैकड़ों साल पुराना ये तरीका आज भी हैंडमेड पेपर बनाने में काम आता है।\nऐसी और आवाज़ वाली कहानियों के लिए चैनल को सब्सक्राइब करें।",
+  "hashtags": [
+   "#HandmadePaper",
+   "#कागज़",
+   "#PaperMaking",
+   "#HowItsMade",
+   "#हिंदी"
+  ],
+  "tags": [
+   "how paper is made",
+   "handmade paper",
+   "कागज़ कैसे बनता है",
+   "kagaz kaise banta hai",
+   "paper making by hand",
+   "हाथ से बना कागज़",
+   "hath se kagaz banana",
+   "cotton rag paper",
+   "paper pulp",
+   "papermaking process",
+   "kagaz banane ka tarika",
+   "hindi explainer",
+   "animated explainer hindi",
+   "old clothes to paper"
+  ],
+  "social_caption": "फटी पुरानी कमीज़ से कड़क सफ़ेद कागज़ 📜\nकूटना, जाली से उठाना, दबाना और सुखाना, पूरा सफ़र एक मिनट में देखिए।\n#HandmadePaper #कागज़ #PaperMaking #HowItsMade #Recycling #Craft #हिंदी #Explainer #DIY",
+  "thumbnail_prompt": "Vertical image: A holds a torn faded blue cotton shirt in one raised hand and a glowing crisp white paper sheet in the other, jaw dropped in a delighted grin, glasses sliding up his forehead; B peeks from behind his elbow with huge amazed eyes; beside them a turquoise-rimmed stone vat of milky water; plain warm cream wall with clean empty space at the top.",
+  "thumbnail_text": "FROM RAGS TO PAGES",
+  "style": "2D hand-drawn cartoon illustration, bold clean black outlines, flat cel-shaded colours, bright saturated palette, simple expressive characters with big eyes, flat hand-drawn animated TV series look",
+  "grade": "warm",
+  "music_mood": "curious",
+  "ending": "कुछ भी सच में बेकार नहीं होता।",
+  "cast": [
+   {
+    "id": "A",
+    "name": "old paper maker",
+    "look": "cartoon elderly man about seventy, short and round-bellied, warm brown skin, shiny bald head, fluffy white beard and bushy white eyebrows, big kind dark eyes, signature round wire-rimmed glasses always pushed up on his forehead, loose cream long-sleeved cotton tunic with sleeves rolled to the elbows, water-stained indigo blue apron, brown leather sandals"
+   },
+   {
+    "id": "B",
+    "name": "curious granddaughter",
+    "look": "cartoon girl about eight, small and skinny, warm brown skin, two puffy black hair buns tied with bright yellow ribbons, big curious brown eyes, signature gap-toothed smile, mustard-yellow t-shirt, teal knee-length shorts, red rubber sandals"
+   }
+  ],
+  "locations": [
+   {
+    "id": "L1",
+    "look": "small timeless hand papermaking workshop, whitewashed walls, dark wooden ceiling beams, big round stone vat of milky white water with a turquoise-painted rim as the one accent colour, long stone trough, wooden screw press, pile of colourful old rags in a corner, simple uncluttered background, daytime"
+   },
+   {
+    "id": "L2",
+    "look": "simple open rooftop drying yard, ropes strung between two wooden poles, rows of white paper sheets hanging, low terracotta-tile parapet as the accent colour, plain wide sky, seen at dusk with a rising moon and again at sunrise"
+   }
+  ],
+  "scenes": [
+   {
+    "shot": "medium",
+    "image_prompt": "The old paper maker A thrusts a torn faded blue cotton shirt high above his head like a trophy, grinning wide with eyebrows raised in a bold promise, standing beside the turquoise-rimmed stone vat, rag pile behind him",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "warm window light from the left, soft shadows",
+    "camera": "zoom_in",
+    "music": "calm",
+    "query": "old cotton rags",
+    "caption": "कपड़े से कागज़? सच में?",
+    "narration": "ये फटी पुरानी कमीज़ देख रहे हो? दादू इससे कागज़ बनाएँगे।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "",
+    "ambience": "workshop",
+    "hush": false,
+    "seconds": 3.85,
+    "move": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "A rips the blue cotton shirt into thin strips with a determined grunt, strips dropping into a wooden tub of water, the frayed edge of one strip showing long strong threads poking out",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "warm window light from the left, soft shadows",
+    "camera": "pan_right",
+    "music": "calm",
+    "query": "tearing cloth strips",
+    "caption": "सूती कपड़ा, बढ़िया चुनाव",
+    "narration": "दादू कपड़े चिंदी-चिंदी फाड़ते हैं। सूती क्यों? उसके रेशे मज़बूत होते हैं।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "fabric tearing",
+    "ambience": "workshop",
+    "hush": false,
+    "seconds": 4.0,
+    "move": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "A stands at the long stone trough full of soaked rag strips, a huge wooden mallet raised high above his head in both hands, cheeks puffed, sweat on his brow, about to strike",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "warm window light from the left, dust motes in the beam",
+    "camera": "zoom_out",
+    "music": "build",
+    "query": "beating rags mallet",
+    "caption": "घंटों तक, बिना रुके",
+    "narration": "पर टुकड़े अब भी कपड़ा हैं, तो दादू उन्हें घंटों कूटते हैं।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "wooden mallet thud",
+    "ambience": "workshop",
+    "hush": false,
+    "seconds": 4.0,
+    "move": "Same framing: A has smashed the wooden mallet down into the soaked rag strips in the trough, body bent forward, sweat drops flying and water splashing up in big cartoon arcs"
+   },
+   {
+    "shot": "extreme close-up",
+    "image_prompt": "Cartoon cutaway inside the trough: a big magnifying circle shows a rag scrap unravelling into thousands of tiny white threads that swirl free like noodles in milky soup",
+    "cast": [],
+    "location": "L1",
+    "lighting": "soft glowing light inside the magnifying circle",
+    "camera": "zoom_in",
+    "music": "build",
+    "query": "paper pulp fibers",
+    "caption": "कपड़ा अब सूप जैसा",
+    "narration": "कूटते-कूटते कपड़ा खुलता है, और लाखों बारीक रेशे तैरने लगते हैं।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "water bubbling",
+    "ambience": "workshop",
+    "hush": false,
+    "seconds": 3.7,
+    "move": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "A tips a bucket of thick white pulp into the big turquoise-rimmed vat while granddaughter B leans on the rim, nose wrinkled, tongue out, mouth open complaining",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L1",
+    "lighting": "warm window light from the left, soft shadows",
+    "camera": "pan_left",
+    "music": "tension",
+    "query": "pouring pulp vat",
+    "caption": "पानी में कागज़ कहाँ?",
+    "narration": "घोल हौज़ में जाता है, तो दादू की पोती मुँह बनाती है।",
+    "dialogue": "ये तो बस पानी है!",
+    "dialogue_voice": "girl",
+    "sfx": "bucket pouring water",
+    "ambience": "workshop",
+    "hush": false,
+    "seconds": 5.5,
+    "move": ""
+   },
+   {
+    "shot": "over-the-shoulder",
+    "image_prompt": "Over B's shoulder, A gives a sly knowing smile and slides a rectangular wooden frame with fine mesh deep into the milky vat at an angle, B's buns tilting in doubt",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L1",
+    "lighting": "warm window light from the left, gentle rim light on the frame",
+    "camera": "zoom_in",
+    "music": "silence",
+    "query": "dipping paper mould",
+    "caption": "असली राज़ यहीं छुपा है",
+    "narration": "पर दादू मुस्कुराकर जाली वाला लकड़ी का फ्रेम हौज़ में डुबोते हैं।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "water splash",
+    "ambience": "workshop",
+    "hush": false,
+    "seconds": 4.0,
+    "move": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "A grips the wooden mesh frame just breaking the milky surface of the turquoise-rimmed vat, starting to lift it level, eyes fixed on it in concentration",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "bright warm backlight making the water drops sparkle",
+    "camera": "pan_up",
+    "music": "peak",
+    "query": "lifting paper mould",
+    "caption": "",
+    "narration": "फ्रेम उठता है, पानी झरता है, और बचती है रेशों की पतली चादर।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "water dripping",
+    "ambience": "workshop",
+    "hush": true,
+    "seconds": 4.3,
+    "move": "Same framing: A holds the frame lifted level above the vat, sparkling water streaming down through the mesh, an even thin white wet layer of fibres left on top, his eyes wide and shining with pride"
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "A hangs his whole weight on the long handle of the wooden screw press, feet comically off the floor, a stack of wet sheets between grey felt blankets squirting jets of water, B shielding her face and laughing",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L1",
+    "lighting": "warm window light from the left, soft shadows",
+    "camera": "pan_right",
+    "music": "release",
+    "query": "paper press felts",
+    "caption": "हर बूँद बाहर निकले",
+    "narration": "तो दादू ऊनी कंबलों के बीच रखी चादरें प्रेस से निचोड़ते हैं।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "wooden press creak",
+    "ambience": "workshop",
+    "hush": false,
+    "seconds": 4.0,
+    "move": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "Rows of damp white sheets sway on ropes at dusk while soft cartoon wind swirls lift tiny water droplets off them; B sits hugging her knees on a stool, sleepy eyes fixed on the sheets, moon rising",
+    "cast": [
+     "B"
+    ],
+    "location": "L2",
+    "lighting": "cool dusk light with a pale moon glow",
+    "camera": "pan_left",
+    "music": "build",
+    "query": "paper drying line",
+    "caption": "बस एक रात का इंतज़ार",
+    "narration": "पन्ने रस्सी पर टँगते हैं, और रात भर हवा नमी चुराती है।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "",
+    "ambience": "wind",
+    "hush": false,
+    "seconds": 4.0,
+    "move": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "At sunrise B grips a crisp white sheet hanging on the rope and tugs it down, cartoon crinkle lines popping around it, mouth wide open shouting in joy, A smiling behind her",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L2",
+    "lighting": "golden sunrise light from the right, long soft shadows",
+    "camera": "zoom_in",
+    "music": "peak",
+    "query": "girl holding handmade paper",
+    "caption": "",
+    "narration": "सुबह पोती पन्ना उतारती है, वो खड़खड़ाता है, और वो उछलती है।",
+    "dialogue": "सच में कागज़ बन गया!",
+    "dialogue_voice": "girl",
+    "sfx": "paper crinkle",
+    "ambience": "wind",
+    "hush": true,
+    "seconds": 5.5,
+    "move": "Same framing: B leaps high off the ground holding the crisp sheet above her head, mouth wide open shouting, while A laughs behind her"
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "B sits at a wooden table beside the turquoise-rimmed vat writing with a dip pen on the crisp white handmade sheet, faint unreadable wavy ink lines forming, a small thought bubble above showing the torn blue shirt in a trash bin, A watching proudly",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L1",
+    "lighting": "warm window light from the left, soft shadows",
+    "camera": "zoom_out",
+    "music": "release",
+    "query": "writing on handmade paper",
+    "caption": "फटा कपड़ा, नई कहानी",
+    "narration": "जो कमीज़ कूड़े में जाती, उसी पर अब कोई कहानी लिखेगा।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "",
+    "ambience": "workshop",
+    "hush": false,
+    "seconds": 3.7,
+    "move": ""
+   }
+  ],
+  "fact_flags": [
+   "Scene 2 caption: 'only cotton will work' is wrong. Linen rags were also widely used for handmade paper, so the caption now says cotton is a "
+  ],
+  "characters": "",
+  "genre": "explainer",
+  "headline": "",
+  "subline": ""
+ },
+ "written": "2026-12-11T05:24Z"
+}

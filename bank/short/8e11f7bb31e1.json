@@ -1,0 +1,322 @@
+{
+ "seq": 27,
+ "genre": "fact",
+ "idea": "A male weaverbird ties real knots in strips of grass with his beak to weave a hanging nest, and if the female inspects it and flies away unimpressed, he tears it apart and starts again from scratch.",
+ "storyboard": {
+  "logline": "A male weaverbird wants a female to choose the hanging nest he knots from strips of grass, but when she inspects it and flies off unimpressed, he tears it apart and rebuilds from scratch until she finally moves in.",
+  "beats": [
+   "A male weaverbird hangs upside down, tying a real knot in grass, which raises a question: why?",
+   "So he tears long strips from tall grass and flies hundreds of trips.",
+   "So, with no hands at all, he wraps each strip and pulls a tight knot.",
+   "So the knots grow into a hanging nest, and he hangs under it and calls out.",
+   "So a female lands and tests every wall and every knot.",
+   "But she is not impressed and flies away without looking back.",
+   "So he rips his own nest apart, strip by strip.",
+   "So he brings fresh grass and ties the very first knot again.",
+   "So the new nest is tighter than before, but he can only wait.",
+   "But this time the female tests it and slips inside.",
+   "So she has said yes, and he is already tying his next knot."
+  ],
+  "title": "बया पक्षी का घोंसला: मादा ना कहे तो तोड़कर फिर बनाता है",
+  "description": "बया पक्षी अपनी चोंच से घास में असली गाँठें बाँधकर लटकता घोंसला बुनता है।\nनर बया सैकड़ों चक्कर लगाकर घास की लंबी पट्टियाँ लाता है और उल्टा लटककर मादा को बुलाता है।\nअगर मादा घोंसला परखकर उड़ जाए, तो वो पूरा घोंसला तोड़कर बिल्कुल शुरू से नया बनाता है।\nये weaver bird का सच्चा fact है, कार्टून कहानी के अंदाज़ में।\nऐसे ही मज़ेदार facts और कहानियों के लिए चैनल सब्सक्राइब करें।",
+  "hashtags": [
+   "#बयापक्षी",
+   "#WeaverBird",
+   "#AnimalFacts",
+   "#हिंदीफैक्ट्स",
+   "#NatureFacts"
+  ],
+  "tags": [
+   "animal facts",
+   "bird facts",
+   "weaver bird",
+   "weaver bird nest",
+   "baya weaver",
+   "बया पक्षी",
+   "बया पक्षी का घोंसला",
+   "baya pakshi ka ghosla",
+   "पक्षी का घोंसला कैसे बनता है",
+   "bird nest making",
+   "weaver bird knot",
+   "hindi facts",
+   "amazing facts in hindi",
+   "जानवरों के रोचक तथ्य",
+   "nature facts hindi"
+  ],
+  "social_caption": "बया पक्षी चोंच से घास में असली गाँठें बाँधकर घोंसला बुनता है।\nऔर अगर मादा को पसंद न आए, तो पूरा तोड़कर फिर से शुरू करता है 🐦\n#बयापक्षी #WeaverBird #AnimalFacts #BirdFacts #हिंदीफैक्ट्स #NatureFacts #प्रकृति #HindiFacts #NeverGiveUp #CartoonFacts",
+  "thumbnail_prompt": "A hangs upside down from a half-torn green grass nest, beak stuffed with ripped grass strips, eyes huge with stubborn determination, while B flies away in the background with her beak in the air; simple golden-lit acacia branch, clean pale blue sky space at the top of the vertical frame",
+  "thumbnail_text": "REJECTED? START AGAIN",
+  "style": "2D hand-drawn cartoon illustration, bold clean black outlines, flat cel-shaded colours, bright saturated palette, simple expressive characters with big eyes, flat hand-drawn animated TV series look",
+  "grade": "golden",
+  "music_mood": "uplifting",
+  "ending": "हार मत मानो, अगली गाँठ बाँधो।",
+  "cast": [
+   {
+    "id": "A",
+    "name": "male weaverbird",
+    "look": "small sparrow-sized cartoon songbird, adult male, round plump body, bright golden-yellow head, crown and chest, dark brown-black face mask around big shiny black eyes, streaky brown and black back and wings, thick cone-shaped cream beak, thin pinkish legs; signature feature: a spiky golden-yellow crown tuft that stands up when he feels strongly; no clothes"
+   },
+   {
+    "id": "B",
+    "name": "female weaverbird",
+    "look": "small sparrow-sized cartoon songbird, adult female, same size as A, soft rounded body, plain sandy-brown and buff feathers with no yellow at all, pale cream eyebrow stripe above big dark eyes with long lashes, pinkish cone-shaped beak, thin pinkish legs; signature feature: one expressive raised eyebrow stripe that makes her look like a picky inspector; no clothes"
+   }
+  ],
+  "locations": [
+   {
+    "id": "L1",
+    "look": "a single thorny acacia branch reaching out over a calm blue pond, simple open pale blue sky behind, golden early-morning sunlight, minimal background, the branch tip where the green woven grass nest hangs, accent colour warm golden-yellow"
+   },
+   {
+    "id": "L2",
+    "look": "a meadow of tall bright green grass blades swaying under a clear pale blue sky, golden early-morning sunlight, simple flat shapes, accent colour fresh leaf green"
+   }
+  ],
+  "scenes": [
+   {
+    "shot": "close-up",
+    "image_prompt": "A hangs upside down by his feet from a thorny branch tip, beak gripping a long green grass strip and yanking a knot tight, cheeks puffed with effort, eyes squeezed in fierce focus, crown tuft standing up, a half-woven green grass ring dangling below him",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "golden morning sunlight from the right, soft warm shadows",
+    "camera": "zoom_in",
+    "music": "calm",
+    "query": "weaver bird nest",
+    "caption": "एक हाँ के लिए सैकड़ों गाँठें",
+    "narration": "ये नर बया पक्षी चोंच से घास में असली गाँठें बाँधता है। पर क्यों?",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "branch creak",
+    "ambience": "pond breeze",
+    "hush": false,
+    "seconds": 4.6,
+    "move": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "A zooms low over tall swaying grass, ripping a long ribbon-like green strip off a grass blade with his beak, the strip trailing behind him like a streamer, eyes wide and determined, faint motion lines showing many trips back and forth",
+    "cast": [
+     "A"
+    ],
+    "location": "L2",
+    "lighting": "bright golden morning light from behind, long soft shadows on the grass",
+    "camera": "pan_right",
+    "music": "calm",
+    "query": "bird flying grass",
+    "caption": "बिल्कुल अकेले, सुबह से शाम",
+    "narration": "पहले वो घास की लंबी पट्टियाँ चीरकर सैकड़ों चक्कर लगाता है।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "grass tearing",
+    "ambience": "meadow wind",
+    "hush": false,
+    "seconds": 3.85,
+    "move": ""
+   },
+   {
+    "shot": "extreme close-up",
+    "image_prompt": "cartoon magnified cutaway bubble: A's beak loops a green grass strip around a twig, pushes the end through the loop and pulls it into a tight knot, a little sparkle bursting from the finished knot, A's big eye proud and amazed at the edge of frame",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "warm golden backlight, bright rim light on the grass strip",
+    "camera": "zoom_in",
+    "music": "build",
+    "query": "bird beak weaving",
+    "caption": "तेज़ हवा में भी मज़बूत",
+    "narration": "न हाथ, न उँगलियाँ, फिर भी वो पट्टी लपेटकर गाँठ कसता है!",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "rope tightening",
+    "ambience": "pond breeze",
+    "hush": false,
+    "seconds": 4.0,
+    "move": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "A hangs upside down beneath a finished round green grass nest at the branch tip, wings flapping wildly, beak wide open calling out, chest puffed, golden crown tuft standing tall",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "golden morning sunlight from the right, soft shadows",
+    "camera": "pan_up",
+    "music": "build",
+    "query": "bird hanging nest",
+    "caption": "अब बस उसकी नज़र चाहिए",
+    "narration": "घोंसला बनते ही वो उल्टा लटककर पंख फड़फड़ाता है और पुकारता है।",
+    "dialogue": "आओ, देखो मेरा घर!",
+    "dialogue_voice": "creature",
+    "sfx": "wings flapping",
+    "ambience": "pond breeze",
+    "hush": false,
+    "seconds": 5.2,
+    "move": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "B clings to the side of the green nest, tugging a grass strip with her beak and squinting at a knot with one raised eyebrow, while A freezes beside her with huge hopeful eyes and wings clasped together",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L1",
+    "lighting": "golden morning sunlight from the right, soft shadows",
+    "camera": "zoom_in",
+    "music": "tension",
+    "query": "bird inspecting nest",
+    "caption": "उसका फ़ैसला ही सब कुछ",
+    "narration": "तो एक मादा आती है, और हर दीवार, हर गाँठ परखती है।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "",
+    "ambience": "pond breeze",
+    "hush": false,
+    "seconds": 4.0,
+    "move": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "B perches on the rim of the green nest, already turning her back on it with her beak lifted in the air and wings starting to open, while small A hangs from the nest with hopeful wide eyes and crown tuft raised",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L1",
+    "lighting": "sun slipping behind a small cloud, cooler soft light, long shadow over the nest",
+    "camera": "zoom_out",
+    "music": "tension",
+    "query": "bird flying away nest",
+    "caption": "",
+    "narration": "पर उसे घोंसला पसंद नहीं आया। वो बिना पलटे उड़ जाती है।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "wings whoosh",
+    "ambience": "pond breeze",
+    "hush": true,
+    "seconds": 4.0,
+    "move": "B is now in the air flying away from the nest, back turned and beak still in the air, never looking back, while A hangs from the nest with his jaw dropped, wings drooping and crown tuft flattened, a few loose grass bits drifting down"
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "A clamps his beak onto a strip of his own still-whole green grass nest and yanks hard, beak open mid-shout, eyes blazing with a stubborn grin, the first loose strands springing free",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "golden sunlight returning from the right, bright and lively",
+    "camera": "pan_left",
+    "music": "build",
+    "query": "weaverbird destroying nest",
+    "caption": "दिनों की मेहनत, पल में ख़त्म",
+    "narration": "तो वो अपना ही घोंसला चोंच से नोच-नोचकर तोड़ डालता है।",
+    "dialogue": "कोई बात नहीं, फिर से!",
+    "dialogue_voice": "creature",
+    "sfx": "dry grass ripping",
+    "ambience": "pond breeze",
+    "hush": false,
+    "seconds": 4.9,
+    "move": "Half the nest is now gone, green grass strips flying everywhere like confetti, A tossing a torn clump aside with his beak still open mid-shout and the stubborn grin wider"
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "A perches on the bare branch tip holding a fresh bright green grass strip, tying the very first small loop of a new ring, tongue poking out in deep concentration, crown tuft standing up again",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "fresh golden morning light from the right, crisp soft shadows",
+    "camera": "zoom_in",
+    "music": "build",
+    "query": "bird building nest",
+    "caption": "बिल्कुल शुरू से, बिना शिकायत",
+    "narration": "फिर ताज़ी घास लाकर, पहली गाँठ से सब दोबारा शुरू करता है।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "",
+    "ambience": "pond breeze",
+    "hush": false,
+    "seconds": 4.0,
+    "move": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "a brand-new, bigger, neater green nest with a long entrance tube hangs from the branch tip, and A clings to its top rigid as a statue, cheeks puffed holding his breath, eyes huge, staring at the empty sky",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "golden morning sunlight from the right, glowing rim light on the nest",
+    "camera": "pan_up",
+    "music": "silence",
+    "query": "woven bird nest",
+    "caption": "क्या इस बार चलेगा?",
+    "narration": "नया घोंसला तैयार है। वो साँस रोके इंतज़ार करता है।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "",
+    "ambience": "pond breeze",
+    "hush": false,
+    "seconds": 4.0,
+    "move": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "B clings to the mouth of the nest's entrance tube, poking her head in to inspect it, while A grips the branch above frozen stiff with huge hopeful eyes and wings clasped",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L1",
+    "lighting": "bright golden sunlight flooding from the right, warm glow",
+    "camera": "zoom_out",
+    "music": "peak",
+    "query": "female bird entering nest",
+    "caption": "",
+    "narration": "मादा फिर आती है, परखती है, और सीधे अंदर चली जाती है!",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "",
+    "ambience": "pond breeze",
+    "hush": false,
+    "seconds": 4.0,
+    "move": "Only B's tail feathers are left vanishing into the entrance tube as she slips inside, while A has burst off the branch in a mid-air leap of joy, wings flung wide, beak open in a huge grin, crown tuft bursting upward"
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "A hangs upside down by his feet from the nest's branch tip, beak gripping a green grass strip and pulling one more knot tight with a happy closed-eye smile, while B peeks out of the entrance tube below with a soft smile",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L1",
+    "lighting": "golden morning sunlight from the right, soft warm shadows",
+    "camera": "zoom_in",
+    "music": "release",
+    "query": "weaver bird knot",
+    "caption": "उसने हाँ कह दी",
+    "narration": "मतलब हाँ! हारने वाले रुकते हैं, बुनकर बस अगली गाँठ बाँधते हैं।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "grass rustle",
+    "ambience": "pond breeze",
+    "hush": false,
+    "seconds": 4.0,
+    "move": ""
+   }
+  ],
+  "fact_flags": [
+   "Scene 3 caption: 'never comes undone even in a storm' is an absolute claim; softened to say the knots stay strong in strong wind.",
+   "Scene 9 narration: the claim that the new nest is even tighter isn't documented; changed to simply say the new nest is ready."
+  ],
+  "characters": "",
+  "genre": "fact",
+  "headline": "",
+  "subline": ""
+ },
+ "written": "2026-12-11T05:12Z"
+}

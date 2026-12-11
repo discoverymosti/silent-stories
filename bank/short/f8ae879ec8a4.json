@@ -1,0 +1,324 @@
+{
+ "seq": 35,
+ "genre": "explainer",
+ "idea": "How a wooden pencil is made: powdered graphite and clay are mixed, pressed into thin rods and baked hard, then laid into grooved cedar slats that are glued together, sliced into pencils and painted yellow.",
+ "storyboard": {
+  "logline": "A curious girl wants to know how the black line got inside her wooden pencil when there is no hole, and a factory worker shows her graphite dough pressed into rods, baked hard and sandwiched between grooved cedar slats, until she learns every pencil is a tiny wooden sandwich.",
+  "beats": [
+   "A girl stares at her pencil tip: how did the black line get inside the wood with no hole?",
+   "So we go to a pencil factory, where it all starts with soft black graphite powder that stains her fingers.",
+   "But graphite alone is too soft, so the worker mixes it with clay and water into a thick dough.",
+   "So the dough is squeezed through a tiny hole into long thin rods, and the girl shouts that they look like noodles.",
+   "But wet rods would crumble, so the worker bakes them in a furnace at about a thousand degrees.",
+   "So the rods come out rock hard, and now they need a home: a slat of sweet-smelling cedar wood.",
+   "But the slat is not flat; it has grooves cut exactly the size of the rods.",
+   "So the worker lays one rod in each groove, and the girl starts to understand.",
+   "So a second grooved slat is glued on top, closing it like a sandwich.",
+   "So the sandwich is sliced into separate pencils, and the worker laughs that no hole was ever drilled.",
+   "So each pencil gets painted yellow and reaches the girl's desk, a tiny wooden sandwich."
+  ],
+  "title": "पेंसिल कैसे बनती है? ग्रेफाइट की छड़ और लकड़ी का सैंडविच",
+  "description": "पेंसिल कैसे बनती है? लकड़ी में काली लाइन बिना कोई छेद किए पहुँचती है।\nग्रेफाइट पाउडर में मिट्टी और पानी मिलाकर पतली छड़ें बनती हैं, जो लगभग हज़ार डिग्री पर पकती हैं।\nफिर ये छड़ें देवदार की नाली वाली तख़्तियों में रखकर गोंद से चिपका दी जाती हैं।\nएक लकड़ी के सैंडविच से कई पेंसिलें कटती हैं और उन पर पीला रंग चढ़ता है।\nऐसी ही आवाज़ में सुनाई गई कहानियों के लिए चैनल को सब्सक्राइब करें।",
+  "hashtags": [
+   "#पेंसिल",
+   "#HowItsMade",
+   "#HindiFacts",
+   "#विज्ञान"
+  ],
+  "tags": [
+   "how it's made",
+   "how pencils are made",
+   "पेंसिल कैसे बनती है",
+   "pencil kaise banti hai",
+   "pencil factory",
+   "pencil making process",
+   "graphite pencil",
+   "wooden pencil making",
+   "cedar wood pencil",
+   "pencil lead kaise dalte hai",
+   "kaise banta hai",
+   "science facts hindi",
+   "hindi explainer",
+   "विज्ञान की बातें"
+  ],
+  "social_caption": "पेंसिल की काली लाइन लकड़ी के अंदर घुसती कैसे है? जवाब है एक छोटा-सा सैंडविच ✏️\nग्रेफाइट, मिट्टी, भट्टी और देवदार की लकड़ी, पूरी कहानी एक मिनट से कम में।\n#पेंसिल #HowItsMade #HindiFacts #विज्ञान #PencilFactory #ScienceForKids #हिंदी #FactoryProcess #LearnInHindi",
+  "thumbnail_prompt": "A holds up a giant sliced cedar wood sandwich showing a row of black graphite dots inside, jaw dropped, eyes huge behind her red glasses; B grins proudly behind her with his thick grey moustache; bright pencil factory with a teal accent, clean empty space at the top of the vertical frame",
+  "thumbnail_text": "NO HOLE DRILLED",
+  "style": "2D hand-drawn cartoon illustration, bold clean black outlines, flat cel-shaded colours, bright saturated palette, simple expressive characters with big eyes, flat hand-drawn animated TV series look",
+  "grade": "warm",
+  "music_mood": "curious",
+  "ending": "हर पेंसिल में छुपा है एक सैंडविच",
+  "cast": [
+   {
+    "id": "A",
+    "name": "curious girl",
+    "look": "cartoon girl about 9 years old, small and slim, warm brown skin, curly black hair in two round puffs tied with yellow bands, big round dark brown eyes, signature round red glasses, wears a teal t-shirt with a small white star, orange knee-length shorts and white sneakers"
+   },
+   {
+    "id": "B",
+    "name": "pencil factory worker",
+    "look": "cartoon East Asian man in his 50s, tall with a round belly, light tan skin, short grey hair, big round black eyes, signature thick grey walrus moustache, wears blue overalls over a white t-shirt, a white flat cap and thick brown work gloves"
+   }
+  ],
+  "locations": [
+   {
+    "id": "L1",
+    "look": "a child's simple light-wood study desk by a sunny window at home, morning, pale cream wall, one sheet of white paper on the desk, one bright yellow cup as the accent colour, uncluttered"
+   },
+   {
+    "id": "L2",
+    "look": "a bright clean pencil factory floor, daytime, smooth grey concrete floor, white walls, simple rounded grey machines and a long wooden workbench, one teal-blue conveyor belt as the accent colour, uncluttered"
+   },
+   {
+    "id": "L3",
+    "look": "a pencil factory kiln room, daytime, dark grey brick walls, one big rounded brick furnace with a glowing orange open door, a metal rack of trays, warm orange accent glow, uncluttered"
+   }
+  ],
+  "scenes": [
+   {
+    "shot": "close-up",
+    "image_prompt": "A leans over her desk holding a sharpened yellow pencil right up to her face, eyes huge and slightly crossed as she stares at the black tip poking out of the wood, mouth open in a big puzzled O, a scribbled line on the paper below",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "warm morning window light from the left, soft shadows",
+    "camera": "zoom_in",
+    "music": "calm",
+    "query": "girl holding pencil",
+    "caption": "कोई छेद नहीं दिखता",
+    "narration": "रोज़ करोड़ों पेंसिलें घिसती हैं, पर लकड़ी में ये काली लाइन घुसी कैसे?",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "pencil scribble",
+    "ambience": "morning birds",
+    "hush": false,
+    "seconds": 4.32,
+    "move": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "B pours a shiny stream of black graphite powder from a sack into a big steel bowl; A reaches one clean fingertip toward the soft black powder, curious and eager",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L2",
+    "lighting": "bright even daylight from high windows",
+    "camera": "pan_right",
+    "music": "calm",
+    "query": "graphite powder pouring",
+    "caption": "खदान से निकला ग्रेफाइट",
+    "narration": "शुरुआत होती है ग्रेफाइट से, ऐसा पाउडर कि छूते ही उँगलियाँ काली!",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "powder pouring",
+    "ambience": "factory hum",
+    "hush": false,
+    "seconds": 4.03,
+    "move": "Same framing a moment later: A has poked the powder and now holds up her blackened fingertips in front of her face, gasping and laughing, while B keeps pouring the black stream into the bowl"
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "B, sleeves rolled up and straining with effort, tips a bucket of grey clay and a splash of water into a giant churning mixer as a thick grey-black dough forms; A stands on tiptoe beside it, peering in with wide curious eyes",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L2",
+    "lighting": "bright even daylight, soft shadows under the machine",
+    "camera": "zoom_out",
+    "music": "build",
+    "query": "industrial mixer dough",
+    "caption": "ज़्यादा मिट्टी, सख़्त पेंसिल",
+    "narration": "पर अकेला ग्रेफाइट बहुत नरम है, तो इसमें मिट्टी-पानी मिलाकर गूँधते हैं।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "machine whirring",
+    "ambience": "factory hum",
+    "hush": false,
+    "seconds": 4.03,
+    "move": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "A machine nozzle squeezes the dark dough into long thin black rods that curl out like noodles; A points at them, mouth wide open, shouting and laughing, while B chuckles behind her",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L2",
+    "lighting": "bright daylight with a teal reflection from the conveyor belt",
+    "camera": "pan_left",
+    "music": "build",
+    "query": "clay extrusion machine",
+    "caption": "",
+    "narration": "फिर आटे को बारीक छेद से दबाते हैं, और नन्ही मेहमान चिल्लाई",
+    "dialogue": "ये तो नूडल्स!",
+    "dialogue_voice": "girl",
+    "sfx": "clay squish",
+    "ambience": "factory hum",
+    "hush": false,
+    "seconds": 4.91,
+    "move": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "B in thick gloves holds a metal tray of thin black rods at the glowing orange mouth of the brick furnace, starting to slide it in, leaning back and squinting from the heat, cartoon sweat drops flying off his moustache",
+    "cast": [
+     "B"
+    ],
+    "location": "L3",
+    "lighting": "strong orange glow from the furnace door, deep warm shadows",
+    "camera": "zoom_in",
+    "music": "build",
+    "query": "kiln furnace tray loading",
+    "caption": "घंटों तक तेज़ आग",
+    "narration": "पर गीली छड़ें टूटेंगी, इसलिए इन्हें लगभग हज़ार डिग्री पर पकाते हैं।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "furnace roar",
+    "ambience": "factory hum",
+    "hush": false,
+    "seconds": 4.03,
+    "move": "Same framing a moment later: the tray of black rods is pushed fully inside the glowing furnace, orange light blazing over it, and B steps back wiping his brow with his gloved hand"
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "B proudly holds up a thin flat reddish-brown cedar slat in one hand and a bundle of hard black rods in the other; A sniffs the wood with closed eyes and a dreamy happy smile",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L2",
+    "lighting": "warm daylight from the right, soft shadows",
+    "camera": "pan_up",
+    "music": "build",
+    "query": "cedar wood slat",
+    "caption": "छीलने में आसान लकड़ी",
+    "narration": "अब इन पत्थर-सी सख़्त छड़ों को घर चाहिए, देवदार की खुशबूदार तख़्ती।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "",
+    "ambience": "factory hum",
+    "hush": false,
+    "seconds": 4.03,
+    "move": ""
+   },
+   {
+    "shot": "extreme close-up",
+    "image_prompt": "A's fingertip slides along one of a neat row of half-round grooves cut into the reddish cedar slat, her face peeking over the top edge with eyebrows shot up in surprise behind her red glasses",
+    "cast": [
+     "A"
+    ],
+    "location": "L2",
+    "lighting": "soft top light making the grooves cast small shadows",
+    "camera": "pan_right",
+    "music": "tension",
+    "query": "grooved wood",
+    "caption": "बिल्कुल छड़ के नाप की",
+    "narration": "पर देखो, तख़्ती में नालियाँ कटी हैं, जैसे सीट पहले से बुक!",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "",
+    "ambience": "factory hum",
+    "hush": false,
+    "seconds": 4.03,
+    "move": ""
+   },
+   {
+    "shot": "over-the-shoulder",
+    "image_prompt": "Over A's curly hair puffs in the foreground, B carefully lays one thin black rod into each groove of the cedar slat, tongue poking out in concentration; A's head tilts as a light of understanding grows on her face",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L2",
+    "lighting": "focused warm light on the workbench, softer background",
+    "camera": "zoom_in",
+    "music": "tension",
+    "query": "pencil factory process",
+    "caption": "आधा राज़ खुला",
+    "narration": "तो हर नाली में एक छड़ लेटती है, और राज़ खुलने लगता है।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "wood tap",
+    "ambience": "factory hum",
+    "hush": false,
+    "seconds": 4.32,
+    "move": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "B holds a second grooved cedar slat, its underside shiny with glue, hovering just above the slat full of black rods, about to close it like a sandwich; A watches closely, her red glasses perched on her nose",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L2",
+    "lighting": "bright spotlight-like light on the wooden sandwich, background softly dimmed",
+    "camera": "zoom_in",
+    "music": "silence",
+    "query": "gluing wood slats",
+    "caption": "",
+    "narration": "ऊपर दूसरी नाली वाली तख़्ती गोंद से चिपकती है, बिल्कुल सैंडविच जैसे।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "",
+    "ambience": "factory hum",
+    "hush": true,
+    "seconds": 4.03,
+    "move": "Same framing a moment later: B has pressed the top slat down flat onto the rods, glue squeezing at the edges, the two slats closed like a sandwich; A's jaw has dropped and her red glasses have slid down to the tip of her nose"
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "A spinning saw machine slices the glued cedar sandwich into separate pencil sticks, each cut end showing a black dot of graphite; B laughs with mouth wide open, clearly speaking as he points at the ends, while A stares in amazement with both hands on her cheeks",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L2",
+    "lighting": "bright daylight with a teal accent glow from the conveyor belt",
+    "camera": "zoom_out",
+    "music": "peak",
+    "query": "saw cutting pencils",
+    "caption": "एक सैंडविच, कई पेंसिलें",
+    "narration": "फिर सैंडविच कटकर अलग-अलग पेंसिलें बनती हैं, और कारीगर ने हँसकर कहा",
+    "dialogue": "छेद? कभी नहीं!",
+    "dialogue_voice": "man",
+    "sfx": "saw cutting wood",
+    "ambience": "factory hum",
+    "hush": false,
+    "seconds": 4.91,
+    "move": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "A back at her desk holds a glossy freshly painted yellow pencil up to her face exactly like the first shot, now grinning knowingly and winking at the black tip",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "warm morning window light from the left, soft shadows",
+    "camera": "zoom_in",
+    "music": "release",
+    "query": "yellow pencil desk",
+    "caption": "छेद कभी था ही नहीं",
+    "narration": "पीला रंग पहनकर ये तुम्हारी मेज़ तक आती है, छोटा-सा लकड़ी का सैंडविच।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "pencil tap",
+    "ambience": "morning birds",
+    "hush": false,
+    "seconds": 4.32,
+    "move": ""
+   }
+  ],
+  "fact_flags": [],
+  "characters": "",
+  "genre": "explainer",
+  "headline": "",
+  "subline": ""
+ },
+ "written": "2026-12-11T05:40Z"
+}

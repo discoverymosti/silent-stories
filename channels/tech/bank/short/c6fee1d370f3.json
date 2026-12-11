@@ -1,0 +1,275 @@
+{
+ "seq": 23,
+ "genre": "hacks",
+ "idea": "3 hidden phone tricks most people never try: double-tap the back of your phone to trigger a shortcut (Back Tap on iPhone, Quick Tap on Pixel), capture a whole long webpage with a scrolling screenshot, and open the built-in Magnifier as a zoom-in lens.",
+ "storyboard": {
+  "logline": "Most people never use three tricks already built into their phone, and this video shows exactly where to tap for Back Tap or Quick Tap, the full-page scrolling screenshot, and the built-in Magnifier.",
+  "beats": [
+   "A phone glows in a robot guide's hand: it hides three tricks most people never try.",
+   "Trick one: the phone can sense taps on its back, like a hidden button.",
+   "The setting lives in Back Tap on iPhone and Quick Tap on Pixel.",
+   "Set it to screenshot, and two taps on the back capture the screen.",
+   "Trick two: a normal screenshot cuts off a long webpage.",
+   "Take a screenshot, tap the preview, then choose Full Page or Capture more.",
+   "The whole page saves as one long file.",
+   "Trick three: tiny print on a pill bottle is hard to read.",
+   "Search your apps for Magnifier; it's already built in.",
+   "Zoom and light turn tiny print into giant letters.",
+   "Back to the glowing phone: all three tricks were in your pocket all along."
+  ],
+  "title": "3 Hidden Phone Tricks Most People Never Try",
+  "description": "3 hidden phone tricks most people never try, already built into your iPhone or Pixel.\nDouble-tap the back of your phone with Back Tap or Quick Tap to take a screenshot.\nCapture a whole long webpage with a scrolling screenshot, then zoom into tiny print with the built-in Magnifier.\nNo downloads needed, just settings you already have.\nSubscribe to Discovery Mosti TECH for tech explained simply.",
+  "hashtags": [
+   "#PhoneTricks",
+   "#PhoneHacks",
+   "#iPhoneTips",
+   "#AndroidTips",
+   "#TechTips"
+  ],
+  "tags": [
+   "phone tricks",
+   "phone hacks",
+   "hidden phone features",
+   "iPhone tips",
+   "Android tips",
+   "Pixel tips",
+   "Back Tap iPhone",
+   "Quick Tap Pixel",
+   "double tap back of phone",
+   "scrolling screenshot",
+   "full page screenshot iPhone",
+   "capture more screenshot Android",
+   "Magnifier app",
+   "phone magnifier for small print",
+   "phone tricks you didn't know"
+  ],
+  "social_caption": "Your phone has three hidden tricks, and most people never try a single one.\nTap the back for a screenshot, capture a whole webpage, and zoom into tiny print, no downloads needed 📱\n#PhoneTricks #PhoneHacks #iPhoneTips #AndroidTips #PixelTips #TechTips #Screenshot #Magnifier #LifeHacks #DiscoveryMostiTECH",
+  "thumbnail_prompt": "Vertical image: character A, the small white robot guide with glowing teal eyes and an orange-tipped antenna, tapping the back of a chunky generic unbranded phone with two fingers. Bright glowing ripple rings spread from the tap point. Three glowing icons float around the phone: a camera-flash burst, a long scroll of paper and a magnifying glass. Soft teal gradient background with an orange accent glow, clean empty space at the top for text, no logos, no readable text.",
+  "thumbnail_text": "TAP THE BACK",
+  "style": "3D animated cartoon, stylized characters with big expressive eyes and simple rounded shapes, bold readable silhouettes, vibrant saturated colours, soft warm lighting, polished animated family film look",
+  "grade": "teal_orange",
+  "music_mood": "curious",
+  "ending": "Share this with someone who squints at labels",
+  "headline": "3 Phone Tricks",
+  "subline": "most people never try",
+  "cast": [
+   {
+    "id": "A",
+    "name": "robot guide",
+    "look": "small friendly cartoon robot, knee-high to an adult, round egg-shaped body of glossy white plastic, dark glass visor face with big glowing teal oval eyes, signature short antenna topped with a glowing orange ball, stubby arms with three-finger hands, bright orange band around its neck like a scarf, rolls on a single small grey wheel"
+   }
+  ],
+  "locations": [
+   {
+    "id": "L1",
+    "look": "clean minimalist studio, smooth soft teal gradient wall, round glowing orange accent disc on a pale floor, bright daytime feel, no objects or clutter"
+   },
+   {
+    "id": "L2",
+    "look": "cutaway space inside a giant phone, deep navy background with glowing teal circuit lines and tiny sensor chips, orange data dots flowing along paths, diagram-like and uncluttered"
+   },
+   {
+    "id": "L3",
+    "look": "bright tidy kitchen table, pale wood top, plain cream wall behind, a small orange pill bottle as the accent colour, soft morning daylight"
+   },
+   {
+    "id": "L4",
+    "look": "clean bright digital void, soft white-to-teal gradient, floating chunky generic phone, warm orange glow lines as accents, no clutter"
+   }
+  ],
+  "scenes": [
+   {
+    "shot": "medium",
+    "image_prompt": "Robot guide A holds up a chunky generic unbranded phone, bigger than its own head, showing the back to the viewer; the back glows with three faint hidden icons under the surface like secret buttons, A's eyes wide with curiosity",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "bright soft front light, orange rim glow from the floor disc",
+    "camera": "zoom_in",
+    "music": "calm",
+    "query": "phone hidden features",
+    "caption": "Three tricks hiding in your phone",
+    "narration": "Your phone hides three tricks, and many people never try a single one.",
+    "seconds": 4.3,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "extreme close-up",
+    "image_prompt": "Cutaway of the back of a phone: a fingertip double-taps the shell, two glowing orange ripple rings spread inward and a tiny motion sensor chip lights up teal as it feels the taps",
+    "cast": [],
+    "location": "L2",
+    "lighting": "glowing teal circuit light from inside, orange highlights on the ripples",
+    "camera": "zoom_in",
+    "music": "build",
+    "query": "finger tapping phone",
+    "caption": "#1 Double-tap the back",
+    "narration": "Trick one: many phones can feel taps on the back, like a secret button.",
+    "seconds": 4.1,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "Two chunky generic phones side by side, each screen showing a simple settings menu of plain rounded rows with icons and no text; on the left phone a glowing orange path of arrows leads down through four rows to a row with a two-finger tap icon, on the right phone a shorter orange path leads to a gesture row with a tap icon, both rows with a switch turned on",
+    "cast": [],
+    "location": "L1",
+    "lighting": "soft even studio light, screen glow on the teal wall",
+    "camera": "pan_up",
+    "music": "build",
+    "query": "phone settings menu",
+    "caption": "Back Tap or Quick Tap",
+    "narration": "On iPhone: Settings, Accessibility, Touch, Back Tap. On Pixel, it's Quick Tap under Gestures.",
+    "seconds": 4.4,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "Cutaway phone: a fingertip double-taps the back, two orange tap ripples send a stream of glowing orange dots racing through the teal circuits toward the screen, which still shows a plain page",
+    "cast": [],
+    "location": "L2",
+    "lighting": "bright white flash from the screen, teal circuit glow",
+    "camera": "zoom_out",
+    "music": "build",
+    "query": "phone screenshot capture",
+    "caption": "",
+    "narration": "Choose screenshot. Now two quick taps on the back, and snap, it's saved.",
+    "seconds": 4.1,
+    "move": "Same cutaway phone and framing a moment later: the orange dots have reached the screen, which flashes bright white as the screenshot is captured, and a small thumbnail of the page has popped into the screen's corner",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "A generic phone floats beside a very long webpage strip of simple picture blocks and grey lines that towers far above and below it; only the middle part fits inside the phone frame, the rest is cut off with dashed lines",
+    "cast": [],
+    "location": "L4",
+    "lighting": "bright soft daylight, orange glow along the cut lines",
+    "camera": "pan_up",
+    "music": "build",
+    "query": "long webpage scrolling",
+    "caption": "#2 Capture one long page",
+    "narration": "Trick two: normal screenshots cut off long pages, like a recipe or article.",
+    "seconds": 4.1,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "A fingertip taps the small screenshot preview thumbnail in the corner of a generic phone screen, which opens an editor with two glowing blank tabs at the top and the right tab lighting up orange, a downward arrow showing the page will keep going",
+    "cast": [],
+    "location": "L4",
+    "lighting": "soft front light, orange glow on the selected tab",
+    "camera": "zoom_in",
+    "music": "build",
+    "query": "tapping screenshot preview",
+    "caption": "Tap Full Page or Capture more",
+    "narration": "Screenshot, then tap the preview and Full Page on iPhone, or tap Capture more on Pixel.",
+    "seconds": 4.7,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "The whole long webpage unrolls out of the floating phone like a glowing paper scroll, stretching from its top edge to its bottom edge in one continuous strip of picture blocks and grey lines",
+    "cast": [],
+    "location": "L4",
+    "lighting": "bright airy light, warm orange glow on the scroll",
+    "camera": "pan_left",
+    "music": "build",
+    "query": "scrolling screenshot phone",
+    "caption": "Whole page, one file",
+    "narration": "Now the whole page, top to bottom, saves as one long file.",
+    "seconds": 3.8,
+    "move": "Same phone and framing a moment later: the long scroll has folded neatly into a single tall file icon floating beside the phone, marked with a glowing orange check",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "A small orange pill bottle on a kitchen table, its label covered in tiny unreadable print shown as microscopic grey squiggles, a generic phone lying next to it",
+    "cast": [],
+    "location": "L3",
+    "lighting": "soft morning window light from the left, gentle shadows",
+    "camera": "zoom_in",
+    "music": "tension",
+    "query": "pill bottle label",
+    "caption": "#3 Use the built-in Magnifier",
+    "narration": "Trick three is for tiny print, like the label on a pill bottle.",
+    "seconds": 4.1,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "extreme close-up",
+    "image_prompt": "A generic phone screen with a blank search bar at the top; a single app icon shaped like a magnifying glass rises out of the results and glows orange as a fingertip taps it",
+    "cast": [],
+    "location": "L1",
+    "lighting": "screen glow against the soft teal wall",
+    "camera": "zoom_in",
+    "music": "silence",
+    "query": "magnifier app phone",
+    "caption": "Look for the Magnifier app",
+    "narration": "Search your apps for Magnifier. It's on iPhone, and newer Pixels have one too.",
+    "seconds": 4.4,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "over-the-shoulder",
+    "image_prompt": "Over the shoulder of robot guide A holding a phone above the orange pill bottle on the kitchen table, A's thumb resting at the bottom of a zoom slider on the screen; the screen shows the label's tiny grey squiggles still small, the phone's light off",
+    "cast": [
+     "A"
+    ],
+    "location": "L3",
+    "lighting": "bright phone flashlight beam on the bottle, warm morning light behind",
+    "camera": "zoom_in",
+    "music": "peak",
+    "query": "phone magnifying label",
+    "caption": "",
+    "narration": "Slide to zoom, add the light, and tiny print reads like a billboard.",
+    "seconds": 4.1,
+    "move": "Same over-the-shoulder framing a moment later: A's thumb has slid the zoom slider to the top, the phone's light now beams down onto the bottle, and the screen shows the label hugely enlarged into giant bold abstract shapes like a billboard, A's antenna ball glowing with delight",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "Robot guide A holds up the same chunky generic phone showing its back, now with three bright glowing icons orbiting it: a tap ripple, a long scroll and a magnifying glass, A beaming with joy, same framing as the opening shot",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "bright soft front light, orange rim glow from the floor disc",
+    "camera": "zoom_out",
+    "music": "release",
+    "query": "robot holding phone",
+    "caption": "Already in your pocket",
+    "narration": "Three tricks, all free, already in your pocket. Go show someone who needs them.",
+    "seconds": 4.4,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   }
+  ],
+  "fact_flags": [
+   "Scene 1: 'most people never try' is an unverified statistic; softened to 'many people'.",
+   "Scene 2: Not every phone senses back taps (only some iPhone and Pixel models); changed to 'many phones'.",
+   "Scene 6: On Pixel, 'Capture more' is a button beside the screenshot preview, not inside it; reworded.",
+   "Scene 9 caption: Some Pixels must download Google's Magnifier app; replaced 'No download needed'.",
+   "Scene 11: 'zero downloads' may be false on some Pixels; changed to 'all free'."
+  ],
+  "characters": "",
+  "genre": "hacks"
+ },
+ "written": "2026-12-11T04:34Z"
+}

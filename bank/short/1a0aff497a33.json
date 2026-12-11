@@ -1,0 +1,311 @@
+{
+ "seq": 42,
+ "genre": "adventure",
+ "idea": "A paper airplane folded by a girl stuck in a hospital bed slips out of the window and goes on an epic journey across the city, dodging pigeons, a rainstorm and a rooftop kite fight, until it lands in the hands of her best friend, who folds it back and sends it home.",
+ "storyboard": {
+  "logline": "A paper airplane carrying a hospital-bound girl's secret drawing sets out to reach her best friend across the city, but pigeons, a rainstorm and a rooftop kite fight stand in the way, until it lands in his hands and he sends it home with a reply.",
+  "beats": [
+   "A gust pulls Tara's paper airplane, with a secret drawing folded inside, out of her hospital window.",
+   "So the airplane, free in the sky, decides to carry the secret to her best friend across the city.",
+   "But a flock of pigeons mistakes it for a new bird and swarms it.",
+   "So it barely escapes, but a rainstorm soaks it and it starts to sink.",
+   "So it falls onto a rooftop, right into the middle of a kite fight.",
+   "But a red kite's string snags its tail and slingshots it high across the city.",
+   "So it glides down and lands in the palm of Sam, Tara's best friend.",
+   "So Sam unfolds it, finds Tara's drawing of the two of them, and shouts with joy.",
+   "So he adds his own reply and throws it back toward the hospital.",
+   "So at sunset the airplane flies back through Tara's window into her hands."
+  ],
+  "title": "कागज़ का जहाज़ अस्पताल से उड़ा, पूरा शहर पार कर लौटा",
+  "description": "कागज़ का जहाज़ अस्पताल की खिड़की से फिसला और सीधा दोस्त तक जा पहुँचा।\nबीस दिन से बिस्तर पर लेटी तारा ने अपने बेस्ट फ्रेंड सैम के लिए उसके अंदर एक तस्वीर छुपाई थी।\nरास्ते में कबूतरों की फौज, तेज़ बारिश और छत पर पतंगों की जंग, सब पार करके जहाज़ आगे बढ़ा।\nफिर सैम ने अपना जवाब जोड़ा और उसे वापस घर भेज दिया।\nऐसी और आवाज़ वाली कहानियों के लिए चैनल को सब्सक्राइब करें।",
+  "hashtags": [
+   "#कागज़काजहाज़",
+   "#HindiStory",
+   "#हिंदीकहानी",
+   "#AdventureStory",
+   "#Friendship"
+  ],
+  "tags": [
+   "hindi kahani",
+   "हिंदी कहानी",
+   "cartoon story hindi",
+   "animated story",
+   "adventure story",
+   "paper airplane story",
+   "kagaz ka jahaz",
+   "कागज़ का जहाज़",
+   "dosti ki kahani",
+   "दोस्ती की कहानी",
+   "friendship story",
+   "paper plane adventure",
+   "best friend story hindi",
+   "hospital girl story",
+   "kids cartoon story"
+  ],
+  "social_caption": "अस्पताल की खिड़की से उड़ा एक कागज़ का जहाज़, कबूतर, बारिश और पतंगों से लड़ता हुआ दोस्त तक पहुँचा।\nऔर फिर जवाब लेकर वापस घर भी लौटा ✈️\n#हिंदीकहानी #HindiStory #कागज़काजहाज़ #दोस्ती #Friendship #AdventureStory #PaperAirplane #CartoonStory #DostiKiKahani",
+  "thumbnail_prompt": "Vertical image: C, the sky-blue paper airplane with big cartoon eyes and a yellow crayon star on its wing, bursting through a swarm of angry grey pigeons and a slashing red kite string, rain streaks behind it, fierce determined grin; far below, tiny A at a hospital window reaching up with wide hopeful eyes; bright blue sky, simple pastel rooftops, clean empty sky space at the top.",
+  "thumbnail_text": "PIGEONS. RAIN. KITES.",
+  "style": "2D hand-drawn cartoon illustration, bold clean black outlines, flat cel-shaded colours, bright saturated palette, simple expressive characters with big eyes, flat hand-drawn animated TV series look",
+  "grade": "warm",
+  "music_mood": "uplifting",
+  "ending": "सच्ची दोस्ती हमेशा उड़कर लौट आती है",
+  "cast": [
+   {
+    "id": "A",
+    "name": "hospital girl Tara",
+    "look": "cartoon girl, about 9 years old, small and slim, warm brown skin, curly black hair in two round puffs tied with yellow bands, big dark brown eyes, signature bright pink arm cast on her left arm, wears a pale blue hospital gown with tiny white stars"
+   },
+   {
+    "id": "B",
+    "name": "best friend Sam",
+    "look": "cartoon boy, about 9 years old, sturdy build, dark brown skin, short black coily hair, big dark eyes behind signature large round green glasses, orange hoodie, blue shorts, red sneakers"
+   },
+   {
+    "id": "C",
+    "name": "living paper airplane",
+    "look": "a palm-sized sky-blue folded paper airplane that is alive, crisp sharp folds, two big round cartoon eyes and a small expressive mouth on its nose, signature yellow crayon star drawn on its left wing"
+   }
+  ],
+  "locations": [
+   {
+    "id": "L1",
+    "look": "modern hospital room, pale mint walls, white bed with a sky-blue blanket, one big open window showing pastel city rooftops, a single orange flower in a vase as accent colour, simple and uncluttered"
+   },
+   {
+    "id": "L2",
+    "look": "open sky high above a cartoon city of pastel rooftops, soft white clouds, bright blue sky, tiny buildings far below, present day"
+   },
+   {
+    "id": "L3",
+    "look": "flat wet city rooftop with a round water tank and puddles, sky above filled with colourful fighting kites, one bright red kite as accent, present day just after rain"
+   },
+   {
+    "id": "L4",
+    "look": "small apartment balcony with potted green plants and a yellow railing, view of distant pastel city rooftops, present day late afternoon"
+   }
+  ],
+  "scenes": [
+   {
+    "shot": "medium",
+    "image_prompt": "A sits up in her hospital bed and lunges toward the open window, good arm stretched out, eyes huge, mouth open in a gasp, as C, a folded paper airplane with a secret folded inside, slips off her fingertips at the windowsill",
+    "cast": [
+     "A",
+     "C"
+    ],
+    "location": "L1",
+    "lighting": "bright morning sunlight pouring through the window, soft shadows",
+    "camera": "zoom_in",
+    "music": "calm",
+    "query": "paper airplane window",
+    "caption": "क्या ये कभी लौटेगा?",
+    "narration": "तारा का कागज़ी जहाज़ अस्पताल की खिड़की से फिसल गया, और अंदर था एक राज़।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "wind gust",
+    "ambience": "soft wind",
+    "hush": false,
+    "seconds": 4.9,
+    "move": "A leans further toward the window with her arm still outstretched and fingers empty, mouth wide in a gasp, as C tumbles away out of the window into the bright sky over the pastel rooftops, looking startled"
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "C soars high above the pastel rooftops, wings spread wide, eyes narrowed in fierce determination, big brave grin, nose pointed toward a tiny balcony with a yellow railing on the far side of the city where tiny B stands",
+    "cast": [
+     "C",
+     "B"
+    ],
+    "location": "L2",
+    "lighting": "bright midday sun, crisp clear sky",
+    "camera": "pan_right",
+    "music": "build",
+    "query": "paper plane over city",
+    "caption": "मंज़िल: शहर के उस पार",
+    "narration": "उड़ते ही उसने ठान लिया, राज़ तारा के बेस्ट फ्रेंड तक पहुँचेगा।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "",
+    "ambience": "wind",
+    "hush": false,
+    "seconds": 4.0,
+    "move": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "a flock of puffed-up grey pigeons with curious angry cartoon eyes circles C as if it were a new bird, pecking at it, and C barrel-rolls between them, eyes wide in panic, feathers flying everywhere",
+    "cast": [
+     "C"
+    ],
+    "location": "L2",
+    "lighting": "bright sun, sharp shadows from the flapping wings",
+    "camera": "zoom_in",
+    "music": "build",
+    "query": "pigeons flying flock",
+    "caption": "दुश्मन नंबर एक",
+    "narration": "पर कबूतरों की फौज ने उसे घेर लिया, नया पंछी समझकर!",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "pigeons flapping",
+    "ambience": "wind",
+    "hush": false,
+    "seconds": 3.7,
+    "move": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "dark storm clouds burst with heavy rain over the city, and C, soaked and soggy, wings drooping and dripping, sad worried eyes, sinks toward the rooftops",
+    "cast": [
+     "C"
+    ],
+    "location": "L2",
+    "lighting": "cool grey storm light, flash of lightning in the clouds",
+    "camera": "zoom_out",
+    "music": "tension",
+    "query": "rainstorm over city",
+    "caption": "भीगे पंख, डूबती उम्मीद",
+    "narration": "किसी तरह बचा, तो आसमान फट पड़ा, और भीगा जहाज़ नीचे गिरने लगा।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "thunder",
+    "ambience": "rain",
+    "hush": false,
+    "seconds": 4.3,
+    "move": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "C lies sprawled in a puddle on the rooftop, eyes wide in horror, staring up at colourful kites with fierce cartoon faces battling overhead, their strings crossing like swords",
+    "cast": [
+     "C"
+    ],
+    "location": "L3",
+    "lighting": "sun breaking through clearing clouds, glistening wet surfaces",
+    "camera": "pan_up",
+    "music": "tension",
+    "query": "kites in sky",
+    "caption": "बारिश के बाद नई मुसीबत",
+    "narration": "गिरा भी तो पतंगों की जंग के बीच, जहाँ धागे तलवार बने थे!",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "fabric flapping",
+    "ambience": "city traffic",
+    "hush": false,
+    "seconds": 4.3,
+    "move": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "the bright red kite's taut string snags C's tail on the wet rooftop, the string pulled back like a slingshot, C's eyes huge with surprise",
+    "cast": [
+     "C"
+    ],
+    "location": "L3",
+    "lighting": "bright afternoon sun, strong highlights",
+    "camera": "zoom_in",
+    "music": "build",
+    "query": "red kite string",
+    "caption": "मुसीबत ही बनी सवारी",
+    "narration": "लाल पतंग का धागा उसकी पूँछ में फँसा, और गुलेल जैसे उछाल दिया!",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "rubber band snap",
+    "ambience": "city traffic",
+    "hush": false,
+    "seconds": 4.3,
+    "move": "the string snaps forward and flings C high into the air like a slingshot, C's mouth wide in a thrilled scream, bold speed lines behind it, the red kite swinging away"
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "B, slumped on the balcony floor, looks up as C glides down from the sky just above his raised open palm",
+    "cast": [
+     "B",
+     "C"
+    ],
+    "location": "L4",
+    "lighting": "warm golden late-afternoon light from the right",
+    "camera": "zoom_in",
+    "music": "silence",
+    "query": "catching paper airplane",
+    "caption": "",
+    "narration": "शहर के उस पार, तारा के दोस्त सैम की हथेली पर वो आ उतरा।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "",
+    "ambience": "birds chirping",
+    "hush": true,
+    "seconds": 4.6,
+    "move": "C has landed gently on B's open palm, and B stares at it in shock with his jaw dropped, eyes wide"
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "B holds the unfolded C, showing a crayon drawing of a girl with two hair puffs and a boy with green glasses holding hands, no words; B shouts with his mouth wide open, happy tears behind his glasses",
+    "cast": [
+     "B",
+     "C"
+    ],
+    "location": "L4",
+    "lighting": "warm golden light glowing through the paper",
+    "camera": "zoom_in",
+    "music": "peak",
+    "query": "child drawing paper",
+    "caption": "बीस दिन बाद पहली ख़बर",
+    "narration": "अंदर तारा की बनाई तस्वीर थी, दोनों दोस्त हाथ पकड़े। सैम चिल्ला पड़ा।",
+    "dialogue": "वो मुझे भूली नहीं!",
+    "dialogue_voice": "boy",
+    "sfx": "paper rustle",
+    "ambience": "birds chirping",
+    "hush": false,
+    "seconds": 5.5,
+    "move": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "B leaps up on the balcony and hurls the refolded C toward the distant city skyline, mouth wide open shouting, C zooming away proudly with a new green crayon heart beside its yellow star",
+    "cast": [
+     "B",
+     "C"
+    ],
+    "location": "L4",
+    "lighting": "golden sunset light, long soft shadows",
+    "camera": "pan_left",
+    "music": "build",
+    "query": "throwing paper plane",
+    "caption": "अब जवाब की बारी",
+    "narration": "अपना जवाब जोड़कर सैम ने जहाज़ वापस उड़ाया, और ज़ोर से चिल्लाया।",
+    "dialogue": "जल्दी ठीक हो जा, तारा!",
+    "dialogue_voice": "boy",
+    "sfx": "whoosh",
+    "ambience": "birds chirping",
+    "hush": false,
+    "seconds": 5.5,
+    "move": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "in warm evening light, A sits up in her hospital bed and leans toward the open window, good arm stretched out, eyes huge with joy, as C glides back through the window right into her fingertips, beaming",
+    "cast": [
+     "A",
+     "C"
+    ],
+    "location": "L1",
+    "lighting": "warm orange sunset light pouring through the window",
+    "camera": "zoom_out",
+    "music": "release",
+    "query": "girl hospital bed window",
+    "caption": "",
+    "narration": "शाम को जहाज़ तारा के पास लौट आया। दोस्ती हर दूरी उड़कर पार कर लेती है।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "",
+    "ambience": "soft wind",
+    "hush": false,
+    "seconds": 5.2,
+    "move": ""
+   }
+  ],
+  "characters": "",
+  "genre": "adventure",
+  "headline": "",
+  "subline": ""
+ },
+ "written": "2026-12-11T06:06Z"
+}
