@@ -45,6 +45,9 @@ TEASER = FORMAT == "teaser"
 # idea queue, upload log and YouTube connection in channels/tech/; the main channel uses the repo root.
 CHANNEL = (os.getenv("CHANNEL") or "main").strip().lower()
 TECH = CHANNEL == "tech"
+# the entertainment channel's films are long (about 8-9 minutes, twice a week: its subscribers came for
+# films); TECH's weekly deep dive stays about 3 minutes
+LONG_FILM = FORMAT == "film" and not TECH
 CH_DIR = ROOT if CHANNEL == "main" else ROOT / "channels" / CHANNEL
 STORIES = CH_DIR / ("films.txt" if FILM else "stories.txt")
 DONE = CH_DIR / "done.txt"
@@ -85,7 +88,7 @@ English (e.g. #हिंदीकहानी #HindiStory); "tags" mix Hindi, Hi
 capital letters.
 """
 # refuse to upload if more than this many scenes ended up as plain gradient filler
-MAX_FALLBACK = int(os.getenv("MAX_FALLBACK_SCENES", "4" if FILM else "2"))
+MAX_FALLBACK = int(os.getenv("MAX_FALLBACK_SCENES", "10" if LONG_FILM else "4" if FILM else "2"))
 WATERMARK = os.getenv("WATERMARK", CHANNEL_NAME)
 # AI tier: which models may be used.
 #   free  - never call anything that can bill.
@@ -167,6 +170,26 @@ CHARACTER_PITCH = {"man": 115, "woman": 205, "boy": 255, "girl": 285, "old_man":
                    "creature": 330, "giant": 82}
 VOICE_AHEAD = max(1, int(os.getenv("VOICE_AHEAD") or 3))  # scripts kept ready, so several can be recorded in one go
 VOICE_LEAD = 0.3  # seconds of picture before the first word
+# Sound design for the entertainment channel's stories and films, as in a real film's mix: besides the voice
+# and the score, each scene can have one sound effect (a door, footsteps, a train horn) and the ambience
+# of its place (rain, a busy market, night insects), and a few key moments drop the music to near silence
+# for tension or emotion. The sounds come from Freesound's CC0 (public domain) library: free with a
+# FREESOUND_API_KEY (freesound.org/apiv2/apply), no credit needed. Without the key: voice and music only.
+SOUND_FX = (not TECH and bool(os.getenv("FREESOUND_API_KEY"))
+            and (os.getenv("SOUND_FX") or "1").strip() != "0")
+SOUND_RULES = """SOUND RULES (a film's sound design: the voice and the score, plus the world of the scene)
+- "sfx": the ONE most telling sound in this scene, as a short plain English search phrase for a sound
+  library, e.g. "door creak", "footsteps on gravel", "train horn", "kettle whistle", "glass breaking",
+  "school bell", "dog barking". Only a sound the picture really shows or the story needs; "" for about
+  a third of the scenes (quiet moments). Never speech, singing or music.
+- "ambience": the background of the place, 1-3 English words, e.g. "rain", "busy market", "night
+  crickets", "city traffic", "forest birds", "classroom", "wind", "sea waves"; "" for an indoor quiet room.
+  Scenes in the same place keep the same ambience.
+"""
+HUSH_RULE = """- "hush": true for the 1 to 3 strongest moments (a shock, a reveal, a heartbreak, the turning point),
+  where the music falls away and only the voice and the world are heard; false everywhere else.
+"""
+SOUND_RULES += HUSH_RULE
 WORDS_PER_SECOND = 2.4  # calm storytelling pace
 
 NO_TEXT = ("No text, no letters, no captions, no speech bubbles, no signs or papers with writing, "
@@ -538,7 +561,7 @@ def refill_queue(min_left: int = 2 if FILM else 5) -> None:
         toon="The videos are CARTOONS: pick ideas that are fun to watch animated. Heroes can be people, animals, "
              "robots or everyday objects that come alive, with big visible emotions and a visual surprise.\n"
         if ANIMATED else "",
-        kind="three-act short-film (about 3 minutes)" if FILM else "YouTube Shorts (about 50 seconds)",
+        kind="feature-style short film (about 8-9 minutes)" if LONG_FILM else "three-act short-film (about 3 minutes)" if FILM else "YouTube Shorts (about 50 seconds)",
         genres='genre is always "story".' if FILM else
         'Mix genres: about half "story" (emotional micro-drama), a quarter "explainer" (how something '
         'works) and a quarter "fact" (surprising true fact, must be accurate).',
@@ -1098,10 +1121,11 @@ SCENES
 Return ONLY JSON: {{"scenes": [{{"image_prompt": str, "cast": [str], "location": str, "shot": str, "query": str, "move": str}}]}}"""
 
 # what the code checks after the AI answers (same numbers as the rules in the prompts)
-SCENES_OK, TOTAL_OK, CAPTION_WORDS = ((16, 26), (150.0, 190.0), 8) if FILM else ((8, 12), (45.0, 55.0), 7)
+SCENES_OK, TOTAL_OK, CAPTION_WORDS = (((40, 58), (470.0, 580.0), 8) if LONG_FILM else
+                                      ((16, 26), (150.0, 190.0), 8) if FILM else ((8, 12), (45.0, 55.0), 7))
 # narrated videos: how long the voice track may be (a Short then ends at about 50 s with its closing
 # line), and the words that fit into it at a storytelling pace
-VOICE_SECONDS = 172.0 if FILM else 46.0
+VOICE_SECONDS = 540.0 if LONG_FILM else 172.0 if FILM else 46.0
 
 
 def voice_pace() -> float:
@@ -1146,10 +1170,13 @@ CURRENT SCENES
 Return ONLY JSON: {{"beats": [str], "scenes": [{{"shot": str, "image_prompt": str, "cast": [str],
   "location": str, "lighting": str, "camera": str, "music": str, "query": str, "caption": str, "seconds": number}}]}}"""
 
-FILM_RULES = """STORY RULES (weekly widescreen SHORT FILM, not a Short)
-- 18 to 24 scenes, total 150-190 seconds, each scene 6-10 seconds (let shots breathe).
-- Three acts: setup (who, where, what they want) -> conflict / obstacle -> turning point
-  -> emotional resolution. Give the main character a clear goal and a visible change.
+FILM_RULES = """STORY RULES (widescreen FILM of about 8-9 minutes, not a Short)
+- 44 to 54 scenes, total 480-570 seconds, each scene 8-12 seconds (let shots breathe).
+- A full film in miniature: setup (who, where, what they want) -> first obstacle -> a midpoint
+  twist that raises the stakes -> things get worse (the lowest moment) -> turning point ->
+  climax -> emotional resolution. Give the main character a clear goal and a visible change,
+  and at least one other character with their own want. Every few scenes something new must
+  happen: a reveal, a decision, a setback, a joke or a surprise, so no stretch feels slow.
 - Scene 1-2 are the HOOK: a striking image + a caption that creates a question.
 - Captions: max 8 simple words, present tense, no emojis. About a third of scenes have ""
   (silent beats) so the images breathe.
@@ -1474,7 +1501,7 @@ def storyboard_problem(sb) -> str:
     if not isinstance(sb.get("scenes"), list):
         return "no scenes"
     sb["scenes"] = [s for s in sb["scenes"] if isinstance(s, dict) and str(s.get("image_prompt") or "").strip()]
-    need = 12 if FILM else 5
+    need = 30 if LONG_FILM else 12 if FILM else 5
     if len(sb["scenes"]) < need:
         return f"only {len(sb['scenes'])} usable scenes (need {need})"
     return ""
@@ -1519,7 +1546,7 @@ def screenplay_problems(sb: dict) -> list[str]:
     spoken = sum(len(f"{s.get('narration') or ''} {s.get('dialogue') or ''}".split()) for s in scenes) if VOICED else 0
     if VOICED and NARRATION == "clone" and 0 < spoken < NARRATION_WORDS[0] * 0.85:
         out.append(f"the narration has only {spoken} words, so the video would end well before "
-                   f"{'three minutes' if FILM else '50 seconds'}; write {NARRATION_WORDS[0]}-{NARRATION_WORDS[1]} words "
+                   f"{'eight minutes' if LONG_FILM else 'three minutes' if FILM else '50 seconds'}; write {NARRATION_WORDS[0]}-{NARRATION_WORDS[1]} words "
                    "in all by giving each scene a fuller line (more story, not padding)")
     if spoken > NARRATION_WORDS[1] * 1.1:
         out.append(f"the narration has {spoken} words, too long to say in {VOICE_SECONDS:.0f} seconds; "
@@ -1556,7 +1583,8 @@ def fix_screenplay(sb: dict, idea: str) -> None:
         return
     print(f"  screenplay check: {'; '.join(x[:160] for x in problems)}")
     keys = ("shot", "image_prompt", "cast", "location", "lighting", "camera", "music", "query", "caption", "seconds") \
-        + (("narration",) if VOICED else ()) + (("dialogue", "dialogue_voice") if CHARACTERS else ())
+        + (("narration",) if VOICED else ()) + (("dialogue", "dialogue_voice") if CHARACTERS else ()) \
+        + (("sfx", "ambience", "hush") if SOUND_FX else ("hush",) if not TECH else ())
     try:
         fix = json.loads(_strip_fences(ask_ai(SCREENPLAY_FIX_PROMPT.format(
             channel=CHANNEL_NAME, idea=idea, problems="\n".join(f"- {x}" for x in problems),
@@ -1712,7 +1740,7 @@ def match_pictures(sb: dict, idea: str) -> None:
     keys = ("narration", "dialogue", "caption", "image_prompt", "cast", "location", "shot")
     try:
         fix = json.loads(_strip_fences(ask_ai(PICTURE_MATCH_PROMPT.format(
-            channel=CHANNEL_NAME, idea=idea, moves="5 or 6" if FILM else "3",
+            channel=CHANNEL_NAME, idea=idea, moves="10 to 12" if LONG_FILM else "5 or 6" if FILM else "3",
             cast=json.dumps([{k: c.get(k) for k in ("id", "name")} for c in sb.get("cast") or []
                              if isinstance(c, dict)], ensure_ascii=False),
             locations=json.dumps([{k: l.get(k) for k in ("id", "look")} for l in sb.get("locations") or []
@@ -1767,7 +1795,7 @@ def vary_shots(scenes: list[dict]) -> None:
 def time_screenplay(scenes: list[dict]) -> None:
     """Scene lengths the edit can rely on: the whole video inside the planned running time, and every
     caption on screen long enough to be read."""
-    lo, hi = 3.0, 10.0 if FILM else 7.0
+    lo, hi = 3.0, 12.0 if LONG_FILM else 10.0 if FILM else 7.0
     total = sum(s["seconds"] for s in scenes)
     if not TOTAL_OK[0] <= total <= TOTAL_OK[1]:
         want = min(max(total, TOTAL_OK[0]), TOTAL_OK[1])
@@ -1973,7 +2001,8 @@ def storyboard(genre: str, idea: str) -> dict:
         lo, hi = TOTAL_OK
         prompt = narrated(prompt).replace("VISUAL RULES", NARRATION_RULES.format(
             lang=NARRATION_LANGUAGE, wps=f"{PACE:.1f}",
-            per_scene=f"{max(6, NARRATION_WORDS[0] // (22 if FILM else 11))}-{NARRATION_WORDS[1] // (17 if FILM else 8)}",
+            per_scene=f"{max(6, NARRATION_WORDS[0] // (52 if LONG_FILM else 22 if FILM else 11))}-"
+                      f"{NARRATION_WORDS[1] // (42 if LONG_FILM else 17 if FILM else 8)}",
             total=f"{NARRATION_WORDS[0]}-{NARRATION_WORDS[1]} (never more: the video must stay "
                   f"{'under ' + str(int(hi)) if FILM else 'around 50'} seconds)",
             piece="explanation" if TECH else "story", dialect=US_ENGLISH if NARRATION_LANGUAGE.lower() == "english"
@@ -1982,7 +2011,13 @@ def storyboard(genre: str, idea: str) -> dict:
             + ('"dialogue": str, "dialogue_voice": str, ' if CHARACTERS else "") + '"seconds": number}]}')
         if CHARACTERS:
             prompt = prompt.replace("VISUAL RULES", DIALOGUE_RULES.format(
-                lang=NARRATION_LANGUAGE, count="5 to 7" if FILM else "2 or 3") + "\nVISUAL RULES", 1)
+                lang=NARRATION_LANGUAGE, count="10 to 14" if LONG_FILM else "5 to 7" if FILM else "2 or 3") + "\nVISUAL RULES", 1)
+    if SOUND_FX:
+        prompt = prompt.replace("VISUAL RULES", SOUND_RULES + "\nVISUAL RULES", 1).replace(
+            '"seconds": number}]}', '"sfx": str, "ambience": str, "hush": bool, "seconds": number}]}')
+    elif not TECH:  # no sound library: the music can still fall away at the strongest moments
+        prompt = prompt.replace("VISUAL RULES", "SOUND RULES\n" + HUSH_RULE + "\nVISUAL RULES", 1).replace(
+            '"seconds": number}]}', '"hush": bool, "seconds": number}]}')
     prompt += lessons_text()
     if HINDI_META and not TECH:
         prompt += HINDI_META_RULE
@@ -2028,7 +2063,7 @@ def storyboard(genre: str, idea: str) -> dict:
             secs = float(s.get("seconds", 4.5))
         except (TypeError, ValueError):
             secs = 4.5
-        s["seconds"] = max(3.0, min(10.0 if FILM else 7.0, secs))
+        s["seconds"] = max(3.0, min(12.0 if LONG_FILM else 10.0 if FILM else 7.0, secs))
         if s.get("camera") not in CAMERA_MOVES:
             s["camera"] = "zoom_in"
         s["caption"] = _caption(s)
@@ -2042,7 +2077,7 @@ def storyboard(genre: str, idea: str) -> dict:
         s.setdefault("query", s["image_prompt"][:40])
         if isinstance(s.get("cast"), str):
             s["cast"] = [s["cast"]]
-    for extra in [s for s in sb["scenes"] if s["dialogue"]][7 if FILM else 3:]:  # a few lines, not a radio play
+    for extra in [s for s in sb["scenes"] if s["dialogue"]][14 if LONG_FILM else 7 if FILM else 3:]:  # a few lines, not a radio play
         extra["dialogue"] = extra["dialogue_voice"] = ""
     vary_shots(sb["scenes"])
     time_screenplay(sb["scenes"])
@@ -3611,16 +3646,116 @@ def cloned_voice(sb: dict, sample: Path, work: Path, calibrate: bool = True) -> 
     return voice
 
 
-def mix_voice(voice: Path, music: Path, lead: float, total: float, dest: Path) -> None:
-    """Voice over the music: the music drops while you speak and comes back up in the gaps and at the end."""
-    ms = int(lead * 1000)
-    graph = (f"[0:a]adelay={ms}|{ms},apad=whole_dur={total:.2f},asplit[v][key];"
-             # under the voice the music also gives up the band where speech is understood (2-4 kHz)
-             f"[1:a]volume=0.5,equalizer=f=2800:t=q:w=1.1:g=-5[m];"
-             f"[m][key]sidechaincompress=threshold=0.05:ratio=4:attack=40:release=700[duck];"
-             f"[duck][v]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[a]")
-    ff("-i", str(voice), "-i", str(music), "-filter_complex", graph, "-map", "[a]", "-t", f"{total:.2f}",
-       "-c:a", "aac", "-b:a", "192k", str(dest))
+def _hush_filter(hush: list[tuple[float, float]]) -> str:
+    """Music volume that dips to a whisper during the hushed scenes (smooth 0.6 s ramps in and out)."""
+    if not hush:
+        return ""
+    # 1 outside, 0.12 inside, linear ramps at each edge
+    terms = "*".join(f"(1-0.88*clip(min((t-{a - 0.6:.2f})/0.6,({b + 0.6:.2f}-t)/0.6),0,1))" for a, b in hush)
+    return f",volume='{terms}':eval=frame"
+
+
+def mix_voice(voice: Path | None, music: Path, lead: float, total: float, dest: Path,
+              bed: Path | None = None, hush: list[tuple[float, float]] | None = None) -> None:
+    """Voice over the music: the music drops while you speak and comes back up in the gaps and at the end.
+    bed: the scenes' sound effects and ambience, under the voice; hush: (start, end) times where the music
+    falls away."""
+    ins, graph = [], ""
+    if voice:
+        ms = int(lead * 1000)
+        ins += ["-i", str(voice)]
+        graph += f"[0:a]adelay={ms}|{ms},apad=whole_dur={total:.2f},asplit[v][key];"
+    m = len(ins) // 2
+    ins += ["-i", str(music)]
+    # under the voice the music also gives up the band where speech is understood (2-4 kHz)
+    graph += f"[{m}:a]volume=0.5,equalizer=f=2800:t=q:w=1.1:g=-5{_hush_filter(hush or [])}[m];"
+    if voice:
+        graph += "[m][key]sidechaincompress=threshold=0.05:ratio=4:attack=40:release=700[duck];"
+    layers = ["[duck]" if voice else "[m]"] + (["[v]"] if voice else [])
+    if bed:
+        ins += ["-i", str(bed)]
+        graph += f"[{len(ins) // 2 - 1}:a]apad=whole_dur={total:.2f}[fx];"
+        layers.append("[fx]")
+    graph += f"{''.join(layers)}amix=inputs={len(layers)}:duration=first:normalize=0,alimiter=limit=0.95[a]"
+    ff(*ins, "-filter_complex", graph, "-map", "[a]", "-t", f"{total:.2f}", "-c:a", "aac", "-b:a", "192k", str(dest))
+
+
+def freesound(query: str, work: Path, cache: dict, loop: bool = False) -> Path | None:
+    """A CC0 sound for this search phrase from Freesound (its high-quality preview), or None."""
+    query = " ".join(str(query or "").lower().split())[:60]
+    if not query:
+        return None
+    if query in cache:
+        return cache[query]
+    cache[query] = None
+    dur = "[8 TO 120]" if loop else "[0.3 TO 12]"
+    try:
+        r = requests.get("https://freesound.org/apiv2/search/text/", timeout=30, params={
+            "query": query, "token": os.environ["FREESOUND_API_KEY"], "page_size": 8, "sort": "score",
+            "filter": f'license:"Creative Commons 0" duration:{dur}',
+            "fields": "id,name,previews,duration,avg_rating,num_downloads"})
+        hits = r.json().get("results", []) if r.ok else []
+        if not hits and " " in query:  # a narrower phrase found nothing: try its last word ("rain on roof" -> "roof")
+            return cache.setdefault(query, freesound(query.split()[0], work, cache, loop))
+        if not hits:
+            return None
+        best = max(hits[:5], key=lambda h: (h.get("avg_rating") or 0) * 2 + min(h.get("num_downloads") or 0, 5000) / 1000)
+        url = (best.get("previews") or {}).get("preview-hq-mp3")
+        dest = work / "sfx" / f"{best['id']}.mp3"
+        dest.parent.mkdir(exist_ok=True)
+        if not dest.exists():
+            dest.write_bytes(requests.get(url, timeout=60).content)
+        if audio_seconds(dest) < 0.2:
+            return None
+        cache[query] = dest
+        return dest
+    except Exception as e:  # noqa: BLE001 - sound effects are a bonus
+        print(f"  sound '{query}' unavailable ({str(e)[:80]})")
+        return None
+
+
+def sound_bed(scenes: list[dict], starts: list[float], total: float, work: Path, report: dict) -> Path | None:
+    """One track with every scene's ambience (a quiet bed for the whole scene, faded in and out) and its
+    sound effect (just after the cut, a little louder), timed to the pictures. Every recording is first
+    brought to the same loudness, so a loud one never covers the voice."""
+    if not SOUND_FX:
+        return None
+    cache, ins, parts = {}, [], []
+    for i, (s, t) in enumerate(zip(scenes, starts)):
+        end = starts[i + 1] if i + 1 < len(starts) else total
+        length = max(0.5, end - t)
+        amb = freesound(s.get("ambience", ""), work, cache, loop=True)
+        if amb:
+            k = len(ins) // 4
+            ins += ["-stream_loop", "-1", "-i", str(amb)]
+            parts.append(f"[{k}:a]atrim=0:{length:.2f},asetpts=PTS-STARTPTS,aformat=sample_rates=44100:channel_layouts=stereo,"
+                         f"loudnorm=I=-23:TP=-3,aresample=44100,volume=0.35,afade=t=in:d=0.7,afade=t=out:st={max(0.0, length - 0.7):.2f}:d=0.7,"
+                         f"adelay={int(t * 1000)}|{int(t * 1000)}[p{len(parts)}]")
+        fx = freesound(s.get("sfx", ""), work, cache)
+        if fx:
+            k = len(ins) // 4
+            ins += ["-stream_loop", "0", "-i", str(fx)]
+            at = t + min(0.4, length / 4)
+            keep = min(4.0, max(0.5, end - at))
+            parts.append(f"[{k}:a]atrim=0:{keep:.2f},asetpts=PTS-STARTPTS,aformat=sample_rates=44100:channel_layouts=stereo,"
+                         f"loudnorm=I=-23:TP=-3,aresample=44100,volume=0.8,afade=t=out:st={max(0.0, keep - 0.5):.2f}:d=0.5,"
+                         f"adelay={int(at * 1000)}|{int(at * 1000)}[p{len(parts)}]")
+    if not parts:
+        print("  sound design: no sounds found")
+        return None
+    bed = work / "sound_bed.wav"
+    graph = ";".join(parts) + ";" + "".join(f"[p{i}]" for i in range(len(parts))) \
+        + f"amix=inputs={len(parts)}:duration=longest:normalize=0,apad=whole_dur={total:.2f}[a]"
+    try:
+        ff(*ins, "-filter_complex", graph, "-map", "[a]", "-t", f"{total:.2f}", str(bed))
+    except Exception as e:  # noqa: BLE001
+        print(f"  sound design skipped ({str(e)[:120]})")
+        return None
+    n_amb = sum(1 for s in scenes if cache.get(" ".join(str(s.get("ambience") or "").lower().split())[:60]))
+    n_fx = sum(1 for s in scenes if cache.get(" ".join(str(s.get("sfx") or "").lower().split())[:60]))
+    report["sound"] = f"{n_fx} sound effects, ambience in {n_amb} scenes (Freesound, CC0)"
+    print(f"  sound design: {report['sound']}")
+    return bed
 
 
 def watermark_filter() -> str:
@@ -3954,10 +4089,19 @@ def finish_video(sb: dict, parts: list[Path], lengths: list[float], work: Path, 
                                  story=f"Title: {sb.get('title', '')}\nKind: {sb.get('genre', '')}; mood: "
                                        f"{sb.get('music_mood', '')}\nNarration: "
                                        + " ".join(s.get("narration") or s.get("caption") or "" for s in sb["scenes"])[:900])
-    if voice:  # the first scene starts where the film's title card ends
+    bed = sound_bed(sb["scenes"], scene_starts, total, work, report)
+    hush = []
+    for i, (s, t) in enumerate(zip(sb["scenes"], scene_starts)):
+        if s.get("hush") is True and len(hush) < (3 if FILM else 1):
+            hush.append((t, scene_starts[i + 1] if i + 1 < len(scene_starts) else total))
+    if voice or bed or hush:  # the first scene starts where the film's title card ends
         mixed = work / "audio.m4a"
-        mix_voice(voice, music, scene_starts[0] + VOICE_LEAD, total, mixed)
-        music, report["voice"] = mixed, sb.get("voice", "owner's own narration")
+        mix_voice(voice, music, scene_starts[0] + VOICE_LEAD, total, mixed, bed=bed, hush=hush)
+        music = mixed
+        if voice:
+            report["voice"] = sb.get("voice", "owner's own narration")
+        if hush:
+            print(f"  hush: the music falls away in {len(hush)} scene(s)")
 
     final = work / "short.mp4"
     ff("-i", str(joined), "-i", str(music), "-map", "0:v:0", "-map", "1:a:0",
@@ -4024,7 +4168,7 @@ def build_video(sb: dict, work: Path, recording: Path | None = None,
                                          best=True)
         missing = {k: (full_prompt(sb, scenes[k] if k != "thumb" else sb["thumbnail_prompt"]),
                        imgs[k] if k != "thumb" else thumb_img) for k, v in sources.items() if not v}
-        for k in horde_batch(missing, minutes=80 if FILM else 45):
+        for k in horde_batch(missing, minutes=150 if LONG_FILM else 80 if FILM else 45):
             sources[k] = "ai-horde"
     broken: set[int] = set()
     if pictures:

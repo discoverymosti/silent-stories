@@ -18,6 +18,7 @@ Repo → **Settings → Secrets and variables → Actions → New repository sec
 |---|---|---|
 | `GEMINI_API_KEY` | aistudio.google.com → Get API key | free tier |
 | `ANTHROPIC_API_KEY` *(optional, paid tier only: see [Paid AI later](#paid-ai-later-switches-on-by-itself-once-the-channel-earns))* | console.anthropic.com → API Keys | ≈ $0.15–0.30 per video |
+| `FREESOUND_API_KEY` *(optional: film sound design)* | freesound.org → sign up → freesound.org/apiv2/apply (free) | free: CC0 sound effects and ambience under the story, no credit needed |
 | `CF_ACCOUNT_ID` / `CF_API_TOKEN` *(recommended: AI images when Gemini's free image quota is 0)* | dash.cloudflare.com → **Workers AI** → *Use REST API*: copy the Account ID, click *Create a Workers AI API Token* | free daily allowance |
 | `POLLINATIONS_TOKEN` *(optional)* | auth.pollinations.ai (anonymous use now returns 402) | free tier |
 | `PIXABAY_API_KEY` *(optional fallback)* | pixabay.com/api/docs (sign in, key is shown on the page) | free |

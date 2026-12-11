@@ -42,7 +42,7 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-24.04
-    timeout-minutes: 150   # a film whose images all come from AI Horde's queue can take ~2 h
+    timeout-minutes: 330   # an 8-9 minute film: ~50 pictures (AI Horde's queue can be slow) and its long voice
     steps:
       - uses: actions/checkout@v5
         with:
@@ -159,6 +159,8 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           AIREITER_CODING_KEY: ${{ secrets.AIREITER_CODING_KEY || secrets.VIDU_API_KEY }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          FREESOUND_API_KEY: ${{ secrets.FREESOUND_API_KEY }}
+          SOUND_FX: ${{ vars.SOUND_FX }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
