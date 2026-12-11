@@ -1,0 +1,333 @@
+{
+ "seq": 18,
+ "genre": "fact",
+ "idea": "A hungry humpback whale family circles beneath a shoal of herring, and one whale blows a spiral 'net' of bubbles the fish will not swim through, until the whole group bursts up through the middle with mouths wide open, a real teamwork hunt called bubble-net feeding.",
+ "storyboard": {
+  "logline": "A hungry humpback whale family wants to eat a fast shoal of herring that scatters whenever one whale charges alone, so the mother blows a spiral net of bubbles the fish will not cross, and the whole family bursts up through the middle in one giant shared gulp.",
+  "beats": [
+   "A herring leaps inside a strange ring of bubbles on the sea and cannot get out, so we ask what this net is for.",
+   "So we go back a little: deep below, a baby whale tells her mother she is very hungry.",
+   "So the mother looks up and spots a huge silver cloud of herring.",
+   "But when the baby charges alone, the fast fish scatter and she bites only water.",
+   "So the whole family dives deep and quietly circles beneath the shoal.",
+   "So the mother spirals upward and blows a curtain of bubbles around the fish.",
+   "But the herring will not swim through the bubbles; to them the curtain is a solid wall.",
+   "So the bubble ring shrinks and the scared fish squeeze into one tight ball.",
+   "So the mother gives a loud call from below and the family points up together.",
+   "So they burst up through the middle of the net, mouths wide open, swallowing thousands of fish.",
+   "But it is no accident: the full baby floats by a new bubble ring, because this teamwork hunt is called bubble-net feeding."
+  ],
+  "title": "व्हेल बुलबुलों का जाल बनाकर मिलकर मछली पकड़ती हैं",
+  "description": "हंपबैक व्हेल बुलबुलों का जाल बनाकर हज़ारों मछलियाँ एक साथ पकड़ती हैं, देखिए कैसे।\nएक माँ व्हेल हेरिंग मछलियों के नीचे गोल घूमते हुए साँस से बुलबुले छोड़ती है।\nमछलियाँ बुलबुलों की इस दीवार को पार नहीं करतीं और बीच में सिमट जाती हैं।\nफिर पूरा व्हेल परिवार एक साथ ऊपर उछलता है, इसे बबल-नेट फीडिंग कहते हैं।\nऐसी और दिलचस्प कहानियों के लिए चैनल को सब्सक्राइब करें।",
+  "hashtags": [
+   "#BubbleNetFeeding",
+   "#व्हेल",
+   "#HumpbackWhale",
+   "#AnimalFacts",
+   "#हिंदीफैक्ट्स"
+  ],
+  "tags": [
+   "whale facts",
+   "व्हेल",
+   "humpback whale",
+   "हंपबैक व्हेल",
+   "bubble net feeding",
+   "बबल नेट फीडिंग",
+   "whale hunting fish",
+   "व्हेल कैसे शिकार करती है",
+   "whale bubble net hindi",
+   "samundar ke rochak tathya",
+   "animal facts in hindi",
+   "जानवरों के रोचक तथ्य",
+   "whale teamwork hunt",
+   "ocean facts hindi",
+   "herring fish"
+  ],
+  "social_caption": "माँ व्हेल ने साँस से बुलबुलों का जाल बुना, और मछलियाँ उसमें फँस गईं!\nफिर पूरा परिवार एक साथ ऊपर आया, एक ही घूँट में दावत 🐋\nसच्ची कहानी, सच्चा टीमवर्क।\n#व्हेल #BubbleNetFeeding #HumpbackWhale #AnimalFacts #हिंदीफैक्ट्स #OceanLife #टीमवर्क #NatureFacts #समंदर #HindiFacts",
+  "thumbnail_prompt": "Vertical image: A bursts straight up out of calm teal sea water through the centre of a glowing white ring of bubbles, her huge mouth wide open and throat ballooning, silver herring spraying into the air, B leaping beside her with a giant delighted grin, C flying in mid-air above with shocked wide eyes, bright pale-blue sky with clean empty space at the top, bold strong emotion",
+  "thumbnail_text": "ONE GIANT GULP",
+  "style": "2D hand-drawn cartoon illustration, bold clean black outlines, flat cel-shaded colours, bright saturated palette, simple expressive characters with big eyes, flat hand-drawn animated TV series look",
+  "grade": "teal_orange",
+  "music_mood": "curious",
+  "ending": "अकेले भूख, साथ मिलकर दावत।",
+  "cast": [
+   {
+    "id": "A",
+    "name": "mother humpback whale",
+    "look": "very large adult humpback whale, long rounded body, dark slate-blue back, pale cream pleated throat grooves, very long white flipper fins, small round bumps on her head, a blowhole on top, big kind amber eyes with long lashes, signature white heart-shaped patch on the underside of her tail fluke"
+   },
+   {
+    "id": "B",
+    "name": "baby humpback calf",
+    "look": "small chubby baby humpback whale about a quarter of A's size, light sky-grey-blue skin, pale cream belly, short stubby white flippers, huge round brown eyes, signature small white star-shaped spot on top of her head"
+   },
+   {
+    "id": "C",
+    "name": "little herring fish",
+    "look": "one small slim herring fish, shiny silver sides with a bright cobalt-blue stripe along its back, huge round worried eyes, tiny pouty mouth, signature little bent notch at the tip of its upper tail fin"
+   }
+  ],
+  "locations": [
+   {
+    "id": "L1",
+    "look": "open ocean surface in daytime, calm flat teal water with simple wave lines, bright pale-blue sky, soft orange sunlight glowing on the horizon, nothing else in sight"
+   },
+   {
+    "id": "L2",
+    "look": "deep cold ocean underwater, clear bright blue water fading to dark navy below, soft golden sunbeams slanting down from the surface, a few drifting specks, no sea floor visible"
+   },
+   {
+    "id": "L3",
+    "look": "inside a bubble net underwater, a tall round curtain of shining white bubbles rising in a spiral through bright blue water, sunlight glowing from the surface above, the centre open and empty except for fish"
+   }
+  ],
+  "scenes": [
+   {
+    "shot": "wide",
+    "image_prompt": "Underwater cutaway: a tall spiral curtain of shining white bubbles rises like a net through bright blue water, C and a shoal of silver herring swim trapped inside it, turning back at the bubble wall, not one fish crossing it",
+    "cast": [
+     "C"
+    ],
+    "location": "L3",
+    "lighting": "bright midday sun from above, sparkling highlights on the water",
+    "camera": "zoom_in",
+    "music": "calm",
+    "query": "herring trapped bubble net",
+    "caption": "ये जाल किसके लिए?",
+    "narration": "ये जाल रस्सी का नहीं, बुलबुलों का है, और मछलियाँ इससे निकल नहीं पातीं।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "water bubbling",
+    "ambience": "sea waves",
+    "hush": false,
+    "seconds": 4.6,
+    "move": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "B tugs at A's long white flipper with her mouth wide open, complaining, wavy growl lines around her round empty belly, A looks down at her with soft caring eyes",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L2",
+    "lighting": "golden sunbeams from above, cool blue shadows below",
+    "camera": "pan_right",
+    "music": "calm",
+    "query": "humpback whale calf",
+    "caption": "शिकार से पहले",
+    "narration": "थोड़ी देर पहले, गहरे पानी में नन्ही व्हेल माँ से बोली,",
+    "dialogue": "बड़ी भूख लगी है!",
+    "dialogue_voice": "creature",
+    "sfx": "stomach growl",
+    "ambience": "underwater",
+    "hush": false,
+    "seconds": 4.9,
+    "move": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "A swims level in the deep blue water, eyes calmly looking ahead, while a huge shimmering cloud of thousands of silver herring hangs in the water just above her head",
+    "cast": [
+     "A"
+    ],
+    "location": "L2",
+    "lighting": "bright golden sunbeams falling on her face from above",
+    "camera": "pan_up",
+    "music": "build",
+    "query": "whale looking up herring",
+    "caption": "एक टन की भूख",
+    "narration": "तभी माँ ने ऊपर देखा, चमकती हेरिंग मछलियों का बड़ा बादल!",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "",
+    "ambience": "underwater",
+    "hush": false,
+    "seconds": 3.7,
+    "move": "A has tilted her head up toward the huge shimmering herring cloud above her, amber eyes now wide and sparkling with delight, mouth slightly open"
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "B lunges alone toward the tight silver herring shoal, mouth wide open, the fish still packed together just in front of her nose",
+    "cast": [
+     "B"
+    ],
+    "location": "L2",
+    "lighting": "bright sunbeams from above, scattered silver glints",
+    "camera": "zoom_out",
+    "music": "build",
+    "query": "herring shoal scatters",
+    "caption": "अकेले नहीं चलेगा",
+    "narration": "पर नन्ही अकेले झपटी, तो फुर्तीली मछलियाँ पल भर में बिखर गईं।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "water swoosh",
+    "ambience": "underwater",
+    "hush": false,
+    "seconds": 4.0,
+    "move": "B's mouth has snapped shut on nothing, eyes crossed in surprise, the silver herring now burst apart and flashing away in every direction around her"
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "A, B and two more plain dark slate-blue adult humpback whales swim in a slow wide circle deep below the silver herring shoal, eyes narrowed and focused, the fish unaware above them",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L2",
+    "lighting": "dim deep-blue light, faint sunbeams far above",
+    "camera": "pan_left",
+    "music": "build",
+    "query": "whales swimming deep",
+    "caption": "अब बनेगा प्लान",
+    "narration": "तो पूरा झुंड चुपचाप गहराई में उतरा, और चक्कर काटने लगा।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "",
+    "ambience": "underwater",
+    "hush": false,
+    "seconds": 3.7,
+    "move": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "Cutaway view: A swims upward in a corkscrew spiral, cheeks puffed, a thick stream of white bubbles pouring from the blowhole on her head and forming a spiral curtain all around the herring shoal",
+    "cast": [
+     "A"
+    ],
+    "location": "L3",
+    "lighting": "sunlight glowing down through the bubble curtain, bright white highlights",
+    "camera": "pan_up",
+    "music": "tension",
+    "query": "underwater bubble spiral",
+    "caption": "",
+    "narration": "फिर माँ ने कमाल किया, घूमते-घूमते अपनी साँस से बुलबुले छोड़ने लगी।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "underwater bubbles",
+    "ambience": "underwater",
+    "hush": true,
+    "seconds": 4.0,
+    "move": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "C bonks its nose against the wall of white bubbles and bounces back, eyes huge with fear, fins thrown up, other herring behind it backing away from the bubbles",
+    "cast": [
+     "C"
+    ],
+    "location": "L3",
+    "lighting": "bright light filtering through bubbles, soft blue shadows",
+    "camera": "zoom_in",
+    "music": "tension",
+    "query": "fish and bubbles",
+    "caption": "बुलबुले, फिर भी कैद",
+    "narration": "पर मछलियाँ बुलबुले पार नहीं करतीं, उन्हें ये पक्की दीवार लगती है।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "",
+    "ambience": "underwater",
+    "hush": false,
+    "seconds": 4.0,
+    "move": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "C is squeezed at the front of a tight ball of silver herring, sweat drops flying, as the round bubble curtain closes in smaller on all sides",
+    "cast": [
+     "C"
+    ],
+    "location": "L3",
+    "lighting": "light narrowing to a bright column in the centre, darker edges",
+    "camera": "zoom_in",
+    "music": "tension",
+    "query": "bait ball fish",
+    "caption": "भागने की जगह खत्म",
+    "narration": "घेरा छोटा होता गया, डरी मछलियाँ एक गेंद जैसी सिमट गईं।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "",
+    "ambience": "underwater",
+    "hush": false,
+    "seconds": 3.7,
+    "move": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "From deep below, A opens her mouth wide and calls loudly upward, sound rings spreading out, B and two more humpbacks beside her snap their noses up, ready to shoot to the surface",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L2",
+    "lighting": "dark blue water, a bright glowing circle of light far above",
+    "camera": "pan_up",
+    "music": "silence",
+    "query": "whale swimming up",
+    "caption": "अब या कभी नहीं",
+    "narration": "बस यही पल था, नीचे से माँ ने ज़ोर से पुकारा,",
+    "dialogue": "सब एक साथ, ऊपर!",
+    "dialogue_voice": "giant",
+    "sfx": "whale call",
+    "ambience": "underwater",
+    "hush": true,
+    "seconds": 4.9,
+    "move": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "A, B and two more humpbacks just break the calm sea surface in the centre of a glowing ring of bubbles, only their snouts out, mouths starting to open, silver herring including C packed tight at the surface above them",
+    "cast": [
+     "A",
+     "B",
+     "C"
+    ],
+    "location": "L1",
+    "lighting": "bright sun, sparkling white spray, orange glow on the horizon",
+    "camera": "zoom_out",
+    "music": "peak",
+    "query": "humpback whales lunge feeding",
+    "caption": "",
+    "narration": "धड़ाम! सब जाल के बीच से मुँह खोलकर निकलीं, हज़ारों मछलियाँ एक घूँट में!",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "big water splash",
+    "ambience": "sea waves",
+    "hush": false,
+    "seconds": 4.6,
+    "move": "The whales have exploded high out of the water, huge pink mouths wide open and throats ballooning full of fish, thousands of silver herring spraying into the air, C flying above in shock"
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "Split before/after picture underwater: on the left B alone snaps her empty mouth as C and the herring scatter away from her; on the right A, B and two more humpbacks rise together through a spiral of white bubbles, mouths full of silver herring, smiling",
+    "cast": [
+     "A",
+     "B",
+     "C"
+    ],
+    "location": "L3",
+    "lighting": "warm late sun from the side, soft orange glow on the water",
+    "camera": "zoom_in",
+    "music": "release",
+    "query": "whales cooperative bubble feeding",
+    "caption": "ये सच में होता है",
+    "narration": "इसे बबल-नेट फीडिंग कहते हैं, अकेले मछली भागती है, मिलकर दावत होती है।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "water bubbling",
+    "ambience": "sea waves",
+    "hush": false,
+    "seconds": 4.3,
+    "move": ""
+   }
+  ],
+  "fact_flags": [
+   "Scene 5: changed 'परिवार' (family) to 'झुंड' (group), because bubble-net feeding groups are usually not family members."
+  ],
+  "characters": "",
+  "genre": "fact",
+  "headline": "",
+  "subline": ""
+ },
+ "written": "2026-12-11T04:39Z"
+}
