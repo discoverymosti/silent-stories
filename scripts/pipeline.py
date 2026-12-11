@@ -127,7 +127,7 @@ PAID = False  # decided once per run by decide_tier()
 # $ per million input / output tokens, for the spend log (an unknown model is costed as the dearest)
 CLAUDE_PRICES = {"claude-fable-5-1": (10.0, 50.0), "claude-opus-5-5": (4.0, 20.0),
                  "claude-sonnet-5-5": (2.0, 10.0), "claude-haiku-5-5": (0.10, 0.50)}
-CLAUDE_MAX_TOKENS = 32000  # thinking and answer together
+CLAUDE_MAX_TOKENS = 64000  # thinking and answer together (a 44-scene film screenplay ran past 32000)
 CLAUDE_FALLBACK_OK = {"claude-fable-5-1", "claude-opus-5-5", "claude-opus-5", "claude-sonnet-5-5"}
 GEMINI_IMAGE_BUDGET = 10.0  # most a month's paid pictures may cost
 GEMINI_IMAGE_USD = float(os.getenv("GEMINI_IMAGE_USD") or 0.07)  # cautious estimate per Gemini image
