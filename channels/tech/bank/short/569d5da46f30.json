@@ -1,0 +1,266 @@
+{
+ "seq": 19,
+ "genre": "explainer",
+ "idea": "How face unlock sees your face in 3D: an invisible infrared projector sprays tens of thousands of dots (over 30,000 on iPhone Face ID), and an infrared camera reads how they bend over your nose and cheeks to build a depth map.",
+ "storyboard": {
+  "logline": "Why can't a perfect photo of your face unlock a 3D face unlock phone? Because the phone sprays over thirty thousand invisible infrared dots on you, reads how they shift over your nose and cheeks, and checks your 3D shape, which a flat photo doesn't have.",
+  "beats": [
+   "A woman holds a perfect photo of her own face up to her phone, and it stays locked.",
+   "Inside the phone, a tiny strip above the screen hides a row of sensors.",
+   "One sensor is a projector that fires infrared light the human eye can't see.",
+   "The projector sprays over thirty thousand dots across a face all at once.",
+   "The nose and cheeks sit at different distances, so the dots land shifted.",
+   "An infrared camera beside the projector captures the warped dot pattern.",
+   "The camera sees its own infrared dots, so it works even in a dark room.",
+   "Each dot's shift becomes a distance, and together they form a depth map.",
+   "The phone compares that depth map with the face saved during setup.",
+   "A flat photo gives a flat depth map with no nose or cheeks, so it fails.",
+   "The real face unlocks the phone, because the phone checks shape, not just looks."
+  ],
+  "title": "3D Face Unlock Fires 30,000+ Invisible Dots at You",
+  "description": "3D face unlock sprays over 30,000 invisible infrared dots on your face every time you look.\nA tiny dot projector and an infrared camera work together to measure how the dots shift over your nose and cheeks.\nThose shifts become a depth map, a 3D model your phone compares with the face you saved at setup.\nThat's why a flat photo can't fool it, and why it still works in a dark room.\nSubscribe to Discovery Mosti TECH for tech explained simply.",
+  "hashtags": [
+   "#FaceUnlock",
+   "#FaceID",
+   "#TechExplained",
+   "#Infrared",
+   "#HowItWorks"
+  ],
+  "tags": [
+   "face unlock",
+   "how face unlock works",
+   "face id",
+   "how face id works",
+   "3d face recognition",
+   "infrared dot projector",
+   "face id dot projector",
+   "depth map",
+   "structured light",
+   "infrared camera phone",
+   "can a photo unlock face id",
+   "face unlock in the dark",
+   "phone security explained",
+   "tech explained simply"
+  ],
+  "social_caption": "Your phone sprays over 30,000 invisible dots on your face every time you unlock it.\nThat's why a photo of you can't get in, and why it works in the dark too 🔍\n#FaceUnlock #FaceID #TechExplained #Infrared #HowItWorks #PhoneTips #TechFacts #Smartphone #DiscoveryMostiTECH",
+  "thumbnail_prompt": "Vertical image: a chunky unbranded cartoon cell phone held up big in the lower half of the frame, a fan of glowing magenta infrared dots spraying from its top edge onto a smooth clay-grey face bust, the dots curving over the nose and cheeks, while A stands to the side pointing at the dots with wide delighted eyes, deep navy background with a teal glow, clean empty space at the top, no text, no logos",
+  "thumbnail_text": "WHY PHOTOS FAIL",
+  "style": "3D animated cartoon, stylized characters with big expressive eyes and simple rounded shapes, bold readable silhouettes, vibrant saturated colours, soft warm lighting, polished animated family film look",
+  "grade": "teal_orange",
+  "music_mood": "curious",
+  "ending": "Your phone remembers your shape, not your photo",
+  "cast": [
+   {
+    "id": "A",
+    "name": "curious phone user",
+    "look": "cartoon young woman about 25, slim medium build, warm brown skin of West African heritage, short natural curly black hair held back by a bright orange headband (signature feature), big round dark brown eyes, friendly wide smile, mustard-yellow hoodie over a white t-shirt, dark blue jeans, holds a chunky unbranded phone with a teal case"
+   }
+  ],
+  "locations": [
+   {
+    "id": "L1",
+    "look": "simple modern bedroom at night, lights off, deep navy-blue shadows, a plain bed edge and a blank wall, faint cool moonlight from a window, uncluttered, one teal accent glow from the phone screen"
+   },
+   {
+    "id": "L2",
+    "look": "clean diagram-style studio space, smooth deep navy background with a soft teal gradient glow, no objects except the subject, like an animated science demo stage"
+   },
+   {
+    "id": "L3",
+    "look": "giant cutaway view inside the top edge of a chunky unbranded cell phone, smooth teal and silver rounded parts, simple circuit lines, soft navy background, clean and toy-like"
+   }
+  ],
+  "scenes": [
+   {
+    "shot": "medium",
+    "image_prompt": "A holds a printed photo of her own smiling face right in front of her chunky phone, the phone screen shows a big closed padlock icon, A raises her eyebrows in surprise",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "cool teal glow from the phone screen on her face, dark navy room",
+    "camera": "zoom_in",
+    "music": "calm",
+    "query": "phone face unlock",
+    "caption": "A perfect photo still fails",
+    "narration": "Hold up a perfect photo of your face, and this phone won't unlock.",
+    "seconds": 4.1,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "the top strip of the phone above the screen splits open like a cutaway, revealing a neat row of small rounded sensors side by side, each one gently glowing",
+    "cast": [],
+    "location": "L3",
+    "lighting": "soft teal rim light on the sensors, gentle highlights",
+    "camera": "zoom_out",
+    "music": "calm",
+    "query": "phone sensors closeup",
+    "caption": "",
+    "narration": "The secret hides in that tiny strip above the screen, packed with sensors.",
+    "seconds": 4.1,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "one small rounded sensor in the phone's top strip, a tiny projector, sits dark and switched off, a cartoon human eye icon floating nearby, closed",
+    "cast": [],
+    "location": "L3",
+    "lighting": "magenta glow from the projector against teal surroundings",
+    "camera": "zoom_in",
+    "music": "build",
+    "query": "infrared projector light",
+    "caption": "Invisible infrared light",
+    "narration": "One is a projector firing infrared light, which your eyes can't see.",
+    "seconds": 3.8,
+    "move": "the same tiny projector now switched on, firing a wide cone of light drawn as faint shimmering magenta rays, the cartoon human eye icon nearby still closed to show the light is invisible",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "a phone on the left with its projector just starting to fire, the first few tiny glowing magenta dots leaving it toward a smooth clay-grey face bust on the right that is still bare",
+    "cast": [],
+    "location": "L2",
+    "lighting": "magenta dot glow on the bust, teal background gradient",
+    "camera": "pan_right",
+    "music": "build",
+    "query": "dot projector face",
+    "caption": "Over 30,000 dots at once",
+    "narration": "It doesn't shine one beam. It sprays over thirty thousand dots at once.",
+    "seconds": 4.1,
+    "move": "the same phone and clay-grey face bust, now a huge spray of tens of thousands of tiny glowing magenta dots bursting out and covering the whole face at once",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "extreme close-up",
+    "image_prompt": "glowing magenta dots curve and bunch over the tip of the clay-grey nose and spread out across the cheek, small arrows showing each dot pushed out of its straight path",
+    "cast": [],
+    "location": "L2",
+    "lighting": "bright magenta dots, soft shadows shaping the nose and cheek",
+    "camera": "pan_left",
+    "music": "build",
+    "query": "dots on face",
+    "caption": "",
+    "narration": "Your nose and cheeks sit at different distances, so the dots land shifted.",
+    "seconds": 4.1,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "a round infrared camera lens beside the projector in the phone's top strip catches the warped dot pattern bouncing back, glowing dots flying into the lens along curved arrows",
+    "cast": [],
+    "location": "L3",
+    "lighting": "magenta dots streaming into a teal lens, soft glow",
+    "camera": "zoom_in",
+    "music": "build",
+    "query": "infrared camera lens",
+    "caption": "An infrared camera reads them",
+    "narration": "Across the strip, an infrared camera snaps a picture of that warped pattern.",
+    "seconds": 4.1,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "A in the pitch-dark room, her face almost black in shadow, while the phone she holds shows her face drawn entirely as bright glowing magenta dots on its screen",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "near darkness, only faint magenta dot glow and a soft teal screen light",
+    "camera": "zoom_in",
+    "music": "build",
+    "query": "phone in dark",
+    "caption": "It brings its own light",
+    "narration": "That's why darkness doesn't matter. You see black, the camera sees glowing dots.",
+    "seconds": 4.1,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "the floating dot pattern of a face transforms into a smooth rainbow depth map, nose tip glowing warm orange, cheeks yellow and green, edges cool blue, with small distance arrows pointing at each spot",
+    "cast": [],
+    "location": "L2",
+    "lighting": "rainbow glow from the depth map against the navy background",
+    "camera": "zoom_out",
+    "music": "tension",
+    "query": "3d face scan",
+    "caption": "Dots become a depth map",
+    "narration": "Each tiny shift tells the phone how far away that spot is, building a depth map.",
+    "seconds": 4.7,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "the rainbow depth map slides onto a glowing saved face outline stored inside a small vault shape, the two shapes line up perfectly and a big green check mark pops up",
+    "cast": [],
+    "location": "L2",
+    "lighting": "soft teal vault glow, bright green check light",
+    "camera": "pan_right",
+    "music": "silence",
+    "query": "face recognition match",
+    "caption": "Matched with your saved face",
+    "narration": "Then the phone checks that shape against the face you saved at setup.",
+    "seconds": 4.1,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "magenta dots hit a flat printed face photo held in front of the phone and stay perfectly even, beside it the depth map comes out as one flat single-color sheet with no nose bump, a big red X appears",
+    "cast": [],
+    "location": "L2",
+    "lighting": "flat magenta glow on the photo, red warning light from the X",
+    "camera": "zoom_in",
+    "music": "peak",
+    "query": "flat photo paper",
+    "caption": "A photo has no depth",
+    "narration": "Here's the trick: a photo is flat, so the dots find no nose, no cheeks.",
+    "seconds": 4.7,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "A lowers the printed photo and faces her phone with her real face, glowing magenta dots curving over her nose and cheeks, the padlock on the screen still closed, A watching calmly, same framing as the opening shot",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "cool teal screen glow on her face, magenta dot sparkles, dark navy room",
+    "camera": "zoom_out",
+    "music": "release",
+    "query": "face unlock success",
+    "caption": "Your shape is the password",
+    "narration": "It isn't just checking how you look. It's checking your shape, and a photo has none.",
+    "seconds": 4.9,
+    "move": "the same framing, the padlock on the phone screen pops open, A smiles wide with the photo hanging down at her side",
+    "dialogue": "",
+    "dialogue_voice": ""
+   }
+  ],
+  "fact_flags": [
+   "Scene 6: on iPhone the infrared camera and dot projector sit at opposite ends of the sensor strip, not right beside each other; changed 'Rig"
+  ],
+  "characters": "",
+  "genre": "explainer",
+  "headline": "",
+  "subline": ""
+ },
+ "written": "2026-12-11T04:23Z"
+}
