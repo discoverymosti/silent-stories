@@ -1,17 +1,17 @@
 {
  "v": 3,
- "date": "2026-12-08",
+ "date": "2026-12-11",
  "videos": 44,
  "lessons": [
-  "Do state the title as a plain declarative sentence naming the specific result or effect, not a question to the viewer.",
-  "Avoid hedged or speculative wording such as 'may have known' or 'are you ruining'; say what the video actually establishes.",
-  "Do put a count in the title when the video is a list, so the viewer knows how much is coming.",
-  "Do name the concrete thing and its outcome in the title, such as what changes or what it does.",
-  "Avoid stacking unexplained technical terms in the title; frame the subject by what it means for the viewer."
+  "Do phrase the title as a plain statement of what happened; avoid yes/no question titles, which drew the fewest views.",
+  "Avoid leading with niche acronyms or jargon; name the outcome in everyday words first and explain the technical term later.",
+  "Do name a specific actor or thing that acted, such as a researcher, company or rule, instead of a generic category of tools.",
+  "Do put a clear, checkable result in the title and first line, such as what changed or improved, and deliver it early."
  ],
  "openings": [
-  "A flat statement of a new result, delivered as fact",
-  "A number telling the viewer how many things will follow",
-  "A direct claim about what something does and the effect it produces"
+  "A plain statement that something just happened, naming who did it",
+  "A small count of things most people have never tried",
+  "A result stated as fact, followed by its measurable effect",
+  "Something familiar working under a condition that seems impossible"
  ]
 }
