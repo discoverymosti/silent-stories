@@ -1,0 +1,332 @@
+{
+ "seq": 13,
+ "genre": "action",
+ "idea": "A delivery boy on a rattling bicycle chases a thief's scooter through a crowded bazaar, over rooftops and across a moving train's shadow, to return a stolen wedding necklace.",
+ "storyboard": {
+  "logline": "A teenage delivery boy on a rattling old bicycle chases a scooter thief through a bazaar, over rooftops and into a moving train's shadow to win back a bride's stolen wedding necklace, and gets it to her just before sunset.",
+  "beats": [
+   "Arjun's rattling bicycle leaps a fruit cart, chasing a scooter that carries a stolen wedding necklace.",
+   "It started because a thief snatched the necklace box out of Arjun's delivery basket.",
+   "So Arjun pedals hard, but his old bicycle rattles and the scooter pulls ahead.",
+   "But a crowd blocks the lane, so he rides up a ramp of crates to the rooftops.",
+   "So he races roof to roof, even riding along a laundry line.",
+   "But the thief spots him, laughs and speeds toward the railway crossing.",
+   "So Arjun dives into a moving train's long shadow, where nobody can see him.",
+   "So the thief thinks he is gone, but Arjun snatches the box right beside him.",
+   "So the stunned thief skids into a haystack, and Arjun races off to the wedding.",
+   "But the bride is close to tears, until Arjun bursts in with the necklace just before sunset.",
+   "So, job done, the rattling bicycle leaps the same fruit cart again, off to the next delivery."
+  ],
+  "title": "साइकिल वाले लड़के ने स्कूटर चोर से दुल्हन का हार छीना",
+  "description": "साइकिल वाला डिलीवरी बॉय, एक स्कूटर चोर, और शादी में सिर्फ़ दस मिनट बाकी!\nअर्जुन की टोकरी से दुल्हन का सोने का हार छिन गया, तो उसने अपनी खड़खड़ाती साइकिल से पीछा शुरू किया।\nभीड़ भरा बाज़ार, छतों पर कपड़ों की रस्सी और चलती ट्रेन की परछाईं, ये एक्शन कार्टून कहानी सूरज ढलने तक चलती है।\nऐसी और आवाज़ वाली हिंदी कहानियों के लिए चैनल सब्सक्राइब करें।",
+  "hashtags": [
+   "#हिंदीकहानी",
+   "#HindiStory",
+   "#ActionCartoon",
+   "#AnimatedStory"
+  ],
+  "tags": [
+   "hindi kahani",
+   "हिंदी कहानी",
+   "hindi cartoon story",
+   "action cartoon",
+   "animated short story",
+   "chase cartoon",
+   "bicycle chase cartoon",
+   "delivery boy story",
+   "cycle wala ladka",
+   "चोर का पीछा",
+   "dulhan ka haar",
+   "wedding necklace story",
+   "hindi action story",
+   "scooter thief chase"
+  ],
+  "social_caption": "एक खटारा साइकिल बनाम तेज़ स्कूटर, और दाँव पर दुल्हन का हार।\nक्या अर्जुन सूरज ढलने से पहले शादी तक पहुँच पाएगा? पूरी कहानी देखो 🚲\n#हिंदीकहानी #HindiStory #ActionCartoon #AnimatedStory #CartoonStory #ChaseScene #हिंदीकार्टून #DeliveryBoy #कहानी",
+  "thumbnail_prompt": "Vertical image: A flies high through the air on his dented sky-blue bicycle above the huge dark shadow of a rust-orange freight train, holding the open red velvet box with a shining gold necklace up high, fierce determined grin, orange cap backwards; below him B on his purple scooter looks up with jaw dropped and sunglasses slipping; dusty road, low sun, plain pale sky with clean empty space at the top",
+  "thumbnail_text": "BIKE VS SCOOTER",
+  "style": "2D hand-drawn cartoon illustration, bold clean black outlines, flat cel-shaded colours, bright saturated palette, simple expressive characters with big eyes, flat hand-drawn animated TV series look",
+  "grade": "teal_orange",
+  "music_mood": "tense",
+  "ending": "पुरानी साइकिल, पक्का इरादा, टाइम पर डिलीवरी।",
+  "cast": [
+   {
+    "id": "A",
+    "name": "delivery boy",
+    "look": "cartoon teenage boy about 15, skinny with long legs, warm brown skin, messy black hair, big round dark eyes, signature oversized bright orange cap worn backwards with a dent in it, mustard-yellow T-shirt, brown knee-length shorts, worn grey sandals, always with his dented sky-blue bicycle that has a wicker front basket and a wobbly silver bell"
+   },
+   {
+    "id": "B",
+    "name": "scooter thief",
+    "look": "cartoon lanky man in his thirties, tall and thin with a pointy chin, pale olive skin, thin curly black moustache, signature round black sunglasses and a red bandana tied on his head, green-and-white striped shirt, baggy grey trousers, rides a small dented purple scooter with a wire front basket"
+   },
+   {
+    "id": "C",
+    "name": "bride",
+    "look": "cartoon young woman in her early twenties, slim, dark brown skin, big expressive eyes, long black braid woven with small white flowers, signature sheer red veil with gold trim, flowing red-and-gold wedding dress with gold embroidery, bare neck with no necklace"
+   }
+  ],
+  "locations": [
+   {
+    "id": "L1",
+    "look": "crowded open-air bazaar lane, late afternoon sun, sandy-beige walls, turquoise cloth awnings as the one accent colour, wooden fruit carts piled with oranges, spice sacks, stacked wooden crates, shoppers of varied ethnicities drawn as simple shapes, uncluttered background"
+   },
+   {
+    "id": "L2",
+    "look": "flat sand-coloured rooftops of an old town, late afternoon, round water tanks, laundry lines with bright sheets strung between roofs, clear pale-blue sky, simple distant rooftops"
+   },
+   {
+    "id": "L3",
+    "look": "dusty road running beside a railway track at the edge of town, late afternoon low sun, red-and-white striped crossing gate, long rust-orange freight train casting a huge dark shadow across the road, a big haystack by the roadside, low flat-roofed houses on one side"
+   },
+   {
+    "id": "L4",
+    "look": "open wedding courtyard at sunset, plain white walls, marigold-orange garlands as the one accent colour, warm string lights, an arched wooden gate, a few guests of varied ethnicities in colourful clothes"
+   }
+  ],
+  "scenes": [
+   {
+    "shot": "wide",
+    "image_prompt": "Delivery boy A flies through the air on his rattling sky-blue bicycle over a tipping fruit cart, oranges bursting upward, teeth gritted, eyes locked on scooter thief B speeding ahead on his purple scooter with a red velvet jewellery box bouncing in its front basket",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L1",
+    "lighting": "bright late afternoon sun from the right, crisp shadows",
+    "camera": "pan_right",
+    "music": "build",
+    "query": "bicycle jump market",
+    "caption": "चोरी हुआ दुल्हन का हार",
+    "narration": "एक खटारा साइकिल, एक तेज़ स्कूटर, और दाँव पर किसी की शादी।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "bicycle bell",
+    "ambience": "busy market",
+    "hush": false,
+    "seconds": 4.0,
+    "move": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "Scooter thief B's long arm swoops in and snatches the red velvet jewellery box out of A's wicker bicycle basket; A spins around with huge eyes, mouth wide open shouting, one hand reaching after it",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L1",
+    "lighting": "warm sun from behind, short sharp shadows",
+    "camera": "zoom_in",
+    "music": "calm",
+    "query": "hand snatching box",
+    "caption": "दस मिनट पहले",
+    "narration": "अर्जुन शादी का हार पहुँचाने निकला ही था, कि एक हाथ झपटा।",
+    "dialogue": "अरे, मेरा पार्सल लौटाओ!",
+    "dialogue_voice": "boy",
+    "sfx": "whoosh",
+    "ambience": "busy market",
+    "hush": true,
+    "seconds": 5.2,
+    "move": "B's arm yanks the red velvet box up and away out of the basket, which is now empty; A lunges forward off his seat with both hands grabbing at empty air, still shouting with his mouth wide open"
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "A pedals furiously through the crowded lane, cheeks puffed and sweat flying, his old bicycle shaking so hard that cartoon bolts pop loose into the air, while B's purple scooter weaves between spice sacks far ahead",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L1",
+    "lighting": "golden sun from the left, dappled awning shade",
+    "camera": "pan_left",
+    "music": "build",
+    "query": "bicycle chase street",
+    "caption": "सूरज ढलते ही शादी",
+    "narration": "उसने पैडल मारे, पर पुरानी साइकिल ऐसे खड़खड़ाई जैसे अभी बिखरेगी।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "bicycle rattle",
+    "ambience": "busy market",
+    "hush": false,
+    "seconds": 3.7,
+    "move": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "A packed wall of shoppers and carts blocks the lane; A grins with a sudden bright idea and rides straight up a ramp of stacked wooden crates toward the flat rooftops, front wheel lifting high",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "warm late afternoon light, long shadows up the walls",
+    "camera": "pan_up",
+    "music": "build",
+    "query": "crowded market lane",
+    "caption": "छतों पर शॉर्टकट",
+    "narration": "भीड़ ने रास्ता रोका, तो अर्जुन ने सोचा, नीचे नहीं तो ऊपर!",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "",
+    "ambience": "busy market",
+    "hush": false,
+    "seconds": 4.0,
+    "move": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "A rides his bicycle along a sagging laundry line strung between two rooftops like a tightrope walker, arms wobbling wildly, bright sheets flapping, startled pigeons scattering, a tiny goat on the next roof cheering with raised hooves",
+    "cast": [
+     "A"
+    ],
+    "location": "L2",
+    "lighting": "open sky light, warm sun from the left, soft shadows",
+    "camera": "pan_right",
+    "music": "build",
+    "query": "rooftop laundry lines",
+    "caption": "",
+    "narration": "छत से छत, फिर कपड़ों की रस्सी पर, जैसे सर्कस में!",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "pigeons flapping",
+    "ambience": "wind",
+    "hush": false,
+    "seconds": 3.7,
+    "move": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "B on his purple scooter laughs up over his shoulder at tiny A on a rooftop edge while speeding toward a red-and-white striped railway crossing, a long freight train approaching in the distance",
+    "cast": [
+     "B",
+     "A"
+    ],
+    "location": "L3",
+    "lighting": "low golden sun from the right, long stretched shadows",
+    "camera": "zoom_out",
+    "music": "tension",
+    "query": "railway crossing scooter",
+    "caption": "और ट्रेन आ रही है",
+    "narration": "नीचे चोर ने ऊपर देखा और हँसते हुए फाटक की तरफ़ भागा।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "scooter engine",
+    "ambience": "train rumble",
+    "hush": false,
+    "seconds": 4.0,
+    "move": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "A swoops down beside the track and races his bicycle inside the long dark shadow of the moving freight train, hunched low with narrowed eyes and a sly smile, almost invisible in the shade",
+    "cast": [
+     "A"
+    ],
+    "location": "L3",
+    "lighting": "low sun behind the train, deep cool shadow band across the road",
+    "camera": "pan_left",
+    "music": "silence",
+    "query": "train shadow road",
+    "caption": "छुपना भी एक चाल है",
+    "narration": "अर्जुन चलती ट्रेन की परछाईं में घुसा, अब वो दिखता ही नहीं।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "train passing",
+    "ambience": "train rumble",
+    "hush": true,
+    "seconds": 4.0,
+    "move": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "B looks back over his shoulder at an empty road with a smug smirk, while right beside him A's hand shoots out of the train's dark shadow and plucks the red velvet box from the scooter basket",
+    "cast": [
+     "B",
+     "A"
+    ],
+    "location": "L3",
+    "lighting": "half in golden sun, half in cool train shadow, strong contrast",
+    "camera": "zoom_in",
+    "music": "peak",
+    "query": "grabbing box closeup",
+    "caption": "",
+    "narration": "चोर ने पीछे देखा, कोई नहीं। मुस्कुराया ही था कि हार गायब!",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "",
+    "ambience": "train rumble",
+    "hush": false,
+    "seconds": 4.0,
+    "move": "B has turned forward again, his smirk dropped into a wide-eyed, jaw-dropped stare at his now empty scooter basket, while A's hand slips back into the dark train shadow clutching the red velvet box"
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "B's purple scooter skids nose-first into a huge haystack, only his kicking legs and crooked sunglasses sticking out, unhurt and comically stunned, while A pedals off into the distance holding the red velvet box high",
+    "cast": [
+     "B",
+     "A"
+    ],
+    "location": "L3",
+    "lighting": "warm golden sun, train shadow sliding away",
+    "camera": "zoom_out",
+    "music": "release",
+    "query": "haystack road",
+    "caption": "चोर का सफ़र यहीं खत्म",
+    "narration": "चोर का स्कूटर भूसे में धँसा, और अर्जुन शादी की ओर उड़ा।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "tires screeching",
+    "ambience": "train rumble",
+    "hush": false,
+    "seconds": 4.0,
+    "move": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "Bride C, tears welling in her big eyes, turns in surprise as A bursts through the arched courtyard gate on his rattling bicycle, holding open the red velvet box with a shining gold necklace, mouth wide open as he calls out to her",
+    "cast": [
+     "C",
+     "A"
+    ],
+    "location": "L4",
+    "lighting": "warm sunset glow from the gate, twinkling string lights",
+    "camera": "zoom_in",
+    "music": "peak",
+    "query": "bride wedding courtyard",
+    "caption": "सूरज ढलने से ठीक पहले",
+    "narration": "दुल्हन रोने ही वाली थी, कि वही खड़खड़ाती साइकिल आँगन में आ धमकी।",
+    "dialogue": "दीदी, आपका हार!",
+    "dialogue_voice": "boy",
+    "sfx": "bicycle bell",
+    "ambience": "festive crowd",
+    "hush": false,
+    "seconds": 5.2,
+    "move": "C's tears have turned into a beaming smile, both hands clasped at her chest; A has braked to a stop right in front of her, holding the open box with the gold necklace up toward her, still calling out with mouth open"
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "A, jaw set with fierce determination, flies through the air on his old patched, rattling sky-blue bicycle over the same tipping fruit cart, oranges bursting upward, a box of wedding sweets in his basket and a new parcel tied behind his seat",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "warm sunset light from the right, long soft shadows",
+    "camera": "pan_right",
+    "music": "release",
+    "query": "determined delivery cyclist",
+    "caption": "अगली डिलीवरी, उसी जोश से",
+    "narration": "साइकिल पुरानी थी, इरादा पक्का था, और पक्के इरादे से तेज़ कुछ नहीं।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "",
+    "ambience": "busy market",
+    "hush": false,
+    "seconds": 4.3,
+    "move": ""
+   }
+  ],
+  "characters": "",
+  "genre": "action",
+  "headline": "",
+  "subline": ""
+ },
+ "written": "2026-12-11T04:21Z"
+}
