@@ -2,6 +2,11 @@ name: Check free AI providers
 
 on:
   workflow_dispatch:
+    inputs:
+      images:
+        description: "Also test image providers (spends about a quarter of the day's free pictures: leave off on upload days)"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -9,17 +14,34 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 20  # the AI Horde probe alone may take up to 10 minutes
     steps:
-      - name: Probe AIReiter keys (temporary)
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests anthropic
+      - name: Check
         env:
-          VIDU_API_KEY: ${{ secrets.VIDU_API_KEY }}
-          AIREITER_CODING_KEY: ${{ secrets.AIREITER_CODING_KEY }}
-        run: |
-          [ "$VIDU_API_KEY" = "$AIREITER_CODING_KEY" ] && echo "keys: same" || echo "keys: different"
-          echo "video key length ${#VIDU_API_KEY}; coding key length ${#AIREITER_CODING_KEY}"
-          for name in VIDU_API_KEY AIREITER_CODING_KEY; do
-            k=$(printenv $name | tr -d '[:space:]')
-            echo "== $name on openapi/query:"
-            curl -s -m 30 -X POST https://aireiter.com/api/openapi/query -H "Authorization: Bearer $k" -H "Content-Type: application/json" -d '{"out_task_id":"probe-none"}' | head -c 300; echo
-          done
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          OLLAMA_API_KEY: ${{ secrets.OLLAMA_API_KEY }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          TOGETHER_API_KEY: ${{ secrets.TOGETHER_API_KEY }}
+          POLLINATIONS_TOKEN: ${{ secrets.POLLINATIONS_TOKEN }}
+          CHECK_IMAGES: ${{ inputs.images }}
+          # AI tier: free now, paid models only once the channel earns (README: Paid AI later)
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          AI_TIER: ${{ vars.AI_TIER || 'auto' }}
+          PAID_UNTIL: ${{ vars.PAID_UNTIL }}
+          PAID_MIN_REVENUE_USD: ${{ vars.PAID_MIN_REVENUE_USD }}
+          PAID_BUDGET_USD: ${{ vars.PAID_BUDGET_USD }}
+          CLAUDE_MODEL: ${{ vars.CLAUDE_MODEL }}
+          FREE_ONLY: ${{ vars.FREE_ONLY }}
+        run: python scripts/check_ai.py
