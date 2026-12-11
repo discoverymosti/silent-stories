@@ -170,6 +170,24 @@ CHARACTER_PITCH = {"man": 115, "woman": 205, "boy": 255, "girl": 285, "old_man":
                    "creature": 330, "giant": 82}
 VOICE_AHEAD = max(1, int(os.getenv("VOICE_AHEAD") or 3))  # scripts kept ready, so several can be recorded in one go
 VOICE_LEAD = 0.3  # seconds of picture before the first word
+# Sound design for the entertainment channel's stories and films, as in a real film's mix: besides the voice
+# and the score, each scene can have one sound effect (a door, footsteps, a train horn) and the ambience
+# of its place (rain, a busy market, night insects), and a few key moments drop the music to near silence
+# for tension or emotion. The sounds come from Freesound's CC0 (public domain) library: free with a
+# FREESOUND_API_KEY (freesound.org/apiv2/apply), no credit needed. Without the key: voice and music only.
+SOUND_FX = (not TECH and bool(os.getenv("FREESOUND_API_KEY"))
+            and (os.getenv("SOUND_FX") or "1").strip() != "0")
+SOUND_RULES = """SOUND RULES (a film's sound design: the voice and the score, plus the world of the scene)
+- "sfx": the ONE most telling sound in this scene, as a short plain English search phrase for a sound
+  library, e.g. "door creak", "footsteps on gravel", "train horn", "kettle whistle", "glass breaking",
+  "school bell", "dog barking". Only a sound the picture really shows or the story needs; "" for about
+  a third of the scenes (quiet moments). Never speech, singing or music.
+- "ambience": the background of the place, 1-3 English words, e.g. "rain", "busy market", "night
+  crickets", "city traffic", "forest birds", "classroom", "wind", "sea waves"; "" for an indoor quiet room.
+  Scenes in the same place keep the same ambience.
+- "hush": true for the 1 to 3 strongest moments (a shock, a reveal, a heartbreak, the turning point),
+  where the music falls away and only the voice and the world are heard; false everywhere else.
+"""
 WORDS_PER_SECOND = 2.4  # calm storytelling pace
 
 NO_TEXT = ("No text, no letters, no captions, no speech bubbles, no signs or papers with writing, "
@@ -1563,7 +1581,8 @@ def fix_screenplay(sb: dict, idea: str) -> None:
         return
     print(f"  screenplay check: {'; '.join(x[:160] for x in problems)}")
     keys = ("shot", "image_prompt", "cast", "location", "lighting", "camera", "music", "query", "caption", "seconds") \
-        + (("narration",) if VOICED else ()) + (("dialogue", "dialogue_voice") if CHARACTERS else ())
+        + (("narration",) if VOICED else ()) + (("dialogue", "dialogue_voice") if CHARACTERS else ()) \
+        + (("sfx", "ambience", "hush") if SOUND_FX else ())
     try:
         fix = json.loads(_strip_fences(ask_ai(SCREENPLAY_FIX_PROMPT.format(
             channel=CHANNEL_NAME, idea=idea, problems="\n".join(f"- {x}" for x in problems),
@@ -1991,6 +2010,9 @@ def storyboard(genre: str, idea: str) -> dict:
         if CHARACTERS:
             prompt = prompt.replace("VISUAL RULES", DIALOGUE_RULES.format(
                 lang=NARRATION_LANGUAGE, count="10 to 14" if LONG_FILM else "5 to 7" if FILM else "2 or 3") + "\nVISUAL RULES", 1)
+    if SOUND_FX:
+        prompt = prompt.replace("VISUAL RULES", SOUND_RULES + "\nVISUAL RULES", 1).replace(
+            '"seconds": number}]}', '"sfx": str, "ambience": str, "hush": bool, "seconds": number}]}')
     prompt += lessons_text()
     if HINDI_META and not TECH:
         prompt += HINDI_META_RULE
@@ -3619,16 +3641,116 @@ def cloned_voice(sb: dict, sample: Path, work: Path, calibrate: bool = True) -> 
     return voice
 
 
-def mix_voice(voice: Path, music: Path, lead: float, total: float, dest: Path) -> None:
-    """Voice over the music: the music drops while you speak and comes back up in the gaps and at the end."""
-    ms = int(lead * 1000)
-    graph = (f"[0:a]adelay={ms}|{ms},apad=whole_dur={total:.2f},asplit[v][key];"
-             # under the voice the music also gives up the band where speech is understood (2-4 kHz)
-             f"[1:a]volume=0.5,equalizer=f=2800:t=q:w=1.1:g=-5[m];"
-             f"[m][key]sidechaincompress=threshold=0.05:ratio=4:attack=40:release=700[duck];"
-             f"[duck][v]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[a]")
-    ff("-i", str(voice), "-i", str(music), "-filter_complex", graph, "-map", "[a]", "-t", f"{total:.2f}",
-       "-c:a", "aac", "-b:a", "192k", str(dest))
+def _hush_filter(hush: list[tuple[float, float]]) -> str:
+    """Music volume that dips to a whisper during the hushed scenes (smooth 0.6 s ramps in and out)."""
+    if not hush:
+        return ""
+    # 1 outside, 0.12 inside, linear ramps at each edge
+    terms = "*".join(f"(1-0.88*clip(min((t-{a - 0.6:.2f})/0.6,({b + 0.6:.2f}-t)/0.6),0,1))" for a, b in hush)
+    return f",volume='{terms}':eval=frame"
+
+
+def mix_voice(voice: Path | None, music: Path, lead: float, total: float, dest: Path,
+              bed: Path | None = None, hush: list[tuple[float, float]] | None = None) -> None:
+    """Voice over the music: the music drops while you speak and comes back up in the gaps and at the end.
+    bed: the scenes' sound effects and ambience, under the voice; hush: (start, end) times where the music
+    falls away."""
+    ins, graph = [], ""
+    if voice:
+        ms = int(lead * 1000)
+        ins += ["-i", str(voice)]
+        graph += f"[0:a]adelay={ms}|{ms},apad=whole_dur={total:.2f},asplit[v][key];"
+    m = len(ins) // 2
+    ins += ["-i", str(music)]
+    # under the voice the music also gives up the band where speech is understood (2-4 kHz)
+    graph += f"[{m}:a]volume=0.5,equalizer=f=2800:t=q:w=1.1:g=-5{_hush_filter(hush or [])}[m];"
+    if voice:
+        graph += "[m][key]sidechaincompress=threshold=0.05:ratio=4:attack=40:release=700[duck];"
+    layers = ["[duck]" if voice else "[m]"] + (["[v]"] if voice else [])
+    if bed:
+        ins += ["-i", str(bed)]
+        graph += f"[{len(ins) // 2 - 1}:a]apad=whole_dur={total:.2f}[fx];"
+        layers.append("[fx]")
+    graph += f"{''.join(layers)}amix=inputs={len(layers)}:duration=first:normalize=0,alimiter=limit=0.95[a]"
+    ff(*ins, "-filter_complex", graph, "-map", "[a]", "-t", f"{total:.2f}", "-c:a", "aac", "-b:a", "192k", str(dest))
+
+
+def freesound(query: str, work: Path, cache: dict, loop: bool = False) -> Path | None:
+    """A CC0 sound for this search phrase from Freesound (its high-quality preview), or None."""
+    query = " ".join(str(query or "").lower().split())[:60]
+    if not query:
+        return None
+    if query in cache:
+        return cache[query]
+    cache[query] = None
+    dur = "[8 TO 120]" if loop else "[0.3 TO 12]"
+    try:
+        r = requests.get("https://freesound.org/apiv2/search/text/", timeout=30, params={
+            "query": query, "token": os.environ["FREESOUND_API_KEY"], "page_size": 8, "sort": "score",
+            "filter": f'license:"Creative Commons 0" duration:{dur}',
+            "fields": "id,name,previews,duration,avg_rating,num_downloads"})
+        hits = r.json().get("results", []) if r.ok else []
+        if not hits and " " in query:  # a narrower phrase found nothing: try its last word ("rain on roof" -> "roof")
+            return cache.setdefault(query, freesound(query.split()[0], work, cache, loop))
+        if not hits:
+            return None
+        best = max(hits[:5], key=lambda h: (h.get("avg_rating") or 0) * 2 + min(h.get("num_downloads") or 0, 5000) / 1000)
+        url = (best.get("previews") or {}).get("preview-hq-mp3")
+        dest = work / "sfx" / f"{best['id']}.mp3"
+        dest.parent.mkdir(exist_ok=True)
+        if not dest.exists():
+            dest.write_bytes(requests.get(url, timeout=60).content)
+        if audio_seconds(dest) < 0.2:
+            return None
+        cache[query] = dest
+        return dest
+    except Exception as e:  # noqa: BLE001 - sound effects are a bonus
+        print(f"  sound '{query}' unavailable ({str(e)[:80]})")
+        return None
+
+
+def sound_bed(scenes: list[dict], starts: list[float], total: float, work: Path, report: dict) -> Path | None:
+    """One track with every scene's ambience (a quiet bed for the whole scene, faded in and out) and its
+    sound effect (just after the cut, a little louder), timed to the pictures. Every recording is first
+    brought to the same loudness, so a loud one never covers the voice."""
+    if not SOUND_FX:
+        return None
+    cache, ins, parts = {}, [], []
+    for i, (s, t) in enumerate(zip(scenes, starts)):
+        end = starts[i + 1] if i + 1 < len(starts) else total
+        length = max(0.5, end - t)
+        amb = freesound(s.get("ambience", ""), work, cache, loop=True)
+        if amb:
+            k = len(ins) // 4
+            ins += ["-stream_loop", "-1", "-i", str(amb)]
+            parts.append(f"[{k}:a]atrim=0:{length:.2f},asetpts=PTS-STARTPTS,aformat=sample_rates=44100:channel_layouts=stereo,"
+                         f"loudnorm=I=-23:TP=-3,aresample=44100,volume=0.35,afade=t=in:d=0.7,afade=t=out:st={max(0.0, length - 0.7):.2f}:d=0.7,"
+                         f"adelay={int(t * 1000)}|{int(t * 1000)}[p{len(parts)}]")
+        fx = freesound(s.get("sfx", ""), work, cache)
+        if fx:
+            k = len(ins) // 4
+            ins += ["-stream_loop", "0", "-i", str(fx)]
+            at = t + min(0.4, length / 4)
+            keep = min(4.0, max(0.5, end - at))
+            parts.append(f"[{k}:a]atrim=0:{keep:.2f},asetpts=PTS-STARTPTS,aformat=sample_rates=44100:channel_layouts=stereo,"
+                         f"loudnorm=I=-23:TP=-3,aresample=44100,volume=0.8,afade=t=out:st={max(0.0, keep - 0.5):.2f}:d=0.5,"
+                         f"adelay={int(at * 1000)}|{int(at * 1000)}[p{len(parts)}]")
+    if not parts:
+        print("  sound design: no sounds found")
+        return None
+    bed = work / "sound_bed.wav"
+    graph = ";".join(parts) + ";" + "".join(f"[p{i}]" for i in range(len(parts))) \
+        + f"amix=inputs={len(parts)}:duration=longest:normalize=0,apad=whole_dur={total:.2f}[a]"
+    try:
+        ff(*ins, "-filter_complex", graph, "-map", "[a]", "-t", f"{total:.2f}", str(bed))
+    except Exception as e:  # noqa: BLE001
+        print(f"  sound design skipped ({str(e)[:120]})")
+        return None
+    n_amb = sum(1 for s in scenes if cache.get(" ".join(str(s.get("ambience") or "").lower().split())[:60]))
+    n_fx = sum(1 for s in scenes if cache.get(" ".join(str(s.get("sfx") or "").lower().split())[:60]))
+    report["sound"] = f"{n_fx} sound effects, ambience in {n_amb} scenes (Freesound, CC0)"
+    print(f"  sound design: {report['sound']}")
+    return bed
 
 
 def watermark_filter() -> str:
@@ -3962,10 +4084,19 @@ def finish_video(sb: dict, parts: list[Path], lengths: list[float], work: Path, 
                                  story=f"Title: {sb.get('title', '')}\nKind: {sb.get('genre', '')}; mood: "
                                        f"{sb.get('music_mood', '')}\nNarration: "
                                        + " ".join(s.get("narration") or s.get("caption") or "" for s in sb["scenes"])[:900])
-    if voice:  # the first scene starts where the film's title card ends
+    bed = sound_bed(sb["scenes"], scene_starts, total, work, report)
+    hush = []
+    for i, (s, t) in enumerate(zip(sb["scenes"], scene_starts)):
+        if s.get("hush") is True and len(hush) < (3 if FILM else 1):
+            hush.append((t, scene_starts[i + 1] if i + 1 < len(scene_starts) else total))
+    if voice or bed or hush:  # the first scene starts where the film's title card ends
         mixed = work / "audio.m4a"
-        mix_voice(voice, music, scene_starts[0] + VOICE_LEAD, total, mixed)
-        music, report["voice"] = mixed, sb.get("voice", "owner's own narration")
+        mix_voice(voice, music, scene_starts[0] + VOICE_LEAD, total, mixed, bed=bed, hush=hush)
+        music = mixed
+        if voice:
+            report["voice"] = sb.get("voice", "owner's own narration")
+        if hush:
+            print(f"  hush: the music falls away in {len(hush)} scene(s)")
 
     final = work / "short.mp4"
     ff("-i", str(joined), "-i", str(music), "-map", "0:v:0", "-map", "1:a:0",
