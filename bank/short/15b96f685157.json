@@ -1,0 +1,310 @@
+{
+ "seq": 32,
+ "genre": "adventure",
+ "idea": "A paper boat folded by a little boy comes alive in a rainstorm and rides the gutter, the river and the open sea, dodging gulls and waves, until it washes up on a faraway beach where a girl unfolds it and finds his drawing of a smiling sun.",
+ "storyboard": {
+  "logline": "A little boy's paper boat wakes up in a rainstorm and wants to see the world, but a gutter, a rocky river, a hungry gull and a giant wave all try to sink it, until it reaches a faraway beach where a girl unfolds it, finds his smiling sun drawing and sends it sailing again.",
+  "beats": [
+   "A paper boat dropped into a stormy gutter suddenly opens its eyes and starts racing.",
+   "So the boy who folded it gets over his shock and cheers it on into the world.",
+   "So the rushing gutter flings the boat out of a pipe into a big river.",
+   "But the river is full of sharp rocks, so the boat bravely surfs the rapids.",
+   "So the river carries it to the sea, but a hungry gull dives at it and the boat swerves away.",
+   "But the sea answers with its biggest wave, a mountain of water over the tiny boat.",
+   "So after the wave the boat drifts alone for days, tired but still afloat.",
+   "So on the fourth morning it washes up on a faraway beach, where a girl picks it up.",
+   "So she unfolds the wet paper and finds the boy's drawing of a smiling sun.",
+   "So she folds it back into a boat and launches it, and it opens its eyes again."
+  ],
+  "title": "काग़ज़ की नाव समंदर पार करके एक लड़की तक पहुँची",
+  "description": "एक छोटे लड़के की काग़ज़ की नाव बारिश की नाली से बहकर समंदर पार पहुँच गई।\nनाली, पथरीली नदी और तूफ़ानी समंदर में उसने भूखे सीगल और बड़ी लहर का सामना किया।\nचौथी सुबह दूर के एक किनारे पर एक लड़की ने उसे खोला और अंदर एक मुस्कुराते सूरज की ड्रॉइंग मिली।\nऐसी ही सुनाई गई कार्टून कहानियों के लिए चैनल को सब्सक्राइब करें।",
+  "hashtags": [
+   "#हिंदीकहानी",
+   "#HindiStory",
+   "#PaperBoat",
+   "#कार्टूनकहानी",
+   "#AdventureStory"
+  ],
+  "tags": [
+   "hindi kahani",
+   "हिंदी कहानी",
+   "cartoon story hindi",
+   "kagaz ki naav",
+   "काग़ज़ की नाव",
+   "paper boat story",
+   "paper boat adventure",
+   "adventure story for kids",
+   "animated short story",
+   "bachchon ki kahani",
+   "बारिश की कहानी",
+   "samandar ki kahani",
+   "paper boat crosses the sea",
+   "smiling sun drawing story",
+   "hindi animated shorts"
+  ],
+  "social_caption": "बारिश में छोड़ी एक काग़ज़ की नाव नाली, नदी और समंदर पार करके दूर के किनारे तक पहुँची।\nअंदर छुपी थी एक मुस्कुराते सूरज की ड्रॉइंग, और फिर शुरू हुआ नया सफ़र ☀️\n#हिंदीकहानी #HindiStory #PaperBoat #काग़ज़कीनाव #कार्टूनकहानी #AdventureStory #AnimatedStory #KidsStory #बारिश #Shortstory",
+  "thumbnail_prompt": "B, the tiny white paper boat with big round eyes and a determined grin, surfing at the very top of a towering teal ocean wave, a white seagull swooping behind it, splashes flying, the boat small against the huge wave for dramatic scale, clean bright orange sky with empty space at the top of the vertical frame",
+  "thumbnail_text": "THREE DAYS AT SEA",
+  "style": "2D hand-drawn cartoon illustration, bold clean black outlines, flat cel-shaded colours, bright saturated palette, simple expressive characters with big eyes, flat hand-drawn animated TV series look",
+  "grade": "warm",
+  "music_mood": "uplifting",
+  "ending": "मुस्कान भेजो, वो रास्ता ढूँढ लेगी।",
+  "cast": [
+   {
+    "id": "A",
+    "name": "little boy",
+    "look": "cartoon boy about seven years old, small round body, warm brown skin, curly black hair, big dark brown eyes, gap-toothed grin, bright yellow raincoat with the hood down, blue rubber boots"
+   },
+   {
+    "id": "B",
+    "name": "paper boat",
+    "look": "palm-sized paper boat folded from white notebook paper with faint blue lines, two big round black cartoon eyes and a small expressive mouth drawn on its side, a faint hint of yellow crayon colour showing through the paper from a drawing folded inside, slightly crumpled tip"
+   },
+   {
+    "id": "C",
+    "name": "beach girl",
+    "look": "cartoon girl about eight years old, slim build, dark brown skin, black hair in two puffy pigtails tied with red ribbons, big amber eyes, bright teal sundress, barefoot"
+   }
+  ],
+  "locations": [
+   {
+    "id": "L1",
+    "look": "narrow city street in a heavy afternoon rainstorm, simple grey-blue houses, a fast rushing rain gutter along the stone curb, one bright red door as the accent colour, grey sky"
+   },
+   {
+    "id": "L2",
+    "look": "wide muddy brown river with grey rocks and white rapids, simple green banks, overcast sky with light rain"
+   },
+   {
+    "id": "L3",
+    "look": "open sea with deep teal waves and white foam, wide simple sky, stormy grey by day and deep navy full of stars at night"
+   },
+   {
+    "id": "L4",
+    "look": "quiet faraway beach at sunrise, pale golden sand, clear turquoise shallow waves, one leaning palm tree, orange-pink sky with a big rising sun"
+   }
+  ],
+  "scenes": [
+   {
+    "shot": "wide",
+    "image_prompt": "Paper boat B racing down the rushing rain gutter in the heavy rain, its big cartoon eyes still shut, water spraying around it, boy A behind it on the curb watching the boat",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L1",
+    "lighting": "cool stormy daylight, bright red door glowing as accent, rain streaks",
+    "camera": "zoom_in",
+    "music": "calm",
+    "query": "paper boat rain gutter",
+    "caption": "यह नाव कहाँ तक जाएगी?",
+    "narration": "तेज़ बारिश में एक काग़ज़ की नाव ने अचानक आँखें खोल दीं।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "thunder clap",
+    "ambience": "heavy rain",
+    "hush": false,
+    "seconds": 4.0,
+    "move": "Same framing: paper boat B's big cartoon eyes have snapped wide open in surprise as it races down the gutter, spray flying, boy A on the curb behind it now leaning forward with jaw dropped"
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "Boy A crouched at the curb, shock turning into a huge gap-toothed grin, both arms thrown up, mouth wide open shouting after the boat speeding away down the gutter",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L1",
+    "lighting": "cool rain light with warm glow on the boy's face",
+    "camera": "pan_right",
+    "music": "build",
+    "query": "boy cheering in rain",
+    "caption": "अंदर एक राज़ छुपा है",
+    "narration": "उसे बनाने वाला लड़का हैरान था, फिर हँसकर चिल्लाया।",
+    "dialogue": "जा, पूरी दुनिया देखकर आ!",
+    "dialogue_voice": "boy",
+    "sfx": "",
+    "ambience": "heavy rain",
+    "hush": false,
+    "seconds": 4.6,
+    "move": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "Paper boat B shooting out of a big drain pipe in mid-air, eyes squeezed shut and mouth open in a scream, about to splash down into the wide brown river below",
+    "cast": [
+     "B"
+    ],
+    "location": "L2",
+    "lighting": "flat overcast light, white spray catching the light",
+    "camera": "pan_up",
+    "music": "build",
+    "query": "water pouring from pipe",
+    "caption": "अब पीछे मुड़ना नामुमकिन",
+    "narration": "नाली की धार उसे पाइप से उछालकर बड़ी नदी में ले गई।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "water splash",
+    "ambience": "river",
+    "hush": false,
+    "seconds": 4.0,
+    "move": "Same framing: paper boat B has splashed down onto the wide brown river, a ring of white spray around it, its eyes popping open in relief as the current carries it away from the pipe"
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "Paper boat B surfing through white rapids, leaning hard to dodge a sharp grey rock, eyes narrowed and grinning bravely like a daring surfer",
+    "cast": [
+     "B"
+    ],
+    "location": "L2",
+    "lighting": "soft overcast light, bright white foam highlights",
+    "camera": "pan_left",
+    "music": "build",
+    "query": "river rapids rocks",
+    "caption": "एक भीगी गलती, सब खत्म",
+    "narration": "नदी में नुकीले पत्थर थे, पर नन्ही नाव लहरों पर सर्फ़ करती रही।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "river rapids",
+    "ambience": "river",
+    "hush": false,
+    "seconds": 4.3,
+    "move": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "On the stormy open sea a big white seagull dives with its beak wide open straight at paper boat B, the boat looking up with its mouth open calling out cheekily",
+    "cast": [
+     "B"
+    ],
+    "location": "L3",
+    "lighting": "bright grey-blue daylight, white gull feathers popping against teal water",
+    "camera": "zoom_out",
+    "music": "tension",
+    "query": "seagull diving over sea",
+    "caption": "आसमान से भी ख़तरा",
+    "narration": "समंदर में एक सीगल ने झपट्टा मारा, पर नाव फुर्ती से मुड़ी।",
+    "dialogue": "आज नहीं, मिस्टर सीगल!",
+    "dialogue_voice": "creature",
+    "sfx": "seagull cry",
+    "ambience": "sea waves",
+    "hush": false,
+    "seconds": 5.2,
+    "move": "Same framing: the seagull's beak snaps shut on empty water while paper boat B has swerved sharply aside, winking with its mouth open teasing the gull"
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "A gigantic teal wave rising like a mountain and curling over tiny paper boat B, the boat frozen at its base with eyes huge and mouth wide in terror",
+    "cast": [
+     "B"
+    ],
+    "location": "L3",
+    "lighting": "dark stormy sky, light glowing through the wave's crest",
+    "camera": "pan_up",
+    "music": "tension",
+    "query": "giant ocean wave",
+    "caption": "",
+    "narration": "फिर समंदर ने सबसे बड़ी लहर उठाई, नाव के सामने पानी का पहाड़!",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "big wave crash",
+    "ambience": "sea waves",
+    "hush": false,
+    "seconds": 4.3,
+    "move": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "Soggy, drooping paper boat B drifting alone on calm night water under a sky full of stars, eyelids heavy but jaw set in stubborn determination",
+    "cast": [
+     "B"
+    ],
+    "location": "L3",
+    "lighting": "cool silver moonlight, stars reflecting on the water",
+    "camera": "zoom_in",
+    "music": "calm",
+    "query": "calm sea at night",
+    "caption": "तीन दिन, तीन रातें",
+    "narration": "उस लहर के बाद वो अकेली बहती रही, थकी हुई, पर हारी नहीं।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "",
+    "ambience": "sea waves",
+    "hush": false,
+    "seconds": 4.3,
+    "move": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "Girl C kneeling on golden sand at sunrise, eyes wide with curiosity, gently lifting the soggy paper boat B from the edge of the foam",
+    "cast": [
+     "C",
+     "B"
+    ],
+    "location": "L4",
+    "lighting": "golden sunrise light from behind, warm rim light on the girl",
+    "camera": "pan_right",
+    "music": "build",
+    "query": "girl on beach sunrise",
+    "caption": "दुनिया के दूसरे छोर पर",
+    "narration": "चौथी सुबह वो एक अनजान किनारे पहुँची, जहाँ एक लड़की ने उसे उठाया।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "",
+    "ambience": "beach waves",
+    "hush": false,
+    "seconds": 4.3,
+    "move": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "Girl C holding the unfolded wet paper of boat B up beside the real rising sun, a bright yellow crayon drawing of a big smiling sun on it, her mouth wide open laughing with delight",
+    "cast": [
+     "C",
+     "B"
+    ],
+    "location": "L4",
+    "lighting": "warm golden backlight shining through the wet paper",
+    "camera": "zoom_in",
+    "music": "silence",
+    "query": "child drawing smiling sun",
+    "caption": "",
+    "narration": "उसने धीरे से गीला काग़ज़ खोला, और अंदर देखकर खिलखिला पड़ी।",
+    "dialogue": "अरे, सूरज मुस्कुरा रहा है!",
+    "dialogue_voice": "girl",
+    "sfx": "paper rustle",
+    "ambience": "beach waves",
+    "hush": true,
+    "seconds": 5.2,
+    "move": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "Girl C crouching in the shallow surf with a warm smile, setting the refolded paper boat B on a small wave, the boat's big cartoon eyes snapping wide open again as it starts to race away toward the open water",
+    "cast": [
+     "C",
+     "B"
+    ],
+    "location": "L4",
+    "lighting": "bright golden morning light, turquoise water sparkling",
+    "camera": "zoom_out",
+    "music": "peak",
+    "query": "paper boat on waves",
+    "caption": "सफ़र फिर शुरू",
+    "narration": "उसने नाव फिर से मोड़ी और लहरों पर छोड़ दी, क्योंकि मुस्कान आगे बढ़ती रहनी चाहिए।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "small wave splash",
+    "ambience": "beach waves",
+    "hush": false,
+    "seconds": 5.2,
+    "move": ""
+   }
+  ],
+  "characters": "",
+  "genre": "adventure",
+  "headline": "",
+  "subline": ""
+ },
+ "written": "2026-12-11T05:30Z"
+}
