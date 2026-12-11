@@ -1,0 +1,298 @@
+{
+ "seq": 9,
+ "genre": "heartwarming",
+ "idea": "A bus conductor notices an old woman counting coins that fall short every morning, and quietly starts tearing her ticket from his own pocket.",
+ "storyboard": {
+  "logline": "A kind bus conductor secretly pays the two missing coins of an old woman's fare every morning, even as winter cracks his bare hands, until she quietly repays him with hand-knitted red gloves.",
+  "beats": [
+   "Every morning old Amma boards the bus, and every morning her coins come up two short.",
+   "So she shyly rises to get off halfway, ready to walk the rest.",
+   "But conductor Ravi drops two coins from his own pocket and tells her she paid in full.",
+   "So it becomes his quiet daily habit for months, even though his morning tea shrinks to half.",
+   "But winter cracks his bare fingers, because his glove money goes into her fare, and she notices.",
+   "So when her stop stands empty for two mornings, he worries.",
+   "But on the third morning she returns, holding a small brown paper bundle.",
+   "So she skips counting coins and hands him the bundle, saying her fare is never a debt.",
+   "So he opens it and finds red hand-knitted gloves: she saw everything all along.",
+   "So now his warm gloved hands tear her ticket every morning, still paid from his own pocket."
+  ],
+  "title": "बस कंडक्टर रोज़ अम्मा का किराया अपनी जेब से भरता था",
+  "description": "बस कंडक्टर रोज़ सुबह एक बूढ़ी अम्मा के कम पड़े दो सिक्के अपनी जेब से भरता है।\nअम्मा हर सुबह सिक्के गिनती हैं, पर बस का किराया कभी पूरा नहीं होता।\nसर्दी में रवि की उंगलियाँ फट जाती हैं, और अम्मा चुपचाप सब देखती रहती हैं।\nएक छोटी सी नेकी कैसे लाल ऊनी दस्तानों में लौटती है, देखिए इस प्यारी कहानी में।\nऐसी और आवाज़ में सुनाई कहानियों के लिए DiscoveryMosti को सब्सक्राइब करें।",
+  "hashtags": [
+   "#हिंदीकहानी",
+   "#HindiStory",
+   "#HeartwarmingStory",
+   "#नेकी",
+   "#KindnessStory"
+  ],
+  "tags": [
+   "hindi kahani",
+   "हिंदी कहानी",
+   "heartwarming story",
+   "kindness story",
+   "नेकी की कहानी",
+   "bus conductor story",
+   "बस कंडक्टर की कहानी",
+   "old woman bus fare",
+   "अम्मा और कंडक्टर",
+   "dil chhu lene wali kahani",
+   "emotional hindi story",
+   "short hindi story",
+   "animated hindi story",
+   "kindness comes back",
+   "red gloves story"
+  ],
+  "social_caption": "रोज़ सुबह अम्मा के दो सिक्के कम पड़ते थे, और कंडक्टर रवि चुपचाप अपनी जेब से भर देता था।\nफिर एक सर्दी की सुबह अम्मा कुछ लेकर लौटीं... 🧤\n#हिंदीकहानी #HindiStory #नेकी #Kindness #HeartwarmingStory #BusConductor #अच्छाई #DilChhuLeneWali #AnimatedStory #DiscoveryMosti",
+  "thumbnail_prompt": "Vertical frame inside the bus L1: B pressing a pair of bright red hand-knitted wool gloves into A's cracked hands, A with jaw dropped and big shining happy eyes, B smiling with a knowing twinkle behind her round glasses, small warm glow lines around the gloves, plain pale sky-blue background with clean empty space at the top, same 2D cartoon style.",
+  "thumbnail_text": "SHE KNEW ALL ALONG",
+  "style": "2D hand-drawn cartoon illustration, bold clean black outlines, flat cel-shaded colours, bright saturated palette, simple expressive characters with big eyes, flat hand-drawn animated TV series look",
+  "grade": "warm",
+  "music_mood": "warm",
+  "ending": "नेकी कभी खाली हाथ नहीं लौटती",
+  "cast": [
+   {
+    "id": "A",
+    "name": "bus conductor",
+    "look": "cartoon young man about 30, slim and tall, warm medium-brown skin, short curly black hair, thin black moustache, big friendly dark eyes, signature yellow pencil tucked behind his right ear; khaki short-sleeve uniform shirt with a chest pocket, dark brown trousers, worn brown leather fare bag on a strap across his chest, small roll of pale yellow paper tickets in hand"
+   },
+   {
+    "id": "B",
+    "name": "old woman passenger",
+    "look": "cartoon tiny, slightly hunched woman about 75, deep dark-brown skin, short curly snow-white hair, big kind eyes behind round gold-rimmed glasses, signature bright purple knitted shawl around her shoulders, plain olive-green long dress, small faded blue cloth coin pouch"
+   }
+  ],
+  "locations": [
+   {
+    "id": "L1",
+    "look": "inside a simple modern city bus, morning: rows of sky-blue seats, shiny yellow metal grab poles as the accent colour, cream walls, wide windows showing a plain pale sky, clean and uncluttered"
+   },
+   {
+    "id": "L2",
+    "look": "small roadside bus stop on a quiet street, early winter morning: plain grey concrete shelter with one wooden bench, a single bare tree, soft white mist, pale sky, a bright yellow bus as the accent colour"
+   }
+  ],
+  "scenes": [
+   {
+    "shot": "close-up",
+    "image_prompt": "B anxiously counting a few coins in her open wrinkled palm with one finger, eyebrows raised high in worry behind her glasses, lips pressed tight as she realises she is two coins short",
+    "cast": [
+     "B"
+    ],
+    "location": "L1",
+    "lighting": "soft golden morning light from the window on the right, gentle shadows",
+    "camera": "zoom_in",
+    "music": "calm",
+    "query": "counting coins palm",
+    "caption": "हर सुबह दो सिक्के कम",
+    "narration": "ये अम्मा रोज़ सुबह बस में चढ़ती हैं, पर रोज़ उनके दो सिक्के कम पड़ते हैं।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "coins clinking",
+    "ambience": "bus engine",
+    "hush": false,
+    "seconds": 4.9,
+    "move": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "A standing in the aisle holding his ticket roll, eyes softening as he notices; B half-rising from her seat with head bowed in embarrassment, one hand pointing shyly toward the bus door",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L1",
+    "lighting": "warm morning window light from the left, soft shadows",
+    "camera": "pan_right",
+    "music": "calm",
+    "query": "bus conductor passenger",
+    "caption": "किराया या आज की रोटी?",
+    "narration": "कंडक्टर रवि ने देखा, अम्मा शर्माकर बीच रास्ते उतरने को उठ रही थीं।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "",
+    "ambience": "bus engine",
+    "hush": false,
+    "seconds": 4.3,
+    "move": "Same framing one moment later: B now fully upright beside her seat, gripping the yellow grab pole and turning toward the bus door with head still bowed; A in the aisle has stopped, ticket roll lowered, watching her with soft concerned eyes"
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "A grinning warmly, tearing a ticket with one hand while his other hand secretly drops two coins from his own shirt pocket into his leather fare bag, mouth open speaking kindly toward someone off-frame",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "bright warm light on his face from the window, soft background",
+    "camera": "zoom_in",
+    "music": "build",
+    "query": "tearing bus ticket",
+    "caption": "उसकी अपनी जेब से",
+    "narration": "रवि ने चुपचाप अपनी जेब से दो सिक्के डाले और बोला...",
+    "dialogue": "अरे अम्मा, पूरे हैं, बैठिए!",
+    "dialogue_voice": "man",
+    "sfx": "paper tearing",
+    "ambience": "bus engine",
+    "hush": false,
+    "seconds": 4.9,
+    "move": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "cartoon surprise: a little parade of tiny coins with happy faces hopping out of A's shirt pocket and leaping into his fare bag, while B sits by the window smiling with her ticket; A holds a small tea glass only half full and makes a funny droopy face at it",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L1",
+    "lighting": "cheerful golden morning light filling the bus",
+    "camera": "pan_left",
+    "music": "build",
+    "query": "bus morning commute",
+    "caption": "हर सुबह, पूरे छह महीने",
+    "narration": "उसके सिक्के रोज़ अम्मा का किराया भरने लगे, और चाय आधी रह गई।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "coins dropping",
+    "ambience": "bus engine",
+    "hush": false,
+    "seconds": 4.3,
+    "move": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "winter: A blowing hard on his bare red cracked fingers with puffed cheeks, wincing, frost patterns on the window behind him; in the background B on her seat in her purple shawl, watching his hands with thoughtful narrowed eyes",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L1",
+    "lighting": "cool pale winter light through frosty windows, small warm glow on faces",
+    "camera": "zoom_out",
+    "music": "build",
+    "query": "cold hands winter",
+    "caption": "किसी की नज़र उस पर है",
+    "narration": "सर्दी में रवि की उंगलियाँ फट गईं, दस्तानों का पैसा किराए में जाता था।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "",
+    "ambience": "bus engine",
+    "hush": false,
+    "seconds": 4.6,
+    "move": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "the bright yellow bus stopped at the misty stop, A leaning far out of the open bus door, one hand shading his eyes, worried frown, staring at the empty wooden bench",
+    "cast": [
+     "A"
+    ],
+    "location": "L2",
+    "lighting": "cold misty morning light, soft grey shadows",
+    "camera": "pan_right",
+    "music": "tension",
+    "query": "empty bus stop mist",
+    "caption": "",
+    "narration": "पर फिर दो सुबह स्टॉप खाली रहा। रवि सोचता रहा, अम्मा कहाँ गईं?",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "bus brakes hiss",
+    "ambience": "winter wind",
+    "hush": true,
+    "seconds": 4.3,
+    "move": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "B walking slowly toward the bus through the mist, shawl wrapped tight, hugging a small brown paper bundle tied with string to her chest, shy smile; A in the bus doorway, shoulders dropping in relief, big grin",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L2",
+    "lighting": "first warm sun breaking through the mist from behind B",
+    "camera": "zoom_in",
+    "music": "tension",
+    "query": "old woman walking",
+    "caption": "तीसरे दिन, वो लौटती हैं",
+    "narration": "तीसरे दिन अम्मा लौटीं, रवि को चैन आया, पर ये पैकेट कैसा?",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "slow footsteps",
+    "ambience": "winter wind",
+    "hush": false,
+    "seconds": 4.0,
+    "move": ""
+   },
+   {
+    "shot": "over-the-shoulder",
+    "image_prompt": "over A's shoulder: B pressing the brown paper bundle firmly into A's cracked hands, mouth open speaking, a knowing twinkle in her eyes, her blue coin pouch left closed on her lap",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L1",
+    "lighting": "warm soft window light on B's face, gentle shadows",
+    "camera": "zoom_in",
+    "music": "silence",
+    "query": "giving a gift",
+    "caption": "वो सब जानती हैं",
+    "narration": "अम्मा ने आज सिक्के नहीं गिने, पैकेट रवि को थमाकर बोलीं...",
+    "dialogue": "बेटा, मेरा किराया उधार नहीं रहता।",
+    "dialogue_voice": "old_woman",
+    "sfx": "paper rustling",
+    "ambience": "bus engine",
+    "hush": false,
+    "seconds": 5.5,
+    "move": "Same over-the-shoulder framing one moment later: B has let go and sits back with a satisfied knowing smile, mouth still open finishing her words; A's cracked hands now close tightly around the brown paper bundle, the blue coin pouch still closed on her lap"
+   },
+   {
+    "shot": "extreme close-up",
+    "image_prompt": "brown paper just starting to fall open in A's cracked hands, a corner of bright red hand-knitted wool peeking out, A's face at the top of frame looking down curiously with eyebrows slightly raised",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "glowing warm light radiating from the red gloves, soft background",
+    "camera": "zoom_in",
+    "music": "peak",
+    "query": "unwrapping red knitted gloves",
+    "caption": "",
+    "narration": "अंदर हाथ से बुने लाल दस्ताने थे। अम्मा ने उसकी फटी उंगलियाँ देखी थीं।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "",
+    "ambience": "bus engine",
+    "hush": true,
+    "seconds": 4.6,
+    "move": "Same extreme close-up one moment later: the brown paper has fallen fully open revealing a pair of bright red hand-knitted wool gloves with warm glow lines and little sparkles around them; A's face above has changed to jaw dropped and eyes shining in happy surprise"
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "A, now wearing the red knitted gloves, gently tearing a ticket and placing it in B's open palm beside her few coins, both smiling warmly, framed like the first shot of her palm",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L1",
+    "lighting": "soft golden morning light from the window on the right, gentle shadows",
+    "camera": "zoom_out",
+    "music": "release",
+    "query": "bus ticket hands",
+    "caption": "किराया अब भी उसकी जेब से",
+    "narration": "अब हर सुबह रवि के हाथ गर्म रहते हैं। नेकी लौटती है, ऊन बनकर।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "paper tearing",
+    "ambience": "bus engine",
+    "hush": false,
+    "seconds": 4.6,
+    "move": ""
+   }
+  ],
+  "characters": "",
+  "genre": "heartwarming",
+  "headline": "",
+  "subline": ""
+ },
+ "written": "2026-12-11T04:05Z"
+}
