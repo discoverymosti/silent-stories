@@ -1,0 +1,267 @@
+{
+ "seq": 18,
+ "genre": "explainer",
+ "idea": "How phone night mode turns a dark scene into a bright photo: the camera fires a burst of quick shots, lines them up, and averages them so random grainy noise cancels out while the real details add up.",
+ "storyboard": {
+  "logline": "How does a phone turn a nearly black scene into a bright photo? It shoots a quick burst, lines up the frames and averages them, so random grain cancels out while real details add up.",
+  "beats": [
+   "A phone turns a nearly pitch-black street into a bright, sharp photo.",
+   "Barely any light reaches the sensor at night, so one quick shot is grainy.",
+   "A longer shot gathers more light, but shaky hands smear it into blur.",
+   "So night mode fires a fast burst of quick photos instead.",
+   "Each frame is sharp but grainy, and the grain lands in different random spots.",
+   "Hands wiggle between shots, so the phone slides the frames until their edges line up.",
+   "The aligned frames are stacked and every pixel is averaged into one picture.",
+   "Up close, one pixel's value jumps brighter or darker at random in each frame.",
+   "The guide watches as those random jumps get averaged and the grain starts to fade.",
+   "Aha: random noise cancels out while real details show up every time and add up.",
+   "Back on the dark street, the bright photo shows night mode keeps what every shot agrees on."
+  ],
+  "title": "Phone Night Mode Takes a Burst of Photos, Not One",
+  "description": "Phone night mode turns a nearly black street into a bright, sharp photo.\nInstead of one long exposure, your camera fires a quick burst of shots and lines them up.\nThen it averages every pixel, so random grainy noise cancels out while real details add up.\nIt's computational photography, the trick behind clear low light photos on cell phones.\nSubscribe to Discovery Mosti TECH for tech explained simply.",
+  "hashtags": [
+   "#NightMode",
+   "#PhoneCamera",
+   "#ComputationalPhotography",
+   "#TechExplained"
+  ],
+  "tags": [
+   "night mode",
+   "phone camera",
+   "how night mode works",
+   "night mode explained",
+   "low light photography",
+   "computational photography",
+   "image stacking",
+   "photo noise reduction",
+   "why night photos are grainy",
+   "phone camera tricks",
+   "burst photos",
+   "image noise explained",
+   "smartphone camera explained",
+   "tech explained simply"
+  ],
+  "social_caption": "Night mode doesn't see in the dark. It snaps a burst of photos, lines them up and averages away the grain.\nThe random noise cancels out, and the real details add up 📸\n#NightMode #PhoneCamera #ComputationalPhotography #LowLightPhotography #TechExplained #PhotographyTips #SmartphoneTips #HowItWorks #TechFacts",
+  "thumbnail_prompt": "Vertical image: A, the small white robot with the orange-bulb antenna and orange scarf, pointing in amazement at a giant chunky unbranded phone; the left half of the phone screen shows a near-black grainy night street, the right half shows the same street bright, clear and colorful; glowing see-through photo frames fan out behind the phone; simple dark indigo background with clean empty space at the top, teal and orange accents.",
+  "thumbnail_text": "DARK TO BRIGHT",
+  "style": "3D animated cartoon, stylized characters with big expressive eyes and simple rounded shapes, bold readable silhouettes, vibrant saturated colours, soft warm lighting, polished animated family film look",
+  "grade": "teal_orange",
+  "music_mood": "curious",
+  "ending": "Night mode keeps what every shot agrees on.",
+  "cast": [
+   {
+    "id": "A",
+    "name": "curious robot guide",
+    "look": "a small round robot about knee-high, glossy white egg-shaped shell with a teal belly panel, dark glass visor face with big round glowing cyan eyes, one short antenna topped with a little glowing orange bulb (signature feature), stubby arms with three-fingered gray hands, short gray legs, wears a soft orange scarf around its neck"
+   }
+  ],
+  "locations": [
+   {
+    "id": "L1",
+    "look": "a quiet modern city street at night, nearly dark: deep indigo-blue shadows, one dim streetlamp casting a small warm orange pool of light, a simple rounded brick building with a few softly lit windows, empty sidewalk, uncluttered"
+   },
+   {
+    "id": "L2",
+    "look": "inside-the-camera diagram space: clean dark navy backdrop with a faint glowing teal grid, floating chunky cutaway phone parts, glowing data dots and arrows, no clutter, one bright orange accent"
+   },
+   {
+    "id": "L3",
+    "look": "clean bright digital workspace: soft pale teal gradient background, flat glowing white floor, floating see-through photo frames, minimal and uncluttered, orange accent highlights"
+   }
+  ],
+  "scenes": [
+   {
+    "shot": "medium",
+    "image_prompt": "A holds a chunky unbranded phone up toward the nearly black street; the phone screen glows with a bright, clear, colorful photo of the same street, a striking contrast against the dark scene",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "near darkness with the phone screen glowing brightly on A's face, small orange streetlamp pool behind",
+    "camera": "zoom_in",
+    "music": "calm",
+    "query": "phone night photo",
+    "caption": "Dark street. Bright photo.",
+    "narration": "Your phone just turned a nearly pitch-black street into a bright, sharp photo.",
+    "seconds": 4.1,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "extreme close-up",
+    "image_prompt": "cutaway of a chunky phone camera: a tiny square sensor grid with only a few glowing yellow light dots trickling in through the lens; beside it floats a small dark photo covered in colorful grainy speckles",
+    "cast": [],
+    "location": "L2",
+    "lighting": "dim navy ambience, the few light dots glowing warm yellow",
+    "camera": "zoom_in",
+    "music": "calm",
+    "query": "camera sensor light",
+    "caption": "Little light means grain",
+    "narration": "Barely any light hits the sensor at night, so quick shots look grainy.",
+    "seconds": 3.8,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "A's robot hands tremble while holding a chunky unbranded phone toward the dark street, cartoon shake lines around the hands; the phone screen shows the street brighter but smeared into long streaky blurry stripes of light",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "deep indigo night, warm streetlamp glow streaking across the phone screen",
+    "camera": "pan_right",
+    "music": "build",
+    "query": "shaky phone blur",
+    "caption": "Longer shots get blurry",
+    "narration": "A longer shot catches more light, but shaky hands smear it into blur.",
+    "seconds": 4.1,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "a chunky unbranded phone floating in the diagram space, its camera lens flashing as the first two small glowing photo frames of the dark street pop out of it",
+    "cast": [],
+    "location": "L2",
+    "lighting": "navy backdrop, each flying frame rimmed with teal glow, orange flash at the lens",
+    "camera": "zoom_out",
+    "music": "build",
+    "query": "burst photo shooting",
+    "caption": "Night mode shoots a burst",
+    "narration": "So night mode cheats: it snaps a whole burst of quick photos instead.",
+    "seconds": 4.1,
+    "move": "the same phone in the same spot, now a wide fan of many small glowing photo frames of the dark street sprays out of its camera like a deck of cards, filling the space",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "a neat row of see-through photo frames of the night street, each sharp but sprinkled with colorful grain specks in different random spots, small glowing orange circles marking the specks in each frame",
+    "cast": [],
+    "location": "L3",
+    "lighting": "bright soft even light, teal background, orange highlight circles",
+    "camera": "pan_left",
+    "music": "build",
+    "query": "digital image noise",
+    "caption": "The grain is random",
+    "narration": "Each one is sharp but grainy, and the grain lands somewhere new every time.",
+    "seconds": 4.4,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "two see-through photo frames of the night street overlapping slightly out of line, the building edges and streetlamp doubled; glowing teal arrows point the top frame sideways",
+    "cast": [],
+    "location": "L3",
+    "lighting": "bright soft light, glowing teal arrows, orange edge highlights where lines match",
+    "camera": "zoom_in",
+    "music": "build",
+    "query": "image alignment overlay",
+    "caption": "",
+    "narration": "Your hands wiggle between shots, so the phone slides each frame until edges match.",
+    "seconds": 4.4,
+    "move": "the same two frames, the top frame now slid into place so the building edges and streetlamp line up exactly into one crisp outline, the teal arrows faded",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "many aligned see-through photo frames stacking neatly on top of each other into a tall glowing tower, streams of glowing dots flowing down through the stack into one single combined photo at the bottom",
+    "cast": [],
+    "location": "L3",
+    "lighting": "bright workspace light, the stack glowing teal from within, orange glow at the combined photo",
+    "camera": "pan_up",
+    "music": "build",
+    "query": "stacking photos",
+    "caption": "Average every pixel",
+    "narration": "Then it stacks them up and averages every pixel into one picture.",
+    "seconds": 3.8,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "extreme close-up",
+    "image_prompt": "one giant glowing pixel square pulled out of the stack, with a vertical column of small glowing dots beside it, each dot at a different height, bouncing randomly brighter and darker",
+    "cast": [],
+    "location": "L2",
+    "lighting": "dark navy space, the pixel and dots glowing teal and orange",
+    "camera": "zoom_in",
+    "music": "tension",
+    "query": "glowing pixel closeup",
+    "caption": "Noise jumps up and down",
+    "narration": "Watch one pixel: in each frame, noise nudges it brighter or darker at random.",
+    "seconds": 4.4,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "A holds a big magnifying glass up to the glowing stack of photo frames, eyes wide with surprise, as the colorful grain specks inside the stack start to fade away",
+    "cast": [
+     "A"
+    ],
+    "location": "L3",
+    "lighting": "bright soft light, teal glow from the stack reflecting on A's white shell",
+    "camera": "zoom_out",
+    "music": "silence",
+    "query": "robot magnifying glass",
+    "caption": "",
+    "narration": "Now average those random jumps together, and something surprising happens to the grain.",
+    "seconds": 4.1,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "split view: on the left, colorful grain specks bouncing wildly up and down; on the right, the dim lit windows and streetlamp of the night street with glowing arrows starting to pile on top of them",
+    "cast": [],
+    "location": "L2",
+    "lighting": "navy backdrop, left side cool teal fading calm, right side bursting warm orange glow",
+    "camera": "pan_right",
+    "music": "peak",
+    "query": "noise cancelling graph",
+    "caption": "Noise mostly cancels, details add up",
+    "narration": "Random ups and downs mostly cancel out, while real details show up every time and add up.",
+    "seconds": 4.9,
+    "move": "the same split view, now on the left the grain specks have shrunk and flattened into one smooth calm line, and on the right the lit windows and streetlamp glow much brighter and sharper under a tall pile of arrows",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "A holds the chunky unbranded phone up toward the same nearly black street, the screen glowing with the bright, clean, detailed photo of it, A giving a happy thumbs-up with its free hand",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "near darkness with the phone screen glowing brightly on A's face, small orange streetlamp pool behind",
+    "camera": "zoom_out",
+    "music": "release",
+    "query": "night street phone",
+    "caption": "Many shots, one bright photo",
+    "narration": "Night mode doesn't see in the dark. It keeps what every shot agrees on.",
+    "seconds": 4.4,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   }
+  ],
+  "fact_flags": [
+   "Scene 10: averaging reduces random noise but does not remove it completely, so 'cancel out' became 'mostly cancel out' in the narration and "
+  ],
+  "characters": "",
+  "genre": "explainer",
+  "headline": "",
+  "subline": ""
+ },
+ "written": "2026-12-11T04:21Z"
+}
