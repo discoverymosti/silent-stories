@@ -1,0 +1,309 @@
+{
+ "seq": 20,
+ "genre": "explainer",
+ "idea": "How a giant church bell is made by hand: craftsmen shape a clay mould, pour glowing molten bronze into it, break the mould away, then shave thin curls of metal from inside the bell until it rings in perfect tune.",
+ "storyboard": {
+  "logline": "An old bell master and his young apprentice want a giant bronze bell to sing in perfect tune, but after clay, fire and days of waiting it rings sour, so they shave it curl by curl until it finally sings.",
+  "beats": [
+   "A giant handmade bell rings, but how can hands make it sing in tune?",
+   "So the master starts with wet clay and shapes the bell's inner core.",
+   "But a core alone is not a bell, so an outer mould goes on top, leaving a hidden gap.",
+   "So the mould is buried in a pit while bronze melts in the furnace.",
+   "So they pour the glowing bronze, with only one chance to get it right.",
+   "But the bell must cool underground for days, and the apprentice can barely wait.",
+   "So at last they smash the mould, and a dark, rough bell comes out.",
+   "But the first strike sounds crooked, and the apprentice cries that it is out of tune.",
+   "So the master shaves thin curls from inside, and each curl changes the note.",
+   "Finally the bell rings in perfect tune, because patience taught it to sing."
+  ],
+  "title": "विशाल घंटी हाथ से ऐसे बनती है: मिट्टी, आग और कांसा",
+  "description": "विशाल घंटी हाथ से कैसे बनती है? मिट्टी, आग और पिघले कांसे की पूरी कहानी।\nएक बूढ़े उस्ताद और उनकी छोटी शागिर्द पहले मिट्टी का सांचा बनाते हैं, फिर उसमें हज़ार डिग्री से गर्म कांसा डालते हैं।\nकई दिन ठंडा होने के बाद सांचा तोड़ा जाता है, पर घंटी बेसुरी निकलती है।\nफिर अंदर से धातु की पतली छीलन उतारकर उसे सही सुर में लाया जाता है।\nऐसी और आवाज़ वाली कहानियों के लिए DiscoveryMosti को सब्सक्राइब करें।",
+  "hashtags": [
+   "#घंटी",
+   "#BellMaking",
+   "#HowItsMade",
+   "#हिंदी",
+   "#BronzeCasting"
+  ],
+  "tags": [
+   "how bells are made",
+   "bell making",
+   "church bell",
+   "घंटी कैसे बनती है",
+   "ghanti kaise banti hai",
+   "bronze casting",
+   "bell foundry",
+   "molten bronze pouring",
+   "handmade bell",
+   "bell tuning",
+   "कांसे की घंटी",
+   "kaise banta hai",
+   "hindi explainer",
+   "traditional craft"
+  ],
+  "social_caption": "एक विशाल घंटी, दो हाथ और ढेर सारा सब्र। 🔔\nदेखिए कैसे पिघला कांसा, धातु की पतली छीलन उतरते-उतरते सही सुर में गाने लगता है।\n#घंटी #BellMaking #HowItsMade #हिंदी #BronzeCasting #Craftsmanship #Foundry #Handmade #DiscoveryMosti",
+  "thumbnail_prompt": "A, eyes wide with pride, holds up a single shiny spiral curl of bronze between his fingers, the giant polished golden bell gleaming right behind him, B peeking from beside the bell with a huge open-mouthed grin, golden sound rings rippling from the bell, plain bright blue sky with clean empty space at the top, vertical composition",
+  "thumbnail_text": "SHAVED INTO TUNE",
+  "style": "2D hand-drawn cartoon illustration, bold clean black outlines, flat cel-shaded colours, bright saturated palette, simple expressive characters with big eyes, flat hand-drawn animated TV series look",
+  "grade": "golden",
+  "music_mood": "uplifting",
+  "ending": "सबसे सुंदर आवाज़ें सब्र से बनती हैं।",
+  "cast": [
+   {
+    "id": "A",
+    "name": "old bell master",
+    "look": "cartoon man about 65, short and stocky with strong forearms, warm dark-brown skin, big bushy white beard, thick white eyebrows, big kind brown eyes, bald head wrapped in a bright red cloth headband as his signature feature, sleeveless olive-green tunic, worn brown leather apron, rolled-up grey trousers, brown sandals"
+   },
+   {
+    "id": "B",
+    "name": "young apprentice girl",
+    "look": "cartoon girl about 12, small and slim, light-tan skin with East Asian features, short glossy black bob haircut, huge sparkling dark eyes, signature bright yellow scarf knotted at her neck and round brass goggles pushed up on her forehead, blue denim overalls over a white t-shirt, black boots"
+   }
+  ],
+  "locations": [
+   {
+    "id": "L1",
+    "look": "sunny open stone courtyard outside a small hillside foundry, a tall dark wooden beam frame holding a giant bronze bell, pale sandy flagstones, plain bright blue sky with a few soft white clouds, clear morning"
+   },
+   {
+    "id": "L2",
+    "look": "cosy foundry workshop interior, warm terracotta brick walls, packed earth floor, a wooden spinning frame, a simple shelf of clay tools, one hanging oil lantern, a thick iron chain from the ceiling beam, soft daytime glow"
+   },
+   {
+    "id": "L3",
+    "look": "casting room at night, a deep round pit dug in the dark earth floor, a squat brick furnace glowing bright orange, a wooden crane with iron chains, open roof showing deep blue night sky"
+   }
+  ],
+  "scenes": [
+   {
+    "shot": "wide",
+    "image_prompt": "A swings a big wooden mallet with both arms and strikes a giant gleaming bronze bell, twice his height, hanging in the wooden frame; golden sound rings ripple out into the sky; B stands beside him, hands on her cheeks, eyes huge with wonder",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L1",
+    "lighting": "bright morning sun from the right, crisp soft shadows",
+    "camera": "zoom_in",
+    "music": "calm",
+    "query": "church bell ringing",
+    "caption": "हाथों से बनी, पर सुर कैसे?",
+    "narration": "ये भारी-भरकम घंटी हाथों से बनी है। पर ये सुर में गाती कैसे है?",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "church bell ring",
+    "ambience": "morning birds",
+    "hush": false,
+    "seconds": 4.6,
+    "move": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "A leans over the turning wooden spinning frame, slapping wet brown clay onto a bell-shaped core, clay splattered on his beard, tongue poking out in concentration; B eagerly hands him a dripping bucket of clay",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L2",
+    "lighting": "warm lantern glow from above, soft shadows",
+    "camera": "pan_right",
+    "music": "calm",
+    "query": "clay pottery wheel",
+    "caption": "एक घंटी, महीनों का काम",
+    "narration": "शुरुआत होती है मिट्टी से। उस्ताद घंटी का अंदर वाला हिस्सा गढ़ते हैं।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "wet clay slap",
+    "ambience": "workshop",
+    "hush": false,
+    "seconds": 4.3,
+    "move": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "cartoon cutaway slicing the finished clay mould in half: inner clay core, outer clay shell, and a glowing outlined bell-shaped empty gap between them; B points at the gap with her mouth wide open in amazement while A taps his temple with a knowing wink",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L2",
+    "lighting": "warm lantern light, the hidden gap glowing soft gold",
+    "camera": "zoom_in",
+    "music": "build",
+    "query": "foundry clay mould",
+    "caption": "सबसे ज़रूरी हिस्सा? खालीपन",
+    "narration": "उसके ऊपर बाहरी सांचा। बीच की खाली जगह ही असली घंटी बनेगी।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "",
+    "ambience": "workshop",
+    "hush": false,
+    "seconds": 4.0,
+    "move": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "A shovels earth around the mould buried in the deep pit, sweat flying, while behind him the brick furnace blazes and a crucible of molten bronze glows like a small sun; B pulls her goggles down and shields her face from the heat",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L3",
+    "lighting": "intense orange furnace glow from behind, deep blue night shadows",
+    "camera": "pan_left",
+    "music": "build",
+    "query": "molten metal furnace",
+    "caption": "हज़ार डिग्री से ज़्यादा गर्म",
+    "narration": "सांचा गड्ढे में दबा, और भट्टी में कांसा पिघलकर सूरज-सा दहकता है।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "",
+    "ambience": "fire crackling",
+    "hush": false,
+    "seconds": 4.0,
+    "move": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "A shouts with his mouth wide open, arm thrust forward, as the tilted crucible pours a thick stream of glowing orange molten bronze into the pit funnel, sparks bursting everywhere; B grips the crane chain, teeth clenched, eyes squeezed half shut",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L3",
+    "lighting": "blazing orange light from the molten stream, sparks lighting faces",
+    "camera": "zoom_in",
+    "music": "peak",
+    "query": "molten bronze pouring",
+    "caption": "",
+    "narration": "अब सबसे डरावना पल। एक भी गलती, और सारी मेहनत बेकार।",
+    "dialogue": "बस एक मौका है, डालो!",
+    "dialogue_voice": "old_man",
+    "sfx": "molten metal pouring",
+    "ambience": "fire crackling",
+    "hush": false,
+    "seconds": 5.2,
+    "move": "the same close-up a moment later: the crucible is tipped almost upside down, the last drops of glowing bronze fall and the funnel brims with molten orange metal; A pulls his arm back into a clenched fist, mouth now closed in a tense grin; B has opened her eyes wide and loosened her grip on the chain"
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "cutaway below the ground shows the new bell glowing dull red and slowly cooling inside the clay, wisps of steam curling up; above, B sits at the pit edge hugging her knees, foot tapping impatiently, while A snores on a stool behind her",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L3",
+    "lighting": "cool blue moonlight from the open roof, faint orange glow rising from below",
+    "camera": "pan_up",
+    "music": "release",
+    "query": "glowing embers night",
+    "caption": "कई दिन, कई रातें",
+    "narration": "पर अब इंतज़ार। घंटी कई दिन मिट्टी में ठंडी होती है, और शागिर्द बेचैन।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "",
+    "ambience": "fire crackling",
+    "hush": false,
+    "seconds": 4.6,
+    "move": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "A and B raise heavy hammers high over the cracked clay mould hanging from the crane chain above the pit, the hard clay shell still whole, both faces tense with anticipation",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L3",
+    "lighting": "first pale dawn light through the open roof, dim furnace embers",
+    "camera": "zoom_out",
+    "music": "build",
+    "query": "breaking clay casting mould",
+    "caption": "",
+    "narration": "हथौड़े चलते हैं, सांचा टूटता है, और निकलती है काली, खुरदरी घंटी।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "clay cracking",
+    "ambience": "fire crackling",
+    "hush": false,
+    "seconds": 4.0,
+    "move": "the same wide view a moment later: the hammers have come down, big chunks of clay mould crack and fly off, revealing a dark, rough bronze bell hanging on the crane chain; B's jaw drops, A's eyebrows shoot up"
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "the rough dark bell hangs from the ceiling chain; A taps it with a small mallet and jagged crooked zigzag sound lines spill out; B winces, one hand over her ear, mouth wide open as she cries out",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L2",
+    "lighting": "flat grey daylight, lantern dimmed, gloomy shadows",
+    "camera": "pan_left",
+    "music": "tension",
+    "query": "striking metal bell",
+    "caption": "पर सुर अभी थोड़ा बेसुरा",
+    "narration": "पर पहली ही चोट पर घंटी का सुर थोड़ा बेसुरा निकलता है।",
+    "dialogue": "ये तो बेसुरी है!",
+    "dialogue_voice": "girl",
+    "sfx": "dull metal clang",
+    "ambience": "workshop",
+    "hush": true,
+    "seconds": 4.9,
+    "move": ""
+   },
+   {
+    "shot": "extreme close-up",
+    "image_prompt": "inside the bell, A presses his ear to the bronze, eyes squinting in deep focus, as his scraping blade peels a thin shiny curl of metal that spirals down like a golden ribbon onto a growing pile of curls",
+    "cast": [
+     "A"
+    ],
+    "location": "L2",
+    "lighting": "single warm lantern beam inside the bell, gleaming highlights on the curls",
+    "camera": "zoom_in",
+    "music": "silence",
+    "query": "metal shavings curl",
+    "caption": "ज़रा ज़्यादा छीलो, तो सब खत्म",
+    "narration": "तो उस्ताद अंदर से धातु की पतली छीलन उतारते हैं। हर छीलन से सुर बदलता है।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "metal scraping",
+    "ambience": "workshop",
+    "hush": true,
+    "seconds": 5.2,
+    "move": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "A swings the big wooden mallet and strikes the giant bronze bell, now polished and gleaming gold in the wooden frame; smooth perfect golden sound rings ripple out across the blue sky; B leaps in the air with joy while A smiles with a happy tear",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L1",
+    "lighting": "bright morning sun from the right, warm golden glow on the bell",
+    "camera": "zoom_out",
+    "music": "peak",
+    "query": "bell tower ringing",
+    "caption": "सदियों तक गूँजने को तैयार",
+    "narration": "आखिरकार घंटी पूरे सुर में गूँजती है। इसे हुनर और सब्र ने गाना सिखाया।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "church bell ring",
+    "ambience": "morning birds",
+    "hush": false,
+    "seconds": 4.9,
+    "move": "the same wide view a moment later: the bell swings back on its frame, the smooth golden rings spread wider across the sky; B has landed and throws her arms around A, who laughs and wipes his tear with the back of his hand"
+   }
+  ],
+  "fact_flags": [
+   "Scene 6 caption: the exact 'three days, three nights' cooling time is unverifiable and varies with bell size, so changed to 'many days'.",
+   "Scene 8 narration and caption: a freshly cast bell is usually only slightly out of tune, not 'completely wrong', so softened.",
+   "Scene 10 narration: bell tuning is normally done on a tuning lathe, so 'not a machine' was removed."
+  ],
+  "characters": "",
+  "genre": "explainer",
+  "headline": "",
+  "subline": ""
+ },
+ "written": "2026-12-11T04:46Z"
+}
