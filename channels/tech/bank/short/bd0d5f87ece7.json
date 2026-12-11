@@ -1,0 +1,254 @@
+{
+ "seq": 34,
+ "genre": "explainer",
+ "idea": "How an AI model squeezes onto your own laptop: quantization rounds billions of 16-bit numbers down to about 4 bits each, shrinking the model roughly fourfold so a chatbot that once needed a data center fits in ordinary laptop memory.",
+ "storyboard": {
+  "logline": "How can a chatbot that once needed a data center run on an ordinary laptop? Quantization rounds its billions of 16-bit numbers down to about 4 bits each, shrinking it roughly fourfold so it fits in laptop memory.",
+  "beats": [
+   "Hook: an ordinary laptop is running a chatbot that once needed a room full of servers.",
+   "An AI model is really billions of learned numbers, which is why it lived in a data center.",
+   "Zoom into one number: it is normally stored with sixteen bits, like sixteen on-off switches.",
+   "Multiply that by billions: a seven-billion-number model needs about fourteen gigabytes, too much for most laptops.",
+   "The fix is quantization: round each number to the nearest step on a short ladder.",
+   "Four bits allow only sixteen steps, so every number snaps onto one of them.",
+   "Sixteen switches become four, so each number takes a quarter of the space.",
+   "The cost: a little fine detail is lost, but answers usually stay close to the original.",
+   "Aha: across billions of numbers, fourteen gigabytes shrinks to about four and drops into laptop memory.",
+   "Loop: back on the same laptop, the same smart chatbot, just rounded down to fit."
+  ],
+  "title": "AI Chatbots Shrink 4x to Run on Your Laptop",
+  "description": "AI chatbots shrink about four times to run right on your own laptop.\nQuantization rounds billions of 16-bit model numbers down to about 4 bits each.\nA 7-billion-parameter model drops from roughly 14 GB to about 4 GB of memory.\nYou lose a little precision, but local AI answers usually stay close to the original.\nSubscribe to Discovery Mosti TECH for tech explained simply.",
+  "hashtags": [
+   "#AI",
+   "#Quantization",
+   "#LocalAI",
+   "#TechExplained"
+  ],
+  "tags": [
+   "artificial intelligence",
+   "AI explained",
+   "how AI works",
+   "run AI on laptop",
+   "local AI",
+   "local LLM",
+   "AI model quantization",
+   "what is quantization",
+   "4-bit quantization",
+   "16-bit vs 4-bit",
+   "AI model size",
+   "shrink AI model",
+   "offline chatbot",
+   "AI on your own computer",
+   "large language model explained"
+  ],
+  "social_caption": "A chatbot that once needed a data center now runs on a laptop.\nThe secret is rounding: billions of 16-bit numbers squeezed down to about 4 bits each.\nWatch how it shrinks about four times 💻\n#AI #Quantization #LocalAI #TechExplained #ArtificialIntelligence #MachineLearning #LLM #TechTips #LearnTech #DiscoveryMostiTech",
+  "thumbnail_prompt": "Vertical image: a chunky generic silver laptop without logos sits on a light wood desk, and a giant glowing cloud-shaped brain made of thousands of cyan dots is being squeezed down in size and pulled into its open screen, with bright orange motion arrows showing the shrink. Robot A stands beside the laptop pointing at it, big cyan eyes wide with delight, orange-tipped antenna bouncing. Pale teal background, clean empty space at the top, no text or logos.",
+  "thumbnail_text": "THE ROUNDING TRICK",
+  "style": "3D animated cartoon, stylized characters with big expressive eyes and simple rounded shapes, bold readable silhouettes, vibrant saturated colours, soft warm lighting, polished animated family film look",
+  "grade": "teal_orange",
+  "music_mood": "curious",
+  "ending": "Same smart chatbot, just rounded to fit.",
+  "cast": [
+   {
+    "id": "A",
+    "name": "robot guide",
+    "look": "small knee-high round robot with a glossy pearl-white egg-shaped shell, teal glass visor face with two big round glowing cyan eyes, one springy antenna topped with a bright orange ball (signature feature), short stubby arms with rounded mitten hands, tiny hover base instead of legs, a short orange scarf around its neck"
+   }
+  ],
+  "locations": [
+   {
+    "id": "L1",
+    "look": "bright minimalist home desk in daytime: light wood desktop, plain pale teal wall, a chunky generic silver laptop with no logos, one orange mug as the accent, soft clean background"
+   },
+   {
+    "id": "L2",
+    "look": "cartoon cutaway inside a laptop: a clean, shallow memory tray of glowing rectangular slots set on a dark teal circuit board, simple traces, orange accent glow along the tray edges"
+   },
+   {
+    "id": "L3",
+    "look": "cartoon data center hall: long rows of tall chunky dark-blue server racks with tiny blinking cyan lights, glossy floor, cool bluish light, deep vanishing perspective"
+   },
+   {
+    "id": "L4",
+    "look": "abstract diagram space: smooth teal-to-navy gradient void with faint glowing grid lines, data drawn as glowing cyan dots and bright orange arrows, uncluttered"
+   }
+  ],
+  "scenes": [
+   {
+    "shot": "medium",
+    "image_prompt": "A chunky generic silver laptop open on the desk, its screen glowing with a swirling brain shape made of cyan dots; a faint ghostly outline of towering server racks looms behind the laptop. Robot A hovers beside it, big eyes wide in amazement, orange-tipped antenna springing up",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "bright daylight from the left, soft cyan glow from the laptop screen",
+    "camera": "zoom_in",
+    "music": "calm",
+    "query": "laptop on desk",
+    "caption": "A data center brain fits here",
+    "narration": "This little laptop runs a chatbot that once needed powerful data-center servers to run.",
+    "seconds": 4.67,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "Rows of towering server racks, and floating above them a giant cloud-shaped brain made of billions of tiny glowing cyan dots, each dot a single number, filling the whole hall",
+    "cast": [],
+    "location": "L3",
+    "lighting": "cool blue overhead light, cyan glow from the dot cloud",
+    "camera": "pan_up",
+    "music": "calm",
+    "query": "data center servers",
+    "caption": "Billions of numbers make the brain",
+    "narration": "An AI model is really just billions of numbers, tiny settings it learned in training.",
+    "seconds": 4.67,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "extreme close-up",
+    "image_prompt": "One single glowing dot plucked out of the brain and magnified into a long horizontal strip of sixteen chunky toggle switches, some lit cyan, some dark",
+    "cast": [],
+    "location": "L4",
+    "lighting": "soft cyan glow from the switches, dark gradient behind",
+    "camera": "zoom_in",
+    "music": "build",
+    "query": "binary switches glowing",
+    "caption": "Each number uses 16 bits",
+    "narration": "Each one is usually stored with sixteen bits, like sixteen tiny on-off switches.",
+    "seconds": 4.11,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "Cutaway of the laptop's small memory tray; a huge tower of glowing cyan blocks, the whole model, is far too big for it, overflowing the edges and spilling over while the tray bends under the weight",
+    "cast": [],
+    "location": "L2",
+    "lighting": "orange warning glow along the tray edges, cyan light from the blocks",
+    "camera": "pan_up",
+    "music": "tension",
+    "query": "computer memory chip",
+    "caption": "",
+    "narration": "For a seven-billion-number model, that's about fourteen gigabytes. Too much for most laptops.",
+    "seconds": 4.11,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "A tall glowing ladder with a few evenly spaced orange rungs; a wobbly cyan dot hovers in the gap between two rungs, a bright orange arrow pointing down toward the nearest rung",
+    "cast": [],
+    "location": "L4",
+    "lighting": "orange glow from the rungs, soft cyan rim light on the dot",
+    "camera": "pan_right",
+    "music": "build",
+    "query": "rounding numbers animation",
+    "caption": "Quantization means smart rounding",
+    "narration": "The fix is quantization: rounding each number to the nearest step on a short ladder.",
+    "seconds": 4.67,
+    "move": "The same ladder and framing: the cyan dot has slid down and clicked onto the nearest orange rung, a small burst of light where it snapped in place, the gap above now empty",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "A short ruler-like ladder with exactly sixteen orange notches; a stream of many cyan dots flies in from the left and each one snaps onto its nearest notch, small arrows showing every snap",
+    "cast": [],
+    "location": "L4",
+    "lighting": "even cool light, bright orange notches, cyan sparkles where dots land",
+    "camera": "pan_left",
+    "music": "build",
+    "query": "data points animation",
+    "caption": "4 bits give just 16 steps",
+    "narration": "With four bits, there are only sixteen possible steps, so every number snaps to one.",
+    "seconds": 4.67,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "A long horizontal strip of sixteen chunky toggle switches, some lit cyan, some dark, with bold orange arrows pressing inward on both ends as it begins to compress",
+    "cast": [],
+    "location": "L4",
+    "lighting": "crisp cyan light on the switches, orange glow on the arrow",
+    "camera": "zoom_out",
+    "music": "build",
+    "query": "compression data animation",
+    "caption": "",
+    "narration": "Sixteen switches become four, so each number takes just a quarter of the space.",
+    "seconds": 4.39,
+    "move": "The same framing: the strip has shrunk to a compact row of just four toggle switches, one quarter of its former length, a faint dotted outline showing the old sixteen-switch length around it",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "Two glowing brains made of dots side by side on a balance scale: the left brain built from fine crisp dots, the right brain from slightly chunkier dots with softer edges, both shining equally bright, the scale almost perfectly level",
+    "cast": [],
+    "location": "L4",
+    "lighting": "soft even cyan light, small orange highlight on the scale",
+    "camera": "pan_right",
+    "music": "silence",
+    "query": "balance scale comparison",
+    "caption": "Tiny detail lost, smarts mostly kept",
+    "narration": "You lose a little fine detail, but the answers usually stay surprisingly close to the original.",
+    "seconds": 4.94,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "A huge tower of glowing cyan blocks hovers above the laptop's small memory tray, far too big to fit, as it starts shrinking; small robot A sits on the tray edge looking up at it hopefully",
+    "cast": [
+     "A"
+    ],
+    "location": "L2",
+    "lighting": "bright cyan burst as the blocks settle, warm orange glow along the tray",
+    "camera": "zoom_out",
+    "music": "peak",
+    "query": "file size shrinking",
+    "caption": "14 GB shrinks to about 4",
+    "narration": "Do that billions of times, and fourteen gigabytes shrinks to about four. Now it fits!",
+    "seconds": 4.67,
+    "move": "The same framing: the tower has shrunk to a quarter of its size and dropped neatly into the memory tray with empty slots to spare; robot A on the tray edge now cheering with both arms up, eyes bright",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "The chunky generic silver laptop open on the desk, its screen glowing with a brain made of slightly chunky, rounded cyan dots; robot A hovers beside it with a calm, knowing smile, one hand gesturing toward the screen",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "bright daylight from the left, soft cyan glow from the laptop screen",
+    "camera": "zoom_in",
+    "music": "release",
+    "query": "laptop on desk",
+    "caption": "Rounded numbers, almost the same brain",
+    "narration": "So no magic here. It's nearly the same smart chatbot, just rounded off to fit this laptop.",
+    "seconds": 4.94,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   }
+  ],
+  "fact_flags": [
+   "Scene 1: a 7-billion-number model never needed a 'whole room' of servers; it ran on data-center hardware. Softened to 'powerful data-center ",
+   "Scene 10: quantization is not lossless (scene 8 says some detail is lost), so 'same smart chatbot' became 'nearly the same'. 'Rounded down' "
+  ],
+  "characters": "",
+  "genre": "explainer",
+  "headline": "",
+  "subline": ""
+ },
+ "written": "2026-12-11T05:03Z"
+}
