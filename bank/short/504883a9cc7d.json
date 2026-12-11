@@ -1,0 +1,317 @@
+{
+ "seq": 33,
+ "genre": "fact",
+ "idea": "@mithu Breaking news from the rainforest: sloths move so slowly that tiny green algae grow in their fur and turn them green, and the green helps them hide among the leaves, so slow cameraman Kachhua Kaka finally has a subject he can keep up with.",
+ "storyboard": {
+  "logline": "Parrot reporter Mithu wants to show why a sloth's fur turns green, and his slow tortoise cameraman Kachhua Kaka is thrilled to finally keep up with a subject, but when a hungry eagle hunts, the algae-green fur hides the sloth so well that even Kaka loses it in the leaves.",
+  "beats": [
+   "Mithu bursts in with breaking news: there is an animal whose fur grows green algae.",
+   "So slow cameraman Kachhua Kaka grins, because today's star is the laziest animal in the jungle.",
+   "So they find the sloth hanging upside down, eating and sleeping without letting go.",
+   "But the sloth moves so slowly that, for once, Kaka sets up his camera in time.",
+   "So Mithu looks closer and discovers tiny living green algae inside the sloth's fur.",
+   "So we see why: the wet forest and the sloth's stillness let the algae spread until the fur looks green.",
+   "But a hungry eagle starts circling above, and the sloth cannot run.",
+   "But the eagle stares right at the tree and sees only green leaves.",
+   "So the eagle flies away hungry, and Mithu jumps for joy: the green is the sloth's shield.",
+   "But when Kaka finally turns his camera, the sloth has blended into the leaves again, and Kaka has missed it."
+  ],
+  "title": "Jungle Ki Khabar: स्लॉथ के बालों में उगती है हरी काई",
+  "description": "स्लॉथ इतना धीमा है कि उसके बालों में हरी काई उग जाती है!\nबारिश वाले जंगल की नमी में ये नन्ही हरी काई स्लॉथ के बालों में आराम से फैलती है।\nइसी हरे रंग की वजह से भूखी चील या बाज़ उसे पत्तों के बीच ढूंढ ही नहीं पाते।\nरिपोर्टर मिठू तोता और धीमे कैमरामैन कछुआ काका लाए हैं जंगल की ये सच्ची खबर।\nऐसी ही मज़ेदार जानवरों की सच्ची कहानियों के लिए चैनल सब्सक्राइब करें।",
+  "hashtags": [
+   "#JungleKiKhabar",
+   "#स्लॉथ",
+   "#SlothFacts",
+   "#जंगलकीखबर",
+   "#AnimalFacts",
+   "#हिंदीफैक्ट्स"
+  ],
+  "tags": [
+   "animal facts",
+   "जानवरों के रोचक तथ्य",
+   "sloth facts",
+   "स्लॉथ",
+   "sloth in hindi",
+   "sloth green fur",
+   "sloth algae",
+   "स्लॉथ के बाल हरे क्यों",
+   "slowest animal in the world",
+   "सबसे धीमा जानवर",
+   "rainforest animals",
+   "animal camouflage",
+   "jungle ki khabar",
+   "hindi facts for kids",
+   "amazing nature facts hindi"
+  ],
+  "social_caption": "जंगल की ताज़ा खबर: स्लॉथ इतना धीमा है कि उसके बालों में हरी काई उग जाती है!\nऔर यही हरा रंग उसे भूखे बाज़ से छिपा लेता है। पर कछुआ काका का क्या हुआ? देखिए पूरी खबर 🦥\n#स्लॉथ #SlothFacts #जंगलकीखबर #AnimalFacts #हिंदीफैक्ट्स #NatureFacts #Rainforest #जानवर #FunFacts #HindiShorts",
+  "thumbnail_prompt": "Vertical cartoon image: close-up of C, the sloth, hanging upside down from a leafy branch, its shaggy fur glowing mossy green and blending into big bright leaves, gentle sleepy smile; A, the parrot reporter, in the lower left, eyes wide and beak open in amazement, pointing the acorn microphone at the green fur; B, the tortoise cameraman, small in the lower right corner, squinting through his wooden camera aimed the wrong way; simple bright green jungle background with one warm orange accent, clean empty sky space at the top.",
+  "thumbnail_text": "FUR TURNS GREEN",
+  "style": "2D hand-drawn cartoon illustration, bold clean black outlines, flat cel-shaded colours, bright saturated palette, simple expressive characters with big eyes, flat hand-drawn animated TV series look",
+  "grade": "warm",
+  "music_mood": "curious",
+  "ending": "धीमा होना भी कभी-कभी सुपरपावर है",
+  "cast": [
+   {
+    "id": "A",
+    "name": "parrot reporter Mithu",
+    "look": "bright green parrot with a red beak and a ring of pink round his neck, wearing a tiny blue press waistcoat with a white badge and holding a little microphone made from an acorn on a twig"
+   },
+   {
+    "id": "B",
+    "name": "tortoise cameraman Kachhua Kaka",
+    "look": "old olive-green tortoise with sleepy eyes and a grey moustache, a small wooden film camera strapped on top of his shell and a red cap worn backwards"
+   },
+   {
+    "id": "C",
+    "name": "three-toed sloth",
+    "look": "adult three-toed sloth, round fuzzy body the size of a small dog, shaggy grey-brown fur tinted with soft mossy-green patches, dark brown eye-mask stripes, big gentle half-closed eyes, a permanent sleepy smile, three long curved cream claws on each limb, no clothes"
+   },
+   {
+    "id": "D",
+    "name": "hungry harpy eagle",
+    "look": "large cartoon harpy eagle, grey back and wings, white belly with a thick black chest band, a raised crown of split grey head feathers, big hooked black beak, fierce dark eyes, huge yellow talons"
+   }
+  ],
+  "locations": [
+   {
+    "id": "L1",
+    "look": "rainforest clearing at the base of a giant tree, daytime, soft green ferns on the ground, a thick brown tree trunk with low leafy branches of big bright green leaves, one warm orange flower as accent, simple uncluttered background"
+   },
+   {
+    "id": "L2",
+    "look": "up in the rainforest canopy, daytime, one thick mossy horizontal branch of a giant tree surrounded by large glossy green leaves, patches of pale blue sky, a few hanging vines, one warm orange flower as accent, simple uncluttered background"
+   }
+  ],
+  "scenes": [
+   {
+    "shot": "medium",
+    "image_prompt": "A leaps toward the viewer mid-air, wings flared, eyes huge, shouting into his acorn microphone and pointing back at C hanging half-hidden among the leaves of the tree behind him, C's shaggy fur visibly covered in green algae",
+    "cast": [
+     "A",
+     "C"
+    ],
+    "location": "L1",
+    "lighting": "bright warm sunlight from the top right, soft green shadows",
+    "camera": "zoom_in",
+    "music": "calm",
+    "query": "green furred sloth",
+    "caption": "बालों में बगीचा?",
+    "narration": "ब्रेकिंग न्यूज़! एक जानवर के बालों पर हरी काई उगती है!",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "parrot squawk",
+    "ambience": "forest birds",
+    "hush": false,
+    "seconds": 3.7,
+    "move": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "B beams with a huge delighted grin under his grey moustache, mouth wide open as he speaks, sleepy eyes suddenly sparkling, one stubby leg raised in a happy little dance, wooden camera wobbling on his shell, while behind him C hangs slowly from a low leafy branch, barely moving",
+    "cast": [
+     "B",
+     "C"
+    ],
+    "location": "L1",
+    "lighting": "warm dappled sunlight from the left, soft shadows",
+    "camera": "pan_right",
+    "music": "calm",
+    "query": "happy tortoise closeup",
+    "caption": "काका की किस्मत खुली",
+    "narration": "आज का स्टार जंगल के सबसे सुस्त जानवरों में से एक था, तो काका बोले...",
+    "dialogue": "आख़िरकार कोई मेरी रफ़्तार वाला!",
+    "dialogue_voice": "old_man",
+    "sfx": "",
+    "ambience": "forest birds",
+    "hush": false,
+    "seconds": 5.2,
+    "move": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "C hangs upside down from the mossy branch by its long claws, peacefully chewing a leaf with eyes half closed and a blissful smile, a tiny sleep bubble floating from its nose",
+    "cast": [
+     "C"
+    ],
+    "location": "L2",
+    "lighting": "golden sunbeams falling through the leaves from above",
+    "camera": "pan_up",
+    "music": "build",
+    "query": "sloth hanging branch",
+    "caption": "आराम का राजा",
+    "narration": "ये है स्लॉथ, जो उल्टा लटके-लटके ही खाता और सोता है।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "branch creaking",
+    "ambience": "forest birds",
+    "hush": false,
+    "seconds": 3.7,
+    "move": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "On the ferns at the base of the giant tree, B proudly finishes setting up his wooden camera on a tripod and gives a triumphant thumbs-up, while just above him on a low leafy branch C's arm is frozen in mid-air, only halfway to reaching a leaf",
+    "cast": [
+     "B",
+     "C"
+    ],
+    "location": "L1",
+    "lighting": "warm dappled sunlight from the right, soft shadows",
+    "camera": "pan_left",
+    "music": "build",
+    "query": "slow sloth reaching leaf",
+    "caption": "पहली बार काका आगे",
+    "narration": "स्लॉथ इतना धीरे हिलता है कि काका ने आराम से कैमरा लगा लिया।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "film camera rolling",
+    "ambience": "forest birds",
+    "hush": false,
+    "seconds": 4.3,
+    "move": ""
+   },
+   {
+    "shot": "extreme close-up",
+    "image_prompt": "A peers through a big dewdrop like a magnifying glass, beak dropped open in shock; inside the dewdrop C's fur strands look like giant tree trunks covered in tiny round green algae cells with cute little smiling faces",
+    "cast": [
+     "A",
+     "C"
+    ],
+    "location": "L2",
+    "lighting": "soft glowing green light shining through the dewdrop",
+    "camera": "zoom_in",
+    "music": "build",
+    "query": "algae in sloth fur",
+    "caption": "",
+    "narration": "पर पास से देखो, इसके बालों में नन्ही-नन्ही हरी काई रहती है!",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "",
+    "ambience": "forest birds",
+    "hush": true,
+    "seconds": 4.0,
+    "move": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "Rain and mist drift over C, who hangs perfectly still and smiling with closed eyes on the mossy branch, its fur still mostly grey-brown with only the very tips turning mossy green",
+    "cast": [
+     "C"
+    ],
+    "location": "L2",
+    "lighting": "cool soft rain light with a warm glow on the sloth",
+    "camera": "zoom_out",
+    "music": "build",
+    "query": "sloth in rain",
+    "caption": "हर बारिश, थोड़ा और हरा",
+    "narration": "जंगल की नमी और स्लॉथ की सुस्ती से काई फैलती है, बाल हरे पड़ जाते हैं।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "rain on leaves",
+    "ambience": "rain",
+    "hush": false,
+    "seconds": 5.2,
+    "move": "Same framing: C still hangs motionless and smiling with closed eyes in the rain on the mossy branch, but now the green has spread through its whole coat, its fur fully mossy green from tips to roots"
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "D circles low over the canopy with wings spread wide and fierce hungry eyes scanning, while below C freezes on its branch with wide frightened eyes and claws gripping tight",
+    "cast": [
+     "D",
+     "C"
+    ],
+    "location": "L2",
+    "lighting": "harsh bright sky light from above, a large eagle shadow sweeping over the leaves",
+    "camera": "pan_up",
+    "music": "tension",
+    "query": "harpy eagle flying canopy",
+    "caption": "अब बचेगा कैसे?",
+    "narration": "लेकिन तभी ऊपर एक भूखा बाज़ चक्कर लगाने लगा, और स्लॉथ भाग भी नहीं सकता!",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "eagle screech",
+    "ambience": "forest birds",
+    "hush": false,
+    "seconds": 4.9,
+    "move": ""
+   },
+   {
+    "shot": "over-the-shoulder",
+    "image_prompt": "Over D's grey feathered shoulder, the eagle glares hard at the leafy branch with a confused frown, where C hangs motionless, its green fur melting perfectly into the big green leaves so only a faint sleepy smile gives it away",
+    "cast": [
+     "D",
+     "C"
+    ],
+    "location": "L2",
+    "lighting": "soft green light filtering through leaves, quiet and still",
+    "camera": "zoom_in",
+    "music": "silence",
+    "query": "camouflage in leaves",
+    "caption": "",
+    "narration": "बाज़ ने ठीक उसी पेड़ को घूरा, पर उसे बस हरे पत्ते दिखे।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "",
+    "ambience": "forest birds",
+    "hush": true,
+    "seconds": 4.3,
+    "move": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "A crouches on the mossy branch ready to spring, beak open as he starts shouting into his acorn microphone, while behind him D flies away into the sky with empty talons and a grumpy face, and C hangs camouflaged with one eye opening",
+    "cast": [
+     "A",
+     "D",
+     "C"
+    ],
+    "location": "L2",
+    "lighting": "bright warm sunlight bursting from behind, cheerful glow",
+    "camera": "zoom_out",
+    "music": "peak",
+    "query": "parrot jumping with joy",
+    "caption": "धीमा, पर सबसे चालाक",
+    "narration": "बाज़ खाली पंजे लौट गया, तो मिठू खुशी से उछलकर बोला...",
+    "dialogue": "हरा रंग ही इसकी ढाल है!",
+    "dialogue_voice": "boy",
+    "sfx": "wings flapping",
+    "ambience": "forest birds",
+    "hush": false,
+    "seconds": 5.5,
+    "move": "Same framing: A has leapt high above the branch, wings thrown wide open, beak wide shouting joyfully into his acorn microphone, D is now a small grumpy shape far off in the sky with empty talons, and C has one eye open with a tiny smug smile"
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "At the base of the giant tree, A faces the viewer with his acorn microphone, grinning, while behind him B slowly begins turning his heavy body and wooden camera toward the tree, and above B's head C is slowly pulling its arm back into the green leaves",
+    "cast": [
+     "A",
+     "B",
+     "C"
+    ],
+    "location": "L1",
+    "lighting": "bright warm sunlight from the top right, soft green shadows",
+    "camera": "zoom_out",
+    "music": "release",
+    "query": "tortoise turning slowly",
+    "caption": "स्लॉथ जीता, काका फिर लेट",
+    "narration": "और काका जब तक मुड़े, स्लॉथ फिर पत्ता बन चुका था। धीमे होने का भी फ़ायदा है!",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "leaves rustling",
+    "ambience": "forest birds",
+    "hush": false,
+    "seconds": 5.5,
+    "move": "Same framing: B has finally finished turning and squints through his wooden camera aimed at the wrong leaves, A rolls his eyes with a grin, and C hangs perfectly still right above B's head, its green fur completely hidden among the leaves like just another leaf"
+   }
+  ],
+  "series": "Jungle Ki Khabar",
+  "fact_flags": [
+   "Scene 2: softened 'the slowest animal in the jungle' to 'one of the slowest animals in the jungle', since an absolute superlative is not saf"
+  ],
+  "characters": "",
+  "genre": "fact",
+  "headline": "",
+  "subline": ""
+ },
+ "written": "2026-12-11T05:33Z"
+}
