@@ -1,0 +1,271 @@
+{
+ "seq": 32,
+ "genre": "versus",
+ "idea": "Local AI on your laptop versus cloud AI: local keeps your data private, works offline and is free after setup, while cloud models are bigger, faster and smarter but need internet and send your prompts to a server.",
+ "storyboard": {
+  "logline": "How can an AI keep answering on a laptop with the Wi-Fi switched off, and how does that compare to cloud AI? Local AI runs privately, offline and free after setup, while cloud AI is bigger, faster and smarter but needs internet and sends your prompts to a company's server.",
+  "beats": [
+   "A laptop with its Wi-Fi switched off is still answering questions with AI.",
+   "This is local AI: the whole model is downloaded once and stored inside the laptop.",
+   "A typed question travels to the chip inside the laptop and never leaves it.",
+   "Because nothing goes online, it even works on a plane and costs nothing after setup.",
+   "The catch: a laptop only fits a smaller model, so answers can be slower.",
+   "Cloud AI works differently: the question flies over the internet to a giant data center.",
+   "There, rows of powerful chips run a huge model that sends back faster, smarter answers.",
+   "Cut the internet and the cloud request breaks, so there is no answer at all.",
+   "Every prompt sent to the cloud is stored on a company's server, so privacy matters.",
+   "The takeaway: choose local for privacy and offline use, cloud for power.",
+   "Back to the offline laptop: it keeps secrets, the cloud lends its brain, and many people use both."
+  ],
+  "title": "Local AI vs Cloud AI: One Runs With Wi-Fi Off",
+  "description": "Local AI vs cloud AI: one keeps answering on your laptop with the Wi-Fi switched off.\nLocal AI models run on your own computer, so your data stays private, it works offline and it's free after setup.\nCloud AI like big online chatbots runs on huge data center servers, so it's bigger, faster and smarter, but needs internet.\nLearn which one fits privacy, offline work or tough questions, and why many people use both.\nSubscribe to Discovery Mosti TECH for tech explained simply.",
+  "hashtags": [
+   "#LocalAI",
+   "#CloudAI",
+   "#ArtificialIntelligence",
+   "#AIPrivacy",
+   "#TechExplained"
+  ],
+  "tags": [
+   "artificial intelligence",
+   "AI explained",
+   "local AI",
+   "cloud AI",
+   "local AI vs cloud AI",
+   "run AI on laptop",
+   "offline AI",
+   "private AI",
+   "AI privacy",
+   "run AI without internet",
+   "local LLM",
+   "AI model on your computer",
+   "free AI after setup",
+   "how cloud AI works",
+   "is cloud AI safe for private data"
+  ],
+  "social_caption": "Your laptop can run AI with the Wi-Fi switched off. Local AI keeps your words private and free after setup, while cloud AI brings more power but needs internet and sees your prompts. 🤖\n#LocalAI #CloudAI #ArtificialIntelligence #AIPrivacy #OfflineAI #TechExplained #AITips #Privacy #LearnTech #DiscoveryMostiTECH",
+  "thumbnail_prompt": "Vertical split composition: on the left a chunky generic laptop glowing with a big golden padlock and a Wi-Fi symbol with a red slash, on the right a giant cartoon data center floating on fluffy clouds crackling with glowing orange data dots, character A standing in the center between them pointing at both with wide excited eyes, bright teal background, clean empty space at the top",
+  "thumbnail_text": "PRIVATE OR SMARTER",
+  "style": "3D animated cartoon, stylized characters with big expressive eyes and simple rounded shapes, bold readable silhouettes, vibrant saturated colours, soft warm lighting, polished animated family film look",
+  "grade": "teal_orange",
+  "music_mood": "curious",
+  "ending": "Local keeps secrets. Cloud brings the brains.",
+  "cast": [
+   {
+    "id": "A",
+    "name": "little guide robot",
+    "look": "small knee-high cartoon robot with a round egg-shaped body, glossy white shell with teal side panels, a round face screen showing big cyan glowing eyes, one bendy antenna topped with a glowing orange ball (signature feature), short rubbery arms with mitten hands, stubby legs, wears a small orange neck scarf"
+   }
+  ],
+  "locations": [
+   {
+    "id": "L1",
+    "look": "bright minimal cartoon desk studio, smooth light wooden desk, pale cream wall with a soft teal backdrop, one chunky generic silver laptop with no logos, daytime, clean uncluttered space"
+   },
+   {
+    "id": "L2",
+    "look": "cartoon cutaway view inside a laptop: a green circuit board landscape with chunky rounded chips, memory sticks and a storage drive, glowing teal paths between parts, deep blue background, glowing orange accents"
+   },
+   {
+    "id": "L3",
+    "look": "giant cartoon data center floating on fluffy white clouds in a bright blue sky, inside endless rows of chunky rounded server towers with blinking orange lights and teal floors, daytime"
+   },
+   {
+    "id": "L4",
+    "look": "cartoon airplane cabin window seat, soft blue upholstery, fold-down tray table, oval window showing white clouds and bright blue sky, daytime"
+   }
+  ],
+  "scenes": [
+   {
+    "shot": "medium",
+    "image_prompt": "Chunky generic laptop on the desk with a big Wi-Fi symbol floating above it crossed by a red slash, yet a chat bubble of glowing dots pops out of the screen with an answer, character A leaning in with wide amazed eyes and antenna glowing",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "bright soft daylight from the left, gentle shadows",
+    "camera": "zoom_in",
+    "music": "calm",
+    "query": "laptop offline AI",
+    "caption": "Wi-Fi off, AI still answers",
+    "narration": "My laptop's Wi-Fi is off, and this AI is still answering every question.",
+    "seconds": 4.11,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "Cutaway inside the laptop: a big glowing cube representing the AI model slides halfway down a glowing tube toward the open storage drive, a downward arrow and a single glowing download line trailing behind it",
+    "cast": [],
+    "location": "L2",
+    "lighting": "teal glow from the circuit paths, warm orange rim light on the cube",
+    "camera": "pan_up",
+    "music": "calm",
+    "query": "file download animation",
+    "caption": "Local AI: downloaded once",
+    "narration": "That's local AI: download the model once, and it lives on your laptop.",
+    "seconds": 4.11,
+    "move": "Same cutaway and framing: the glowing model cube now sits fully inside the storage drive, which glows steadily teal, the tube is empty and the download line has faded away",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "extreme close-up",
+    "image_prompt": "Glowing dots of a typed question race along circuit paths into a chunky chip and loop back out as an answer bubble, a clear dome over the whole board showing that no dot escapes outside",
+    "cast": [],
+    "location": "L2",
+    "lighting": "bright teal glow on the chip, soft orange highlights on the dots",
+    "camera": "zoom_in",
+    "music": "build",
+    "query": "computer chip glowing",
+    "caption": "Your words never leave",
+    "narration": "Your words go to the chip inside and stay there, never sent anywhere.",
+    "seconds": 4.11,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "Chunky generic laptop open on an airplane tray table answering with a glowing chat bubble, a crossed-out signal symbol floating by the window, a full untouched piggy bank sitting next to it",
+    "cast": [],
+    "location": "L4",
+    "lighting": "bright daylight through the oval window, soft blue shadows",
+    "camera": "pan_right",
+    "music": "build",
+    "query": "laptop on airplane",
+    "caption": "Free after setup",
+    "narration": "So it works on a plane, and after setup, every answer is free.",
+    "seconds": 4.11,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "Cutaway inside the laptop: a small model cube squeezed tightly into the memory slot, the chip glowing hot orange, a cooling fan spinning fast, answer dots crawling out slowly in a short line",
+    "cast": [],
+    "location": "L2",
+    "lighting": "hot orange glow from the chip against the cool blue board",
+    "camera": "zoom_out",
+    "music": "tension",
+    "query": "laptop fan spinning",
+    "caption": "But your laptop has limits",
+    "narration": "The catch: your laptop only fits a smaller model, so answers can be slower.",
+    "seconds": 4.39,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "A glowing orange question dot just leaving a small laptop far below, at the start of a long dotted arrow that climbs up through the sky to a giant data center floating on clouds",
+    "cast": [],
+    "location": "L3",
+    "lighting": "bright sunny sky light, warm orange trail on the arrow",
+    "camera": "pan_up",
+    "music": "build",
+    "query": "data center cloud network",
+    "caption": "Cloud AI lives far away",
+    "narration": "Cloud AI sends your question over the internet to a giant data center.",
+    "seconds": 4.11,
+    "move": "Same wide view: the orange question dot has traveled the whole dotted arrow and arrives at the data center entrance, the server lights blinking brighter to receive it",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "Inside the data center: endless rows of server towers light up together, a huge glowing brain-shaped model hovers above them, and an answer dot rockets back down at high speed with motion streaks",
+    "cast": [],
+    "location": "L3",
+    "lighting": "cool teal floor light with rows of blinking orange server lights",
+    "camera": "pan_left",
+    "music": "build",
+    "query": "server room lights",
+    "caption": "Bigger brain, faster answers",
+    "narration": "Rows of powerful chips run a huge model, so answers usually come faster and smarter.",
+    "seconds": 4.39,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "Chunky laptop on the desk with a glowing Wi-Fi symbol above it, a glowing question dot traveling along an intact dotted arrow up to a small cloud with a cupped cartoon ear listening",
+    "cast": [],
+    "location": "L1",
+    "lighting": "soft daylight from the left, slightly dimmer, cool shadows",
+    "camera": "zoom_in",
+    "music": "tension",
+    "query": "wifi disconnected laptop",
+    "caption": "",
+    "narration": "But cut the Wi-Fi, and the cloud can't hear you. No signal, no answer.",
+    "seconds": 4.39,
+    "move": "Same laptop and framing: the Wi-Fi symbol is now crossed by a red slash, the dotted arrow snapped in half and dangling, the question dot stuck at the edge of the screen, and the cloud's ear drooping with no answer coming back",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "Inside the data center: glowing prompt bubbles arrive on a conveyor and are copied, then neatly filed onto tall server shelves full of stored bubbles, one bubble marked with a small padlock and keyhole symbol as a secret, a big magnifying glass hovering over it",
+    "cast": [],
+    "location": "L3",
+    "lighting": "cool teal light with a single orange spotlight on the shelves",
+    "camera": "pan_right",
+    "music": "silence",
+    "query": "server data storage",
+    "caption": "Prompts go to their server",
+    "narration": "Plus, every prompt you send lands on a company's server. Think before sharing secrets.",
+    "seconds": 4.39,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "Split view: on the left a laptop with a golden padlock and a crossed-out Wi-Fi symbol, on the right a floating data center with a big glowing brain and lightning, character A in the middle pointing at both sides with a delighted grin",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "bright even light, teal on the left side, warm orange on the right side",
+    "camera": "zoom_out",
+    "music": "peak",
+    "query": "laptop and cloud",
+    "caption": "Privacy: local. Power: cloud.",
+    "narration": "Pick by the job: private or offline, go local. Big, tough questions, go cloud.",
+    "seconds": 4.39,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "Character A at the desk, one hand resting on the laptop whose screen shows a golden padlock guarding a secret note icon, the other hand raised to catch a glowing brain handed down along a dotted line by a small friendly cloud floating above the desk, A smiling happily",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "bright soft daylight from the left, gentle shadows",
+    "camera": "zoom_in",
+    "music": "release",
+    "query": "hybrid cloud computing",
+    "caption": "",
+    "narration": "Your laptop keeps secrets, the cloud lends its brain, and many people use both.",
+    "seconds": 4.39,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   }
+  ],
+  "fact_flags": [
+   "Scene 7: added 'usually' because cloud answers are not always faster; network delay or server load can slow them."
+  ],
+  "characters": "",
+  "genre": "versus",
+  "headline": "",
+  "subline": ""
+ },
+ "written": "2026-12-11T04:58Z"
+}
