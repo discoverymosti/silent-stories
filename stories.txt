@@ -7,7 +7,6 @@
 #         (@jasoos, @guddu, @ullu, @mithu, @bhoot, @nani, @robo).
 # The top line is published next. Mix genres to find what your audience likes.
 
-explainer | How an acoustic guitar body is built: thin wooden boards are softened with steam, curved manually over hot metal bending irons, and glued together to form a resonant sound chamber.
 sci-fi | @robo Tara asks Robo Chacha to "keep an eye on the milk" on the stove, and he builds a rooftop watchtower with searchlights for it while the milk quietly boils over.
 explainer | How natural pearls are formed: when a small irritant gets trapped inside an oyster shell, the mollusk secretes thousands of microscopic layers of iridescent nacre to coat the grain over several years.
 moral | @nani Chintu wants all the mangoes for himself, so Nani tells of a crow who hid every fruit of the forest in his own nest until the branch could not hold it.
