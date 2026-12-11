@@ -1,0 +1,306 @@
+{
+ "seq": 29,
+ "genre": "heartwarming",
+ "idea": "On his last day before retirement, an old village postman opens every mailbox on his route and finds each one holds a letter addressed to him from the families he served for forty years.",
+ "storyboard": {
+  "logline": "On his last day before retirement, an old village postman only wants to finish his route quietly, but every mailbox holds a thank-you letter addressed to him, until the whole village jumps out and promises that from now on they will bring him his mail.",
+  "beats": [
+   "On his last day, the old postman opens a mailbox and finds a letter addressed to him.",
+   "So he reads it: a mother thanks him for bringing her son's medicine through a storm years ago.",
+   "Puzzled, he runs to the next mailbox, but it holds another letter for him too.",
+   "So he rides from house to house, and his satchel, empty for forty years, overflows with his own letters.",
+   "But the next one is from the grandmother who could never read, and she wrote it herself.",
+   "But the last mailbox on his route is empty, so he wonders who planned all this.",
+   "So he wheels home for the very last time, the question still on his mind.",
+   "But at his gate the girl he taught to write her first letter waits with a secret grin.",
+   "So the whole village pops out from behind the trees, and she says they will bring his mail now.",
+   "So his own mailbox overflows with letters, and he laughs as he opens it, just like the first one."
+  ],
+  "title": "डाकिये के आखिरी दिन, हर डिब्बे में उसके नाम की चिट्ठी",
+  "description": "रिटायरमेंट के दिन बूढ़े डाकिये ने हर डिब्बा खोला, और हर एक में उसी के लिए चिट्ठी थी।\nचालीस साल धूप और बारिश में गाँव की डाक पहुँचाने वाले काका को आज पूरे गाँव ने शुक्रिया लिखा।\nएक माँ, एक अम्मा जो पढ़ नहीं पाती थीं, और एक बच्ची जिसे काका ने लिखना सिखाया था।\nनेकी के लौटकर आने की एक छोटी सी दिल छू लेने वाली हिंदी कहानी।\nऐसी और आवाज़ में सुनाई गई कहानियों के लिए चैनल सब्सक्राइब करें।",
+  "hashtags": [
+   "#हिंदीकहानी",
+   "#HindiStory",
+   "#डाकिया",
+   "#HeartwarmingStory",
+   "#KindnessMatters"
+  ],
+  "tags": [
+   "hindi kahani",
+   "हिंदी कहानी",
+   "heartwarming story",
+   "dakiya ki kahani",
+   "डाकिया की कहानी",
+   "postman story",
+   "old postman retirement",
+   "kindness story hindi",
+   "नेकी की कहानी",
+   "gaon ki kahani",
+   "village story animated",
+   "thank you letters story",
+   "cartoon story hindi",
+   "hindi animated short",
+   "postman last day letters"
+  ],
+  "social_caption": "चालीस साल उन्होंने सबकी चिट्ठियाँ पहुँचाईं... आखिरी दिन पूरे गाँव ने जवाब लिखा।\nनेकी कभी खाली हाथ नहीं लौटती। ✉️\n#हिंदीकहानी #HindiStory #डाकिया #नेकी #Kindness #HeartwarmingStory #VillageLife #AnimatedStory #गाँव #ShortStory",
+  "thumbnail_prompt": "Vertical 9:16 image in the same 2D hand-drawn cartoon style: A in his faded red cap at a bright blue mailbox with its door flung open, a burst of cream envelopes with tiny red-cap doodles exploding out around him like confetti, his face lit with a huge open-mouthed joyful laugh, eyes crinkled behind round glasses; B peeking up beside him with a gap-toothed grin; golden sunlight; plain clean warm-yellow sky space at the top for text.",
+  "thumbnail_text": "THE VILLAGE WROTE BACK",
+  "style": "2D hand-drawn cartoon illustration, bold clean black outlines, flat cel-shaded colours, bright saturated palette, simple expressive characters with big eyes, flat hand-drawn animated TV series look",
+  "grade": "golden",
+  "music_mood": "warm",
+  "ending": "नेकी बाँटो, वो चिट्ठी बनकर लौटती है।",
+  "cast": [
+   {
+    "id": "A",
+    "name": "old village postman",
+    "look": "cartoon man about 70, tall and thin with a slight stoop, warm dark-brown skin, short white hair, a huge bushy white moustache, kind brown eyes behind round wire glasses, signature faded red postman cap, khaki short-sleeve shirt and khaki trousers, brown leather satchel worn across his chest, old black bicycle"
+   },
+   {
+    "id": "B",
+    "name": "little village girl",
+    "look": "cartoon girl about 9, small and skinny, light olive-brown skin, signature two big curly black hair puffs tied with bright yellow ribbons, big dark eyes, gap-toothed grin, green dress with a white collar, brown sandals"
+   },
+   {
+    "id": "C",
+    "name": "old village grandmother",
+    "look": "cartoon woman about 80, short and round, deep-brown skin with laugh wrinkles, silver hair in a neat bun, small twinkling dark eyes, signature purple shawl over a cream long dress, wooden walking stick"
+   }
+  ],
+  "locations": [
+   {
+    "id": "L1",
+    "look": "small hillside village lane, timeless rural setting, packed-earth path lined with white-washed cottages with terracotta roofs, a bright blue mailbox on a wooden post in front of each house as the accent colour, soft green hills behind, clear sunny morning"
+   },
+   {
+    "id": "L2",
+    "look": "edge of the village where the lane becomes a dirt road, one big leafy tree beside a single lonely bright blue mailbox on a post, golden fields stretching away, late afternoon sun turning to sunset"
+   },
+   {
+    "id": "L3",
+    "look": "the postman's own small white cottage at sunset, low wooden gate, flowering green hedge and a few trees, a bright red mailbox on a post by the gate as the accent colour, orange-pink evening sky"
+   }
+  ],
+  "scenes": [
+   {
+    "shot": "medium",
+    "image_prompt": "A, beside a blue mailbox with its little door flung open, holds up a cream envelope marked with a tiny drawing of his own red cap; his jaw drops, eyes huge behind his glasses, moustache flaring, his black bicycle leaning behind him",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "bright morning sun from the left, soft short shadows",
+    "camera": "zoom_in",
+    "music": "calm",
+    "query": "old postman mailbox",
+    "caption": "ये चिट्ठी किसने लिखी?",
+    "narration": "चालीस साल काका ने चिट्ठियाँ बाँटीं, पर आखिरी दिन एक चिट्ठी उन्हीं के नाम निकली।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "mailbox door creak",
+    "ambience": "village birds",
+    "hush": false,
+    "seconds": 4.9,
+    "move": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "A reads an open cream letter, eyes softening into a slow smile under his moustache; a dreamy cloud-shaped memory bubble above the paper shows a younger A in his red cap, soaked in a storm, handing a small medicine bag to a grateful young mother at her cottage door",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "warm morning glow on his face, cool blue light inside the memory bubble",
+    "camera": "pan_up",
+    "music": "calm",
+    "query": "old man reading letter",
+    "caption": "बीस साल पहले की बारिश",
+    "narration": "पहली एक माँ की थी, लिखा था, तूफ़ान में दवा आप ही लाए थे।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "",
+    "ambience": "village birds",
+    "hush": false,
+    "seconds": 4.6,
+    "move": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "A hurries to the next blue mailbox, his hand reaching for its closed little door, curious and hopeful, his black bicycle behind him",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "bright morning sun, crisp shadows on the white walls",
+    "camera": "pan_right",
+    "music": "build",
+    "query": "opening rural mailbox",
+    "caption": "फिर एक और?",
+    "narration": "हैरान होकर अगला डिब्बा खोला, उसमें भी उन्हीं के नाम की चिट्ठी!",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "metal latch click",
+    "ambience": "village birds",
+    "hush": false,
+    "seconds": 4.0,
+    "move": "The mailbox door is now flipped open; A freezes with eyebrows shot up to his cap, staring at another cream envelope with the red-cap doodle waiting inside"
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "A stands in the lane beside his black bicycle, beaming as he tucks one more cream envelope into his satchel, which is stuffed and overflowing with dozens of cream envelopes, blue mailboxes lining the lane behind him",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "high sunny late-morning light, bright sky",
+    "camera": "pan_left",
+    "music": "build",
+    "query": "bag full of letters",
+    "caption": "हर घर, एक चिट्ठी",
+    "narration": "जो थैला चालीस साल खाली होता रहा, आज उनकी चिट्ठियों से भर गया।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "paper flutter",
+    "ambience": "village birds",
+    "hush": false,
+    "seconds": 4.3,
+    "move": ""
+   },
+   {
+    "shot": "over-the-shoulder",
+    "image_prompt": "Over A's shoulder: C stands at her cottage door beaming with pride, mouth open as she speaks, holding up a cream letter covered in big wobbly scribbles; a small memory bubble behind her shows A reading a letter aloud to her years ago; A's profile shows raised eyebrows and a delighted grin",
+    "cast": [
+     "A",
+     "C"
+    ],
+    "location": "L1",
+    "lighting": "warm midday sun on her face, soft shade in the doorway",
+    "camera": "zoom_in",
+    "music": "build",
+    "query": "grandmother holding letter",
+    "caption": "जिसे पढ़ना नहीं आता था",
+    "narration": "बरसों काका ने अम्मा को चिट्ठियाँ पढ़कर सुनाईं। आज अम्मा बोलीं,",
+    "dialogue": "ये मैंने खुद लिखी है!",
+    "dialogue_voice": "old_woman",
+    "sfx": "",
+    "ambience": "village birds",
+    "hush": false,
+    "seconds": 5.2,
+    "move": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "A stands at the lonely blue mailbox under the big tree, its door open and the box completely empty; he scratches under his red cap with a puzzled frown, glancing down at his satchel overflowing with cream envelopes",
+    "cast": [
+     "A"
+    ],
+    "location": "L2",
+    "lighting": "low golden afternoon sun from behind, long tree shadow",
+    "camera": "zoom_in",
+    "music": "tension",
+    "query": "empty mailbox puzzled",
+    "caption": "आखिरी डिब्बा... खाली",
+    "narration": "पर आखिरी डिब्बा खाली निकला। काका सोचने लगे, ये सब किया किसने?",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "hollow metal clank",
+    "ambience": "wind",
+    "hush": false,
+    "seconds": 4.0,
+    "move": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "A slowly pushes his black bicycle along the dirt road toward the setting sun, the heavy satchel of letters weighing on his shoulder, head tilted in thought with a small thought bubble showing the pile of cream envelopes beside a question mark",
+    "cast": [
+     "A"
+    ],
+    "location": "L2",
+    "lighting": "deep golden sunset backlight, long soft shadows on the road",
+    "camera": "pan_right",
+    "music": "tension",
+    "query": "old man walking sunset",
+    "caption": "चालीस साल का आखिरी मोड़",
+    "narration": "भारी थैला लिए काका आखिरी बार घर लौटे, मन में वही सवाल।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "bicycle wheels on gravel",
+    "ambience": "wind",
+    "hush": false,
+    "seconds": 4.0,
+    "move": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "B stands at A's wooden gate beside the red mailbox, hands hidden behind her back, with a huge gap-toothed grin; A stops his bicycle in front of her, eyebrows lifted in surprise; a small memory bubble shows A guiding a littler B's hand as she writes her first letter",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L3",
+    "lighting": "soft orange sunset light from the right, pink sky glow",
+    "camera": "zoom_in",
+    "music": "silence",
+    "query": "girl waiting at gate",
+    "caption": "",
+    "narration": "गेट पर मीना खड़ी थी, जिसे काका ने पहली चिट्ठी लिखना सिखाया था।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "",
+    "ambience": "evening crickets",
+    "hush": true,
+    "seconds": 4.3,
+    "move": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "B stands at the gate, mouth wide open chirping with joy, as the tops of villagers' heads, C among them, just begin to peek over the hedge and from behind the trees; A watches B, puzzled",
+    "cast": [
+     "A",
+     "B",
+     "C"
+    ],
+    "location": "L3",
+    "lighting": "glowing orange sunset, warm rim light on every face",
+    "camera": "zoom_out",
+    "music": "peak",
+    "query": "village surprise celebration",
+    "caption": "पूरे गाँव का प्लान",
+    "narration": "तभी पेड़ों के पीछे से पूरा गाँव निकल आया, मीना चहकी,",
+    "dialogue": "अब आपकी डाक हम लाएँगे!",
+    "dialogue_voice": "girl",
+    "sfx": "crowd cheering",
+    "ambience": "evening crickets",
+    "hush": false,
+    "seconds": 5.2,
+    "move": "The villagers of many ages and ethnicities, C among them, have fully popped up from behind the hedge and trees, all holding up cream envelopes; B throws her arms wide, still shouting; A's jaw drops and his red cap tips back"
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "A, smiling, rests his hand on the closed door of the red mailbox by his gate, about to open it, while B giggles beside him",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L3",
+    "lighting": "last warm sunset glow, soft golden highlights",
+    "camera": "zoom_out",
+    "music": "release",
+    "query": "opening full mailbox",
+    "caption": "",
+    "narration": "तब से काका का डिब्बा कभी खाली नहीं रहता। जो बाँटता है, उसे भी लौटकर मिलता है।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "paper rustling",
+    "ambience": "evening crickets",
+    "hush": false,
+    "seconds": 5.5,
+    "move": "The red mailbox door is now open and a cascade of cream envelopes with red-cap doodles spills into A's arms; he laughs with his head thrown back, eyes crinkled behind his glasses, B clapping beside him"
+   }
+  ],
+  "characters": "",
+  "genre": "heartwarming",
+  "headline": "",
+  "subline": ""
+ },
+ "written": "2026-12-11T05:20Z"
+}
