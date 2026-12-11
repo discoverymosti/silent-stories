@@ -1,0 +1,271 @@
+{
+ "seq": 4,
+ "genre": "myths",
+ "idea": "4 tech myths busted: incognito mode does not make you anonymous online, full Wi-Fi bars do not guarantee fast internet, Macs can get malware, and fridge magnets cannot wipe a modern phone's memory.",
+ "storyboard": {
+  "logline": "Which everyday tech beliefs are actually false? Incognito mode doesn't hide you, full Wi-Fi bars don't promise speed, Macs do get malware, and fridge magnets can't wipe a modern phone.",
+  "beats": [
+   "Four common tech myths fool almost everyone, and the narrator believed them too.",
+   "Myth one: incognito mode seems to make you anonymous, yet your data still flows out.",
+   "Truth: it only skips saving history on your device, so websites and your provider still see you.",
+   "Myth two: full Wi-Fi bars should mean fast internet, yet the video still buffers.",
+   "Truth: the bars only show signal to the router, not the speed beyond it.",
+   "Myth three: Macs seem immune to malware, yet sneaky apps target them too.",
+   "Truth: there's less Mac malware, but fake downloads still get in.",
+   "Myth four: a fridge magnet seems able to wipe a phone, but photos stay safe.",
+   "Truth: phones store data as electric charges in flash chips that magnets can't touch.",
+   "The pattern appears: each myth sounds logical until you look inside the tech.",
+   "Aha: when a tech rule sounds too obvious, look closer, because that's where the truth hides."
+  ],
+  "title": "Tech Myths Busted: Incognito, Wi-Fi, Macs and Magnets",
+  "description": "Four tech myths fool millions, from incognito mode to fridge magnets on your phone.\nIncognito mode only skips saving your browsing history. Websites and your internet provider can still see you.\nFull Wi-Fi bars show your signal to the router, not your real internet speed, and Macs can get malware too.\nModern phones store data in flash memory, so a fridge magnet can't wipe them.\nSubscribe to Discovery Mosti TECH for tech explained simply.",
+  "hashtags": [
+   "#TechMyths",
+   "#IncognitoMode",
+   "#WiFi",
+   "#Malware",
+   "#TechTips"
+  ],
+  "tags": [
+   "tech myths",
+   "tech myths busted",
+   "common tech myths",
+   "incognito mode",
+   "is incognito mode private",
+   "does incognito mode hide you",
+   "wifi bars meaning",
+   "full wifi bars slow internet",
+   "can macs get viruses",
+   "mac malware",
+   "can magnets erase phone",
+   "fridge magnet phone",
+   "flash memory explained",
+   "online privacy tips",
+   "tech facts"
+  ],
+  "social_caption": "Four tech myths almost everyone believes, busted in under a minute.\nIncognito, Wi-Fi bars, Mac malware and fridge magnets: here's what's really true. 🤯\n#TechMyths #IncognitoMode #WiFi #Malware #OnlinePrivacy #TechTips #TechFacts #CyberSecurity #DiscoveryMostiTech",
+  "thumbnail_prompt": "Robot A pointing in surprise at a big chunky unbranded laptop showing a dark private browsing window with a cartoon mask icon, while glowing orange data dots still stream out of the laptop toward a big cartoon eye floating nearby, a horseshoe magnet and Wi-Fi bars icon small in the corner, clean teal gradient background with empty space at the top, vertical frame, no text",
+  "thumbnail_text": "YOU'RE NOT INVISIBLE",
+  "style": "3D animated cartoon, stylized characters with big expressive eyes and simple rounded shapes, bold readable silhouettes, vibrant saturated colours, soft warm lighting, polished animated family film look",
+  "grade": "teal_orange",
+  "music_mood": "curious",
+  "ending": "Look closer before you believe tech rules",
+  "headline": "4 Tech Myths",
+  "subline": "you still believe",
+  "cast": [
+   {
+    "id": "A",
+    "name": "curious robot guide",
+    "look": "small round robot about knee-high, glossy white egg-shaped body with soft rounded edges, a teal face screen showing big round glowing cyan eyes, one springy antenna topped with a glowing orange ball (signature feature), short stubby arms with three-finger hands, a bright orange knitted scarf around its neck, small rolling wheel base"
+   }
+  ],
+  "locations": [
+   {
+    "id": "L1",
+    "look": "bright minimal studio stage, smooth soft teal gradient background, white rounded floor with a gentle curve, a single orange accent spotlight circle on the floor, clean and empty"
+   },
+   {
+    "id": "L2",
+    "look": "cozy modern apartment desk corner in the evening, light wood desk, plain teal wall, small orange desk lamp glowing, window with soft blurred city lights, uncluttered"
+   },
+   {
+    "id": "L3",
+    "look": "bright modern kitchen in daytime, tall plain white fridge with rounded edges, teal tiled wall, orange accent kettle on the counter, clean and simple"
+   },
+   {
+    "id": "L4",
+    "look": "abstract cutaway diagram space, clean pale teal void with a faint white grid, devices shown as chunky cutaway models, data drawn as glowing orange dots and arrows"
+   }
+  ],
+  "scenes": [
+   {
+    "shot": "medium",
+    "image_prompt": "Robot A stands on the orange spotlight circle, looking up with wide trusting eyes and nodding earnestly at four round floating icon bubbles around it: a cartoon mask, Wi-Fi signal bars, a silver laptop with a tiny bug, and a red horseshoe magnet, each bubble glowing with a convincing shimmer",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "bright soft key light from the front, orange rim light behind",
+    "camera": "zoom_in",
+    "music": "calm",
+    "query": "robot believing myths",
+    "caption": "4 myths you still believe",
+    "narration": "Four tech myths fool millions of people, and honestly, I believed every one.",
+    "seconds": 4.1,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "Chunky unbranded laptop on the desk showing a dark private browsing window with a cartoon mask icon, a stream of glowing orange data dots still pouring out of the laptop, through a small router, and out the window toward the city",
+    "cast": [],
+    "location": "L2",
+    "lighting": "warm desk lamp glow from the left, cool screen light on the desk",
+    "camera": "pan_right",
+    "music": "build",
+    "query": "laptop dark room",
+    "caption": "#1 Myth: Incognito hides you",
+    "narration": "Number one: incognito mode makes you anonymous. Nope, your data still flows out.",
+    "seconds": 4.1,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "Cutaway laptop model: a small history folder inside it sweeps itself empty with a broom, while the glowing orange data trail keeps traveling along arrows to a chunky website server tower and an internet provider building, both with big cartoon eyes watching",
+    "cast": [],
+    "location": "L4",
+    "lighting": "even soft diagram light, orange glow from the data trail",
+    "camera": "pan_left",
+    "music": "build",
+    "query": "data network animation",
+    "caption": "Only local traces disappear",
+    "narration": "It just stops your browser saving history and cookies. Websites and your provider still see you.",
+    "seconds": 4.4,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "Chunky unbranded phone lying on the desk showing full Wi-Fi signal bars glowing bright, while the video area on its screen shows only a big spinning loading circle",
+    "cast": [],
+    "location": "L2",
+    "lighting": "warm lamp light from the right, phone screen glow",
+    "camera": "zoom_in",
+    "music": "build",
+    "query": "phone buffering",
+    "caption": "#2 Myth: Full bars mean speed",
+    "narration": "Number two: full Wi-Fi bars mean fast internet. So why is this video still buffering?",
+    "seconds": 4.7,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "Diagram: a phone beams thick glowing arrows to a chunky router right next to it, but from the router a thin cable carries only a slow trickle of orange dots stuck in a tiny traffic jam on the way to a distant globe",
+    "cast": [],
+    "location": "L4",
+    "lighting": "even soft diagram light, bright orange highlight on the jammed cable",
+    "camera": "pan_right",
+    "music": "build",
+    "query": "wifi router signal",
+    "caption": "Bars only measure router signal",
+    "narration": "Those bars just show your signal to the router, not your actual internet speed.",
+    "seconds": 4.4,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "Sleek silver unbranded laptop on the desk wearing a smug cartoon shield, while a small green cartoon bug with sneaky eyes tiptoes toward it across the desk",
+    "cast": [],
+    "location": "L2",
+    "lighting": "warm lamp light from the left, cool rim light on the laptop",
+    "camera": "pan_left",
+    "music": "tension",
+    "query": "laptop security",
+    "caption": "#3 Myth: Macs are virus-proof",
+    "narration": "Number three: Macs can't get malware. I wish! Sneaky apps target Macs too.",
+    "seconds": 4.1,
+    "move": "The same silver laptop on the desk, the green cartoon bug has slipped around the shield and is crawling into the laptop's side port, the smug shield's face now turned shocked",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "Two chunky unbranded laptops side by side: a dark gray laptop buried under a big swarm of green cartoon bugs, and a silver laptop with only a few bugs, where a shiny fake gift-box download pops open on its screen and tiny green bugs crawl out into its glowing circuits",
+    "cast": [],
+    "location": "L4",
+    "lighting": "soft diagram light, green glow from the bugs against orange circuits",
+    "camera": "zoom_in",
+    "music": "tension",
+    "query": "fake download malware",
+    "caption": "",
+    "narration": "There's less of it than on Windows, but fake downloads still sneak in.",
+    "seconds": 4.1,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "Chunky unbranded phone stuck to the white fridge door by a red horseshoe magnet, its screen still happily showing a gallery of colorful cartoon photo thumbnails",
+    "cast": [],
+    "location": "L3",
+    "lighting": "bright daylight from a side window, soft shadows",
+    "camera": "pan_up",
+    "music": "silence",
+    "query": "fridge magnet",
+    "caption": "#4 Myth: Magnets wipe phones",
+    "narration": "Number four: fridge magnets can wipe your phone. Relax, your photos are totally safe.",
+    "seconds": 4.1,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "extreme close-up",
+    "image_prompt": "Cutaway of the phone revealing a flash memory chip made of tiny cells, each holding a glowing orange electric charge, while curved magnetic field lines from a red horseshoe magnet bounce harmlessly off the chip",
+    "cast": [],
+    "location": "L4",
+    "lighting": "soft diagram light, bright orange glow from the charged cells",
+    "camera": "zoom_out",
+    "music": "peak",
+    "query": "memory chip closeup",
+    "caption": "Phones store charge, not magnetism",
+    "narration": "Phones store data as electric charges in flash chips. Fridge magnets can't touch that.",
+    "seconds": 4.4,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "Robot A leans forward on the stage, pointing at four closed floating icon bubbles lined up in a neat row (mask, Wi-Fi bars, laptop with bug, horseshoe magnet), its eyes narrowed in curiosity",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "bright soft front light, orange rim light behind",
+    "camera": "zoom_out",
+    "music": "peak",
+    "query": "robot curious discovery",
+    "caption": "",
+    "narration": "See the pattern? Every myth sounds logical until you peek inside the tech.",
+    "seconds": 4.1,
+    "move": "Same stage and framing, the four bubbles have popped open revealing their glowing inner workings, and Robot A peers inside them with wide delighted eyes, antenna springing up",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "Robot A holds a big magnifying glass lowered at its side, looking at a plain simple glowing bubble floating in front of it, its expression doubtful",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "bright soft key light from the front, orange rim light behind",
+    "camera": "zoom_in",
+    "music": "release",
+    "query": "robot magnifying glass",
+    "caption": "Peek inside before you believe",
+    "narration": "So when a tech rule sounds too obvious, look closer. That's where the truth hides.",
+    "seconds": 4.7,
+    "move": "Same framing, Robot A has raised the magnifying glass close to the bubble and leans in, the lens revealing hidden glowing orange gears and circuits inside, Robot A's eyes squinting with a knowing smile",
+    "dialogue": "",
+    "dialogue_voice": ""
+   }
+  ],
+  "fact_flags": [
+   "Scene 3: incognito also discards cookies and site data, not only history, so the narration and caption now say so."
+  ],
+  "characters": "",
+  "genre": "myths"
+ },
+ "written": "2026-12-11T03:43Z"
+}
