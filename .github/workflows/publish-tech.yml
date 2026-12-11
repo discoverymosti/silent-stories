@@ -145,7 +145,7 @@ jobs:
           # Shorts drawn by code as animated diagrams (scripts/diagram) instead of AI pictures; 0 = pictures again
           DIAGRAMS: ${{ vars.TECH_DIAGRAMS || '1' }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          AIREITER_CODING_KEY: ${{ secrets.AIREITER_CODING_KEY || secrets.VIDU_API_KEY }}
+          AIREITER_CODING_KEY: ${{ secrets.AIREITER_CODING_KEY }}  # empty: stories use ANTHROPIC_API_KEY; VIDU_API_KEY is for video only
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
