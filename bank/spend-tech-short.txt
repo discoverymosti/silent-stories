@@ -1,0 +1,16 @@
+2026-12-11T03:34Z | claude claude-opus-5-5 | 0.0221
+2026-12-11T03:36Z | claude claude-opus-5-5 | 0.2830
+2026-12-11T03:36Z | claude claude-opus-5-5 | 0.0225
+2026-12-11T03:36Z | claude claude-opus-5-5 | 0.0612
+2026-12-11T03:38Z | claude claude-opus-5-5 | 0.2478
+2026-12-11T03:38Z | claude claude-opus-5-5 | 0.0265
+2026-12-11T03:38Z | claude claude-opus-5-5 | 0.0572
+2026-12-11T03:40Z | claude claude-opus-5-5 | 0.2805
+2026-12-11T03:40Z | claude claude-opus-5-5 | 0.0424
+2026-12-11T03:41Z | claude claude-opus-5-5 | 0.0691
+2026-12-11T03:43Z | claude claude-opus-5-5 | 0.3095
+2026-12-11T03:43Z | claude claude-opus-5-5 | 0.0287
+2026-12-11T03:43Z | claude claude-opus-5-5 | 0.0717
+2026-12-11T03:45Z | claude claude-opus-5-5 | 0.2238
+2026-12-11T03:45Z | claude claude-opus-5-5 | 0.0217
+2026-12-11T03:45Z | claude claude-opus-5-5 | 0.0679

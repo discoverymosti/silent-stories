@@ -1,0 +1,260 @@
+{
+ "seq": 3,
+ "genre": "list",
+ "idea": "5 free tools already hidden in your phone that replace paid apps: document scanner, measuring tape, magnifier, QR reader and voice recorder, with the money each one saves.",
+ "storyboard": {
+  "logline": "Which paid apps and gadgets does your phone already replace for free? Five built-in tools, a scanner, measure app, magnifier, QR reader and voice recorder, do the job for zero dollars.",
+  "beats": [
+   "Hook: a phone hides five tools that people still pay for, and most never find them.",
+   "#1 The paid scanner app is crossed out; the document scanner is already built into apps on your phone.",
+   "The scanner shows how it works: it straightens a crooked page and cleans the shadows.",
+   "#2 The tape measure is crossed out; the measure app measures a couch from two tapped points.",
+   "#3 The magnifying glass is crossed out; the phone magnifier enlarges tiny label print and adds light.",
+   "#4 The QR scanner app is crossed out; the regular camera reads a QR code on a cafe table.",
+   "The guide taps the link that pops up and a menu opens, with no download needed.",
+   "#5 The voice recorder gadget is crossed out; the phone records the whole meeting.",
+   "Aha: all five paid items go into the trash while the free tools glow inside the phone, and the total cost is zero.",
+   "Loop: the guide holds the phone with all five tools glowing, echoing the opening shot. Check your phone before you buy."
+  ],
+  "title": "5 Free Phone Tools That Replace Paid Apps",
+  "description": "Free phone tools already on your cell phone can replace five paid apps and gadgets.\nYour phone can scan documents, measure furniture, magnify tiny print, read QR codes and record meetings.\nMost of these features come built in, so you can skip the subscriptions and extra gadgets.\nCheck your phone before you buy another app.\nSubscribe to Discovery Mosti TECH for tech explained simply.",
+  "hashtags": [
+   "#PhoneTips",
+   "#FreeApps",
+   "#TechTips",
+   "#SmartphoneHacks"
+  ],
+  "tags": [
+   "phone tips",
+   "free apps",
+   "smartphone tricks",
+   "hidden phone features",
+   "built in phone tools",
+   "free document scanner",
+   "scan documents with phone",
+   "measure app phone",
+   "phone magnifier",
+   "scan QR code with camera",
+   "free voice recorder phone",
+   "apps you don't need to buy",
+   "save money on apps",
+   "free phone tools that replace paid apps"
+  ],
+  "social_caption": "Your phone already has five tools that people still pay for.\nScanner, measure app, magnifier, QR reader and voice recorder, all free and already installed.\nCheck yours before you buy another app 📱\n#PhoneTips #FreeApps #TechTips #SmartphoneHacks #HiddenFeatures #SaveMoney #LifeHacks #TechExplained #DiscoveryMostiTECH",
+  "thumbnail_prompt": "Vertical image. A, the small round white robot with the orange-tipped antenna, points with delight at a big chunky unbranded smartphone. Five glowing tool icons burst out of the screen: a page scanner, a dotted measuring line, a magnifying lens, a square code pattern and a sound wave. Below them a crumpled pile of a blank price tag, a metal tape measure and a handheld recorder sits under a big red X. Clean teal background, bright orange accents, wide empty space at the top for text.",
+  "thumbnail_text": "ALREADY IN YOUR POCKET",
+  "headline": "5 Free Phone Tools",
+  "subline": "you already own",
+  "style": "3D animated cartoon, stylized characters with big expressive eyes and simple rounded shapes, bold readable silhouettes, vibrant saturated colours, soft warm lighting, polished animated family film look",
+  "grade": "teal_orange",
+  "music_mood": "uplifting",
+  "ending": "The best free tools are already yours.",
+  "cast": [
+   {
+    "id": "A",
+    "name": "curious guide robot",
+    "look": "small knee-high cartoon robot with a glossy white egg-shaped body, a dark rounded face screen with two big glowing cyan eyes and a small smile line, one short antenna topped with a glowing orange bulb as its signature feature, stubby white arms with three rounded fingers, short peg legs with orange rubber feet, a small orange scarf around its neck"
+   }
+  ],
+  "locations": [
+   {
+    "id": "L1",
+    "look": "clean minimal cartoon studio with a smooth teal gradient backdrop and a soft round floor spotlight, bright orange accent glow, daytime, no objects except the subject"
+   },
+   {
+    "id": "L2",
+    "look": "simple modern cartoon living room in soft cream and light wood tones, a rounded teal couch, a small wooden desk and a kitchen shelf, bright daytime light from a large window, uncluttered"
+   },
+   {
+    "id": "L3",
+    "look": "cozy cartoon cafe corner with a round light wood table, a small table stand holding a printed square code pattern, warm cream walls with orange accents, morning sunlight"
+   },
+   {
+    "id": "L4",
+    "look": "bright cartoon office meeting room with a long white table, teal chairs, a blank whiteboard on the wall, large windows, cool daylight"
+   }
+  ],
+  "scenes": [
+   {
+    "shot": "medium",
+    "image_prompt": "A chunky unbranded smartphone stands upright, as tall as robot A, its screen glowing like an open door with five tool icons peeking out: a page scanner, a dotted measuring line, a magnifying lens, a square code pattern and a sound wave. A looks at the phone with wide surprised eyes, antenna bulb glowing.",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "bright soft key light from the front, orange rim glow on the phone edges",
+    "camera": "zoom_in",
+    "music": "calm",
+    "query": "smartphone glowing apps",
+    "caption": "Five paid tools hiding in your phone",
+    "narration": "Your phone already hides five tools people still pay for, and many never find them.",
+    "seconds": 4.75,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "On a wooden desk, a generic paid scanner app icon with a blank price tag gets stamped with a big red X. Beside it, a floating smartphone opens a simple notes app and its camera view frames a paper sheet with a glowing green outline.",
+    "cast": [],
+    "location": "L2",
+    "lighting": "bright window light from the left, soft shadows",
+    "camera": "pan_right",
+    "music": "build",
+    "query": "phone scanning document",
+    "caption": "#1 Scanner, no subscription",
+    "narration": "Number one, the document scanner. It's already built into apps you probably own.",
+    "seconds": 4.1,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "extreme close-up",
+    "image_prompt": "Extreme close-up of a phone screen pointed at a paper page on a wooden desk: the photo shows the page crooked and tilted, with dark gray shadows across it and four glowing corner dots just appearing at its edges. The page content is drawn as simple gray lines.",
+    "cast": [],
+    "location": "L2",
+    "lighting": "clean even screen glow, soft daylight around",
+    "camera": "zoom_in",
+    "music": "build",
+    "query": "scanning paper with phone",
+    "caption": "",
+    "narration": "Point it at a page, and it straightens the edges and cleans up shadows.",
+    "seconds": 4.4,
+    "move": "Same phone screen and framing one moment later: the crooked page has snapped flat into a crisp, straight white rectangle, the four glowing corner dots locked into the screen corners, and the gray shadows dissolved into small sparkles.",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "An old metal tape measure lies on the floor under a big red X. Robot A holds a smartphone toward a rounded teal couch and taps the screen; a single bright orange anchor dot appears on the left armrest of the couch.",
+    "cast": [
+     "A"
+    ],
+    "location": "L2",
+    "lighting": "bright daylight from a large window, warm fill",
+    "camera": "pan_left",
+    "music": "build",
+    "query": "AR measuring app",
+    "caption": "#2 Measure app replaces tape measure",
+    "narration": "Number two, the measure app. Tap two points, and many phones estimate your couch's length.",
+    "seconds": 4.7,
+    "move": "Same room and framing one moment later: A taps the screen again, a second bright orange anchor dot appears on the right armrest, and a glowing dotted orange line with arrow tips now stretches across the full length of the couch between the two dots.",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "extreme close-up",
+    "image_prompt": "A round magnifying glass sits under a big red X on a kitchen shelf. A floating smartphone hovers over a small medicine bottle, its flashlight beaming, and the screen shows the tiny label lines blown up huge and sharp, drawn as bold unreadable squiggles.",
+    "cast": [],
+    "location": "L2",
+    "lighting": "phone flashlight beam as key light, soft window light behind",
+    "camera": "zoom_in",
+    "music": "build",
+    "query": "phone magnifier label",
+    "caption": "#3 Magnifier replaces magnifying glass",
+    "narration": "Number three, the magnifier. It blows up tiny label print and even adds light.",
+    "seconds": 4.4,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "On a round cafe table, a generic QR scanner app icon fades under a big red X. A floating smartphone with its normal camera open points at a square code pattern on a table stand, and glowing dots stream from the code into the lens.",
+    "cast": [],
+    "location": "L3",
+    "lighting": "warm morning sunlight from the right, soft shadows",
+    "camera": "pan_right",
+    "music": "build",
+    "query": "scanning QR code cafe",
+    "caption": "#4 Camera replaces QR scanner apps",
+    "narration": "Number four, the QR reader. On most phones the normal camera does it, so skip extra apps.",
+    "seconds": 4.7,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "Robot A holds a smartphone over the cafe table, a glowing link bubble popping up above the screen. A's finger is frozen just above the bubble without touching it, and A leans in with narrowed, suspicious eyes, inspecting it. On the table stand, a crooked fake code sticker is peeling at one corner over the real square code pattern.",
+    "cast": [
+     "A"
+    ],
+    "location": "L3",
+    "lighting": "warm sunlight with an orange glow from the link bubble",
+    "camera": "zoom_out",
+    "music": "build",
+    "query": "checking QR code link",
+    "caption": "",
+    "narration": "Check the link that pops up before tapping, since fake codes exist. No download needed.",
+    "seconds": 4.7,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "A bulky handheld voice recorder gadget sits under a big red X at the end of a long white meeting table with teal chairs. Robot A's hand lowers a smartphone toward the center of the table, its screen showing a big red record dot, the phone still a few inches above the surface.",
+    "cast": [
+     "A"
+    ],
+    "location": "L4",
+    "lighting": "cool daylight from large windows, crisp soft shadows",
+    "camera": "pan_left",
+    "music": "tension",
+    "query": "phone recording meeting",
+    "caption": "#5 Recorder replaces voice gadget",
+    "narration": "Number five, the voice recorder. Set it down, and it can catch the whole meeting.",
+    "seconds": 4.4,
+    "move": "Same table and framing one moment later: the smartphone lies flat in the center of the table, A's hand pulled back, and glowing teal sound waves from every chair around the table now flow into its microphone as streams of dots.",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "A big balance scale on the floor: one pan holds five glowing tool icons, a page scanner, a dotted measuring line, a magnifying lens, a square code pattern and a sound wave, while the other pan is completely empty with no coins at all. Next to it, a fat closed wallet sits untouched with its clasp shut.",
+    "cast": [],
+    "location": "L1",
+    "lighting": "bright spotlight on the phone, orange glow trails on the icons",
+    "camera": "zoom_out",
+    "music": "peak",
+    "query": "saving money free apps",
+    "caption": "Total cost: zero dollars",
+    "narration": "Add it up: five tools, zero subscriptions, and not one dollar out of your pocket.",
+    "seconds": 4.7,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "Robot A stands beside an upright chunky smartphone whose screen glows with five tool icons. A holds a gold coin back behind its body with one hand, turned away from a floating blank price tag, and points at the glowing phone with the other hand, nodding with a confident smile, antenna bulb glowing orange.",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "bright soft key light from the front, orange rim glow on the phone edges",
+    "camera": "zoom_in",
+    "music": "release",
+    "query": "check phone before buying",
+    "caption": "Check your phone before you buy",
+    "narration": "So before you pay for another app, check your phone. It probably already has it.",
+    "seconds": 4.7,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   }
+  ],
+  "fact_flags": [
+   "Scene 1: 'most never find them' is an unverifiable statistic; softened to 'many'.",
+   "Scene 4: AR measure apps give approximate readings, not tape-measure accuracy; narration and caption now say it estimates.",
+   "Scene 6: Built-in camera QR scanning is common but not on every phone; added 'on most phones'.",
+   "Scene 7: Tapping QR links blindly is a security risk (malicious codes); added a warning to check the link first.",
+   "Scene 8: Recording a whole meeting depends on storage, battery and mic range; softened to 'can catch'."
+  ],
+  "characters": "",
+  "genre": "list"
+ },
+ "written": "2026-12-11T03:41Z"
+}

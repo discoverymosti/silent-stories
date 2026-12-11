@@ -1,0 +1,312 @@
+{
+ "seq": 3,
+ "genre": "explainer",
+ "idea": "How natural pearls are formed: when a small irritant gets trapped inside an oyster shell, the mollusk secretes thousands of microscopic layers of iridescent nacre to coat the grain over several years.",
+ "storyboard": {
+  "logline": "A little oyster wants to get rid of a sharp grain of sand trapped inside her shell, but she cannot push it out, so for years she coats it in thousands of shiny layers until it becomes a glowing pearl.",
+  "beats": [
+   "A diver opens an oyster and finds a glowing pearl, but what is hidden inside it?",
+   "So we go back years, to the same oyster resting open on the seabed.",
+   "But a sharp grain of sand rides a current and slips inside her shell.",
+   "So she snaps her shell shut, but now the grain is trapped and it hurts her soft body.",
+   "She cannot push it out, so she starts coating it with a shiny liquid.",
+   "That coat is nacre, thinner than a hair, so she adds layer after layer.",
+   "Because she never stops, years pass and the coated grain grows round and smooth.",
+   "So one day the grown pearl catches a diver's eye as she swims down.",
+   "But the real surprise is the pearl's centre: the same grain is still inside.",
+   "So the diver holds up the glowing pearl, made from the oyster's pain."
+  ],
+  "title": "मोती कैसे बनता है: रेत के कण पर हज़ारों परतें",
+  "description": "मोती कैसे बनता है? रेत का एक छोटा कण सीप के अंदर फँस जाता है।\nसीप उसे बाहर नहीं निकाल पाती, तो उस पर चमकीला नैकर चढ़ाने लगती है।\nबाल से भी पतली हज़ारों परतें, कई सालों तक, एक के ऊपर एक।\nआखिर में मोती के बिल्कुल बीच में वही रेत का कण छिपा रहता है।\nऐसी ही आसान साइंस कहानियों के लिए चैनल को सब्सक्राइब करें।",
+  "hashtags": [
+   "#मोती",
+   "#HowPearlsAreMade",
+   "#PearlFormation",
+   "#ScienceInHindi",
+   "#हिंदीसाइंस"
+  ],
+  "tags": [
+   "pearl",
+   "मोती",
+   "how pearls are made",
+   "मोती कैसे बनता है",
+   "moti kaise banta hai",
+   "natural pearl formation",
+   "सीप में मोती",
+   "seep me moti kaise banta hai",
+   "oyster pearl",
+   "nacre",
+   "mother of pearl",
+   "science in hindi",
+   "sea facts hindi",
+   "समुद्र के रहस्य",
+   "pearl explained cartoon"
+  ],
+  "social_caption": "रेत का एक छोटा सा कण, जो सीप को चुभता था, वही सालों बाद चमकता मोती बन गया।\nहज़ारों परतें, बाल से भी पतली, एक-एक करके। ✨\n#मोती #HowPearlsAreMade #PearlFormation #ScienceInHindi #हिंदीसाइंस #Oyster #OceanFacts #सीप #Nacre #ScienceShorts",
+  "thumbnail_prompt": "Vertical image: close-up of cartoon pearl diver C on a wooden boat deck at golden hour, jaw dropped and eyes huge, holding open oyster A in both hands; inside A a big round pearl glows brightly, and a cutaway slice of the pearl shows tiny grain of sand B grinning at its centre, wrapped in rainbow rings; warm orange sky with clean empty space at the top",
+  "thumbnail_text": "IT STARTED AS SAND",
+  "style": "2D hand-drawn cartoon illustration, bold clean black outlines, flat cel-shaded colours, bright saturated palette, simple expressive characters with big eyes, flat hand-drawn animated TV series look",
+  "grade": "teal_orange",
+  "music_mood": "curious",
+  "ending": "जो चुभता है, वही चमक बन सकता है।",
+  "cast": [
+   {
+    "id": "A",
+    "name": "pearl oyster",
+    "look": "cartoon pearl oyster, palm-sized, rounded rough shell in soft grey-brown with wavy ridges, inner lining of shimmering pinkish-white mother-of-pearl, soft peach-pink body inside, two big round dark eyes with long lashes on the upper shell rim, rosy cheeks, small expressive mouth, signature feature: a small curly tuft of bright green seaweed on top of the shell like a hair curl"
+   },
+   {
+    "id": "B",
+    "name": "grain of sand",
+    "look": "tiny cartoon grain of sand, pebble-shaped with sharp jagged corners, sandy golden-yellow with darker brown speckles, two big white eyes with black pupils, thick bushy eyebrows, cheeky wide grin, signature feature: one pointy spike sticking up from its top"
+   },
+   {
+    "id": "C",
+    "name": "pearl diver",
+    "look": "cartoon young woman pearl diver, about 25, slim and athletic, warm brown skin, thick black hair tied in a high bun, big dark eyes, signature feature: bright yellow diving mask pushed up on her forehead, wearing a teal full-length wetsuit with an orange stripe down each arm and a small woven mesh pouch on her belt"
+   }
+  ],
+  "locations": [
+   {
+    "id": "L1",
+    "look": "shallow seabed in daytime, bright turquoise water, smooth white sand floor, a few soft pink coral clumps, slanting sunbeams from the surface, simple uncluttered background"
+   },
+   {
+    "id": "L2",
+    "look": "cartoon cutaway view inside the oyster shell, smooth curved walls of shimmering pink and cream mother-of-pearl, soft peach flesh, gentle inner glow, simple background with one rosy accent"
+   },
+   {
+    "id": "L3",
+    "look": "small wooden fishing boat deck on a calm open sea at golden hour, warm orange sky, flat turquoise water to the horizon, a coiled rope on the planks, simple and uncluttered"
+   }
+  ],
+  "scenes": [
+   {
+    "shot": "close-up",
+    "image_prompt": "Pearl diver C kneels on the boat deck holding open oyster A in both hands; a big round pearl glows inside, lighting C's face; C's jaw drops and her eyes go huge, while A peeks up shyly",
+    "cast": [
+     "C",
+     "A"
+    ],
+    "location": "L3",
+    "lighting": "golden sunset light from behind, bright pearl glow on her face",
+    "camera": "zoom_in",
+    "music": "calm",
+    "query": "pearl in oyster",
+    "caption": "इसके अंदर क्या छिपा है?",
+    "narration": "ये मोती किसी मशीन ने नहीं, एक सीप ने बरसों में बनाया है।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "shell crack open",
+    "ambience": "sea waves",
+    "hush": false,
+    "seconds": 4.3,
+    "move": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "Oyster A, with no pearl yet, sits on the white sand with her shell wide open, eyes closed, smiling blissfully as tiny bubbles drift past her",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "soft sunbeams slanting from above, gentle teal shadows",
+    "camera": "pan_right",
+    "music": "calm",
+    "query": "oyster on seabed",
+    "caption": "कई साल पहले",
+    "narration": "समुंदर की तली पर, ये सीप मज़े से मुँह खोले बैठी थी।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "underwater bubbles",
+    "ambience": "underwater",
+    "hush": false,
+    "seconds": 4.0,
+    "move": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "A tiny grain of sand B tumbles on a swirling wave current straight toward the wide-open shell of oyster A, grinning cheekily, while A sits with eyes closed, unaware",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L1",
+    "lighting": "bright sunbeams from above, swirling water highlights",
+    "camera": "pan_left",
+    "music": "build",
+    "query": "sand grain underwater",
+    "caption": "बिन बुलाया मेहमान",
+    "narration": "तभी लहर के साथ एक नन्हा सा कण आया, और सीधा अंदर घुस गया।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "water whoosh",
+    "ambience": "underwater",
+    "hush": false,
+    "seconds": 4.9,
+    "move": "Grain B has slipped right inside A's open shell, only a tiny swirl of sand left at the edge, and A's eyes snap wide open in alarm"
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "Cutaway inside the tightly shut shell: oyster A winces with tears in her eyes and her mouth open in a cry, as trapped grain B's sharp spike pokes her soft peach body",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L2",
+    "lighting": "dim rosy inner glow, harsh shadow behind the grain",
+    "camera": "zoom_in",
+    "music": "tension",
+    "query": "oyster inside cutaway",
+    "caption": "अब कोई रास्ता नहीं",
+    "narration": "सीप ने झट से खोल बंद किया, पर कण अंदर फँस गया।",
+    "dialogue": "उई! चुभ रहा है!",
+    "dialogue_voice": "creature",
+    "sfx": "shell snap shut",
+    "ambience": "muffled underwater",
+    "hush": true,
+    "seconds": 5.2,
+    "move": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "Oyster A frowns in determination and begins pouring a shimmering rainbow liquid from her pearly lining toward bare, rough grain B",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L2",
+    "lighting": "warm iridescent glow rising from the liquid, soft pink rim light",
+    "camera": "pan_up",
+    "music": "build",
+    "query": "nacre coating layer",
+    "caption": "",
+    "narration": "उसे निकाल नहीं सकती थी, तो सीप ने उस पर चमकीली परत चढ़ानी शुरू की।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "",
+    "ambience": "muffled underwater",
+    "hush": false,
+    "seconds": 4.9,
+    "move": "The rainbow liquid has wrapped grain B in a first smooth shiny coat, and B looks startled at his new glossy skin while A nods firmly"
+   },
+   {
+    "shot": "extreme close-up",
+    "image_prompt": "Oyster A happily shouts, mouth wide open, while painting another rainbow ring over the growing ball around grain B, whose grumpy face barely peeks out from many stacked shiny rings; a single hair strand lies beside the newest layer, looking thick next to it",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L2",
+    "lighting": "bright pearly shimmer, rainbow highlights on each ring",
+    "camera": "zoom_out",
+    "music": "build",
+    "query": "mother of pearl layers",
+    "caption": "हज़ारों परतें, एक-एक कर",
+    "narration": "इसे नैकर कहते हैं, बाल से भी पतली। एक सूखी, तो सीप बोली...",
+    "dialogue": "एक परत और!",
+    "dialogue_voice": "creature",
+    "sfx": "liquid drip",
+    "ambience": "muffled underwater",
+    "hush": false,
+    "seconds": 5.2,
+    "move": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "Oyster A, steady and cheerful, sits on the seabed with a round glowing bump inside her slightly open shell, while the sun and a crescent moon race across the water surface above in a time-lapse arc and her seaweed tuft grows longer",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "light flickering between day gold and night blue",
+    "camera": "pan_up",
+    "music": "build",
+    "query": "underwater time lapse",
+    "caption": "हर दिन, सालों तक",
+    "narration": "दिन बीते, महीने बीते, फिर कई साल। पर सीप ना रुकी, ना थकी।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "",
+    "ambience": "underwater",
+    "hush": false,
+    "seconds": 4.3,
+    "move": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "Pearl diver C swims down through sunbeams scanning the white sand, while oyster A glows softly on the seabed below her",
+    "cast": [
+     "C",
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "strong sunbeams from above, soft glow from the oyster",
+    "camera": "zoom_in",
+    "music": "silence",
+    "query": "pearl diver underwater",
+    "caption": "आखिरकार, वो दिन आया",
+    "narration": "फिर एक दिन, एक गोताखोर की नज़र इस सीप पर पड़ी।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "swimming splash",
+    "ambience": "underwater",
+    "hush": false,
+    "seconds": 3.7,
+    "move": "C's eyes go wide with excitement and her arm shoots out pointing at oyster A, who smiles nervously"
+   },
+   {
+    "shot": "extreme close-up",
+    "image_prompt": "A cartoon cutaway slices the pearl in half, showing thousands of thin rainbow rings like tree rings, with grain B at the very centre grinning proudly, mouth open in a shout, and waving",
+    "cast": [
+     "B"
+    ],
+    "location": "L2",
+    "lighting": "radiant white glow from the rings, sparkling highlights",
+    "camera": "zoom_in",
+    "music": "peak",
+    "query": "pearl cross section",
+    "caption": "",
+    "narration": "मोती के बिल्कुल बीच में? वही नन्हा सा कण, जो कभी चुभता था।",
+    "dialogue": "अब मैं मोती हूँ!",
+    "dialogue_voice": "creature",
+    "sfx": "",
+    "ambience": "muffled underwater",
+    "hush": true,
+    "seconds": 5.5,
+    "move": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "Oyster A rests on the boat deck in golden sunset light, shell wide open, smiling proudly as she presents the big glowing pearl; deep inside its translucent sheen, grain B's tiny silhouette sits at the core",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L3",
+    "lighting": "golden sunset light from behind, bright pearl glow on both faces",
+    "camera": "zoom_out",
+    "music": "release",
+    "query": "glowing pearl sunset",
+    "caption": "हर मोती, एक कहानी",
+    "narration": "सीप ने अपना दर्द फेंका नहीं, उसे ही मोती बना दिया।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "seagull call",
+    "ambience": "sea waves",
+    "hush": false,
+    "seconds": 3.7,
+    "move": ""
+   }
+  ],
+  "fact_flags": [
+   "Scene 3: Sand grains are a popular myth; natural pearls usually form around a parasite or tiny organic particle, so 'sharp sand grain' becam",
+   "Scene 9: The pearl's center was 'that same sand grain'; changed to 'that same tiny particle' for consistency and accuracy."
+  ],
+  "characters": "",
+  "genre": "explainer",
+  "headline": "",
+  "subline": ""
+ },
+ "written": "2026-12-11T03:44Z"
+}

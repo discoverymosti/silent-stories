@@ -1,0 +1,250 @@
+{
+ "seq": 5,
+ "genre": "hacks",
+ "idea": "3 quick Windows tricks anyone can try: Windows+V opens your clipboard history, Windows+Shift+S snips any part of the screen, and Windows+period opens an emoji panel in any text box.",
+ "storyboard": {
+  "logline": "Most people only use copy, paste and the screenshot button, but three quick Windows key combos give you a clipboard history, an instant screen snip and an emoji panel in any text box.",
+  "beats": [
+   "Hook: three tiny key combos on Windows save time, yet most people never use them.",
+   "Trick one: hold the Windows key and tap V.",
+   "A panel opens with your recent copies, so you can paste any of them, not just the last one.",
+   "The first time, Windows asks you to switch clipboard history on.",
+   "Trick two: press Windows, Shift and S, and the screen dims.",
+   "You drag a box around just the part you want.",
+   "That snip lands on your clipboard, ready to paste into a chat or email.",
+   "Trick three: click in any text box and press Windows and the period key.",
+   "An emoji panel pops open, with symbols too, almost anywhere you type.",
+   "Payoff: three combos make your keyboard do far more than you knew."
+  ],
+  "title": "Windows Shortcuts Most People Never Use: 3 Quick Tricks",
+  "description": "3 Windows shortcuts most people never use, and each takes one second to try.\nWindows + V opens your clipboard history, so you can paste things you copied earlier.\nWindows + Shift + S lets you snip any part of your screen straight to the clipboard.\nWindows + period opens an emoji and symbol panel in almost any text box.\nSubscribe to Discovery Mosti TECH for tech explained simply.",
+  "hashtags": [
+   "#WindowsTips",
+   "#KeyboardShortcuts",
+   "#TechHacks",
+   "#PCTips"
+  ],
+  "tags": [
+   "windows tips",
+   "windows shortcuts",
+   "keyboard shortcuts",
+   "pc tricks",
+   "windows 11 tips",
+   "windows 10 tips",
+   "clipboard history windows",
+   "windows v shortcut",
+   "windows shift s",
+   "snip part of screen",
+   "how to take a screenshot on windows",
+   "emoji panel windows",
+   "windows period emoji shortcut",
+   "computer hacks for beginners"
+  ],
+  "social_caption": "Three Windows key combos most people never touch.\nClipboard history, instant screen snips and emoji in any text box, each one in a single second.\nTry them right now and tell us which one you didn't know. 💡\n#WindowsTips #KeyboardShortcuts #TechHacks #PCTips #Windows11 #ProductivityTips #ComputerTips #TechExplained #LearnTech",
+  "thumbnail_prompt": "Vertical image: A, the small white robot with the orange-tipped antenna, standing on a clean desk beside a giant chunky unbranded keyboard, pointing in delight as three key combos glow bright orange; above the keyboard float three glowing panels: a stack of copied cards, a dashed snip rectangle and a burst of colorful emoji faces; simple teal background with clean empty space at the top, no text, no logos.",
+  "thumbnail_text": "HIDDEN KEY COMBOS",
+  "style": "3D animated cartoon, stylized characters with big expressive eyes and simple rounded shapes, bold readable silhouettes, vibrant saturated colours, soft warm lighting, polished animated family film look",
+  "grade": "teal_orange",
+  "music_mood": "uplifting",
+  "ending": "Your keyboard knew more than you did",
+  "cast": [
+   {
+    "id": "A",
+    "name": "curious helper robot",
+    "look": "small cartoon robot about the height of a coffee mug, round egg-shaped body of glossy white plastic, rounded teal screen face with big expressive cyan glowing eyes, one thin antenna topped with a glowing orange ball, short stubby arms with three-finger hands, a single round orange button on its chest, tiny rolling wheel instead of legs; no clothes, no text or logos"
+   }
+  ],
+  "locations": [
+   {
+    "id": "L1",
+    "look": "bright minimal cartoon desk studio: smooth light gray desk, a chunky unbranded rounded monitor with a soft blue screen, a big chunky keyboard with blank rounded keys, plain soft teal wall behind, warm daytime light, single orange accent color, no text"
+   },
+   {
+    "id": "L2",
+    "look": "cutaway inside-the-computer world: deep teal glowing space with simple diagram-like grid lines, data drawn as glowing cyan dots and orange arrows, floating rounded cards, clean and uncluttered, no text"
+   },
+   {
+    "id": "L3",
+    "look": "macro keyboard landscape: giant chunky blank rounded keys in soft white rising like platforms, soft teal background glow, keys that light up bright orange when pressed, no lettering or symbols"
+   }
+  ],
+  "scenes": [
+   {
+    "shot": "wide",
+    "image_prompt": "A stands on the desk beside a giant chunky keyboard, looking curiously at three small groups of blank keys glowing orange, while the rest of the keys sit untouched under a thin layer of dust and a small cartoon clock floats above the glowing groups, the monitor glowing softly behind",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "warm daylight from the left, soft shadows",
+    "camera": "zoom_in",
+    "music": "calm",
+    "query": "keyboard shortcut keys glowing",
+    "caption": "3 key combos many people skip",
+    "narration": "Three tiny key combos on Windows save time daily, and many people never touch them.",
+    "seconds": 4.7,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "extreme close-up",
+    "image_prompt": "The start key in the bottom corner is held down glowing orange while a nearby blank key is tapped, a ring of light bursting from both keys and connecting them with an orange arc",
+    "cast": [],
+    "location": "L3",
+    "lighting": "soft teal backlight, orange glow from the pressed keys",
+    "camera": "zoom_in",
+    "music": "build",
+    "query": "pressing keyboard keys",
+    "caption": "#1 Windows + V",
+    "narration": "Number one: hold the Windows key and tap V. Copy and paste gets way smarter.",
+    "seconds": 4.7,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "A tall glowing panel opens like a drawer, holding a neat stack of colorful copied cards (a photo card, a link card, a text card); a cursor arrow clicks one card, which slides out and flies along an orange arrow toward a blank document",
+    "cast": [],
+    "location": "L2",
+    "lighting": "cool teal glow with warm orange highlights on the cards",
+    "camera": "pan_up",
+    "music": "build",
+    "query": "clipboard history panel animation",
+    "caption": "Not just your last copy",
+    "narration": "A panel pops up with your recent copies. Click any one to paste it.",
+    "seconds": 4.4,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "On the monitor a small rounded pop-up card shows a big chunky gray toggle switch in the off position; A leans in with one hand reaching toward the toggle, about to click it",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "cool teal ambient light, bright green glow from the switch",
+    "camera": "zoom_in",
+    "music": "build",
+    "query": "toggle switch turning on",
+    "caption": "Switch it on once",
+    "narration": "First time? Windows asks you to switch it on. One click, and you're set.",
+    "seconds": 4.4,
+    "move": "Same framing: A's hand has clicked the toggle, which has flipped to the on position glowing green, and small copied cards begin stacking neatly beside the pop-up card while A smiles",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "extreme close-up",
+    "image_prompt": "Three giant blank keys pressed at once, the start key, a long wide key and another key, all glowing orange, while behind them the edge of a monitor screen fades darker like a dimmer turning down",
+    "cast": [],
+    "location": "L3",
+    "lighting": "orange key glow in front, dimming blue light behind",
+    "camera": "pan_right",
+    "music": "build",
+    "query": "keyboard shortcut press",
+    "caption": "#2 Windows + Shift + S",
+    "narration": "Number two: Windows, Shift and S together. Your whole screen dims, ready for a snip.",
+    "seconds": 4.7,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "The dimmed monitor screen shows a simple colorful bar chart and a cartoon recipe card; a glowing crosshair rests at the top corner of the bar chart, just starting to drag a small bright dashed orange rectangle",
+    "cast": [],
+    "location": "L1",
+    "lighting": "dim room glow with a bright spotlight inside the selected box",
+    "camera": "zoom_in",
+    "music": "build",
+    "query": "screen snipping selection box",
+    "caption": "",
+    "narration": "Drag a box around any part you want, maybe just one chart or one recipe.",
+    "seconds": 4.7,
+    "move": "Same framing: the crosshair has dragged to the opposite corner, the dashed orange rectangle now fully surrounds only the bar chart, which glows bright while the recipe card and everything else stay dark",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "The snipped bar chart piece flies along a glowing orange arrow into a floating clipboard shape, then along a second arrow into an open chat bubble window, landing inside it",
+    "cast": [],
+    "location": "L2",
+    "lighting": "cool teal space with warm orange trail light",
+    "camera": "pan_left",
+    "music": "tension",
+    "query": "data flying animation",
+    "caption": "No file to save first",
+    "narration": "That piece lands on your clipboard, ready to paste straight into a chat or email.",
+    "seconds": 4.7,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "A blank text box with a blinking cursor floats above two giant blank keys, the start key and a small round dot key, both pressed down and glowing orange",
+    "cast": [],
+    "location": "L3",
+    "lighting": "soft teal background, focused orange glow on the two keys",
+    "camera": "zoom_in",
+    "music": "silence",
+    "query": "typing text cursor",
+    "caption": "#3 Windows + period",
+    "narration": "Number three: click in any text box, then press Windows and the period key together.",
+    "seconds": 4.7,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "A stands calmly beside the monitor as a bright grid panel just begins to pop open from the text box on the screen, its first few colorful cartoon emoji faces and simple symbols peeking out",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "warm bright burst of light from the panel, soft shadows",
+    "camera": "zoom_out",
+    "music": "peak",
+    "query": "emoji panel pop up",
+    "caption": "",
+    "narration": "Boom, an emoji panel pops open, symbols too, and it works almost anywhere you type.",
+    "seconds": 4.7,
+    "move": "Same framing: the grid panel has burst fully open, spilling colorful cartoon emoji faces, hearts and simple symbols into the air, and A has thrown its arms up in delight with eyes wide and mouth open in a big smile",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "A stands on top of the giant blank keys, looking amazed and pointing up as three pairs of keys glow orange together beneath it, with a small copied card, a dashed snip box and a cartoon emoji face floating above the keys",
+    "cast": [
+     "A"
+    ],
+    "location": "L3",
+    "lighting": "warm daylight from the left, soft shadows",
+    "camera": "zoom_out",
+    "music": "release",
+    "query": "glowing keyboard keys magic",
+    "caption": "Copy, snip, emoji: all from keys",
+    "narration": "Three little key combos, and your keyboard suddenly does way more than you ever knew.",
+    "seconds": 4.7,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   }
+  ],
+  "headline": "3 Windows Tricks",
+  "subline": "most people never try",
+  "fact_flags": [
+   "Scene 1: 'most people never touch them' is an unverifiable usage claim; softened to 'many people' in the narration and caption."
+  ],
+  "characters": "",
+  "genre": "hacks"
+ },
+ "written": "2026-12-11T03:45Z"
+}
