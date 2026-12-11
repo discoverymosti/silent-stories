@@ -1,0 +1,316 @@
+{
+ "seq": 7,
+ "genre": "fact",
+ "idea": "Archerfish hunt insects resting on overhanging branches by shooting high-pressure jets of water out of their mouths with pinpoint accuracy to knock prey into the river.",
+ "storyboard": {
+  "logline": "A hungry archerfish wants a grasshopper sitting on a leaf high above the river, but she can't jump that high and the water bends her view, so she turns her mouth into a water gun and knocks him straight into her mouth.",
+  "beats": [
+   "A hungry archerfish stares up at a grasshopper resting on a leaf far above the river.",
+   "But the grasshopper feels totally safe up there and boasts that nobody can catch him.",
+   "So the fish leaps for him, but the leaf is far too high and she flops back into the water.",
+   "But from under the water, bent light shows the grasshopper in the wrong place.",
+   "So she tilts her body and fixes her aim in her head.",
+   "So she presses her tongue against a thin groove in her mouth, making a tiny water gun.",
+   "But the grasshopper notices the ripples below and freezes in alarm.",
+   "So the fish locks her eye on him, knowing one more second and he flies away.",
+   "So she squeezes her gills and fires a jet of water that hits him dead-on.",
+   "So the grasshopper drops straight into her mouth, and she already eyes the next bug on the leaf."
+  ],
+  "title": "आर्चर फ़िश पानी की धार से कीड़े का शिकार करती है",
+  "description": "आर्चर फ़िश पानी के अंदर से ऊपर पत्ती पर बैठे कीड़े को निशाना बनाती है।\nये मछली अपनी जीभ और मुँह की पतली नाली से पानी की बंदूक बना लेती है।\nपानी रोशनी को मोड़ता है, फिर भी ये करीब दो मीटर ऊपर तक सटीक निशाना लगाती है।\nधार लगते ही कीड़ा नीचे गिरता है और सीधा मछली के मुँह में।\nऐसी और मज़ेदार कहानियों के लिए DiscoveryMosti को सब्सक्राइब करें!",
+  "hashtags": [
+   "#ArcherFish",
+   "#आर्चरफ़िश",
+   "#AnimalFacts",
+   "#रोचकतथ्य",
+   "#HindiFacts"
+  ],
+  "tags": [
+   "animal facts",
+   "जानवरों के रोचक तथ्य",
+   "janwar facts hindi",
+   "fish facts",
+   "archer fish",
+   "आर्चर फ़िश",
+   "archerfish hunting",
+   "archer fish water jet",
+   "machli pani ki dhaar se shikar",
+   "पानी की बंदूक वाली मछली",
+   "fish that shoots water",
+   "amazing fish facts in hindi",
+   "nature facts hindi",
+   "science facts for kids",
+   "archerfish shoots insects"
+  ],
+  "social_caption": "पानी के अंदर रहकर ऊपर बैठे कीड़े का शिकार? आर्चर फ़िश यही करती है 🎯\nजीभ और मुँह से बनाती है पानी की बंदूक, और निशाना कभी नहीं चूकता।\n#ArcherFish #आर्चरफ़िश #AnimalFacts #रोचकतथ्य #HindiFacts #NatureFacts #FishFacts #जानवर #DiscoveryMosti #ScienceFacts",
+  "thumbnail_prompt": "A, the silvery striped archerfish, half out of the teal river with cheeks puffed and determined golden eyes, firing a bright thin water jet straight up that smacks B, the lime-green grasshopper, off a big green leaf, B flailing with a shocked open-mouthed face, sparkling droplets, simple bright sky with clean empty space at the top, vertical framing",
+  "thumbnail_text": "WATER GUN FISH",
+  "style": "2D hand-drawn cartoon illustration, bold clean black outlines, flat cel-shaded colours, bright saturated palette, simple expressive characters with big eyes, flat hand-drawn animated TV series look",
+  "grade": "teal_orange",
+  "music_mood": "curious",
+  "ending": "उड़ नहीं सकती, पर निशाना कभी नहीं चूकती",
+  "cast": [
+   {
+    "id": "A",
+    "name": "archerfish",
+    "look": "small cartoon archerfish, adult female, flat oval body about the size of a hand, shiny silvery-white body with five bold black blotch stripes across her back, pale yellow-tinted fins, big round golden eyes set high on her head, signature feature: a large upturned pointed mouth with pouty lips"
+   },
+   {
+    "id": "B",
+    "name": "grasshopper",
+    "look": "young cartoon grasshopper, slim lime-green body, long bent back legs, big glossy black eyes with white shine, two long curly antennae, signature feature: a tiny orange scarf tied around his neck"
+   },
+   {
+    "id": "C",
+    "name": "blue beetle",
+    "look": "small round cartoon beetle, shiny cobalt-blue shell with three white dots, big curious white eyes, short black legs, two tiny stubby antennae"
+   }
+  ],
+  "locations": [
+   {
+    "id": "L1",
+    "look": "split-level cartoon view of a calm tropical mangrove river at sunny midday: top half shows bright sky and one long dark-brown branch with big green leaves hanging over the water, bottom half shows clear teal water below a wavy silver surface line, simple tangled roots at the edge, a few bright orange flowers on the branch as the accent colour"
+   },
+   {
+    "id": "L2",
+    "look": "underwater just below the surface of the same river at midday, clear teal water, wobbly bright silver surface overhead with sun rays slanting down, soft blurred mangrove roots far behind, uncluttered"
+   },
+   {
+    "id": "L3",
+    "look": "close view of the overhanging branch above the river at midday: one big flat green leaf on a dark-brown twig, plain bright blue sky behind, a few orange flowers as accent, shimmering teal water far below"
+   },
+   {
+    "id": "L4",
+    "look": "simple cartoon cutaway diagram space: plain soft pale-blue background with a few gentle water bubbles, no text or labels"
+   }
+  ],
+  "scenes": [
+   {
+    "shot": "wide",
+    "image_prompt": "A floats just under the river surface, eyes huge and fixed upward, mouth hanging open in hungry wonder, while far above B sits tiny on a big green leaf of the overhanging branch",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L1",
+    "lighting": "bright midday sun from above, sparkling surface highlights",
+    "camera": "zoom_in",
+    "music": "calm",
+    "query": "fish under water surface",
+    "caption": "ये इसे पकड़ेगी कैसे?",
+    "narration": "ये आर्चर फ़िश पानी में है, पर इसका खाना ऊपर पत्ती पर बैठा है।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "water bubbles",
+    "ambience": "jungle river",
+    "hush": false,
+    "seconds": 4.6,
+    "move": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "B lounges on the leaf with legs crossed, chewing a bite of leaf, chin raised smugly, mouth wide open as he boasts loudly toward the water below",
+    "cast": [
+     "B"
+    ],
+    "location": "L3",
+    "lighting": "warm bright sunlight from the right, crisp shadows on the leaf",
+    "camera": "pan_right",
+    "music": "calm",
+    "query": "grasshopper on leaf",
+    "caption": "पानी से दूर, यानी सुरक्षित?",
+    "narration": "टिड्डा मज़े से पत्ती चबा रहा है, उसे कोई डर नहीं।",
+    "dialogue": "मुझे कौन पकड़ेगा!",
+    "dialogue_voice": "creature",
+    "sfx": "grasshopper chirp",
+    "ambience": "jungle river",
+    "hush": false,
+    "seconds": 4.6,
+    "move": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "A leaps high out of the water with fins stretched and mouth gaping, at the top of her jump still far below the leaf where B sits, water drops trailing from her tail",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L1",
+    "lighting": "bright midday sun, splash droplets glinting",
+    "camera": "pan_up",
+    "music": "build",
+    "query": "fish jumping water",
+    "caption": "",
+    "narration": "मछली उछलती है, पर पत्ती बहुत ऊँची है... धड़ाम, वापस पानी में!",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "big splash",
+    "ambience": "jungle river",
+    "hush": false,
+    "seconds": 4.0,
+    "move": "A drops back down and hits the river belly-first with a big splash and a dizzy face, spray flying up, while B still sits untouched on the leaf high above"
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "A under the water squints upward in confusion, one fin scratching her head, seeing a wobbly ghost image of B on the rippled surface shifted away from where the real B sits, a bent dotted light line between them",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L2",
+    "lighting": "cool sun rays slanting through the water, wavy light patterns",
+    "camera": "zoom_out",
+    "music": "build",
+    "query": "underwater looking up",
+    "caption": "पानी रोशनी को मोड़ देता है",
+    "narration": "और मुश्किल ये है कि पानी के अंदर से टिड्डा गलत जगह दिखता है।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "",
+    "ambience": "underwater",
+    "hush": false,
+    "seconds": 4.6,
+    "move": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "A tilts her whole body at a sharp angle with a sly focused grin, one eye narrowed, a glowing dotted aim line swinging from the ghost image to the real B above the surface",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L2",
+    "lighting": "bright shafts of light from above, soft glow on the aim line",
+    "camera": "pan_left",
+    "music": "build",
+    "query": "fish aiming underwater",
+    "caption": "बिना गणित पढ़े, सटीक हिसाब",
+    "narration": "तो मछली शरीर तिरछा करके, मन ही मन निशाना ठीक कर लेती है।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "",
+    "ambience": "underwater",
+    "hush": false,
+    "seconds": 4.3,
+    "move": ""
+   },
+   {
+    "shot": "extreme close-up",
+    "image_prompt": "cartoon cutaway of A's head showing inside her mouth: her pink tongue presses up against a thin groove in the roof of her mouth, forming a tiny tube that fills with water, while A winks proudly",
+    "cast": [
+     "A"
+    ],
+    "location": "L4",
+    "lighting": "even soft light, clean cutaway glow",
+    "camera": "zoom_in",
+    "music": "build",
+    "query": "fish mouth close up",
+    "caption": "मुँह के अंदर छुपा हथियार",
+    "narration": "फिर जीभ को मुँह की पतली नाली से सटाती है, बन गई पानी की बंदूक!",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "water gurgle",
+    "ambience": "underwater",
+    "hush": false,
+    "seconds": 4.9,
+    "move": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "B sits on the leaf calmly chewing, looking down toward the water where small rings of ripples are just starting to spread",
+    "cast": [
+     "B"
+    ],
+    "location": "L3",
+    "lighting": "sun slipping behind a small cloud, slightly darker shadows",
+    "camera": "zoom_in",
+    "music": "tension",
+    "query": "insect on leaf",
+    "caption": "शिकार को शक हो गया",
+    "narration": "पर तभी टिड्डे को नीचे पानी में कुछ हलचल दिखती है।",
+    "dialogue": "अरे! नीचे कौन है?",
+    "dialogue_voice": "creature",
+    "sfx": "",
+    "ambience": "jungle river",
+    "hush": false,
+    "seconds": 4.9,
+    "move": "B freezes mid-chew, antennae shooting straight up, eyes wide with fear, mouth open in alarm as he stares down at the ripples on the water below"
+   },
+   {
+    "shot": "extreme close-up",
+    "image_prompt": "A's golden eye locked and unblinking just under the surface, gill covers tightly clenched, while reflected in her eye B starts spreading his wings to fly away",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L2",
+    "lighting": "dramatic single sun ray across the eye, deep teal shadows",
+    "camera": "zoom_in",
+    "music": "silence",
+    "query": "fish eye close up",
+    "caption": "अभी या कभी नहीं",
+    "narration": "मछली की नज़र जमी है, एक पल की देर और टिड्डा उड़ जाएगा।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "heartbeat",
+    "ambience": "underwater",
+    "hush": true,
+    "seconds": 4.3,
+    "move": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "A squeezes her gills hard at the surface and fires a thin bright jet of water straight up from her mouth toward B sitting on the leaf above",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L1",
+    "lighting": "blazing midday sun backlighting the water jet, glittering droplets",
+    "camera": "pan_up",
+    "music": "peak",
+    "query": "archerfish shooting water",
+    "caption": "",
+    "narration": "पूरी ताकत से गलफड़े दबाकर, वो पानी की तेज़ धार ऊपर छोड़ती है!",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "water jet spray",
+    "ambience": "jungle river",
+    "hush": true,
+    "seconds": 4.3,
+    "move": "the jet smacks B right off the leaf, B tumbling through the air in shock with sparkling droplets everywhere while A watches from below"
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "B splashes down into the river with a big splash ring, and A lunges forward at the surface with her mouth wide open, snapping him up in one quick gulp",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L1",
+    "lighting": "warm golden midday sun, soft sparkle on the ripples",
+    "camera": "zoom_out",
+    "music": "release",
+    "query": "fish catching insect",
+    "caption": "लगभग दो मीटर तक निशाना",
+    "narration": "छपाक, टिड्डा पानी में, और मछली ने झट से लपक लिया! इसे उड़ना नहीं आता, बस निशाना आता है।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "small splash",
+    "ambience": "jungle river",
+    "hush": false,
+    "seconds": 5.2,
+    "move": ""
+   }
+  ],
+  "fact_flags": [
+   "Scene 10 narration: the jet knocks the prey into the water, where the fish then grabs it. It does not land 'straight in the mouth', so the l",
+   "Scene 10 caption: published maximum ranges vary (2–3 m are both cited), so a hedge ('about') was added."
+  ],
+  "characters": "",
+  "genre": "fact",
+  "headline": "",
+  "subline": ""
+ },
+ "written": "2026-12-11T03:58Z"
+}
