@@ -1,0 +1,251 @@
+{
+ "seq": 10,
+ "genre": "explainer",
+ "idea": "How an SSD remembers your files with the power off: each memory cell traps electrons in an insulated layer, and a controller spreads writes evenly across cells so none wears out early.",
+ "storyboard": {
+  "logline": "How does an SSD keep your files with the power off? Each tiny cell traps electrons behind an insulating wall, and a controller spreads writes evenly so no cell wears out early.",
+  "beats": [
+   "An unplugged laptop still holds every photo, which seems impossible.",
+   "Inside the laptop sits the SSD, a slim stick of flash chips with no moving parts.",
+   "Zoomed in, each chip is a huge grid of tiny memory cells.",
+   "Each cell has a small pocket sealed inside an insulating layer.",
+   "Saving data means a voltage jolt pushes electrons through that layer into the pocket.",
+   "When the power goes off, the insulation keeps the electrons trapped.",
+   "Reading checks each cell: electrons or none becomes zero or one.",
+   "Each jolt slowly wears the insulation, so a cell can only take so many writes.",
+   "A controller sends each new write to the least-used cells, spreading wear evenly.",
+   "Trapped electrons plus even wear explain why your files survive with no power."
+  ],
+  "title": "SSD Storage Keeps Your Files Even With Zero Power",
+  "description": "Your SSD keeps every file safe even with the power off. Here is the simple trick behind it.\nInside the flash memory chips, billions of tiny cells trap electrons behind an insulating layer.\nTrapped electrons or none become the ones and zeros of your photos, apps and documents.\nA smart controller spreads writes evenly across the cells, so the drive wears out slowly and lasts longer.\nSubscribe to Discovery Mosti TECH for tech explained simply.",
+  "hashtags": [
+   "#SSD",
+   "#FlashMemory",
+   "#HowItWorks",
+   "#TechExplained"
+  ],
+  "tags": [
+   "how ssd works",
+   "ssd explained",
+   "solid state drive",
+   "flash memory",
+   "nand flash memory",
+   "how flash memory stores data",
+   "why ssd keeps data without power",
+   "ssd memory cell",
+   "trapped electrons storage",
+   "wear leveling",
+   "ssd controller",
+   "ssd lifespan",
+   "ssd vs hard drive",
+   "computer storage explained",
+   "tech explained simply"
+  ],
+  "social_caption": "Unplug your laptop for months and your photos are still there. The reason: billions of tiny cells trapping electrons behind insulation, plus a smart controller that spreads the wear evenly. ⚡\n#SSD #FlashMemory #HowItWorks #TechExplained #ComputerScience #Storage #LearnTech #Electronics #TechTips #DiscoveryMostiTECH",
+  "thumbnail_prompt": "Vertical image: a giant cutaway of a single memory cell with a thick pale-blue glassy insulating wall, a cluster of bright glowing orange electron dots locked inside its central pocket, an unplugged power cord dangling beside it; robot A stands next to the cell pointing at the glowing electrons with wide delighted eyes, antenna tip glowing orange; dark teal background, clean empty space at the top",
+  "thumbnail_text": "ELECTRONS LOCKED INSIDE",
+  "style": "3D animated cartoon, stylized characters with big expressive eyes and simple rounded shapes, bold readable silhouettes, vibrant saturated colours, soft warm lighting, polished animated family film look",
+  "grade": "teal_orange",
+  "music_mood": "curious",
+  "ending": "Your files live in trapped electrons.",
+  "cast": [
+   {
+    "id": "A",
+    "name": "curious guide robot",
+    "look": "small knee-high cartoon robot with a round egg-shaped body, glossy white shell with teal side panels, big round cyan screen-eyes, stubby rounded arms, rolls on a single small wheel, signature thin antenna topped with a glowing orange bulb, wears a small orange bow tie"
+   }
+  ],
+  "locations": [
+   {
+    "id": "L1",
+    "look": "bright minimal desk in a modern apartment, daytime: pale teal wall, light wood desktop, a chunky generic gray laptop with no logos, a coiled charging cable unplugged lying beside it, soft daylight from a window on the left, clean empty background"
+   },
+   {
+    "id": "L2",
+    "look": "microscopic interior of a memory chip drawn as a vast cartoon city: an endless neat grid of small glass-walled cube cells on a dark teal silicon floor, thin glowing copper lines between the rows, background fading into soft teal haze, orange accent glow"
+   },
+   {
+    "id": "L3",
+    "look": "giant cutaway of a single memory cell on a plain dark teal background: a tall chunky cube with a see-through side, gray base, a thick pale-blue glassy insulating layer wrapping a small central pocket, a shiny metal control plate on top, clean and simple"
+   }
+  ],
+  "scenes": [
+   {
+    "shot": "medium",
+    "image_prompt": "A chunky gray laptop sits closed on the desk, its charging cable unplugged and lying loose beside it; the lid is shown as a playful cutaway revealing glowing orange photo-shaped dots resting safely inside; robot A peeks over the laptop edge with wide curious eyes, antenna glowing",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "soft daylight from the left window, gentle shadows, orange glow from inside the laptop",
+    "camera": "zoom_in",
+    "music": "calm",
+    "query": "laptop on desk",
+    "caption": "Power off. Files still there.",
+    "narration": "Unplug your laptop for months, and every photo is still waiting right there for you.",
+    "seconds": 4.7,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "The underside of the laptop opens in a cutaway, revealing a slim green memory stick lying flat with black chips on it, faint orange data dots shimmering across the chips, no moving parts anywhere",
+    "cast": [],
+    "location": "L1",
+    "lighting": "bright daylight from the left, soft orange glow rising from the chips",
+    "camera": "zoom_in",
+    "music": "calm",
+    "query": "ssd circuit board",
+    "caption": "",
+    "narration": "The secret is the SSD inside: a slim stick of flash chips, no moving parts.",
+    "seconds": 4.7,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "Looking down into one chip like a vast city: an endless grid of tiny glass cube cells stretching to the horizon, rows linked by thin glowing copper lines, some cells glowing faintly orange",
+    "cast": [],
+    "location": "L2",
+    "lighting": "cool teal ambient light, small orange glows dotted across the grid",
+    "camera": "pan_right",
+    "music": "build",
+    "query": "microchip macro",
+    "caption": "Billions of cells per chip",
+    "narration": "Zoom in, and each chip is a city of billions of tiny memory cells.",
+    "seconds": 4.4,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "One memory cell shown in cutaway: an empty pocket at its center, wrapped on every side by a thick pale-blue glassy insulating layer like a thermos, metal plate on top",
+    "cast": [],
+    "location": "L3",
+    "lighting": "soft rim light outlining the glassy blue layer, dark teal background",
+    "camera": "zoom_in",
+    "music": "build",
+    "query": "glass cube closeup",
+    "caption": "Each cell: a sealed electron pocket",
+    "narration": "Every cell has a little pocket wrapped in insulation, like a tiny thermos for electrons.",
+    "seconds": 4.7,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "extreme close-up",
+    "image_prompt": "A bright yellow lightning bolt strikes the metal plate on top of the cell, and a stream of glowing orange electron dots presses against the outside of the pale-blue insulating wall, the central pocket still empty, curved arrows pointing inward",
+    "cast": [],
+    "location": "L3",
+    "lighting": "flash of yellow light from above, orange electron glow, deep teal shadows",
+    "camera": "zoom_in",
+    "music": "build",
+    "query": "electrons voltage animation",
+    "caption": "",
+    "narration": "To save data, a voltage jolt shoves electrons through the wall into that pocket.",
+    "seconds": 4.4,
+    "move": "The same framing a moment later: the orange electron dots have pushed straight through the pale-blue insulating wall and now fill the central pocket, glowing brightly inside, the lightning bolt fading on the metal plate",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "A big cartoon power switch beside the cell is in the on position with the copper lines around it glowing, a cluster of glowing orange electron dots packed inside the pocket behind the pale-blue insulating wall",
+    "cast": [],
+    "location": "L3",
+    "lighting": "surroundings dimmed to dark teal, only the trapped electrons glowing warm orange",
+    "camera": "zoom_out",
+    "music": "build",
+    "query": "power switch turning off",
+    "caption": "Held in place without power",
+    "narration": "Then the power goes off, and the insulation keeps them locked in place anyway.",
+    "seconds": 4.4,
+    "move": "The same framing a moment later: the switch has flipped to off and the copper lines around the cell have gone dark, yet the cluster of glowing orange electron dots stays packed inside the pocket, held behind the pale-blue insulating wall",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "A row of glass cube cells, some full of glowing orange electron dots and some empty and dark; a small glowing scanner probe glides along the row, shining a thin beam into each cell, and above each checked cell a small bright light or a dark light marks full or empty",
+    "cast": [],
+    "location": "L2",
+    "lighting": "cool teal ambient light, thin white scanner beam, orange glow from the full cells",
+    "camera": "pan_right",
+    "music": "build",
+    "query": "binary data scanning",
+    "caption": "Charge level becomes ones and zeros",
+    "narration": "Later, the chip checks how many electrons each cell holds, and reads that as ones and zeros.",
+    "seconds": 4.7,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "A small lightning bolt strikes the cell's metal plate again, and the pale-blue insulating wall around the pocket shows only a few faint hairline scratches; robot A stands beside the cell watching calmly",
+    "cast": [
+     "A"
+    ],
+    "location": "L3",
+    "lighting": "harsh side light revealing the cracks, flickering orange glow, dark teal background",
+    "camera": "zoom_in",
+    "music": "tension",
+    "query": "cracked insulation wear",
+    "caption": "Every write wears the insulation",
+    "narration": "But every jolt wears that insulation a little, so each cell only survives so many writes.",
+    "seconds": 4.9,
+    "move": "The same framing a moment later: after many more jolts the pale-blue insulating wall is covered in thin cracks, a few orange electron dots leaking out; robot A now leans in with wide surprised eyes, one hand on its head",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "A chunky glowing controller chip with a bright round core hovers above the cell grid, sending orange arrows of data to scattered faded, less-used cells across the grid, so the whole grid glows evenly with no single cell overloaded",
+    "cast": [],
+    "location": "L2",
+    "lighting": "bright orange glow from the controller core spreading over a cool teal grid",
+    "camera": "zoom_out",
+    "music": "peak",
+    "query": "network data flow",
+    "caption": "Controller spreads writes evenly",
+    "narration": "So a tiny brain called the controller sends each new write to the least-used cells.",
+    "seconds": 4.7,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "The same chunky gray laptop sits closed and unplugged on the desk, lid shown as a cutaway with glowing orange photo-shaped dots safe inside above a small evenly glowing grid of cells; robot A pops up beside it giving a delighted thumbs up, antenna glowing",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "soft daylight from the left window, gentle shadows, warm orange glow from inside the laptop",
+    "camera": "zoom_out",
+    "music": "release",
+    "query": "laptop on desk",
+    "caption": "Wear spread evenly across cells",
+    "narration": "Trapped electrons hold your files, and fair sharing keeps the whole drive healthy. No power needed.",
+    "seconds": 4.9,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   }
+  ],
+  "fact_flags": [
+   "Scene 6 caption: retention without power varies with wear and temperature, so 'for years' is softened.",
+   "Scene 7: most modern SSDs store several bits per cell by reading how much charge a cell holds, not just whether it has electrons, so narrati",
+   "Scene 10 caption: wear leveling evens out wear but cannot guarantee that no cell ever fails early (drives keep spare blocks for this), so th"
+  ],
+  "characters": "",
+  "genre": "explainer",
+  "headline": "",
+  "subline": ""
+ },
+ "written": "2026-12-11T03:59Z"
+}
