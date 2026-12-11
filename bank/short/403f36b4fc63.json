@@ -1,0 +1,328 @@
+{
+ "seq": 12,
+ "genre": "coming-of-age",
+ "idea": "A twelve-year-old boy is trusted to run his family's tea stall alone for one day, and learns why his father never lets a hungry customer leave unpaid for.",
+ "storyboard": {
+  "logline": "A twelve-year-old boy running his father's tea stall alone for one day wants a full cash box to impress him, but a hungry boy with only two coins tests his father's strange rule, and that evening he learns his father was once that hungry boy.",
+  "beats": [
+   "Ravi gets his father's tea stall for one day, but on one condition.",
+   "So, as he leaves, his father repeats the rule he says every day: no hungry person goes back hungry.",
+   "So Ravi rushes all morning, dreaming of how amazed his father will be at the full cash box.",
+   "But at noon a thin boy arrives with only two coins in his fist.",
+   "So Ravi freezes: free food means less money, and what will his father think?",
+   "But the boy's stomach growls and he quietly turns to leave.",
+   "So Ravi remembers the rule and pushes tea and two buns across the counter.",
+   "So the boy eats everything, and his smile lights up the whole street.",
+   "But at sunset the cash box is light, so Ravi nervously confesses everything.",
+   "But his father does not scold him; in the tea steam he reveals he was once that hungry boy.",
+   "So the next morning Ravi sets aside one cup for a hungry stranger, and the rule is now his own."
+  ],
+  "title": "चाय की दुकान पर बेटे ने भूखे बच्चे को मुफ़्त खिलाया",
+  "description": "चाय की दुकान पर बारह साल का रवि पहली बार अकेला, और पापा की एक शर्त।\nदोपहर में दो सिक्के लिए एक भूखा लड़का आया, और रवि को गल्ले और दिल में से एक चुनना पड़ा।\nशाम को डरते-डरते रवि ने पापा को सब सच बता दिया।\nफिर पापा ने बताया कि वो ये शर्त हर रोज़ क्यों दोहराते हैं।\nऐसी ही और हिंदी कहानियों के लिए चैनल सब्सक्राइब करें।",
+  "hashtags": [
+   "#हिंदीकहानी",
+   "#HindiStory",
+   "#चायवाला",
+   "#ComingOfAge",
+   "#MoralStory"
+  ],
+  "tags": [
+   "hindi kahani",
+   "हिंदी कहानी",
+   "hindi story",
+   "animated hindi story",
+   "chai wala story",
+   "चाय की दुकान कहानी",
+   "tea stall story",
+   "baap beta kahani",
+   "पिता पुत्र की कहानी",
+   "coming of age story",
+   "kindness story",
+   "bhookhe ko khana",
+   "short hindi kahani",
+   "cartoon story in hindi",
+   "emotional hindi story"
+  ],
+  "social_caption": "बारह साल का रवि, पापा की चाय की दुकान, और एक भूखा बच्चा जिसके पास बस दो सिक्के थे।\nशाम को पता चला कि पापा की शर्त के पीछे कौन सी कहानी छिपी थी ☕\n#हिंदीकहानी #HindiStory #चायवाला #पिताबेटा #ComingOfAge #KindnessMatters #AnimatedStory #MoralStory #हिंदी #StoryTime",
+  "thumbnail_prompt": "Vertical close-up at the sunset tea stall: B with shining tear-filled eyes and a warm smile holds a steaming steel cup, and from the steam rises a soft cartoon memory of a thin barefoot boy receiving tea and a bun from an old white-bearded tea seller; A beside him with huge wide eyes and jaw dropped in surprise; bright turquoise wall accent, glowing orange sky, clean empty sky space at the top.",
+  "thumbnail_text": "DAD'S ONE RULE",
+  "style": "2D hand-drawn cartoon illustration, bold clean black outlines, flat cel-shaded colours, bright saturated palette, simple expressive characters with big eyes, flat hand-drawn animated TV series look",
+  "grade": "golden",
+  "music_mood": "warm",
+  "ending": "भूखे को खिलाना, सबसे अच्छी कमाई है।",
+  "cast": [
+   {
+    "id": "A",
+    "name": "tea stall boy",
+    "look": "12-year-old boy, slim and small, warm brown skin, messy black hair with one tall cowlick sticking straight up, big dark brown eyes; signature oversized bright orange apron (his father's) tied twice around his waist; sky-blue t-shirt, brown shorts, worn brown sandals"
+   },
+   {
+    "id": "B",
+    "name": "tea seller father",
+    "look": "man about 40, tall and sturdy, medium brown skin, thick black moustache, thick dark eyebrows, short black hair greying at the temples, kind dark eyes; signature red-and-white checked towel over his left shoulder; cream long-sleeved shirt with rolled sleeves, grey trousers, brown sandals"
+   },
+   {
+    "id": "C",
+    "name": "hungry boy",
+    "look": "boy about 10, very thin and small, dark brown skin, curly black hair, big hungry eyes; signature torn yellow cap worn backwards; oversized faded green shirt with a patched elbow, rolled-up blue shorts, barefoot"
+   }
+  ],
+  "locations": [
+   {
+    "id": "L1",
+    "look": "Small roadside tea stall on a simple sunny street, present day: worn wooden counter, big dented silver kettle steaming on a small clay stove, glass jar of round golden buns, stacked steel cups, a small tin cash box, an upturned wooden crate behind the counter; back wall painted bright turquoise as the one accent colour; plain cream houses and a dusty lane behind; bright morning-to-midday sunlight"
+   },
+   {
+    "id": "L2",
+    "look": "The same roadside tea stall at sunset: same worn wooden counter, dented silver kettle, bun jar and bright turquoise back wall, a single warm bulb hanging from the awning, orange-pink sky, long soft shadows, the street nearly empty"
+   }
+  ],
+  "scenes": [
+   {
+    "shot": "wide",
+    "image_prompt": "A stands on the upturned wooden crate behind the stall counter, arms flung wide in a huge triumphant grin as steam billows from the big kettle; in the background B walks away down the lane, looking back over his shoulder with one finger raised in warning",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L1",
+    "lighting": "bright golden morning sun from the left, soft short shadows",
+    "camera": "zoom_in",
+    "music": "calm",
+    "query": "street tea stall morning",
+    "caption": "पापा की अजीब शर्त",
+    "narration": "बारह साल का रवि आज अकेले दुकान चलाएगा, एक शर्त पर।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "kettle whistle",
+    "ambience": "busy street",
+    "hush": false,
+    "seconds": 3.74,
+    "move": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "B has turned back at the stall, finger raised, mouth wide open firmly saying his rule with stern but kind eyes; at the edge of frame A rolls his eyes with a tired 'again?' face",
+    "cast": [
+     "B",
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "bright golden morning sun from the left",
+    "camera": "zoom_in",
+    "music": "calm",
+    "query": "father giving advice",
+    "caption": "पर क्यों?",
+    "narration": "जाते-जाते पापा ने वही बात दोहराई, जो वो रोज़ कहते हैं,",
+    "dialogue": "कोई भूखा नहीं लौटेगा!",
+    "dialogue_voice": "man",
+    "sfx": "",
+    "ambience": "busy street",
+    "hush": false,
+    "seconds": 4.91,
+    "move": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "A rushes mid-pour, sending a long high stream of tea from the kettle into a steel cup, sweat drops flying off his forehead, the tin cash box beside him overflowing with bouncing coins; a thought bubble above his head shows B with his jaw dropped in amazement",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L1",
+    "lighting": "bright late-morning sun, crisp shadows",
+    "camera": "pan_right",
+    "music": "build",
+    "query": "pouring tea busy",
+    "caption": "गल्ला भर रहा है",
+    "narration": "पूरी सुबह रवि दौड़ता रहा, सोचता रहा, पापा दंग रह जाएंगे।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "coins clinking",
+    "ambience": "busy street",
+    "hush": false,
+    "seconds": 3.74,
+    "move": ""
+   },
+   {
+    "shot": "over-the-shoulder",
+    "image_prompt": "Over A's shoulder: C stands at the counter opening his small fist to show just two tiny coins, his big eyes locked hungrily on the glass jar of round buns, licking his lips",
+    "cast": [
+     "A",
+     "C"
+    ],
+    "location": "L1",
+    "lighting": "harsh white noon sun overhead, short dark shadows",
+    "camera": "zoom_in",
+    "music": "build",
+    "query": "poor child coins",
+    "caption": "पैसे कम, भूख ज़्यादा",
+    "narration": "दोपहर में एक दुबला लड़का आया, मुट्ठी में बस दो सिक्के।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "",
+    "ambience": "busy street",
+    "hush": false,
+    "seconds": 3.74,
+    "move": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "A bites his lip, eyes darting, one hand gripping the lid of the tin cash box and the other hovering over the bun jar; a small thought bubble shows B frowning at a half-empty cash box",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L1",
+    "lighting": "harsh noon sun overhead, face half in shadow",
+    "camera": "zoom_in",
+    "music": "tension",
+    "query": "boy thinking worried",
+    "caption": "पहला बड़ा फ़ैसला",
+    "narration": "रवि अटक गया, मुफ़्त दिया तो गल्ला कम, पापा क्या सोचेंगे?",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "",
+    "ambience": "busy street",
+    "hush": false,
+    "seconds": 3.74,
+    "move": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "C at the counter holds his growling stomach as cartoon squiggle lines shake around it, shoulders slumping as he quietly starts turning away; behind the counter A stares with wide eyes",
+    "cast": [
+     "C",
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "harsh noon sun, long empty lane ahead of C",
+    "camera": "pan_left",
+    "music": "tension",
+    "query": "sad boy walking away",
+    "caption": "",
+    "narration": "तभी लड़के का पेट गुड़गुड़ाया, और वो चुपचाप मुड़कर चल दिया।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "stomach growl",
+    "ambience": "busy street",
+    "hush": true,
+    "seconds": 3.74,
+    "move": "Same framing: C has turned fully away and taken several quiet steps down the dusty lane, back to the stall, still holding his stomach; A now leans forward with one hand reaching out over the counter after him"
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "A leans far over the counter, mouth wide open calling out, pushing a steaming steel cup and two round buns toward C, who is still walking away down the lane with his back to the stall",
+    "cast": [
+     "A",
+     "C"
+    ],
+    "location": "L1",
+    "lighting": "bright noon sun, warm glow on the counter",
+    "camera": "zoom_out",
+    "music": "peak",
+    "query": "boy offering tea bun",
+    "caption": "गल्ला कम, दिल बड़ा",
+    "narration": "रवि को शर्त याद आई, उसने चाय और दो बन रखे।",
+    "dialogue": "पैसे रहने दो, पहले खाओ!",
+    "dialogue_voice": "boy",
+    "sfx": "tea pouring",
+    "ambience": "busy street",
+    "hush": false,
+    "seconds": 5.21,
+    "move": "Same framing: C has spun back around to face the stall, jaw dropped in surprise, staring at the steaming cup and two buns A holds out over the counter"
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "C crams a round bun into his mouth with both cheeks full, a steel cup of tea in his other hand, eyes closed in delight, the sunny street behind him",
+    "cast": [
+     "C"
+    ],
+    "location": "L1",
+    "lighting": "magical golden glow radiating from C's smile",
+    "camera": "pan_up",
+    "music": "release",
+    "query": "hungry child eating bread",
+    "caption": "भूख गायब, मुस्कान हाज़िर",
+    "narration": "लड़के ने सब चट किया, उसकी मुस्कान से गली चमक उठी।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "",
+    "ambience": "busy street",
+    "hush": false,
+    "seconds": 3.74,
+    "move": "Same framing: the bun is gone and the cup is empty, crumbs on C's cheeks, and he beams a giant grin as cartoon golden rays burst from his smile, lighting up the whole street behind him"
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "At sunset A holds the open tin cash box up toward B, head hung low, eyes squeezed shut nervously, mouth open confessing; B looks down at the half-empty box with raised eyebrows",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L2",
+    "lighting": "warm orange sunset from behind, single bulb glowing above",
+    "camera": "pan_right",
+    "music": "silence",
+    "query": "boy confessing to father",
+    "caption": "अब डांट पड़ेगी?",
+    "narration": "शाम को गल्ला हल्का था, रवि ने डरते-डरते सब सच बता दिया।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "tin box rattle",
+    "ambience": "quiet street",
+    "hush": false,
+    "seconds": 4.03,
+    "move": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "B, eyes shining with tears and a warm smile, mouth open as he speaks softly while holding a steaming steel cup; from the steam rises a soft cartoon memory of a thin barefoot boy with B's thick eyebrows being handed tea and a bun by an old white-bearded tea seller at a wooden cart; A at the edge of frame gasps with huge eyes",
+    "cast": [
+     "B",
+     "A"
+    ],
+    "location": "L2",
+    "lighting": "warm bulb light from above, glowing orange sky, soft misty glow in the steam",
+    "camera": "zoom_in",
+    "music": "peak",
+    "query": "father memory emotional",
+    "caption": "",
+    "narration": "पापा ने डांटा नहीं, भाप में देखते हुए धीरे से बोले,",
+    "dialogue": "वो भूखा लड़का मैं था।",
+    "dialogue_voice": "man",
+    "sfx": "",
+    "ambience": "quiet street",
+    "hush": true,
+    "seconds": 5.21,
+    "move": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "Next dawn, same framing as the first shot: one extra steaming steel cup and a round bun already sit ready on the front corner of the counter; A stands on the upturned crate behind it with a calm proud smile, steam rising from the kettle, the lane empty and waiting",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "soft golden dawn sun from the left, long gentle shadows",
+    "camera": "zoom_out",
+    "music": "release",
+    "query": "tea cup waiting counter",
+    "caption": "हर सुबह, एक कप ज़्यादा",
+    "narration": "अगली सुबह, किसी भूखे का कप पहले से तैयार था, रवि की अपनी शर्त।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "kettle whistle",
+    "ambience": "busy street",
+    "hush": false,
+    "seconds": 4.62,
+    "move": ""
+   }
+  ],
+  "characters": "",
+  "genre": "coming-of-age",
+  "headline": "",
+  "subline": ""
+ },
+ "written": "2026-12-11T04:17Z"
+}
