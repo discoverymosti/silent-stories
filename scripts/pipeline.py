@@ -2745,12 +2745,12 @@ Return ONLY JSON: {"bad": [{"n": int, "why": str}]}  ("n" = the picture's number
 FRAME_REDRAWS = int(os.getenv("FRAME_REDRAWS") or 2)  # each redraw costs one picture of the free allowance
 
 
-def frame_check(sb: dict, imgs: list[Path], sources: dict, seed: int) -> set[int]:
+def frame_check(sb: dict, imgs: list[Path], sources: dict, seed: int, only: set | None = None) -> set[int]:
     """Looks at the finished pictures before the video is cut: a clearly broken one (garbled text, a
     deformed body, the subject missing) is drawn again, at most FRAME_REDRAWS per video. Needs a model
     that can see (the free Gemini models can); without one, or on any doubt, the pictures stay.
     Returns the scenes whose picture is still broken."""
-    idx = [i for i in range(len(sb["scenes"])) if sources.get(i) and imgs[i].exists()]
+    idx = [i for i in range(len(sb["scenes"])) if sources.get(i) and imgs[i].exists() and (only is None or i in only)]
     if not (idx and FRAME_REDRAWS > 0 and os.getenv("GEMINI_API_KEY")):
         return set()
     cast = {c.get("id"): c for c in sb.get("cast") or [] if isinstance(c, dict)}
@@ -2798,8 +2798,20 @@ def frame_check(sb: dict, imgs: list[Path], sources: dict, seed: int) -> set[int
             sources[i] = src
             redrawn += 1
             still.discard(i)
-        print(f"    picture {i + 1}: {why} -> {'drawn again' if src else 'kept (no picture service free)'}")
+        print(f"    picture {i + 1}: {why} -> {'drawn again' if src else 'waiting for AI Horde' if only is None else 'kept'}")
+    # the fast services are used up: AI Horde (free, slower) draws them again, and the new ones are looked at too
+    jobs = {i: (full_prompt(sb, sb["scenes"][i]), imgs[i].with_name(f"horde_{i:02d}.png"))
+            for i, _ in found[:FRAME_REDRAWS] if i in still} if only is None else {}
+    done = horde_batch(jobs, minutes=25)
+    for i in done:
+        if jobs[i][1].exists():
+            jobs[i][1].replace(imgs[i])
+            sources[i] = "ai-horde"
+            redrawn += 1
+            still.discard(i)
     print(f"  frame check: {len(idx)} pictures looked at, {len(found)} broken, {redrawn} drawn again")
+    if done:
+        still |= frame_check(sb, imgs, sources, seed + 500, only=set(done))
     return still
 
 
@@ -4273,6 +4285,13 @@ def build_video(sb: dict, work: Path, recording: Path | None = None,
     broken: set[int] = set()
     if pictures:
         broken = frame_check(sb, imgs, sources, base_seed)
+        if (len(broken) > max(1, len(scenes) // 4) and DIAGRAMS and not TECH
+                and sb.get("genre") in ("explainer", "fact") and not sb.get("series")):
+            # no good pictures today: a fact or explainer can be drawn by code instead (needs no picture service)
+            print(f"  {len(broken)} of {len(scenes)} pictures are broken: drawing this one as diagrams instead")
+            drawn = diagram_scenes(sb, work, spans)
+            if drawn:
+                pictures, broken, sources, thumb_img = False, set(), {}, work / "thumb_src.jpg"
         if len(broken) > max(1, len(scenes) // 4):  # too many to hide in the edit: better no video than a bad one
             raise SystemExit(f"{len(broken)} of {len(scenes)} pictures are broken and could not be drawn again "
                              "(the free picture services are used up for now); this video is not made. "
