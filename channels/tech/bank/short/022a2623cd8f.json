@@ -1,0 +1,268 @@
+{
+ "seq": 14,
+ "genre": "hacks",
+ "idea": "3 screenshot tricks most people never use: capture a whole scrolling page in one image, set a double-tap on the back of your phone to snap a screenshot, and copy the text straight out of any screenshot.",
+ "storyboard": {
+  "logline": "Can a plain screenshot do more than snap the screen? Yes: it can capture a whole scrolling page, fire from a double-tap on the phone's back, and let you copy the text right out of the picture.",
+  "beats": [
+   "Hook: a giant phone flashes a screenshot, and three hidden tricks sparkle around it.",
+   "Trick one problem: a long page is chopped into a messy pile of separate screenshots.",
+   "Step: after the screenshot, a finger taps the Capture More or Full Page button in the preview.",
+   "Result: one tall capture unrolls out of the phone like an endless receipt.",
+   "Trick two: a finger double-taps the back of the phone, and ripples fire a screenshot.",
+   "Setup: a glowing path through settings icons ends with Screenshot switched on.",
+   "Reaction: the guide robot snaps a screenshot one-handed while holding coffee.",
+   "Trick three: a scan beam turns the words inside a screenshot into readable text.",
+   "Step: a finger presses and holds the words, and a Copy bubble and a Lens button appear.",
+   "Aha: a phone number flies out of the picture and pastes straight into a dial pad.",
+   "Loop: the same giant phone flashes again, now with all three tricks orbiting it, and the robot grins."
+  ],
+  "title": "3 Screenshot Tricks Most People Never Use",
+  "description": "3 screenshot tricks most people never use, and each one takes seconds.\nCapture a whole scrolling page in one long screenshot with Capture More or Full Page.\nSet Back Tap on iPhone or Quick Tap on Pixel to take a screenshot with a double-tap.\nCopy text straight out of any screenshot with Live Text or Google Lens.\nSubscribe to Discovery Mosti TECH for tech explained simply.",
+  "hashtags": [
+   "#ScreenshotTricks",
+   "#PhoneHacks",
+   "#iPhoneTips",
+   "#AndroidTips",
+   "#TechTips"
+  ],
+  "tags": [
+   "phone tips",
+   "phone hacks",
+   "screenshot tricks",
+   "how to take a screenshot",
+   "scrolling screenshot",
+   "long screenshot android",
+   "full page screenshot iphone",
+   "capture more screenshot",
+   "back tap iphone",
+   "quick tap pixel",
+   "double tap screenshot",
+   "copy text from screenshot",
+   "live text iphone",
+   "google lens copy text",
+   "hidden phone features"
+  ],
+  "social_caption": "Your screenshot button has three tricks most people never use 📱\nOne long page in a single shot, a double-tap on the back, and text you can copy right out of the picture.\n#ScreenshotTricks #PhoneHacks #iPhoneTips #AndroidTips #TechTips #SmartphoneTips #HiddenFeatures #LifeHacks #TechExplained #DiscoveryMostiTECH",
+  "thumbnail_prompt": "Vertical image: a giant chunky unbranded phone in the center with a very tall glowing screenshot unrolling out of it like an endless receipt, two bright orange double-tap ripples glowing on its back edge, glowing letter blocks lifting off the screen. Robot A stands beside it, pointing up at the phone with a delighted open-mouthed grin. Soft teal gradient background from L1, one orange accent glow, plenty of clean empty teal space at the top, no readable text, no logos.",
+  "thumbnail_text": "WHOLE PAGE, ONE TAP",
+  "style": "3D animated cartoon, stylized characters with big expressive eyes and simple rounded shapes, bold readable silhouettes, vibrant saturated colours, soft warm lighting, polished animated family film look",
+  "grade": "teal_orange",
+  "music_mood": "uplifting",
+  "ending": "Your screenshot was never just a picture.",
+  "cast": [
+   {
+    "id": "A",
+    "name": "guide robot",
+    "look": "small round cartoon robot guide, knee-high, egg-shaped glossy white shell with teal side panels, two big round glowing cyan screen-eyes, a single thin antenna topped with a glowing orange bulb (signature feature), a small orange square chest panel, stubby arms with three-finger rounded hands, rolls on one small black wheel, no clothes, no logos"
+   }
+  ],
+  "locations": [
+   {
+    "id": "L1",
+    "look": "clean bright studio backdrop, smooth soft teal gradient wall curving into the floor, a single warm orange accent glow behind the subject, no clutter, bright daytime feel"
+   },
+   {
+    "id": "L2",
+    "look": "inside-the-phone digital space: deep teal void with a faint glowing grid floor, floating soft light particles, data drawn as glowing orange dots and arrows, simple and uncluttered"
+   },
+   {
+    "id": "L3",
+    "look": "simple cozy cafe corner, light wood table, one small potted plant, soft teal wall with a round orange lamp, gentle morning sunlight, uncluttered"
+   }
+  ],
+  "scenes": [
+   {
+    "shot": "medium",
+    "image_prompt": "A giant chunky unbranded phone fills the frame, a bright white screenshot flash bursting from its screen edges; three faint glowing sparks float around it, one shaped like a long scroll, one like double ripples, one like letter blocks; robot A peeks out from behind the phone's right edge with wide curious eyes.",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "bright soft front light, orange rim glow behind the phone",
+    "camera": "zoom_in",
+    "music": "calm",
+    "query": "smartphone screenshot flash",
+    "caption": "3 screenshot tricks most skip",
+    "narration": "Here are three screenshot tricks most people never use, and each takes seconds.",
+    "seconds": 4.1,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "A very long webpage made of colorful content blocks stretches high into the air, while below it a messy pile of ten separate screenshot cards slides apart, red glowing dashed gaps showing where the pieces don't line up.",
+    "cast": [],
+    "location": "L2",
+    "lighting": "cool teal ambient light, red glow on the gaps",
+    "camera": "pan_up",
+    "music": "build",
+    "query": "messy pile of papers",
+    "caption": "#1 Capture the whole page",
+    "narration": "Trick one. Stop stitching screenshots together. Grab the whole long page at once.",
+    "seconds": 4.1,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "extreme close-up",
+    "image_prompt": "Close on a phone screen right after a screenshot: a small preview toolbar slides up with a round button showing two downward arrows; a fingertip with warm brown skin taps it and the button lights up bright orange, no readable text.",
+    "cast": [],
+    "location": "L1",
+    "lighting": "soft screen glow from below, orange highlight on the button",
+    "camera": "zoom_in",
+    "music": "build",
+    "query": "finger tapping phone screen",
+    "caption": "Tap Capture More or Full Page",
+    "narration": "Snap a screenshot, then tap Capture More. On iPhone, tap the preview, pick Full Page.",
+    "seconds": 4.7,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "One single very tall glowing screenshot unrolls out of the top of a chunky phone like an endless paper receipt, the colorful content blocks joining seamlessly with no gaps, orange arrows showing the page scrolling down as it grows.",
+    "cast": [],
+    "location": "L2",
+    "lighting": "cool teal ambient light, warm orange glow along the unrolling capture",
+    "camera": "zoom_out",
+    "music": "build",
+    "query": "long receipt unrolling",
+    "caption": "",
+    "narration": "You get the whole page, stacked into one tall capture, like a receipt.",
+    "seconds": 4.1,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "The back of a chunky unbranded phone fills the frame; a light-skinned fingertip hovers just above the middle of the back, about to tap, the back still plain and dark, no ripples yet.",
+    "cast": [],
+    "location": "L1",
+    "lighting": "bright soft key light, orange ripple glow",
+    "camera": "zoom_in",
+    "music": "build",
+    "query": "tapping back of phone",
+    "caption": "#2 Double-tap the back",
+    "narration": "Trick two. Your phone's back becomes a secret button. Two taps, screenshot.",
+    "seconds": 3.8,
+    "move": "The same fingertip now touches the middle of the phone's back after two quick taps; two bright orange concentric ripples spread across the back and a white screenshot flash bursts from the front edges.",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "A cutaway inside the phone shows a glowing path of four simple icons connected by orange arrows: a gear, a little person figure, a hand touching, a phone with double ripples, ending at a camera shutter icon beside a dim toggle switch still in the off position, no readable text.",
+    "cast": [],
+    "location": "L2",
+    "lighting": "cool teal ambient light, each icon lit in turn by orange glow",
+    "camera": "pan_right",
+    "music": "tension",
+    "query": "phone settings toggle switch",
+    "caption": "Set it once in settings",
+    "narration": "On iPhone, it's Accessibility, Touch, Back Tap. Pixel calls it Quick Tap. Then choose Screenshot.",
+    "seconds": 4.7,
+    "move": "The same icon path and arrows, now with the toggle switch flipped to on, glowing bright orange, and the camera shutter icon lit up with a soft white glow.",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "Robot A sits at a cafe table holding a coffee cup in one hand and a phone in the other, tapping the phone's back twice with one finger; the screen flashes white and A's cyan eyes light up with delight.",
+    "cast": [
+     "A"
+    ],
+    "location": "L3",
+    "lighting": "warm morning sunlight from the left, soft shadows",
+    "camera": "zoom_in",
+    "music": "build",
+    "query": "phone and coffee cafe",
+    "caption": "",
+    "narration": "Now one hand does the job, even when the other's busy with coffee.",
+    "seconds": 4.1,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "extreme close-up",
+    "image_prompt": "A screenshot on a phone screen shows lines of text drawn as blurry gray squiggle bars; a bright teal scanning beam sits at the top edge of the screen, just starting to sweep down, all the squiggles still gray and flat, no readable words.",
+    "cast": [],
+    "location": "L2",
+    "lighting": "teal scan beam glow, orange glow on the lifting letters",
+    "camera": "zoom_in",
+    "music": "tension",
+    "query": "phone scanning text",
+    "caption": "#3 Copy text from screenshots",
+    "narration": "Trick three. Screenshot words aren't just pixels anymore. Your phone can read them.",
+    "seconds": 4.1,
+    "move": "The teal scanning beam has swept down to the bottom of the screen, and the squiggles it passed have turned into crisp glowing orange letter blocks lifting off the screen, no readable words.",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "A dark-skinned fingertip presses and holds on the text lines inside a screenshot; a blue highlight with two round handles appears over the lines, a small bubble pops up with a copy icon of two overlapping squares, and a round lens icon glows at the bottom of the screen, no readable text.",
+    "cast": [],
+    "location": "L1",
+    "lighting": "soft screen glow, orange accent on the copy bubble",
+    "camera": "zoom_in",
+    "music": "silence",
+    "query": "copy text on phone",
+    "caption": "Press and hold, then Copy",
+    "narration": "Open it, press and hold the words, or tap Lens, then hit Copy.",
+    "seconds": 4.1,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "A screenshot of a shop sign floats on the left; a phone number drawn as a row of glowing orange dot blocks flies out of it in an arc of light and lands neatly inside a phone dial pad on the right, a little handset icon glowing green.",
+    "cast": [],
+    "location": "L2",
+    "lighting": "cool teal ambient light, bright orange trail of data dots",
+    "camera": "pan_right",
+    "music": "peak",
+    "query": "copy paste phone number",
+    "caption": "No more retyping",
+    "narration": "That phone number in the picture? Paste it anywhere. No squinting, no retyping.",
+    "seconds": 4.1,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "The same giant chunky phone as the opening fills the frame with a bright white screenshot flash; now three clear glowing icons orbit it, a long scroll, double ripples and letter blocks, and robot A peeks out from behind the phone's right edge with a big grin.",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "bright soft front light, orange rim glow behind the phone",
+    "camera": "zoom_out",
+    "music": "release",
+    "query": "smartphone glowing icons",
+    "caption": "One button, three superpowers",
+    "narration": "So your screenshot was never just a picture. It's a scroll, a shortcut, and a scanner.",
+    "seconds": 4.9,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   }
+  ],
+  "headline": "3 Screenshot Tricks",
+  "subline": "most people never use",
+  "fact_flags": [
+   "Scene 4: Not every version auto-scrolls. Pixel's Capture More has you drag to select the area, and iPhone Full Page builds the full page wit",
+   "Scene 10 caption: 'ever again' overstated, since text recognition can miss words. Softened to 'No more retyping'."
+  ],
+  "characters": "",
+  "genre": "hacks"
+ },
+ "written": "2026-12-11T04:10Z"
+}
