@@ -42,7 +42,7 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-24.04
-    timeout-minutes: 150   # a film whose images all come from AI Horde's queue can take ~2 h
+    timeout-minutes: 330   # an 8-9 minute film: ~50 pictures (AI Horde's queue can be slow) and its long voice
     steps:
       - uses: actions/checkout@v5
         with:

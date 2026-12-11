@@ -28,10 +28,11 @@ DONE = CH_DIR / "done.txt"
 #
 # Main (entertainment, Hindi) channel: viewers in India.
 #   Shorts every day: 11:00-15:00 (up before the lunch break, 12-2 pm) and 18:00-22:00 (up before
-#   the evening peak, 7-10 pm). Weekly film: Sunday 14:00-18:00, up before Sunday evening.
+#   the evening peak, 7-10 pm). Films (about 8-9 minutes, what the channel's subscribers came for):
+#   Wednesday and Sunday 14:00-18:00, up before the evening.
 TZ = ZoneInfo("Asia/Kolkata")
 WINDOWS = {
-    "film": [(14, 18, {6})],
+    "film": [(14, 18, {2, 6})],
     "short": [(11, 15, set(range(7))), (18, 22, set(range(7)))],
 }
 if CHANNEL == "tech":  # Discovery Mosti TECH (English): viewers in the USA, Eastern time

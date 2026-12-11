@@ -45,6 +45,9 @@ TEASER = FORMAT == "teaser"
 # idea queue, upload log and YouTube connection in channels/tech/; the main channel uses the repo root.
 CHANNEL = (os.getenv("CHANNEL") or "main").strip().lower()
 TECH = CHANNEL == "tech"
+# the entertainment channel's films are long (about 8-9 minutes, twice a week: its subscribers came for
+# films); TECH's weekly deep dive stays about 3 minutes
+LONG_FILM = FORMAT == "film" and not TECH
 CH_DIR = ROOT if CHANNEL == "main" else ROOT / "channels" / CHANNEL
 STORIES = CH_DIR / ("films.txt" if FILM else "stories.txt")
 DONE = CH_DIR / "done.txt"
@@ -85,7 +88,7 @@ English (e.g. #हिंदीकहानी #HindiStory); "tags" mix Hindi, Hi
 capital letters.
 """
 # refuse to upload if more than this many scenes ended up as plain gradient filler
-MAX_FALLBACK = int(os.getenv("MAX_FALLBACK_SCENES", "4" if FILM else "2"))
+MAX_FALLBACK = int(os.getenv("MAX_FALLBACK_SCENES", "10" if LONG_FILM else "4" if FILM else "2"))
 WATERMARK = os.getenv("WATERMARK", CHANNEL_NAME)
 # AI tier: which models may be used.
 #   free  - never call anything that can bill.
@@ -538,7 +541,7 @@ def refill_queue(min_left: int = 2 if FILM else 5) -> None:
         toon="The videos are CARTOONS: pick ideas that are fun to watch animated. Heroes can be people, animals, "
              "robots or everyday objects that come alive, with big visible emotions and a visual surprise.\n"
         if ANIMATED else "",
-        kind="three-act short-film (about 3 minutes)" if FILM else "YouTube Shorts (about 50 seconds)",
+        kind="feature-style short film (about 8-9 minutes)" if LONG_FILM else "three-act short-film (about 3 minutes)" if FILM else "YouTube Shorts (about 50 seconds)",
         genres='genre is always "story".' if FILM else
         'Mix genres: about half "story" (emotional micro-drama), a quarter "explainer" (how something '
         'works) and a quarter "fact" (surprising true fact, must be accurate).',
@@ -1098,10 +1101,11 @@ SCENES
 Return ONLY JSON: {{"scenes": [{{"image_prompt": str, "cast": [str], "location": str, "shot": str, "query": str, "move": str}}]}}"""
 
 # what the code checks after the AI answers (same numbers as the rules in the prompts)
-SCENES_OK, TOTAL_OK, CAPTION_WORDS = ((16, 26), (150.0, 190.0), 8) if FILM else ((8, 12), (45.0, 55.0), 7)
+SCENES_OK, TOTAL_OK, CAPTION_WORDS = (((40, 58), (470.0, 580.0), 8) if LONG_FILM else
+                                      ((16, 26), (150.0, 190.0), 8) if FILM else ((8, 12), (45.0, 55.0), 7))
 # narrated videos: how long the voice track may be (a Short then ends at about 50 s with its closing
 # line), and the words that fit into it at a storytelling pace
-VOICE_SECONDS = 172.0 if FILM else 46.0
+VOICE_SECONDS = 540.0 if LONG_FILM else 172.0 if FILM else 46.0
 
 
 def voice_pace() -> float:
@@ -1146,10 +1150,13 @@ CURRENT SCENES
 Return ONLY JSON: {{"beats": [str], "scenes": [{{"shot": str, "image_prompt": str, "cast": [str],
   "location": str, "lighting": str, "camera": str, "music": str, "query": str, "caption": str, "seconds": number}}]}}"""
 
-FILM_RULES = """STORY RULES (weekly widescreen SHORT FILM, not a Short)
-- 18 to 24 scenes, total 150-190 seconds, each scene 6-10 seconds (let shots breathe).
-- Three acts: setup (who, where, what they want) -> conflict / obstacle -> turning point
-  -> emotional resolution. Give the main character a clear goal and a visible change.
+FILM_RULES = """STORY RULES (widescreen FILM of about 8-9 minutes, not a Short)
+- 44 to 54 scenes, total 480-570 seconds, each scene 8-12 seconds (let shots breathe).
+- A full film in miniature: setup (who, where, what they want) -> first obstacle -> a midpoint
+  twist that raises the stakes -> things get worse (the lowest moment) -> turning point ->
+  climax -> emotional resolution. Give the main character a clear goal and a visible change,
+  and at least one other character with their own want. Every few scenes something new must
+  happen: a reveal, a decision, a setback, a joke or a surprise, so no stretch feels slow.
 - Scene 1-2 are the HOOK: a striking image + a caption that creates a question.
 - Captions: max 8 simple words, present tense, no emojis. About a third of scenes have ""
   (silent beats) so the images breathe.
@@ -1474,7 +1481,7 @@ def storyboard_problem(sb) -> str:
     if not isinstance(sb.get("scenes"), list):
         return "no scenes"
     sb["scenes"] = [s for s in sb["scenes"] if isinstance(s, dict) and str(s.get("image_prompt") or "").strip()]
-    need = 12 if FILM else 5
+    need = 30 if LONG_FILM else 12 if FILM else 5
     if len(sb["scenes"]) < need:
         return f"only {len(sb['scenes'])} usable scenes (need {need})"
     return ""
@@ -1519,7 +1526,7 @@ def screenplay_problems(sb: dict) -> list[str]:
     spoken = sum(len(f"{s.get('narration') or ''} {s.get('dialogue') or ''}".split()) for s in scenes) if VOICED else 0
     if VOICED and NARRATION == "clone" and 0 < spoken < NARRATION_WORDS[0] * 0.85:
         out.append(f"the narration has only {spoken} words, so the video would end well before "
-                   f"{'three minutes' if FILM else '50 seconds'}; write {NARRATION_WORDS[0]}-{NARRATION_WORDS[1]} words "
+                   f"{'eight minutes' if LONG_FILM else 'three minutes' if FILM else '50 seconds'}; write {NARRATION_WORDS[0]}-{NARRATION_WORDS[1]} words "
                    "in all by giving each scene a fuller line (more story, not padding)")
     if spoken > NARRATION_WORDS[1] * 1.1:
         out.append(f"the narration has {spoken} words, too long to say in {VOICE_SECONDS:.0f} seconds; "
@@ -1712,7 +1719,7 @@ def match_pictures(sb: dict, idea: str) -> None:
     keys = ("narration", "dialogue", "caption", "image_prompt", "cast", "location", "shot")
     try:
         fix = json.loads(_strip_fences(ask_ai(PICTURE_MATCH_PROMPT.format(
-            channel=CHANNEL_NAME, idea=idea, moves="5 or 6" if FILM else "3",
+            channel=CHANNEL_NAME, idea=idea, moves="10 to 12" if LONG_FILM else "5 or 6" if FILM else "3",
             cast=json.dumps([{k: c.get(k) for k in ("id", "name")} for c in sb.get("cast") or []
                              if isinstance(c, dict)], ensure_ascii=False),
             locations=json.dumps([{k: l.get(k) for k in ("id", "look")} for l in sb.get("locations") or []
@@ -1767,7 +1774,7 @@ def vary_shots(scenes: list[dict]) -> None:
 def time_screenplay(scenes: list[dict]) -> None:
     """Scene lengths the edit can rely on: the whole video inside the planned running time, and every
     caption on screen long enough to be read."""
-    lo, hi = 3.0, 10.0 if FILM else 7.0
+    lo, hi = 3.0, 12.0 if LONG_FILM else 10.0 if FILM else 7.0
     total = sum(s["seconds"] for s in scenes)
     if not TOTAL_OK[0] <= total <= TOTAL_OK[1]:
         want = min(max(total, TOTAL_OK[0]), TOTAL_OK[1])
@@ -1973,7 +1980,8 @@ def storyboard(genre: str, idea: str) -> dict:
         lo, hi = TOTAL_OK
         prompt = narrated(prompt).replace("VISUAL RULES", NARRATION_RULES.format(
             lang=NARRATION_LANGUAGE, wps=f"{PACE:.1f}",
-            per_scene=f"{max(6, NARRATION_WORDS[0] // (22 if FILM else 11))}-{NARRATION_WORDS[1] // (17 if FILM else 8)}",
+            per_scene=f"{max(6, NARRATION_WORDS[0] // (52 if LONG_FILM else 22 if FILM else 11))}-"
+                      f"{NARRATION_WORDS[1] // (42 if LONG_FILM else 17 if FILM else 8)}",
             total=f"{NARRATION_WORDS[0]}-{NARRATION_WORDS[1]} (never more: the video must stay "
                   f"{'under ' + str(int(hi)) if FILM else 'around 50'} seconds)",
             piece="explanation" if TECH else "story", dialect=US_ENGLISH if NARRATION_LANGUAGE.lower() == "english"
@@ -1982,7 +1990,7 @@ def storyboard(genre: str, idea: str) -> dict:
             + ('"dialogue": str, "dialogue_voice": str, ' if CHARACTERS else "") + '"seconds": number}]}')
         if CHARACTERS:
             prompt = prompt.replace("VISUAL RULES", DIALOGUE_RULES.format(
-                lang=NARRATION_LANGUAGE, count="5 to 7" if FILM else "2 or 3") + "\nVISUAL RULES", 1)
+                lang=NARRATION_LANGUAGE, count="10 to 14" if LONG_FILM else "5 to 7" if FILM else "2 or 3") + "\nVISUAL RULES", 1)
     prompt += lessons_text()
     if HINDI_META and not TECH:
         prompt += HINDI_META_RULE
@@ -2028,7 +2036,7 @@ def storyboard(genre: str, idea: str) -> dict:
             secs = float(s.get("seconds", 4.5))
         except (TypeError, ValueError):
             secs = 4.5
-        s["seconds"] = max(3.0, min(10.0 if FILM else 7.0, secs))
+        s["seconds"] = max(3.0, min(12.0 if LONG_FILM else 10.0 if FILM else 7.0, secs))
         if s.get("camera") not in CAMERA_MOVES:
             s["camera"] = "zoom_in"
         s["caption"] = _caption(s)
@@ -2042,7 +2050,7 @@ def storyboard(genre: str, idea: str) -> dict:
         s.setdefault("query", s["image_prompt"][:40])
         if isinstance(s.get("cast"), str):
             s["cast"] = [s["cast"]]
-    for extra in [s for s in sb["scenes"] if s["dialogue"]][7 if FILM else 3:]:  # a few lines, not a radio play
+    for extra in [s for s in sb["scenes"] if s["dialogue"]][14 if LONG_FILM else 7 if FILM else 3:]:  # a few lines, not a radio play
         extra["dialogue"] = extra["dialogue_voice"] = ""
     vary_shots(sb["scenes"])
     time_screenplay(sb["scenes"])
@@ -4024,7 +4032,7 @@ def build_video(sb: dict, work: Path, recording: Path | None = None,
                                          best=True)
         missing = {k: (full_prompt(sb, scenes[k] if k != "thumb" else sb["thumbnail_prompt"]),
                        imgs[k] if k != "thumb" else thumb_img) for k, v in sources.items() if not v}
-        for k in horde_batch(missing, minutes=80 if FILM else 45):
+        for k in horde_batch(missing, minutes=150 if LONG_FILM else 80 if FILM else 45):
             sources[k] = "ai-horde"
     broken: set[int] = set()
     if pictures:
