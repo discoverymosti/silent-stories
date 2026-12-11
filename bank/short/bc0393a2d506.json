@@ -1,0 +1,309 @@
+{
+ "seq": 17,
+ "genre": "historical",
+ "idea": "A century ago, a village postman walks three days through monsoon floods to deliver one letter, never knowing it holds the news that the railway is coming.",
+ "storyboard": {
+  "logline": "A century ago, a barefoot village postman sets out to deliver one letter across three days of monsoon floods, battles a washed-away bridge, deep water and a slipping envelope, and hands it over without ever learning that it announces the railway he will one day ride.",
+  "beats": [
+   "A postman wades chest-deep through a monsoon flood, holding a single letter high above his head.",
+   "So the journey began that morning, when the post office held only one letter, for the headwoman beyond the hills.",
+   "But the river bridge is washed away, so he wraps the letter in a banana leaf and steps into the flood.",
+   "So on day two, when the water gets too deep, a calm water buffalo carries him on her back.",
+   "But the buffalo shakes her head and the letter slips, so he dives into the water after it.",
+   "So on day three he reaches the hilltop village, barefoot and muddy, with the letter still dry.",
+   "So he hands the letter to the old headwoman and tells her his job is done.",
+   "But he never asks what is inside, and he walks back into the rain as she breaks the seal.",
+   "So she reads it and shouts to the whole village that the railway is coming.",
+   "So years later he rides the first train over that same river, never knowing he carried the news."
+  ],
+  "title": "डाकिया तीन दिन बाढ़ में चला, चिट्ठी में थी रेल की ख़बर",
+  "description": "सौ साल पहले एक डाकिया सिर्फ़ एक चिट्ठी के लिए तीन दिन बाढ़ में चला।\nरास्ते में पुल बह गया था, और दूसरे दिन एक भैंस ने उसे अपनी पीठ पर पार कराया।\nपहाड़ वाले गाँव की मुखिया अम्मा ने चिट्ठी खोली, तो उसमें गाँव तक रेल आने की ख़बर थी।\nऐसी ही आवाज़ में सुनाई गई हिंदी कहानियों के लिए चैनल सब्सक्राइब करें।",
+  "hashtags": [
+   "#हिंदीकहानी",
+   "#HindiStory",
+   "#डाकिया",
+   "#HistoricalStory",
+   "#पुरानीकहानी"
+  ],
+  "tags": [
+   "hindi kahani",
+   "हिंदी कहानी",
+   "hindi story",
+   "historical story hindi",
+   "purani kahani",
+   "dakiya ki kahani",
+   "डाकिया की कहानी",
+   "postman story",
+   "monsoon flood story",
+   "village story hindi",
+   "गाँव की कहानी",
+   "railway story",
+   "rail aane ki kahani",
+   "animated hindi story",
+   "cartoon kahani"
+  ],
+  "social_caption": "सौ साल पहले, एक डाकिया तीन दिन बाढ़ में चला, सिर्फ़ एक चिट्ठी के लिए।\nउसे कभी पता नहीं चला कि उस चिट्ठी में पूरे गाँव की किस्मत लिखी थी। 🚂\n#हिंदीकहानी #HindiStory #डाकिया #पुरानीकहानी #HistoricalStory #VillageLife #Monsoon #Railway #AnimatedStory #Kahani",
+  "thumbnail_prompt": "Vertical image: A chest-deep in rushing brown flood water, one arm raised straight up holding a banana-leaf-wrapped letter, eyes wide and fiercely determined, rain streaking down, C's bent horn and sleepy eyes peeking out of the water beside him, a small glowing dream bubble of a puffing steam train floating above the letter, clean grey-blue sky space at the top, his red satchel as the bright accent colour.",
+  "thumbnail_text": "HE NEVER KNEW",
+  "style": "2D hand-drawn cartoon illustration, bold clean black outlines, flat cel-shaded colours, bright saturated palette, simple expressive characters with big eyes, flat hand-drawn animated TV series look",
+  "grade": "warm",
+  "music_mood": "warm",
+  "ending": "बड़ी ख़बरें अक्सर अनजान हाथ लाते हैं।",
+  "cast": [
+   {
+    "id": "A",
+    "name": "village postman",
+    "look": "cartoon man about 40, thin wiry build, warm brown skin, short black hair, big round dark eyes, thick curled black mustache as signature feature, knee-length khaki tunic with brass buttons, khaki trousers rolled up to the knees, small round khaki cap, bright red cloth satchel worn across his chest with a tiny brass bell on the strap, bare feet"
+   },
+   {
+    "id": "B",
+    "name": "old village headwoman",
+    "look": "cartoon woman about 70, short and round, dark brown skin, silver hair in a tight bun, big kind eyes behind small round wire spectacles as signature feature, white cotton sari with a wide green border, silver bangles on both wrists"
+   },
+   {
+    "id": "C",
+    "name": "helpful water buffalo",
+    "look": "large female cartoon water buffalo, slate-grey hide, wide curved horns with the left horn bent downward as signature feature, big sleepy amber eyes with long lashes, a yellow marigold tucked behind one ear, calm gentle expression"
+   }
+  ],
+  "locations": [
+   {
+    "id": "L1",
+    "look": "monsoon-flooded river valley a century ago, wide muddy brown water covering rice fields, half-submerged palm trees, snapped wooden bridge posts, heavy grey-blue rain clouds, steady rain, daytime"
+   },
+   {
+    "id": "L2",
+    "look": "tiny village post office a century ago, mud walls painted pale blue, a wooden sorting rack of empty pigeonholes, a small brass oil lamp, open wooden door with rain pouring outside, early morning"
+   },
+   {
+    "id": "L3",
+    "look": "hilltop village a century ago, round mud-and-thatch huts, packed red-earth square, one big banyan tree, green hills around, soft drizzle, late afternoon light breaking through clouds"
+   },
+   {
+    "id": "L4",
+    "look": "the same river valley many years later in bright sunshine, calm blue river, a new black iron railway bridge across it, green rice fields on both banks, a small red-and-cream steam train crossing, clear sky, morning"
+   }
+  ],
+  "scenes": [
+   {
+    "shot": "medium",
+    "image_prompt": "A wades chest-deep through a rushing brown flood, one arm stretched straight up holding a single banana-leaf-wrapped letter high above the water, jaw clenched, eyes wide and determined, rain streaking down, his red satchel floating on the surface beside him",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "flat grey storm light, cool rain highlights on the water",
+    "camera": "zoom_in",
+    "music": "calm",
+    "query": "flooded river monsoon",
+    "caption": "एक चिट्ठी के लिए इतना जोखिम?",
+    "narration": "सौ साल पहले, एक डाकिया सिर्फ़ एक चिट्ठी के लिए तीन दिन बाढ़ में चला।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "rushing water",
+    "ambience": "heavy rain",
+    "hush": false,
+    "seconds": 4.9,
+    "move": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "Inside the tiny post office, A stares wide-eyed at one lone blank envelope with a red wax seal, lifting it with both hands out of an otherwise empty wooden sorting rack, eyebrows raised, brass oil lamp glowing, rain pouring past the open door behind him",
+    "cast": [
+     "A"
+    ],
+    "location": "L2",
+    "lighting": "warm oil-lamp glow from the right, cool grey daylight from the door",
+    "camera": "pan_right",
+    "music": "calm",
+    "query": "single letter mail rack",
+    "caption": "पहाड़ तीन दिन दूर है",
+    "narration": "उस सुबह डाकघर में बस एक चिट्ठी थी, पहाड़ पार की मुखिया के नाम।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "paper rustle",
+    "ambience": "rain on roof",
+    "hush": false,
+    "seconds": 4.6,
+    "move": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "At the edge of the flooded river, A stands beside the snapped posts of a washed-away wooden bridge, holding the envelope over a big open green banana leaf in his palms, about to fold the leaf around it, eyebrows raised in nervous resolve",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "grey rainy daylight, soft even shadows",
+    "camera": "pan_left",
+    "music": "build",
+    "query": "broken bridge flood",
+    "caption": "पहला दिन। चिट्ठी भीगनी नहीं चाहिए",
+    "narration": "पुल बह गया था, तो उसने चिट्ठी केले के पत्ते में लपेटी।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "",
+    "ambience": "heavy rain",
+    "hush": false,
+    "seconds": 4.3,
+    "move": "Same place and framing: A has folded the banana leaf tightly around the envelope into a neat green bundle, tucks it against his chest, and one bare foot now steps into the brown water toward the broken bridge posts"
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "C the water buffalo swims through neck-deep brown floodwater carrying A on her broad back; A grips her bent horn with one hand and holds the leaf-wrapped letter up with the other, grinning in surprised relief, C looking calm and sleepy",
+    "cast": [
+     "A",
+     "C"
+    ],
+    "location": "L1",
+    "lighting": "grey rain light with a soft break of brightness on the water",
+    "camera": "pan_right",
+    "music": "build",
+    "query": "water buffalo river",
+    "caption": "दूसरा दिन, मुफ़्त की सवारी",
+    "narration": "दूसरे दिन, एक भैंस ने उसे पीठ पर बिठाया, बिना किराया लिए।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "water buffalo grunt",
+    "ambience": "heavy rain",
+    "hush": false,
+    "seconds": 4.0,
+    "move": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "C jerks her head sharply sideways in the brown floodwater, A sits on her back, the leaf-wrapped letter slipping out of his fingers into the air, his mouth dropping open in alarm",
+    "cast": [
+     "A",
+     "C"
+    ],
+    "location": "L1",
+    "lighting": "dark grey storm light, bright white splash highlights",
+    "camera": "zoom_in",
+    "music": "tension",
+    "query": "man dives into river",
+    "caption": "",
+    "narration": "पर भैंस ने सिर झटका, चिट्ठी फिसली, और वो बिना सोचे पानी में कूद गया।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "big splash",
+    "ambience": "heavy rain",
+    "hush": false,
+    "seconds": 4.9,
+    "move": "Same place and framing: A has leapt off C's back in a full stretched dive, arms outstretched toward the falling letter just above the water, water spraying in a wide arc, C looking back in surprise"
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "A trudges barefoot into the edge of the hilltop village, mud-splattered from head to feet, clothes soaked, holding the leaf-wrapped letter against his chest, thatched huts and the big banyan tree ahead of him in the drizzle, an exhausted relieved smile",
+    "cast": [
+     "A"
+    ],
+    "location": "L3",
+    "lighting": "golden late-afternoon light breaking through clouds from the left",
+    "camera": "zoom_out",
+    "music": "build",
+    "query": "muddy barefoot man village",
+    "caption": "तीसरा दिन, चिट्ठी सूखी",
+    "narration": "तीसरे दिन, नंगे पैर और कीचड़ में लथपथ, वो गाँव पहुँचा।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "",
+    "ambience": "light rain",
+    "hush": false,
+    "seconds": 3.7,
+    "move": ""
+   },
+   {
+    "shot": "over-the-shoulder",
+    "image_prompt": "Seen over B's shoulder, A, muddy and dripping, bows slightly and holds out the envelope with both hands toward her, mouth open as he speaks with a tired warm smile, B's bangled hands reaching toward it",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L3",
+    "lighting": "soft golden light under the banyan tree, gentle shadows",
+    "camera": "pan_left",
+    "music": "build",
+    "query": "handing over letter",
+    "caption": "न इनाम, न कोई सवाल",
+    "narration": "उसने मुखिया अम्मा को चिट्ठी थमाई, मुस्कुराया, और थकी आवाज़ में बोला,",
+    "dialogue": "मेरा काम हो गया, अम्मा।",
+    "dialogue_voice": "man",
+    "sfx": "",
+    "ambience": "light rain",
+    "hush": false,
+    "seconds": 5.5,
+    "move": "Same place and framing: B's bangled hands now hold the envelope, A's empty hands lowering, still mouth open and smiling tiredly as he finishes speaking"
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "A walks away down the rainy hill path, red satchel bouncing, his back turned to the village, not looking back; in the foreground B stands under the banyan tree holding the still-sealed envelope, watching him go",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L3",
+    "lighting": "fading golden light, misty drizzle in the distance",
+    "camera": "zoom_in",
+    "music": "silence",
+    "query": "man walking away hill",
+    "caption": "पीछे लिफ़ाफ़ा खुलता है",
+    "narration": "उसने कभी नहीं पूछा कि अंदर क्या लिखा था, बस लौट गया।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "footsteps in mud",
+    "ambience": "light rain",
+    "hush": true,
+    "seconds": 4.0,
+    "move": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "B holds the open letter up in one hand and throws her other arm high, mouth wide open shouting with joy, eyes huge behind her spectacles, thatched huts behind her in the late afternoon light",
+    "cast": [
+     "B"
+    ],
+    "location": "L3",
+    "lighting": "bright golden burst of light around the letter, warm glow on her face",
+    "camera": "pan_up",
+    "music": "peak",
+    "query": "old woman shouting joy",
+    "caption": "",
+    "narration": "उसके जाते ही अम्मा ने चिट्ठी पढ़ी और ख़ुशी से चीख पड़ीं,",
+    "dialogue": "हमारे गाँव में रेल आएगी!",
+    "dialogue_voice": "old_woman",
+    "sfx": "crowd cheering",
+    "ambience": "light rain",
+    "hush": false,
+    "seconds": 5.5,
+    "move": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "Years later, A, now older with grey streaks in his curled mustache, sits at the window of a small steam train as it crosses the iron bridge over the calm river, leaning out and waving his khaki cap, beaming with wonder, the river sparkling below where he once waded",
+    "cast": [
+     "A"
+    ],
+    "location": "L4",
+    "lighting": "bright morning sunshine from the right, sparkling reflections on the water",
+    "camera": "zoom_out",
+    "music": "release",
+    "query": "steam train bridge",
+    "caption": "बरसों बाद, उसी नदी पर",
+    "narration": "बरसों बाद वो पहली रेल में बैठा, बिना जाने कि ये ख़बर उसी ने पहुँचाई थी।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "steam train whistle",
+    "ambience": "river breeze",
+    "hush": false,
+    "seconds": 5.2,
+    "move": ""
+   }
+  ],
+  "characters": "",
+  "genre": "historical",
+  "headline": "",
+  "subline": ""
+ },
+ "written": "2026-12-11T04:34Z"
+}
