@@ -1,0 +1,304 @@
+{
+ "seq": 43,
+ "genre": "explainer",
+ "idea": "How handmade paper is made: strips of mulberry bark are soaked and boiled, then pounded into soft fibers, a wooden screen is dipped into the milky pulp and lifted out, and the wet sheets are pressed and brushed onto boards to dry in the sun.",
+ "storyboard": {
+  "logline": "A curious girl wants to know how her grandmother turns rough mulberry bark into glowing paper, but the bark is as hard as wood, so together they boil it, pound it, dip it, press it and dry it in the sun until she lifts her own first sheet to the light.",
+  "beats": [
+   "The girl holds a glowing sheet of paper next to a rough strip of bark and cannot believe they are the same thing.",
+   "So, to show her, grandmother peels long strips of inner bark from mulberry branches.",
+   "But the strips are as hard as wood, so they soak all night and boil for hours.",
+   "The boiling makes them soft, so grandmother pounds them with a wooden mallet.",
+   "The pounding goes on, so the hard bark bursts into fluffy fibres like cotton.",
+   "So the girl stirs the fibres into a big vat, and the water turns milky, but how do you catch paper from water?",
+   "So grandmother dips a wooden screen and lifts out the first thin white sheet.",
+   "But the sheets are dripping wet, so they are stacked and the girl sits on them to press the water out.",
+   "Now the sheets are firm, so the girl brushes each one onto a board in the sun.",
+   "The sun dries them, so the girl peels off her own sheet and holds it up to the sun, just like at the start."
+  ],
+  "title": "हाथ से कागज़ कैसे बनता है, शहतूत की छाल से",
+  "description": "हाथ से कागज़ कैसे बनता है, बिना किसी मशीन के? देखिए पूरा तरीका।\nदादी शहतूत की अंदर वाली छाल उतारती हैं, रात भर भिगोती हैं और घंटों उबालती हैं।\nफिर लकड़ी के हथौड़े से पीटी गई छाल रुई जैसे रेशे बनती है, जिन्हें पानी में घोलकर जाली से पतली परत उठाई जाती है।\nगीली शीटें दबाकर, ब्रश से तख्ते पर चिपकाकर धूप में सुखाई जाती हैं, और तैयार होता है handmade paper।\nऐसी ही आवाज़ में सुनाई गई कहानियों के लिए चैनल को सब्सक्राइब करें।",
+  "hashtags": [
+   "#HandmadePaper",
+   "#हाथसेबनाकागज़",
+   "#HowItsMade",
+   "#हिंदी",
+   "#Explained"
+  ],
+  "tags": [
+   "handmade paper",
+   "हाथ से बना कागज़",
+   "kagaz kaise banta hai",
+   "कागज़ कैसे बनता है",
+   "how paper is made",
+   "mulberry paper",
+   "शहतूत की छाल",
+   "paper making process",
+   "handmade paper kaise banate hain",
+   "traditional paper making",
+   "hindi explainer",
+   "hindi kahani",
+   "how it's made hindi",
+   "bark to paper",
+   "cartoon explainer hindi"
+  ],
+  "social_caption": "कल तक जो सख्त छाल थी, आज धूप में चमकता कागज़ है ☀️\nशहतूत की छाल को उबालो, पीटो, जाली से उठाओ और धूप में सुखाओ, बस इतना ही!\n#HandmadePaper #हाथसेबनाकागज़ #कागज़ #PaperMaking #HowItsMade #MulberryPaper #हिंदी #Explained #Craft #DIY",
+  "thumbnail_prompt": "Vertical close-up: B holds a thin glowing white sheet of paper up against a huge bright sun, beaming with pride and mouth open in a joyful shout, a rough brown bark strip in her other hand; A behind her with hands clasped, smiling through happy tears; pale clay wall and wooden drying boards, clean empty blue sky at the top for text",
+  "thumbnail_text": "BARK TO PAPER",
+  "style": "2D hand-drawn cartoon illustration, bold clean black outlines, flat cel-shaded colours, bright saturated palette, simple expressive characters with big eyes, flat hand-drawn animated TV series look",
+  "grade": "golden",
+  "music_mood": "curious",
+  "ending": "सख्त छाल से चमकता कागज़, बस हाथों से",
+  "cast": [
+   {
+    "id": "A",
+    "name": "old paper maker grandmother",
+    "look": "cartoon grandmother about 70, short and round, warm brown skin, silver hair in a neat bun held by one wooden pin, kind crinkled big dark eyes, signature round wire glasses pushed up on her forehead, indigo blue wrap top with rolled sleeves, rust-orange apron, plain brown trousers, bare feet"
+   },
+   {
+    "id": "B",
+    "name": "curious granddaughter",
+    "look": "cartoon girl about 9, small and skinny, light brown skin, black hair in two short round puffs on top of her head, huge round black eyes, signature gap-tooth smile, bright yellow knee-length tunic, green shorts, bare feet"
+   }
+  ],
+  "locations": [
+   {
+    "id": "L1",
+    "look": "sunny riverside grove of small mulberry trees with heart-shaped green leaves, a calm blue river, smooth grey stones, simple timeless village setting, soft golden morning light, uncluttered"
+   },
+   {
+    "id": "L2",
+    "look": "open-sided papermaking shed with bamboo posts and a thatched roof, packed earth floor, one big round turquoise clay vat of water, a black cooking pot over a small wood fire, a flat grey pounding stone, simple and uncluttered, golden morning"
+   },
+   {
+    "id": "L3",
+    "look": "sunny courtyard with a pale cream clay wall, a row of plain wooden drying boards leaning against the wall, clear blue sky, big bright sun, noon"
+   }
+  ],
+  "scenes": [
+   {
+    "shot": "close-up",
+    "image_prompt": "B holds a thin glowing white sheet of paper up against the bright sun in one hand and a rough brown bark strip in the other, jaw dropped, eyes huge, looking from one to the other in disbelief",
+    "cast": [
+     "B"
+    ],
+    "location": "L3",
+    "lighting": "bright sun behind the paper making it glow, warm rim light on her face",
+    "camera": "zoom_in",
+    "music": "calm",
+    "query": "handmade paper sunlight",
+    "caption": "छाल कागज़ कैसे बनी?",
+    "narration": "यह पतला-सा कागज़ कभी पेड़ की खुरदरी छाल था, और कोई मशीन नहीं लगी।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "paper rustle",
+    "ambience": "light wind",
+    "hush": false,
+    "seconds": 4.6,
+    "move": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "A pulls a long pale strip of bark off a mulberry branch with a big determined tug, leaning back with effort, while B runs up beside her hugging a bundle of strips, grinning",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L1",
+    "lighting": "soft golden morning light from the right, long gentle shadows",
+    "camera": "pan_right",
+    "music": "calm",
+    "query": "mulberry tree bark",
+    "caption": "सिर्फ़ अंदर वाली छाल",
+    "narration": "शुरुआत होती है शहतूत से, दादी उसकी छाल लंबी पट्टियों में उतारती हैं।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "bark peeling",
+    "ambience": "river birds",
+    "hush": false,
+    "seconds": 4.3,
+    "move": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "A stirs bark strips in a huge steaming black pot over a wood fire with a long stick, while B strains with puffed cheeks to bend a stiff bark strip that refuses to bend",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L2",
+    "lighting": "orange firelight from below, curly white steam catching morning light",
+    "camera": "zoom_in",
+    "music": "build",
+    "query": "boiling pot fire",
+    "caption": "पूरी रात, फिर पूरी दोपहर",
+    "narration": "पर छाल लकड़ी जैसी सख्त है, तो रात भर भिगोकर इसे घंटों उबालते हैं।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "boiling water bubbling",
+    "ambience": "village birds",
+    "hush": false,
+    "seconds": 4.6,
+    "move": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "A swings a wooden mallet high over a pile of soft wet bark on the flat grey stone, mid-swing at the top, while B covers her ears and giggles",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L2",
+    "lighting": "warm golden side light from the left, crisp shadows",
+    "camera": "pan_left",
+    "music": "build",
+    "query": "pounding bark mallet",
+    "caption": "बाँहें थकें, पर रुकना नहीं",
+    "narration": "नरम छाल को दादी लकड़ी के हथौड़े से पीटती हैं, ठक, ठक, ठक।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "wooden mallet thumps",
+    "ambience": "village birds",
+    "hush": false,
+    "seconds": 4.3,
+    "move": "A has slammed the wooden mallet down onto the bark on the grey stone, the wet bark pile squashed flat, little bits of bark jumping in the air, B squeezing her eyes shut with hands pressed over her ears"
+   },
+   {
+    "shot": "extreme close-up",
+    "image_prompt": "B's fingers pull a tuft from the pounded bark and it stretches into fluffy white fibres like a tiny cloud of cotton, her one huge amazed eye at the edge of the frame",
+    "cast": [
+     "B"
+    ],
+    "location": "L2",
+    "lighting": "soft glowing light making the white fibres shine",
+    "camera": "zoom_in",
+    "music": "build",
+    "query": "soft plant fibers",
+    "caption": "लकड़ी से बादल तक",
+    "narration": "इतनी पिटाई के बाद, सख्त छाल रुई जैसे मुलायम रेशों में बदल जाती है।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "",
+    "ambience": "village birds",
+    "hush": false,
+    "seconds": 4.6,
+    "move": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "B drops the fluffy fibres into the big turquoise vat and stirs with both arms up to her elbows, the water still clear except for the first white swirls spreading around her hands",
+    "cast": [
+     "B"
+    ],
+    "location": "L2",
+    "lighting": "golden light from above, bright reflections on the milky water",
+    "camera": "pan_up",
+    "music": "tension",
+    "query": "paper pulp vat",
+    "caption": "पर इसे पकड़ें कैसे?",
+    "narration": "नन्ही पोती रेशे टब में घोलती है, और पानी दूध जैसा हो जाता है।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "water splashing",
+    "ambience": "village birds",
+    "hush": false,
+    "seconds": 4.6,
+    "move": "The whole vat of water has turned milky white, B's arms still in the water, now paused and looking down at the cloudy water with a puzzled frown"
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "A lifts a wooden screen frame halfway out of the milky vat, water pouring off its edges, A mouth open, proudly speaking, B leaning in beside her",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L2",
+    "lighting": "bright backlight shining through the wet layer, sparkling water drops",
+    "camera": "pan_up",
+    "music": "peak",
+    "query": "papermaking screen dipping",
+    "caption": "",
+    "narration": "दादी लकड़ी की जाली दूधिया पानी में डुबोकर ऊपर उठाती हैं।",
+    "dialogue": "लो, बन गई पहली परत!",
+    "dialogue_voice": "old_woman",
+    "sfx": "water dripping",
+    "ambience": "village birds",
+    "hush": true,
+    "seconds": 5.2,
+    "move": "A holds the wooden screen fully raised above the vat, water dripping, a perfectly even thin white layer glowing on the mesh, A still mouth open speaking proudly, B's jaw dropped in amazement"
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "A tall stack of wet white sheets under a wooden plank; B sits on top of the plank with her arms crossed like a heavy stone, water squirting out of the sides, A laughing with her hands on her belly",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L2",
+    "lighting": "warm even golden light, soft shadows",
+    "camera": "zoom_out",
+    "music": "release",
+    "query": "pressing wet paper",
+    "caption": "दर्जनों गीली परतें, एक साथ",
+    "narration": "पानी निचोड़ने के लिए पोती खुद भारी पत्थर बनकर बैठ जाती है।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "",
+    "ambience": "village birds",
+    "hush": false,
+    "seconds": 4.0,
+    "move": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "B carefully brushes a damp white sheet flat onto a wooden board with a wide soft brush in bright sun, tongue out in concentration, while A guides her wrist gently from behind, nodding",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L3",
+    "lighting": "strong bright noon sun from above, crisp short shadows",
+    "camera": "pan_right",
+    "music": "build",
+    "query": "paper drying boards",
+    "caption": "अब बस सूरज का इंतज़ार",
+    "narration": "पोती हर गीली शीट ब्रश से तख्ते पर चिपकाकर धूप में सुखाती है।",
+    "dialogue": "",
+    "dialogue_voice": "",
+    "sfx": "brush strokes",
+    "ambience": "light wind",
+    "hush": false,
+    "seconds": 4.3,
+    "move": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "B holds her dry sheet up against the bright sun, glowing white, a rough bark strip in her other hand, beaming with mouth wide open shouting with pride, A behind her wiping a happy tear",
+    "cast": [
+     "A",
+     "B"
+    ],
+    "location": "L3",
+    "lighting": "bright sun behind the paper making it glow, warm rim light on her face",
+    "camera": "zoom_out",
+    "music": "peak",
+    "query": "paper against sunlight",
+    "caption": "",
+    "narration": "कल की सख्त छाल, आज सूरज के सामने चमकता कागज़ है।",
+    "dialogue": "दादी, ये मैंने बनाया!",
+    "dialogue_voice": "girl",
+    "sfx": "",
+    "ambience": "light wind",
+    "hush": true,
+    "seconds": 4.9,
+    "move": ""
+   }
+  ],
+  "fact_flags": [],
+  "characters": "",
+  "genre": "explainer",
+  "headline": "",
+  "subline": ""
+ },
+ "written": "2026-12-11T06:10Z"
+}
