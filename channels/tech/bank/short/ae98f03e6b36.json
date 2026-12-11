@@ -1,0 +1,270 @@
+{
+ "seq": 22,
+ "genre": "list",
+ "idea": "5 free apps that run AI chatbots entirely on your own laptop (Ollama, LM Studio, GPT4All, Jan and llama.cpp), keeping your chats private and offline and potentially replacing a monthly chatbot subscription.",
+ "storyboard": {
+  "logline": "Can a laptop run its own AI chatbot with no internet and no subscription? Yes: five free apps download a model once, then keep every chat private and offline.",
+  "beats": [
+   "A laptop with Wi-Fi off still chats, and five free apps are promised.",
+   "The usual way: chats travel to a distant paid server, now crossed out.",
+   "How local AI works: download a model once, then the laptop's chip does the thinking.",
+   "#5 llama.cpp: the open-source engine under many of these apps.",
+   "#4 Jan: a familiar chat window that keeps everything on the machine.",
+   "#3 GPT4All: answers questions about your own files without uploading them.",
+   "#2 LM Studio: pick a free model from a huge shelf.",
+   "#1 Ollama: one short command wakes a model up.",
+   "Payoff one: chats never leave the laptop, even on a plane.",
+   "Payoff two: a decent laptop could replace the monthly chatbot bill.",
+   "Loop: back to the offline laptop, which was a chatbot all along."
+  ],
+  "title": "Offline AI Chatbots: 5 Free Apps That Run on Your Laptop",
+  "description": "Offline AI chatbots are real: these 5 free apps run right on your laptop.\nOllama, LM Studio, GPT4All, Jan and llama.cpp let you chat with local AI models, no cloud needed.\nYour chats stay private on your own computer, and they keep working with Wi-Fi off.\nWith a decent laptop, a local LLM could replace a paid chatbot subscription.\nSubscribe to Discovery Mosti TECH for tech explained simply.",
+  "hashtags": [
+   "#OfflineAI",
+   "#LocalAI",
+   "#Ollama",
+   "#AIChatbot",
+   "#FreeApps"
+  ],
+  "tags": [
+   "AI chatbot",
+   "free AI apps",
+   "offline AI",
+   "local AI",
+   "run AI on laptop",
+   "private AI chatbot",
+   "local LLM",
+   "Ollama",
+   "LM Studio",
+   "GPT4All",
+   "Jan AI app",
+   "llama.cpp",
+   "free ChatGPT alternative",
+   "offline chatbot app",
+   "AI without internet"
+  ],
+  "social_caption": "These 5 free apps run AI chatbots right on your laptop. No cloud, no monthly bill, and your chats stay private 🔒\nWhich one are you trying first?\n#OfflineAI #LocalAI #Ollama #LMStudio #GPT4All #JanAI #llamacpp #AIChatbot #FreeApps #TechTips",
+  "thumbnail_prompt": "Vertical image: the chunky rounded silver laptop with teal keyboard, big in the center, a large Wi-Fi symbol floating above it crossed out with a bold red X, blank glowing chat bubbles pouring out of the screen, A standing beside it pointing at the laptop with wide delighted eyes, plain teal background with clean empty space at the top.",
+  "thumbnail_text": "NO SUBSCRIPTION NEEDED",
+  "style": "3D animated cartoon, stylized characters with big expressive eyes and simple rounded shapes, bold readable silhouettes, vibrant saturated colours, soft warm lighting, polished animated family film look",
+  "grade": "teal_orange",
+  "music_mood": "curious",
+  "ending": "Your laptop was a chatbot all along.",
+  "cast": [
+   {
+    "id": "A",
+    "name": "curious guide robot",
+    "look": "small friendly guide robot, knee-high, round egg-shaped glossy white body with teal side panels, short stubby arms and legs, big round glowing cyan eyes on a black face screen, signature single bendy antenna topped by a glowing orange bulb, small plain orange backpack with no markings"
+   }
+  ],
+  "locations": [
+   {
+    "id": "L1",
+    "look": "clean modern home desk corner in daytime: plain soft teal wall, light wooden desk, one small orange desk lamp as the accent color, nothing else in the background, bright even daylight"
+   },
+   {
+    "id": "L2",
+    "look": "clean abstract diagram space: smooth gradient teal background with faint grid lines, objects floating in mid-air, glowing orange accents, no horizon, no clutter"
+   },
+   {
+    "id": "L3",
+    "look": "inside a cartoon airplane cabin in daytime: one grey window seat, a fold-down tray table, an oval window showing white clouds and blue sky, simple uncluttered teal-grey interior"
+   }
+  ],
+  "scenes": [
+   {
+    "shot": "medium",
+    "image_prompt": "On the desk, a tall pile of monthly paper bills with small calendar icons and coin symbols sits beside the chunky rounded silver laptop with teal keyboard; five small blank app windows float above the open laptop under a big Wi-Fi symbol crossed out with a bold red X, blank glowing chat bubbles popping out of the screen; A leans in beside the laptop, eyes wide with delight",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "bright daylight from the left, soft shadows, orange glow from the lamp",
+    "camera": "zoom_in",
+    "music": "calm",
+    "query": "offline AI chatbot laptop",
+    "caption": "5 free chatbots that run offline",
+    "narration": "Many people pay monthly for a chatbot. These five free apps run one offline.",
+    "seconds": 4.4,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "A tiny chunky silver laptop far below sends a stream of glowing orange chat dots flying up to a big fluffy cartoon cloud holding a tall server tower; a long paper bill with a coin symbol and a small calendar icon hangs down from the cloud",
+    "cast": [],
+    "location": "L2",
+    "lighting": "cool even light with a red glow on the X",
+    "camera": "pan_up",
+    "music": "build",
+    "query": "cloud server data",
+    "caption": "Most chatbots run on distant servers",
+    "narration": "Usually your chats fly to a company's server, often with a monthly fee.",
+    "seconds": 4.3,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "Cutaway view of the chunky rounded silver laptop: a glowing cube-shaped AI model has just dropped through a single download arrow into the storage drive, and a path of orange dots leads from it to a big square chip that is still dark",
+    "cast": [],
+    "location": "L2",
+    "lighting": "soft teal ambient light, bright orange glow from the chip",
+    "camera": "zoom_in",
+    "music": "build",
+    "query": "laptop chip processing",
+    "caption": "",
+    "narration": "Here's the trick: download a model once, and your laptop's chip does the thinking.",
+    "seconds": 4.4,
+    "move": "Same cutaway, same framing: the orange dots have raced along the path into the big square chip, which now glows bright orange with little thinking sparks rising from it",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "extreme close-up",
+    "image_prompt": "Deep inside the laptop, a small shiny engine of interlocking teal gears and orange pistons spins fast, with thin glowing cables running out of it up to several blank app windows floating above",
+    "cast": [],
+    "location": "L2",
+    "lighting": "warm orange rim light on the gears, dark teal background",
+    "camera": "pan_right",
+    "music": "build",
+    "query": "spinning gears machine",
+    "caption": "#5 llama.cpp, the open-source engine",
+    "narration": "Number five, llama dot C P P, the engine under many of these apps.",
+    "seconds": 4.4,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "The chunky rounded silver laptop on the desk shows a simple chat window with blank speech bubbles going back and forth; a small glowing padlock sits in the screen corner and an unplugged network cable lies beside the laptop",
+    "cast": [],
+    "location": "L1",
+    "lighting": "bright daylight, soft glow from the screen",
+    "camera": "zoom_out",
+    "music": "build",
+    "query": "laptop chat screen",
+    "caption": "#4 Jan keeps chats offline",
+    "narration": "Number four, Jan. A familiar chat window, but everything stays on your machine.",
+    "seconds": 4.1,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "A stack of paper documents slides into a cutaway of the chunky silver laptop instead of up to a crossed-out cloud above it; a blank question bubble hovers by the screen, a friendly orange scanning beam reads the pages inside, and a blank answer bubble pops out of the screen",
+    "cast": [],
+    "location": "L2",
+    "lighting": "cool teal light, warm orange scanning glow",
+    "camera": "pan_left",
+    "music": "build",
+    "query": "scanning documents laptop",
+    "caption": "#3 GPT4All reads your files",
+    "narration": "Number three, GPT4All. Ask questions about your own documents without uploading a single page.",
+    "seconds": 4.4,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "A huge glowing library shelf filled with colorful cube-shaped AI models of different sizes; a giant cartoon mouse cursor hovers along the shelf and touches one orange cube, with the open chunky silver laptop waiting below",
+    "cast": [],
+    "location": "L2",
+    "lighting": "soft overhead light, each cube glowing in its own color",
+    "camera": "pan_right",
+    "music": "tension",
+    "query": "library shelf browsing",
+    "caption": "#2 LM Studio, one-click models",
+    "narration": "Number two, LM Studio. Browse a huge shelf of free models, grab one.",
+    "seconds": 4.1,
+    "move": "Same shelf, same framing: the giant cursor has plucked the orange cube off the shelf, leaving a gap, and is carrying it down toward the open laptop below",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "The chunky silver laptop screen shows a dark command window with one short glowing line of blank dashes; above the keyboard a sleepy round cube-shaped AI model sits with its eyes closed",
+    "cast": [],
+    "location": "L1",
+    "lighting": "dim screen glow turning into a bright orange burst",
+    "camera": "zoom_in",
+    "music": "peak",
+    "query": "typing terminal command",
+    "caption": "#1 Ollama, one command",
+    "narration": "And number one, Ollama. Type one short command, and a model wakes up.",
+    "seconds": 4.1,
+    "move": "Same laptop, same framing: the cube-shaped AI model has snapped its eyes wide open and springs up off the keyboard in a burst of orange sparks",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "The chunky silver laptop on an airplane tray table beside an oval window with clouds below; a clear glowing bubble shield surrounds the laptop, and orange chat dots circle inside the bubble without ever leaving it",
+    "cast": [],
+    "location": "L3",
+    "lighting": "bright sky light from the window, soft teal glow on the bubble",
+    "camera": "pan_left",
+    "music": "release",
+    "query": "laptop on airplane",
+    "caption": "Private even in airplane mode",
+    "narration": "Your chats never leave the machine, and it all works thirty thousand feet up.",
+    "seconds": 4.4,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "A cheerfully tosses a long paper bill with a coin symbol and a small calendar icon into a little trash can beside the desk, while the chunky silver laptop behind pops out blank chat bubbles holding tiny everyday icons: an envelope, a cooking pot, a calendar page",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "warm bright daylight, orange lamp accent",
+    "camera": "zoom_out",
+    "music": "peak",
+    "query": "throwing bill away",
+    "caption": "Just a decent laptop",
+    "narration": "With a decent laptop, that could replace your chatbot bill for many everyday tasks.",
+    "seconds": 3.8,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "Same framing as the opening: the chunky rounded silver laptop with teal keyboard open on the desk under the big Wi-Fi symbol crossed out with a bold red X, blank glowing chat bubbles popping out of the screen; A leans in beside it, eyes wide with delight, giving a happy thumbs-up",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "bright daylight from the left, soft shadows, orange glow from the lamp",
+    "camera": "zoom_in",
+    "music": "release",
+    "query": "happy robot laptop",
+    "caption": "",
+    "narration": "Smart answers, no Wi-Fi, no fee. Your laptop was a chatbot all along.",
+    "seconds": 4.1,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   }
+  ],
+  "headline": "5 Offline Chatbot Apps",
+  "subline": "that skip the monthly bill",
+  "fact_flags": [
+   "Scene 1: 'Most people pay monthly' is unsupported, since most chatbot users are on free tiers; changed to 'Many people'.",
+   "Scene 1 caption: 'zero internet' is inaccurate because models must be downloaded online first; reworded to 'run offline'.",
+   "Scene 2 caption: 'rent a distant server' implied users rent servers; reworded to say chatbots run on distant servers.",
+   "Scene 10: local models need enough RAM and are usually less capable than top cloud models; added that they replace the bill for many everyda"
+  ],
+  "characters": "",
+  "genre": "list"
+ },
+ "written": "2026-12-11T04:32Z"
+}
