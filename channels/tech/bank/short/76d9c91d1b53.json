@@ -1,0 +1,253 @@
+{
+ "seq": 9,
+ "genre": "explainer",
+ "idea": "How a Starlink dish tracks satellites racing overhead without moving: hundreds of tiny antennas shift the timing of their signals so the beam steers electronically, jumping from one satellite to the next.",
+ "storyboard": {
+  "logline": "A flat dish stays locked on satellites racing overhead without ever moving, because hundreds of tiny antennas shift the timing of their signals to steer one beam electronically from satellite to satellite.",
+  "beats": [
+   "A flat dish on a rooftop stays perfectly still while satellites streak across the sky.",
+   "Those satellites fly low and incredibly fast, crossing the sky in minutes.",
+   "A regular dish would need motors to swing around and chase each one.",
+   "Inside the flat dish sits a grid of hundreds of tiny antennas.",
+   "When they all send the same signal at once, their waves stack into one beam pointing straight up.",
+   "When each antenna fires a tiny bit later than its neighbor, the beam tilts.",
+   "Changing those delays moment by moment makes the beam glide along with the moving satellite.",
+   "As one satellite sinks toward the horizon, the beam jumps to the next one in a split second.",
+   "A small computer chip sets every delay, so no gears or motors are needed.",
+   "The dish stays still while the beam does all the moving, hopping from satellite to satellite."
+  ],
+  "title": "Starlink Dish Tracks Satellites Without Ever Moving",
+  "description": "A Starlink dish tracks satellites racing overhead, yet it never moves an inch.\nInside the flat dish, hundreds of tiny antennas work together as a phased array antenna.\nBy shifting the timing of each signal, the beam steers electronically and follows each fast satellite in low Earth orbit.\nWhen one satellite sets, the beam jumps to the next one in a split second.\nSubscribe to Discovery Mosti TECH for tech explained simply.",
+  "hashtags": [
+   "#Starlink",
+   "#PhasedArray",
+   "#SatelliteInternet",
+   "#TechExplained"
+  ],
+  "tags": [
+   "satellite internet",
+   "starlink",
+   "starlink dish",
+   "how starlink works",
+   "how does starlink dish work",
+   "phased array antenna",
+   "phased array explained",
+   "beam steering",
+   "electronic beam steering",
+   "starlink satellites",
+   "low earth orbit satellites",
+   "satellite dish tracking",
+   "how satellite internet works",
+   "starlink dish without moving",
+   "tech explained"
+  ],
+  "social_caption": "This dish talks to satellites flying about 17,000 mph and never moves an inch.\nThe secret: hundreds of tiny antennas and perfect timing. 🛰️\n#Starlink #PhasedArray #SatelliteInternet #TechExplained #SpaceTech #BeamSteering #HowItWorks #Science #Engineering #Technology",
+  "thumbnail_prompt": "Vertical image: A stands on the rooftop L1 beside the flat white rectangular dish, its top cut open to show a glowing grid of tiny gold antennas; a thick bright orange beam bends up from the dish to a chunky satellite streaking overhead with a speed trail; A looks up with wide delighted eyes; deep blue dusk sky with clean empty space at the top of the frame.",
+  "thumbnail_text": "STEERED BY TIMING",
+  "style": "3D animated cartoon, stylized characters with big expressive eyes and simple rounded shapes, bold readable silhouettes, vibrant saturated colours, soft warm lighting, polished animated family film look",
+  "grade": "teal_orange",
+  "music_mood": "curious",
+  "ending": "The beam moves, so the dish doesn't.",
+  "cast": [
+   {
+    "id": "A",
+    "name": "curious robot guide",
+    "look": "small friendly robot about knee-high, round egg-shaped glossy white body, teal face screen with big round glowing cyan eyes, one springy antenna on its head topped with a glowing orange ball (signature feature), short stubby white arms with three-finger hands, rolls on a single black wheel, wears a small bright orange neckerchief"
+   }
+  ],
+  "locations": [
+   {
+    "id": "L1",
+    "look": "flat apartment rooftop at early evening dusk, smooth light-gray concrete floor with a low parapet, deep blue-violet sky with first stars, soft distant rounded city silhouettes, a flat white rectangular satellite dish on a short gray pole tilted gently up at the sky, warm orange glow on the horizon as the accent color"
+   },
+   {
+    "id": "L2",
+    "look": "clean diagram-style cutaway space with a plain soft teal gradient backdrop, the flat white dish shown huge and sliced open, revealing a dark green circuit board covered in a neat grid of tiny gold square antennas, signals drawn as glowing orange ripples and dots"
+   },
+   {
+    "id": "L3",
+    "look": "low orbit above Earth, curved bright blue Earth with white swirls of cloud filling the bottom of the frame, navy-black space with soft stars, chunky stylized boxy satellites with one flat solar wing, glowing orange speed trails as the accent color"
+   }
+  ],
+  "scenes": [
+   {
+    "shot": "wide",
+    "image_prompt": "The flat white rectangular dish on its short pole sits big in the foreground, perfectly still, while three chunky satellites streak fast across the dusk sky leaving orange speed trails; A rolls beside the dish, head tilted up, eyes wide with curiosity",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "cool blue dusk light with warm orange horizon glow from the back",
+    "camera": "zoom_in",
+    "music": "calm",
+    "query": "satellite dish night sky",
+    "caption": "Satellites race. This dish stays still.",
+    "narration": "This flat dish talks to satellites racing across the sky, yet it doesn't move to follow them.",
+    "seconds": 4.9,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "A chunky boxy satellite with one solar wing zooms over the curved blue Earth, bold speed lines and a long glowing orange trail behind it, clouds far below",
+    "cast": [],
+    "location": "L3",
+    "lighting": "bright sunlight from the right, soft blue Earth glow from below",
+    "camera": "pan_right",
+    "music": "calm",
+    "query": "satellite orbiting earth",
+    "caption": "About 17,000 mph, gone in minutes",
+    "narration": "These satellites fly a few hundred miles up, at about seventeen thousand miles an hour.",
+    "seconds": 4.7,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "A chunky old-style round bowl satellite dish on a motorized swivel mount points to the left at a satellite streaking across the dusk sky, gears on the mount starting to whir with motion lines",
+    "cast": [],
+    "location": "L1",
+    "lighting": "cool dusk light with warm orange rim light on the metal",
+    "camera": "pan_left",
+    "music": "build",
+    "query": "motorized satellite dish rotating",
+    "caption": "",
+    "narration": "A regular dish would need motors to swing and chase each one. Exhausting.",
+    "seconds": 4.1,
+    "move": "The same round bowl dish has swung hard to the right on its motorized mount, straining after the satellite that has already raced ahead, gears spinning with motion lines and little puffs of effort around the mount",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "extreme close-up",
+    "image_prompt": "The top of the flat white dish peels open like a lid, revealing hundreds of tiny gold square antennas in a neat grid on a dark green circuit board, each antenna with a small glowing orange dot",
+    "cast": [],
+    "location": "L2",
+    "lighting": "soft even studio light with warm glow from the antennas",
+    "camera": "zoom_in",
+    "music": "build",
+    "query": "circuit board close up",
+    "caption": "Inside: a grid of tiny antennas",
+    "narration": "Instead, peek inside the flat one. It's packed with many tiny antennas in a grid.",
+    "seconds": 4.9,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "Side cutaway of one row of tiny gold antennas, every antenna sending out identical orange ripples at the same moment, the ripples merging into one thick bright beam pointing straight up",
+    "cast": [],
+    "location": "L2",
+    "lighting": "soft teal backdrop light, bright orange glow from the beam",
+    "camera": "pan_up",
+    "music": "build",
+    "query": "radio waves animation",
+    "caption": "In sync: beam points straight out",
+    "narration": "When they all send the same signal together, the little waves stack into one strong beam.",
+    "seconds": 4.9,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "close-up",
+    "image_prompt": "Side cutaway of one row of tiny gold antennas all firing orange ripples at the same instant, the ripples merging into one bright beam pointing straight up",
+    "cast": [],
+    "location": "L2",
+    "lighting": "soft teal backdrop light, orange beam glow sweeping to the right",
+    "camera": "pan_right",
+    "music": "tension",
+    "query": "phased array beam steering",
+    "caption": "Each delay: less than a nanosecond",
+    "narration": "Here's the trick. Fire each antenna a hair later than its neighbor, and the beam tilts.",
+    "seconds": 4.9,
+    "move": "The same row of tiny gold antennas now lights up one after another from left to right, glowing timing dots marching along the row, the staggered orange ripples combining into one bright beam tilted sharply to the right",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "The flat white dish stays perfectly still on its pole while a bright orange beam from it sweeps in a smooth arc across the dusk sky, faint ghost copies of the beam showing its path as it follows a satellite gliding overhead",
+    "cast": [],
+    "location": "L1",
+    "lighting": "deep blue dusk light, glowing orange beam as the main light source",
+    "camera": "pan_left",
+    "music": "silence",
+    "query": "satellite crossing night sky",
+    "caption": "",
+    "narration": "Keep nudging those delays, and the beam glides right along with the speeding satellite.",
+    "seconds": 4.4,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "An orange beam rising from the ground is locked onto one satellite sinking toward the curved edge of Earth, while a second satellite rises into view on the other side",
+    "cast": [],
+    "location": "L3",
+    "lighting": "bright sunlight from the left, vivid orange flash at the handoff",
+    "camera": "zoom_out",
+    "music": "peak",
+    "query": "satellites orbiting Earth",
+    "caption": "Handoff happens in a split second",
+    "narration": "When it's time to switch satellites, the beam just jumps to the next one.",
+    "seconds": 4.7,
+    "move": "The orange beam has snapped away from the sinking satellite and now lands on the second rising satellite with a quick bright flash, the first satellite slipping past Earth's edge",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "medium",
+    "image_prompt": "A points with delight at a small glowing computer chip under the antenna grid, the chip shooting streams of tiny glowing dots to every gold antenna, A's cyan eyes wide and its orange antenna ball glowing",
+    "cast": [
+     "A"
+    ],
+    "location": "L2",
+    "lighting": "soft teal light with warm orange glow from the chip and dots",
+    "camera": "zoom_in",
+    "music": "release",
+    "query": "computer chip glowing",
+    "caption": "A computer sets every delay",
+    "narration": "No gears needed to track, no dish swinging around. Just math and precise timing.",
+    "seconds": 4.4,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   },
+   {
+    "shot": "wide",
+    "image_prompt": "Same rooftop framing as the opening: the flat white dish perfectly still on its pole, satellites streaking across the dusk sky with orange trails, a bright orange beam hopping from one satellite to the next; A rolls beside the dish, waving happily up at the sky",
+    "cast": [
+     "A"
+    ],
+    "location": "L1",
+    "lighting": "cool blue dusk light with warm orange horizon glow from the back",
+    "camera": "zoom_out",
+    "music": "release",
+    "query": "satellite dish dusk",
+    "caption": "Timing does the aiming",
+    "narration": "So the dish stays still. It's the beam that moves, hopping from satellite to satellite.",
+    "seconds": 4.7,
+    "move": "",
+    "dialogue": "",
+    "dialogue_voice": ""
+   }
+  ],
+  "fact_flags": [
+   "Scene 1: Some Starlink dishes have motors to tilt into position, so 'never moves at all' became 'doesn't move to follow them'; tracking itse",
+   "Scene 4: Teardowns of the original dish report over a thousand elements, so 'hundreds' undercounts it; changed to 'many'.",
+   "Scene 5 caption: An in-sync beam points straight out from the dish face, not necessarily straight up.",
+   "Scene 8: Starlink reassigns satellites on a short schedule, often before one nears the horizon; the trigger was reworded.",
+   "Scene 9: Some dishes do have motors, so the claim is narrowed to tracking needing no gears."
+  ],
+  "characters": "",
+  "genre": "explainer",
+  "headline": "",
+  "subline": ""
+ },
+ "written": "2026-12-11T03:56Z"
+}
