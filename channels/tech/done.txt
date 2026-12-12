@@ -84,3 +84,4 @@ How song-recognition apps like Shazam name a tune in seconds: your phone turns t
 Tech news: Gemini Transcribe 1 (source: https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/) | https://youtube.com/shorts/q6BksVqB6gk | 2026-12-10T23:31Z | short
 How streaming video squeezes a whole movie through your internet: most frames save only the pixels that changed since the last picture instead of redrawing the entire image. | https://youtube.com/shorts/nBumGjRLeWg | 2026-12-11T16:29Z | short
 Tech news: GPT-6.3 Astra (source: https://openai.com/index/introducing-gpt-6-3-astra/) | https://youtube.com/shorts/2HRo2327QPQ | 2026-12-11T23:34Z | short
+Copy text straight out of any photo or screenshot with your phone's built-in text recognition (Live Text on iPhone, Google Lens on Android), no typing needed. | https://youtube.com/shorts/DgJ30Jd-za0 | 2026-12-12T16:31Z | short

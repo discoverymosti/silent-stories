@@ -1,7 +1,6 @@
 # Discovery Mosti TECH idea queue: one per line, "genre | idea" (explainer, tip, product, list, myths, hacks, versus, repos, news).
 # The top line is used next. When fewer than 5 are left the AI adds more, and one fresh tech news
 # story (Hacker News front page) is put on top at most once a day.
-tip | Copy text straight out of any photo or screenshot with your phone's built-in text recognition (Live Text on iPhone, Google Lens on Android), no typing needed.
 list | 5 free tools already hidden in your phone that replace paid apps: document scanner, measuring tape, magnifier, QR reader and voice recorder, with the money each one saves.
 myths | 4 tech myths busted: incognito mode does not make you anonymous online, full Wi-Fi bars do not guarantee fast internet, Macs can get malware, and fridge magnets cannot wipe a modern phone's memory.
 hacks | 3 quick Windows tricks anyone can try: Windows+V opens your clipboard history, Windows+Shift+S snips any part of the screen, and Windows+period opens an emoji panel in any text box.
