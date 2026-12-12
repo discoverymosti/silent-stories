@@ -86,3 +86,4 @@ How streaming video squeezes a whole movie through your internet: most frames sa
 Tech news: GPT-6.3 Astra (source: https://openai.com/index/introducing-gpt-6-3-astra/) | https://youtube.com/shorts/2HRo2327QPQ | 2026-12-11T23:34Z | short
 Copy text straight out of any photo or screenshot with your phone's built-in text recognition (Live Text on iPhone, Google Lens on Android), no typing needed. | https://youtube.com/shorts/DgJ30Jd-za0 | 2026-12-12T16:31Z | short
 What really happens in the two seconds after you tap "send" on a message: from your thumb to a phone on the other side of the world. | https://youtu.be/Ezr0luESi7E | 2026-12-12T19:52Z | film
+Tech news: TableTop-Beamer: Atmospheric projection mapping for tabletop board games (source: https://github.com/McFredward/TableTop-Beamer) | https://youtube.com/shorts/rJGUsVc6PZk | 2026-12-12T23:32Z | short
