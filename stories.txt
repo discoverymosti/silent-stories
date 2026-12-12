@@ -7,7 +7,6 @@
 #         (@jasoos, @guddu, @ullu, @mithu, @bhoot, @nani, @robo).
 # The top line is published next. Mix genres to find what your audience likes.
 
-moral | @nani Chintu wants all the mangoes for himself, so Nani tells of a crow who hid every fruit of the forest in his own nest until the branch could not hold it.
 fact | Synchronous fireflies in select dark forests naturally coordinate their bioluminescent blinks, lighting up entire tree canopies in perfectly timed pulses.
 fact | @mithu Breaking news from the sea: an octopus has three hearts and blue blood, and the heart that serves its body pauses while it swims, which is why it prefers to crawl.
 fact | Archerfish hunt insects resting on overhanging branches by shooting high-pressure jets of water out of their mouths with pinpoint accuracy to knock prey into the river.

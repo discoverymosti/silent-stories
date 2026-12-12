@@ -68,5 +68,36 @@
    "hairStyle": "ponytail",
    "pants": true
   }
+ },
+ "Nani Ki Kahaniyan": {
+  "grandmother Nani": {
+   "kind": "old woman",
+   "skin": "#e8c4a0",
+   "hair": "#c8c8c8",
+   "top": "#f3ead3",
+   "bottom": "#f3ead3",
+   "shoes": "#7a1f2b",
+   "hairStyle": "bun",
+   "glasses": true
+  },
+  "grandson Chintu": {
+   "kind": "boy",
+   "skin": "#e0b48a",
+   "hair": "#1a1a1a",
+   "top": "#4f7cac",
+   "bottom": "#4f7cac",
+   "shoes": "#333333",
+   "hairStyle": "spiky"
+  },
+  "crow Kalu": {
+   "kind": "crow",
+   "color": "#1a1a1a",
+   "size": 0.8
+  },
+  "little squirrel": {
+   "kind": "squirrel",
+   "color": "#8b5a2b",
+   "size": 0.7
+  }
  }
 }
