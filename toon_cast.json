@@ -99,5 +99,22 @@
    "color": "#8b5a2b",
    "size": 0.7
   }
+ },
+ "Jungle Ki Khabar": {
+  "parrot reporter Mithu": {
+   "kind": "parrot",
+   "color": "#3cb043",
+   "size": 1.0
+  },
+  "tortoise cameraman Kachhua Kaka": {
+   "kind": "turtle",
+   "color": "#6b7a3a",
+   "size": 1.0
+  },
+  "reef octopus": {
+   "kind": "frog",
+   "color": "#e0603a",
+   "size": 1.1
+  }
  }
 }

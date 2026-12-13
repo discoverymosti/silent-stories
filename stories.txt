@@ -7,7 +7,6 @@
 #         (@jasoos, @guddu, @ullu, @mithu, @bhoot, @nani, @robo).
 # The top line is published next. Mix genres to find what your audience likes.
 
-fact | @mithu Breaking news from the sea: an octopus has three hearts and blue blood, and the heart that serves its body pauses while it swims, which is why it prefers to crawl.
 fact | Archerfish hunt insects resting on overhanging branches by shooting high-pressure jets of water out of their mouths with pinpoint accuracy to knock prey into the river.
 family | A father secretly repairs his daughter's broken school shoes every night with glue and thread, until she finds his own shoes held together the same way.
 heartwarming | A bus conductor notices an old woman counting coins that fall short every morning, and quietly starts tearing her ticket from his own pocket.
