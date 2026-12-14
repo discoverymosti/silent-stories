@@ -7,7 +7,6 @@
 #         (@jasoos, @guddu, @ullu, @mithu, @bhoot, @nani, @robo).
 # The top line is published next. Mix genres to find what your audience likes.
 
-family | A father secretly repairs his daughter's broken school shoes every night with glue and thread, until she finds his own shoes held together the same way.
 heartwarming | A bus conductor notices an old woman counting coins that fall short every morning, and quietly starts tearing her ticket from his own pocket.
 motivational | A vegetable seller's son studies under the street lamp beside his mother's cart, fails the exam once, and returns a year later to hang his result on the cart.
 slice-of-life | During a monsoon power cut, a whole apartment building drifts down to the one flat with a working lantern and ends up sharing dinner on the stairs.
