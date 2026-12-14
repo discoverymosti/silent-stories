@@ -1,17 +1,18 @@
 {
  "v": 3,
- "date": "2026-12-11",
- "videos": 44,
+ "date": "2026-12-14",
+ "videos": 43,
  "lessons": [
-  "Do phrase the title as a plain statement of what happened; avoid yes/no question titles, which drew the fewest views.",
-  "Avoid leading with niche acronyms or jargon; name the outcome in everyday words first and explain the technical term later.",
-  "Do name a specific actor or thing that acted, such as a researcher, company or rule, instead of a generic category of tools.",
-  "Do put a clear, checkable result in the title and first line, such as what changed or improved, and deliver it early."
+  "Do title as a plain statement of what happened or is now true, naming who confirmed or claimed it.",
+  "Avoid question titles and question openings; both question-led videos landed among the least watched.",
+  "Do put an exact count in list-style titles instead of vague plurals like 'tools' or 'myths'.",
+  "Do lead with the concrete result the viewer can picture, not with an explanation of how something works.",
+  "Avoid generic time-saving or tip promises; name the specific outcome and where it happens."
  ],
  "openings": [
-  "A plain statement that something just happened, naming who did it",
-  "A small count of things most people have never tried",
-  "A result stated as fact, followed by its measurable effect",
-  "Something familiar working under a condition that seems impossible"
+  "A named source confirming or claiming something new, stated as fact",
+  "A concrete result stated plainly, with the exact condition where it works",
+  "A small exact number announcing how many items follow",
+  "An outcome that sounds unlikely but is literally true"
  ]
 }
