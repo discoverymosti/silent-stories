@@ -51,5 +51,70 @@
    "glasses": true,
    "size": 0.8
   }
+ },
+ "Robo Chacha": {
+  "robot Robo Chacha": {
+   "kind": "robot",
+   "color": "#3b6fb6",
+   "size": 1.2
+  },
+  "young mechanic Tara": {
+   "kind": "girl",
+   "skin": "#c68e5e",
+   "hair": "#2b1a10",
+   "top": "#f08a24",
+   "bottom": "#f08a24",
+   "shoes": "#5a3b22",
+   "hairStyle": "ponytail",
+   "pants": true
+  }
+ },
+ "Nani Ki Kahaniyan": {
+  "grandmother Nani": {
+   "kind": "old woman",
+   "skin": "#e8c4a0",
+   "hair": "#c8c8c8",
+   "top": "#f3ead3",
+   "bottom": "#f3ead3",
+   "shoes": "#7a1f2b",
+   "hairStyle": "bun",
+   "glasses": true
+  },
+  "grandson Chintu": {
+   "kind": "boy",
+   "skin": "#e0b48a",
+   "hair": "#1a1a1a",
+   "top": "#4f7cac",
+   "bottom": "#4f7cac",
+   "shoes": "#333333",
+   "hairStyle": "spiky"
+  },
+  "crow Kalu": {
+   "kind": "crow",
+   "color": "#1a1a1a",
+   "size": 0.8
+  },
+  "little squirrel": {
+   "kind": "squirrel",
+   "color": "#8b5a2b",
+   "size": 0.7
+  }
+ },
+ "Jungle Ki Khabar": {
+  "parrot reporter Mithu": {
+   "kind": "parrot",
+   "color": "#3cb043",
+   "size": 1.0
+  },
+  "tortoise cameraman Kachhua Kaka": {
+   "kind": "turtle",
+   "color": "#6b7a3a",
+   "size": 1.0
+  },
+  "reef octopus": {
+   "kind": "frog",
+   "color": "#e0603a",
+   "size": 1.1
+  }
  }
 }
