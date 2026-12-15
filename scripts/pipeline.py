@@ -129,7 +129,7 @@ SPEND_LOG = SPEND  # where log_spend writes; a bank run writes its own file (no 
 BANK_DIR = CH_DIR / "bank" / FORMAT
 BANK_WRITE = int(os.getenv("BANK_WRITE") or 0)
 BANK_RESERVE = float(os.getenv("BANK_RESERVE_USD") or 8)  # Claude credit kept for the live uploads
-BANK_LIVE = ("news", "repos", "idiom", "choice", "job")  # written on the day, never from the bank
+BANK_LIVE = ("news", "repos", "idiom", "choice", "job", "hidden", "spec", "ai")  # written on the day, never from the bank
 # the Hindi channel's Shorts in its own three formats, in turn (0 = the old mix of genres, facts and series)
 FORMAT_MIX = (os.getenv("FORMAT_MIX") or "1").strip() == "1"
 PAID = False  # decided once per run by decide_tier()
@@ -559,6 +559,24 @@ company drama (hirings, firings, feuds), opinion essays, or headlines too vague 
 Return ONLY JSON: {{"pick": number}}  (the headline's number, or -1 if none qualifies)"""
 
 
+# the Tech channel's own Short formats (FORMAT_MIX), taken in turn; the daily news Short stays as it is
+TECH_FORMATS = {
+    "hidden": "what is that tiny thing for?: ONE small detail on everyday tech that people see daily but never "
+              "think about (the bumps on the F and J keys, the tiny hole next to a phone camera, the cylinder on a "
+              "laptop charger cable, the holes in an airplane window, the arrow on a USB plug, the dots around a "
+              "car windscreen); scene 1 zooms in and asks the question, then the hidden job is revealed step by "
+              "step with a cutaway, and the last scene shows what would go wrong without it",
+    "spec": "one number decoded: ONE number printed on tech boxes and adverts (mAh, Hz, nits, watts, GHz, IP68, "
+            "Wi-Fi 6, USB-C speeds, megapixels, GB of RAM); what it really measures, shown visually, when a bigger "
+            "number really helps and when it is only marketing, ending in a one-line rule for shoppers",
+    "ai": "why AI does that: ONE odd, well-documented behaviour of AI chatbots (miscounting the letters in a "
+          "word, confidently inventing facts, forgetting the start of a long chat, giving a different answer to "
+          "the same question, being bad at exact maths, a knowledge cut-off date) and the simple reason inside "
+          "the model (tokens, predicting the next word, the context window, random sampling), ending in a "
+          "practical tip; only well-established explanations",
+}
+
+
 TECH_RULES = """TECH CHANNEL RULES ("{channel}" explains technology to everyone, without words)
 - Genres: "explainer" = how a technology works; "news" = a real recent tech story (state only what the
   headline says, add general background you are sure of, never invent numbers, dates, names or quotes);
@@ -575,6 +593,9 @@ TECH_RULES = """TECH CHANNEL RULES ("{channel}" explains technology to everyone,
   the narration says exactly where to tap or what to press; only features you are sure exist.
   "versus" = two technologies compared fairly (how each works, what each is better at, who each suits);
   no winner unless the facts are clear.
+  "hidden" = {hidden}.
+  "spec" = {spec}.
+  "ai" = {ai}.
   "deepdive" = the weekly long video: one technology explained properly (see STORY RULES).
   "repos" = a "list" video about free open-source projects on GitHub that replace paid apps, built ONLY
   from the REAL PROJECTS block at the end of this prompt (see there).
@@ -703,6 +724,14 @@ def refill_queue(min_left: int = 2 if FILM else 5) -> None:
             '(exactly this text as the idea: "Free open-source projects on GitHub that replace paid apps"; the '
             'pipeline supplies the real projects) and the rest "product" '
             '(what a kind of product or a well-known launch does and why it matters). Only facts you are sure of.')
+        if FORMAT_MIX and not FILM:  # the channel's own formats instead of the "how X works" every channel posts
+            prompt = re.sub(r'\nGenres for this tech channel: .*?Only facts you are sure of\.',
+                            '\nThe "genre" of every idea is one of our three formats, taken in turn (hidden, spec, ai, '
+                            'hidden, spec, ai, ...):\n' + "\n".join(f'- "{k}": {v}' for k, v in TECH_FORMATS.items())
+                            + '\nEach idea names its exact detail, number or AI behaviour, about things people in the '
+                            'USA use every day. Only facts you are sure of.', prompt, flags=re.S)
+            if '"spec":' not in prompt:
+                print("  note: the format mix could not be put in the refill prompt")
     else:  # entertainment channel: all kinds of stories, never a queue of look-alike tear-jerkers
         prompt = prompt.replace(
             'Mix genres: about half "story" (emotional micro-drama), a quarter "explainer" (how something '
@@ -2086,7 +2115,7 @@ def storyboard(genre: str, idea: str) -> dict:
         prompt = prompt.replace('("story" = emotional micro-drama / short film, "explainer" = how something\n'
                                 '                  works, "fact" = surprising true fact told visually)',
                                 "(see TECH CHANNEL RULES)").replace(
-            "VISUAL RULES", TECH_RULES.format(channel=CHANNEL_NAME, tech_visuals=TECH_VISUALS_TOON if ANIMATED else TECH_VISUALS) + "\nVISUAL RULES", 1).replace(
+            "VISUAL RULES", TECH_RULES.format(channel=CHANNEL_NAME, **TECH_FORMATS, tech_visuals=TECH_VISUALS_TOON if ANIMATED else TECH_VISUALS) + "\nVISUAL RULES", 1).replace(
             "invites viewers to subscribe for more silent stories", f"invites viewers to subscribe to {CHANNEL_NAME}")
         # the shared prompt is written for emotional micro-dramas: TECH gets explainer wording instead
         for old, new in TECH_WORDING:

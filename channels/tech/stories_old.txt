@@ -1,0 +1,14 @@
+# Tech ideas in the old mix, set aside on 2026-12-15 when the Shorts switched to the three formats (hidden, spec, ai).
+hacks | 3 quick Windows tricks anyone can try: Windows+V opens your clipboard history, Windows+Shift+S snips any part of the screen, and Windows+period opens an emoji panel in any text box.
+versus | 2.4 GHz versus 5 GHz Wi-Fi: the slower band slips through walls and reaches farther, while the faster band carries more data but fades quickly across rooms.
+repos | Free open-source projects on GitHub that replace paid apps
+explainer | How a local AI chatbot runs entirely on your laptop: billions of model numbers are compressed small enough to fit in memory, and the chip predicts each answer one word-piece at a time without ever touching the internet.
+explainer | How noise-cancelling headphones erase the roar of a plane: tiny microphones hear the incoming sound wave and the speaker fires its exact mirror-image wave, so the two cancel out before reaching your ear.
+explainer | How a projector turns a chip smaller than a stamp into a wall-sized picture: in DLP projectors, over a million microscopic mirrors tilt on and off thousands of times per second to paint every pixel with light.
+explainer | How your touchscreen feels your finger without any buttons: an invisible grid of electrodes under the glass detects the tiny electrical change your skin causes and pinpoints the exact crossing where you touched.
+tip | Run a free AI chatbot completely offline: install a free app like LM Studio or Ollama, download a small model once, switch off Wi-Fi, and watch it keep answering your questions privately on your own computer.
+list | 5 free open-weight AI models you can run on an ordinary laptop (Llama, Mistral, Gemma, Phi and Qwen) and what each is best at, saving you a monthly chatbot subscription fee.
+myths | 4 AI myths busted: local AI needs the internet, you need a giant gaming PC to run a chatbot, AI chatbots look up live facts every time you ask, and a bigger model always gives better answers.
+hacks | 3 quick phone tricks anyone can try: tap the back of your phone to trigger a shortcut, pin one app to the screen before lending your phone to someone, and shrink the whole screen into one-handed mode.
+versus | OLED versus LCD screens: OLED pixels each make their own light and switch fully off for true black, while LCD shines one backlight through liquid crystal shutters. Here is what each does better for battery, brightness and price.
+repos | Free open-source projects on GitHub that replace paid apps
