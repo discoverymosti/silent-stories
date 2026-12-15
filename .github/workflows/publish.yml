@@ -160,6 +160,8 @@ jobs:
           # Only its one-off "explainer" and "fact" Shorts are drawn by code (scripts/diagram), as on TECH; 0 = never
           DIAGRAMS: ${{ vars.DIAGRAMS || '1' }}
           FACT_DIAGRAMS: ${{ vars.FACT_DIAGRAMS || '0' }}
+          # the Shorts in the channel's own three formats (idiom, choice, job); 0 = the old mix of genres, facts and series
+          FORMAT_MIX: ${{ vars.FORMAT_MIX || '1' }}
           # stories and series as animated cartoons drawn by code (scripts/diagram/toon.html); 0 = AI pictures as before
           TOON: ${{ vars.TOON || '1' }}
           # style test: every other Short in a semi-realistic painted look until this date, to compare views
