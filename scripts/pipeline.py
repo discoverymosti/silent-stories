@@ -129,7 +129,9 @@ SPEND_LOG = SPEND  # where log_spend writes; a bank run writes its own file (no 
 BANK_DIR = CH_DIR / "bank" / FORMAT
 BANK_WRITE = int(os.getenv("BANK_WRITE") or 0)
 BANK_RESERVE = float(os.getenv("BANK_RESERVE_USD") or 8)  # Claude credit kept for the live uploads
-BANK_LIVE = ("news", "repos")  # written on the day, never ahead
+BANK_LIVE = ("news", "repos", "idiom", "choice", "job")  # written on the day, never from the bank
+# the Hindi channel's Shorts in its own three formats, in turn (0 = the old mix of genres, facts and series)
+FORMAT_MIX = (os.getenv("FORMAT_MIX") or "1").strip() == "1"
 PAID = False  # decided once per run by decide_tier()
 CLAUDE_FAILS = 0  # Claude calls that failed this run (a bank run keeps only screenplays Claude wrote)
 # $ per million input / output tokens, for the spend log (an unknown model is costed as the dearest)
@@ -418,6 +420,20 @@ def uploaded_within(hours: float) -> bool:
 
 # Main (entertainment) channel: every kind of story, not only tear-jerkers. genre -> what it should feel like
 STORY_GENRES = {
+    # the Hindi channel's own formats (FORMAT_MIX): what thousands of other AI channels do not make
+    "idiom": "muhavare ki kahani: an original story whose last scene reveals a real, well-known Hindi idiom or "
+             "proverb (muhavara or kahavat) that the whole story was secretly about; the narrator says the idiom in "
+             "the last line and its caption shows it in Devanagari with a 4-6 word meaning; the story makes the old "
+             "saying feel fresh (funny, tense or clever), the idiom is real and used correctly, and it is never "
+             "named before the end",
+    "choice": "aap kya karte?: a tense, everyday dilemma (honesty, loyalty, courage, money) that stops at a hard "
+              "choice in the third-to-last scene: the narrator asks the viewer 'Aap kya karte? A ... ya B ...?' "
+              "and asks them to answer in the comments before watching on; then the hero chooses, and the last "
+              "scene shows a surprising result that makes both choices worth arguing about",
+    "job": "an unsung Indian job: a gripping, ticking-clock moment from the working day of a real Indian job "
+           "(railway pointsman, dabbawala, lighthouse keeper, hill-station postman, ferryman, lineman in a storm, "
+           "night-bus driver, lift operator, tea picker, firefighter, signal man); authentic work details, tools "
+           "and places, a race against time and a clever save; invented people, no real names or events",
     "comedy": "a funny situation that keeps escalating, visual gags, a punchline twist at the end; light and playful",
     "mystery": "something strange happens, clues appear one by one, and the last scenes reveal a surprising answer",
     "thriller": "danger and a race against time, rising tension, a narrow escape or a sharp twist; no gore",
@@ -702,11 +718,29 @@ def refill_queue(min_left: int = 2 if FILM else 5) -> None:
             "a gasp, a reveal, a win, a lesson, a tear).\nVary the heroes and settings too: children, elders, "
             "workers, inventors, travellers, animals, robots, objects that come alive; city, village, sea, space, "
             "past and future. At most one idea about a stray animal being rescued or befriended.")
+        if FORMAT_MIX and not FILM:  # the channel's own formats instead of what every AI channel posts
+            prompt = re.sub(r'"genre" is one of: .*?different genres as possible: no two ideas in a row share a '
+                            r'genre and "emotional" appears at most twice\.',
+                            'The "genre" of every idea is one of our three formats, taken in turn (idiom, choice, job, '
+                            'idiom, choice, job, ...):\n- "idiom": ' + STORY_GENRES["idiom"] + '\n- "choice": '
+                            + STORY_GENRES["choice"] + '\n- "job": ' + STORY_GENRES["job"] + '\nAll ideas are set in '
+                            'India with Indian characters, everyday places and real details; each idea names its idiom, '
+                            'its dilemma or its job. Our best Shorts so far were tense, ticking-clock stories (a '
+                            'night-train driver with ninety seconds to stop a train; a boy trading his pencils one a '
+                            'day): every idea has that pull.', prompt, flags=re.S)
+            prompt = prompt.replace("for a global audience (any country; universal emotions)",
+                                    "for a Hindi-speaking audience in India").replace(
+                "\nVary the heroes and settings too: children, elders, workers, inventors, travellers, animals, robots, "
+                "objects that come alive; city, village, sea, space, past and future. At most one idea about a stray "
+                "animal being rescued or befriended.", "\nVary the heroes and places across India: children, elders, "
+                "workers, women and men, city, town, village, hills, coast.")
+            if '"idiom":' not in prompt:
+                print("  note: the format mix could not be put in the refill prompt")
         try:
             shows = json.loads((CH_DIR / "series.json").read_text(encoding="utf-8"))
         except (OSError, ValueError):
             shows = {}
-        if shows and not FILM:
+        if shows and not FILM and not FORMAT_MIX:
             # the channel's programme: about half the Shorts are episodes of its series, the rest one-off stories
             prompt += ("\nOur recurring series:\n" + "\n".join(
                 f'- "@{k}" (genre "{v.get("genre", "comedy")}") = {v.get("pitch", v.get("title", k))}' for k, v in shows.items())

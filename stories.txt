@@ -3,15 +3,7 @@
 #         adventure, action, survival, slice-of-life, coming-of-age, motivational, heartwarming, emotional,
 #         tragedy, revenge, moral, historical
 # other formats: explainer (how it works), fact (surprising true fact)
+# the channel's own formats (FORMAT_MIX, the default): idiom (story revealing a Hindi muhavara), choice (aap kya karte?), job (unsung Indian job)
 # A line that starts with @key after the genre is an episode of that series in series.json
 #         (@jasoos, @guddu, @ullu, @mithu, @bhoot, @nani, @robo).
 # The top line is published next. Mix genres to find what your audience likes.
-
-motivational | A vegetable seller's son studies under the street lamp beside his mother's cart, fails the exam once, and returns a year later to hang his result on the cart.
-slice-of-life | During a monsoon power cut, a whole apartment building drifts down to the one flat with a working lantern and ends up sharing dinner on the stairs.
-coming-of-age | A twelve-year-old boy is trusted to run his family's tea stall alone for one day, and learns why his father never lets a hungry customer leave unpaid for.
-action | A delivery boy on a rattling bicycle chases a thief's scooter through a crowded bazaar, over rooftops and across a moving train's shadow, to return a stolen wedding necklace.
-survival | A young shepherd caught in a sudden mountain snowstorm keeps his three lambs alive through the night inside a hollow he digs with his hands.
-revenge | A sweet-maker cheated by a crooked landlord bakes him a box of his finest laddoos, each one hiding a copy of the rent receipts the landlord swore did not exist.
-tragedy | An old clockmaker winds every clock in his shop each morning for his late wife who loved their chime, until a little girl asks to learn the winding.
-historical | A century ago, a village postman walks three days through monsoon floods to deliver one letter, never knowing it holds the news that the railway is coming.
