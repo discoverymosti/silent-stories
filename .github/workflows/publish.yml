@@ -118,7 +118,7 @@ jobs:
           pip install -r requirements.txt
           [ "${{ inputs.bank_write || '0' }}" = "0" ] || exit 0  # a bank run writes text only
           # code-drawn scenes (DIAGRAMS): drawn in the runner's own Chrome; a small Chromium only if that is missing
-          if [ "${{ vars.DIAGRAMS || '1' }}" = "1" ] || [ "${{ vars.TOON || '1' }}" = "1" ]; then
+          if [ "${{ vars.DIAGRAMS || '1' }}" = "1" ] || [ "${{ vars.MAIN_TOON || '0' }}" = "1" ]; then
             pip install "playwright>=1.48" || true
             command -v google-chrome >/dev/null || timeout 240 python -m playwright install chromium || true
           fi
@@ -154,18 +154,19 @@ jobs:
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
           GEMINI_IMAGE_MODEL: ${{ vars.GEMINI_IMAGE_MODEL }}
           VISUAL_MODE: ${{ vars.VISUAL_MODE || 'ai' }}
-          # the entertainment channel is drawn in 2D for every video (a series or genre may refine the 2D look)
-          VISUAL_STYLE: ${{ vars.VISUAL_STYLE || '2d' }}
-          # this is the story channel: 2D cartoon pictures with characters for every story and series episode.
+          # the entertainment channel's look: realistic film pictures for every video (invented people, never a
+          # real person). MAIN_LOOK=2d (or another drawn look) brings the cartoons back
+          VISUAL_STYLE: ${{ vars.MAIN_LOOK || 'real' }}
+          # this is the story channel: realistic pictures with characters for every story and series episode.
           # Only its one-off "explainer" and "fact" Shorts are drawn by code (scripts/diagram), as on TECH; 0 = never
           DIAGRAMS: ${{ vars.DIAGRAMS || '1' }}
           FACT_DIAGRAMS: ${{ vars.FACT_DIAGRAMS || '0' }}
           # the Shorts in the channel's own three formats (idiom, choice, job); 0 = the old mix of genres, facts and series
           FORMAT_MIX: ${{ vars.FORMAT_MIX || '1' }}
-          # stories and series as animated cartoons drawn by code (scripts/diagram/toon.html); 0 = AI pictures as before
-          TOON: ${{ vars.TOON || '1' }}
+          # stories as cartoons drawn by code (scripts/diagram/toon.html): off with the realistic look; MAIN_TOON=1 brings it back
+          TOON: ${{ vars.MAIN_TOON || '0' }}
           # style test: every other Short in a semi-realistic painted look until this date, to compare views
-          # no second look is being tried: every Short is the 2D cartoon (set the variable to test another style)
+          # no second look is being tried (set the variable to test another style)
           STYLE_TEST: ${{ vars.STYLE_TEST }}
           STYLE_TEST_UNTIL: ${{ vars.STYLE_TEST_UNTIL || '2026-12-12' }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
