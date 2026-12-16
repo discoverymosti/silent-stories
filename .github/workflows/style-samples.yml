@@ -5,7 +5,7 @@ name: Style samples
 
 on:
   push:
-    paths: [style-samples/request.txt]
+    paths: [style-samples/request.txt, style-samples/pose-request.txt]
 
 permissions:
   contents: write
@@ -16,6 +16,8 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 2
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
@@ -24,10 +26,16 @@ jobs:
         env:
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
-          VISUAL_STYLE: real
-        run: python scripts/style_samples.py
+          VISUAL_STYLE: ${{ vars.MAIN_LOOK || 'madhubani' }}
+        run: |
+          if git diff --name-only HEAD~1 HEAD | grep -q pose-request; then
+            command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null; }
+            python scripts/pose_sample.py
+          else
+            python scripts/style_samples.py
+          fi
       - name: Save
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add style-samples/*.jpg && git commit -qm "style samples [skip ci]" && git pull -q --rebase && git push -q || echo "nothing new"
+          git add style-samples/*.jpg style-samples/*.mp4 2>/dev/null; git diff --cached --quiet || git commit -qm "style samples [skip ci]" && git pull -q --rebase && git push -q || echo "nothing new"

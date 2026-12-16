@@ -1952,7 +1952,7 @@ def match_pictures(sb: dict, idea: str) -> None:
     keys = ("narration", "dialogue", "caption", "image_prompt", "cast", "location", "shot")
     try:
         fix = json.loads(_strip_fences(ask_ai(PICTURE_MATCH_PROMPT.format(
-            channel=CHANNEL_NAME, idea=idea, moves="10 to 12" if LONG_FILM else "5 or 6" if FILM else "3",
+            channel=CHANNEL_NAME, idea=idea, moves=MOVES_ASKED,
             cast=json.dumps([{k: c.get(k) for k in ("id", "name")} for c in sb.get("cast") or []
                              if isinstance(c, dict)], ensure_ascii=False),
             locations=json.dumps([{k: l.get(k) for k in ("id", "look")} for l in sb.get("locations") or []
@@ -2934,7 +2934,10 @@ def frame_check(sb: dict, imgs: list[Path], sources: dict, seed: int, only: set 
 
 
 # how many scenes of a video get a second pose drawn (each costs one more picture of the free daily allowance)
-MOTION_SHOTS = int(os.getenv("MOTION_SHOTS") or (6 if FILM else 3))
+# the folk-painting look moves its characters in most scenes of a Short (painted key poses, like a moving
+# picture-scroll); each pose is one more picture from the free daily allowance (about 150 of 10,000)
+MOTION_SHOTS = int(os.getenv("MOTION_SHOTS") or (6 if FILM else 7 if ONE_LOOK else 3))
+MOVES_ASKED = "10 to 12" if LONG_FILM else "5 or 6" if FILM else "6 or 7" if ONE_LOOK else "3"
 
 
 def second_poses(sb: dict, imgs: list[Path], sources: dict, seed: int, skip: set | None = None) -> dict[int, Path]:
