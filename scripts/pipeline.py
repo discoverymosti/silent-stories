@@ -1651,24 +1651,29 @@ def ask_ai(prompt: str, creative: bool = True) -> str:
 CODING_KEY = os.getenv("AIREITER_CODING_KEY", "").strip()
 CODING_MODEL = os.getenv("CODING_MODEL") or "claude-sonnet-5-5"
 CODING_URL = os.getenv("CODING_URL") or "https://aireiter.com/api/coding"
+CODING_MAX_TOKENS = int(os.getenv("CODING_MAX_TOKENS") or 64000)
 _coding_off = False
 
 
 def ask_coding_plan(prompt: str) -> str:
     global _coding_off
     import anthropic
-    client = anthropic.Anthropic(api_key=CODING_KEY, base_url=CODING_URL, max_retries=1, timeout=300,
+    client = anthropic.Anthropic(api_key=CODING_KEY, base_url=CODING_URL, max_retries=1, timeout=900,
                                  default_headers={"Authorization": f"Bearer {CODING_KEY}"})
     try:
-        msg = client.messages.create(model=CODING_MODEL, max_tokens=16000,
-                                     system="Reply with valid JSON only, no other text.",
-                                     messages=[{"role": "user", "content": prompt}])
+        # streamed, with room for a whole film screenplay (16000 tokens cut long answers off)
+        with client.messages.stream(model=CODING_MODEL, max_tokens=CODING_MAX_TOKENS,
+                                    system="Reply with valid JSON only, no other text.",
+                                    messages=[{"role": "user", "content": prompt}]) as stream:
+            msg = stream.get_final_message()
     except anthropic.APIStatusError as e:
         if e.status_code in (401, 402, 403, 429):
             _coding_off = True
         raise
     if msg.stop_reason == "refusal":
         raise RuntimeError("declined this prompt")
+    if msg.stop_reason == "max_tokens":
+        raise RuntimeError(f"the answer was cut off at {CODING_MAX_TOKENS} tokens")
     text = next((b.text for b in msg.content if b.type == "text"), "")
     json.loads(_strip_fences(text))
     print(f"  answer by Coding Plan {CODING_MODEL}")

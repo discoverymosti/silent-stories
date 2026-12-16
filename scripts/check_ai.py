@@ -43,6 +43,15 @@ elif os.getenv("ANTHROPIC_API_KEY"):  # paid tier off: one tiny call (well under
     except Exception as e:  # noqa: BLE001 - a probe must never fail the check
         rows.append(("text", "claude", f"FAIL {' '.join(str(e).split())[:120]}"))
 
+if p.CODING_KEY:  # AIReiter Coding Plan: the story writer once the Claude key has expired
+    try:
+        p.ask_coding_plan(PROMPT)
+        rows.append(("text", "aireiter coding", f"OK ({p.CODING_MODEL})"))
+    except Exception as e:  # noqa: BLE001 - a probe must never fail the check
+        rows.append(("text", "aireiter coding", f"FAIL {' '.join(str(e).split())[:160]}"))
+else:
+    rows.append(("text", "aireiter coding", "no AIREITER_CODING_KEY secret"))
+
 if os.getenv("GEMINI_API_KEY"):
     try:
         p.ask_gemini(PROMPT)
