@@ -5,7 +5,7 @@ name: Style samples
 
 on:
   push:
-    paths: [style-samples/request.txt, style-samples/pose-request.txt, style-samples/check-request.txt]
+    paths: [style-samples/request.txt, style-samples/pose-request.txt, style-samples/check-request.txt, style-samples/vidu-request.txt]
 
 permissions:
   contents: write
@@ -27,9 +27,12 @@ jobs:
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          VIDU_API_KEY: ${{ secrets.VIDU_API_KEY }}
           VISUAL_STYLE: ${{ vars.MAIN_LOOK || 'madhubani' }}
         run: |
-          if git diff --name-only HEAD~1 HEAD | grep -q check-request; then
+          if git diff --name-only HEAD~1 HEAD | grep -q vidu-request; then
+            python scripts/vidu_check.py
+          elif git diff --name-only HEAD~1 HEAD | grep -q check-request; then
             command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null; }
             python scripts/check_sample.py
           elif git diff --name-only HEAD~1 HEAD | grep -q pose-request; then

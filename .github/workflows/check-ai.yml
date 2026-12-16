@@ -38,6 +38,8 @@ jobs:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          AIREITER_CODING_KEY: ${{ secrets.AIREITER_CODING_KEY }}
+          CODING_MODEL: ${{ vars.CODING_MODEL }}
           AI_TIER: ${{ vars.AI_TIER || 'auto' }}
           PAID_UNTIL: ${{ vars.PAID_UNTIL }}
           PAID_MIN_REVENUE_USD: ${{ vars.PAID_MIN_REVENUE_USD }}
