@@ -118,7 +118,7 @@ jobs:
           pip install -r requirements.txt
           [ "${{ inputs.bank_write || '0' }}" = "0" ] || exit 0  # a bank run writes text only
           # code-drawn scenes (DIAGRAMS): drawn in the runner's own Chrome; a small Chromium only if that is missing
-          if [ "${{ vars.DIAGRAMS || '1' }}" = "1" ] || [ "${{ vars.MAIN_TOON || '1' }}" = "1" ]; then
+          if [ "${{ vars.DIAGRAMS || '1' }}" = "1" ] || [ "${{ vars.MAIN_TOON || '0' }}" = "1" ]; then
             pip install "playwright>=1.48" || true
             command -v google-chrome >/dev/null || timeout 240 python -m playwright install chromium || true
           fi
@@ -163,9 +163,9 @@ jobs:
           FACT_DIAGRAMS: ${{ vars.FACT_DIAGRAMS || '0' }}
           # the Shorts in the channel's own three formats (idiom, choice, job); 0 = the old mix of genres, facts and series
           FORMAT_MIX: ${{ vars.FORMAT_MIX || '1' }}
-          # Shorts as moving cartoons drawn by code (scripts/diagram/toon.html), painted in the Madhubani look;
-          # MAIN_TOON=0 = still AI paintings with camera moves instead (films always use AI paintings)
-          TOON: ${{ vars.MAIN_TOON || '1' }}
+          # Shorts as detailed AI Madhubani paintings that move (painted key poses, camera moves). MAIN_TOON=1 =
+          # simple cartoons drawn by code instead (scripts/diagram/toon.html, painted with a Madhubani skin)
+          TOON: ${{ vars.MAIN_TOON || '0' }}
           # style test: every other Short in a semi-realistic painted look until this date, to compare views
           # no second look is being tried (set the variable to test another style)
           STYLE_TEST: ${{ vars.STYLE_TEST }}
