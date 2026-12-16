@@ -389,7 +389,8 @@ class ToonStudio(Studio):
             self.page.on("console", lambda m: self.errors.append(m.text) if "error" in m.text.lower() else None)
             self.page.on("pageerror", lambda e: self.errors.append(str(e)))
             self.page.goto((HERE / "toon.html").as_uri())
-            self.page.evaluate("o => setup(o)", {"fonts": _font_urls(self.fonts_dir, self.devanagari)})
+            self.page.evaluate("o => setup(o)", {"fonts": _font_urls(self.fonts_dir, self.devanagari),
+                                                  "skin": os.getenv("TOON_SKIN", "")})
         except Exception:
             self._pw.stop()
             raise

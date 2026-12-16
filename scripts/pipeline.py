@@ -4278,6 +4278,7 @@ def toon_scenes(sb: dict, work: Path, lengths: list[float]) -> dict[int, Path]:
         (work / "toon.json").write_text(json.dumps({"cast": cast, "scenes": specs}, indent=1, ensure_ascii=False),
                                         encoding="utf-8")
         drawn, t0 = {}, 0.0
+        os.environ["TOON_SKIN"] = "madhubani" if ONE_LOOK else ""  # the moving cartoon painted as folk art
         with dg.ToonStudio(0, FONTS_DIR, "devanagari" in FONT.lower()) as studio:
             for i, (s, spec, L) in enumerate(zip(scenes, specs, lengths)):
                 part = work / f"scene_{i:02d}.mp4"
