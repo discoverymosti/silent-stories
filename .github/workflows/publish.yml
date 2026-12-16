@@ -173,7 +173,8 @@ jobs:
           AIREITER_CODING_KEY: ${{ secrets.AIREITER_CODING_KEY }}  # empty: stories use ANTHROPIC_API_KEY; VIDU_API_KEY is for video only
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           FREESOUND_API_KEY: ${{ secrets.FREESOUND_API_KEY }}
-          SOUND_FX: ${{ vars.SOUND_FX }}
+          # no sound effects either (the owner hears them as noise): only the voice and the music; 1 = effects back
+          SOUND_FX: ${{ vars.SOUND_FX || '0' }}
           # the background of every scene (street, rain, room) was heard as noise under the voice: off; 1 = on
           AMBIENCE: ${{ vars.AMBIENCE || '0' }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
