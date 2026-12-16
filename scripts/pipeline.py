@@ -206,8 +206,9 @@ NO_TEXT = ("No text, no letters, no captions, no speech bubbles, no signs or pap
            "no logos, no watermark, no brand names, "
            "no real celebrities, no copyrighted characters.")
 
-# One animated look for the whole channel: every video is a cartoon, never real or photorealistic people.
-# VISUAL_STYLE = one of the names below, your own style description, or "real" for the old live-action look.
+# One look for the whole channel. VISUAL_STYLE = one of the drawn looks below, your own style description, or
+# "real" for the realistic film look (the entertainment channel's look since 16 Dec 2026). Every face is made up:
+# never a real or famous person.
 STYLES = {
     "cartoon": "3D animated cartoon, stylized characters with big expressive eyes and simple rounded shapes, "
                "bold readable silhouettes, vibrant saturated colours, soft warm lighting, "
@@ -284,6 +285,36 @@ def next_story() -> tuple[str, str] | None:
             genre, idea = "story", genre
         return genre.strip().lower(), idea.strip()
     return None
+
+
+REAL_STYLE = "cinematic film still, 35mm lens, soft natural light, shallow depth of field, gentle film grain"
+_TOON_WORDS = re.compile(r"\b(?:(?:2D|3D|hand-drawn|cel-shaded|flat|stylized|stylised|animated|chunky)[ -])*"
+                         r"(?:cartoon|anime|animation|animated|illustration|claymation)(?: character| style| look)?[ ,]*",
+                         re.I)
+
+
+def realify(sb: dict) -> dict:
+    """A screenplay written for the old cartoon look (stored ahead, or recorded) shot in the realistic look:
+    the drawn style goes and the cartoon words come out of its characters, places and pictures."""
+    if ANIMATED or not isinstance(sb, dict):
+        return sb
+    if not sb.get("style") or _TOON_WORDS.search(sb["style"]) or "outline" in sb["style"].lower():
+        sb["style"] = REAL_STYLE
+
+    def clean(t):
+        if isinstance(t, dict):
+            return {k: v if k == "style" else clean(v) for k, v in t.items()}
+        if isinstance(t, list):  # a tag or hashtag that only says "animated" goes
+            return [clean(v) for v in t if not (isinstance(v, str) and len(v) < 40
+                                                and re.search(r"animat|cartoon|anime", v, re.I))]
+        if not isinstance(t, str):
+            return t
+        t = re.sub(r"#\w*(?:animat|cartoon|anime)\w*\s?", "", t, flags=re.I)
+        return re.sub(r"[ \t]{2,}", " ", _TOON_WORDS.sub("", t)).strip(" ,")
+    style = sb["style"]
+    sb = clean(sb)
+    sb["style"] = style
+    return sb
 
 
 def bank_file(idea: str) -> Path:
@@ -4860,7 +4891,7 @@ def main() -> int:
     print(f"[{genre}] {idea}")
 
     OUT.mkdir(exist_ok=True)
-    sb = sb or storyboard(genre, idea)
+    sb = realify(sb) if sb else storyboard(genre, idea)
     (OUT / "storyboard.json").write_text(json.dumps(sb, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"Title: {sb['title']}  ({len(sb['scenes'])} scenes, mood {sb.get('music_mood')})")
 
