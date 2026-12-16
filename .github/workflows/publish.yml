@@ -163,7 +163,8 @@ jobs:
           FACT_DIAGRAMS: ${{ vars.FACT_DIAGRAMS || '0' }}
           # the Shorts in the channel's own three formats (idiom, choice, job); 0 = the old mix of genres, facts and series
           FORMAT_MIX: ${{ vars.FORMAT_MIX || '1' }}
-          # stories as cartoons drawn by code (scripts/diagram/toon.html): off with the realistic look; MAIN_TOON=1 brings it back
+          # Shorts as detailed AI Madhubani paintings that move (painted key poses, camera moves). MAIN_TOON=1 =
+          # simple cartoons drawn by code instead (scripts/diagram/toon.html, painted with a Madhubani skin)
           TOON: ${{ vars.MAIN_TOON || '0' }}
           # style test: every other Short in a semi-realistic painted look until this date, to compare views
           # no second look is being tried (set the variable to test another style)
