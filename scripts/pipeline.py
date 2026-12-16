@@ -2372,6 +2372,8 @@ def full_prompt(sb: dict, scene: dict | str) -> str:
     else:
         parts += [f"Style: {sb['style']}", f"Colour grade: {sb.get('grade', 'teal_orange').replace('_', '-')}",
                   f"Format: {shape} cinematic photo"]
+    if ids or sb.get("characters"):  # image models often add a third leg or lose a hand
+        parts.append("Correct anatomy: every person has exactly two arms, two hands with five fingers and two legs")
     return ". ".join(x.rstrip(".") for x in parts) + f". {NO_TEXT}"
 
 
@@ -2848,7 +2850,10 @@ FRAME_CHECK_PROMPT = """You are the quality checker of an animated video. Each p
 description given before it. Report only pictures that are clearly BROKEN and would look like a mistake
 to a viewer:
 - readable or garbled text, letters, numbers, watermarks or logos drawn into the picture;
-- a deformed body: extra or missing limbs, two heads, a melted or doubled face, fused characters;
+- a deformed body: count every person's arms, hands and legs - each must have exactly TWO arms, TWO hands
+  and TWO legs (a third leg or arm, a hand growing from the wrong place, a leg missing, two bodies sharing
+  a limb, or a bag or object fused into a hand all count); two heads, a melted or doubled face, fused
+  characters, badly twisted hands or feet;
 - the main subject of the description is not in the picture at all;
 - a real photograph of a person instead of a drawing;
 - a named character drawn wrong: wearing another character's clothes, turban or hair, or looking like a
@@ -2860,7 +2865,30 @@ Small differences from the description, an odd background or a slightly differen
 report them. When in doubt, the picture is fine.
 
 Return ONLY JSON: {"bad": [{"n": int, "why": str}]}  ("n" = the picture's number; [] if all are fine)"""
-FRAME_REDRAWS = int(os.getenv("FRAME_REDRAWS") or 2)  # each redraw costs one picture of the free allowance
+FRAME_REDRAWS = int(os.getenv("FRAME_REDRAWS") or (3 if ONE_LOOK else 2))  # each redraw costs one picture of the free allowance
+
+
+def _seen_broken(parts: list) -> list | None:
+    """Asks a free Gemini model that can see which pictures are broken: its list, or None."""
+    bad = None
+    # every free model has its own quota: when the Flash models are used up or busy, Flash-Lite and Gemma
+    # (which can see too) still answer
+    for model in gemini_candidates("text")[:6]:
+        try:
+            r = requests.post(f"{GEMINI_BASE}/models/{model}:generateContent", timeout=180,
+                              headers={"x-goog-api-key": os.environ["GEMINI_API_KEY"], "Content-Type": "application/json"},
+                              json={"contents": [{"role": "user", "parts": parts}],
+                                    "generationConfig": {"temperature": 0.1} | ({} if model.startswith("gemma") else
+                                                                               {"responseMimeType": "application/json"})})
+            if r.status_code != 200:
+                print(f"    frame check {model} -> {r.status_code}")
+                continue
+            text = "".join(p.get("text", "") for p in r.json()["candidates"][0]["content"]["parts"] if not p.get("thought"))
+            bad = json.loads(_strip_fences(text)).get("bad")
+            break
+        except (requests.RequestException, KeyError, IndexError, ValueError, AttributeError) as e:
+            print(f"    frame check {model}: {str(e)[:80]}")
+    return bad
 
 
 def frame_check(sb: dict, imgs: list[Path], sources: dict, seed: int, only: set | None = None) -> set[int]:
@@ -2884,24 +2912,7 @@ def frame_check(sb: dict, imgs: list[Path], sources: dict, seed: int, only: set 
                       {"inline_data": {"mime_type": "image/jpeg", "data": base64.b64encode(small.read_bytes()).decode()}}]
     except (subprocess.CalledProcessError, OSError):
         return set()
-    bad = None
-    # every free model has its own quota: when the Flash models are used up or busy, Flash-Lite and Gemma
-    # (which can see too) still answer
-    for model in gemini_candidates("text")[:6]:
-        try:
-            r = requests.post(f"{GEMINI_BASE}/models/{model}:generateContent", timeout=180,
-                              headers={"x-goog-api-key": os.environ["GEMINI_API_KEY"], "Content-Type": "application/json"},
-                              json={"contents": [{"role": "user", "parts": parts}],
-                                    "generationConfig": {"temperature": 0.1} | ({} if model.startswith("gemma") else
-                                                                               {"responseMimeType": "application/json"})})
-            if r.status_code != 200:
-                print(f"    frame check {model} -> {r.status_code}")
-                continue
-            text = "".join(p.get("text", "") for p in r.json()["candidates"][0]["content"]["parts"] if not p.get("thought"))
-            bad = json.loads(_strip_fences(text)).get("bad")
-            break
-        except (requests.RequestException, KeyError, IndexError, ValueError, AttributeError) as e:
-            print(f"    frame check {model}: {str(e)[:80]}")
+    bad = _seen_broken(parts)
     if not isinstance(bad, list):
         print("  frame check skipped (no model that can see answered)")
         return set()
@@ -2963,7 +2974,36 @@ def second_poses(sb: dict, imgs: list[Path], sources: dict, seed: int, skip: set
             break
     if wanted:
         print(f"  second poses: {len(out)} of {min(len(wanted), MOTION_SHOTS)} drawn (character movement)")
-    return out
+    return pose_check(sb, out)
+
+
+def pose_check(sb: dict, poses: dict[int, Path]) -> dict[int, Path]:
+    """The second poses looked at like the first pictures: a pose with a deformed body (a third leg, a
+    missing hand) is left out, and its scene keeps its one good picture."""
+    if not (poses and os.getenv("GEMINI_API_KEY")):
+        return poses
+    cast = {c.get("id"): c for c in sb.get("cast") or [] if isinstance(c, dict)}
+    roster = "; ".join(f"{c.get('name', k)}: {c.get('look', '')}" for k, c in cast.items())
+    parts = [{"text": FRAME_CHECK_PROMPT + (f"\n\nCharacter list: {roster}" if roster else "")}]
+    try:
+        for i, path in poses.items():
+            small = path.with_name(f"lookpose_{i:02d}.jpg")
+            ff("-i", str(path), "-vf", "scale=448:448:force_original_aspect_ratio=decrease", "-q:v", "5", str(small))
+            s = sb["scenes"][i]
+            parts += [{"text": f"Picture {i + 1} should show: {str(s.get('move') or s['image_prompt'])[:300]}"},
+                      {"inline_data": {"mime_type": "image/jpeg", "data": base64.b64encode(small.read_bytes()).decode()}}]
+    except (subprocess.CalledProcessError, OSError):
+        return poses
+    bad = _seen_broken(parts)
+    if not isinstance(bad, list):
+        print("  pose check skipped (no model that can see answered)")
+        return poses
+    drop = {int(b["n"]) - 1: " ".join(str(b.get("why") or "").split())[:90] for b in bad
+            if isinstance(b, dict) and str(b.get("n", "")).isdigit() and int(b["n"]) - 1 in poses}
+    for i, why in drop.items():
+        print(f"    pose {i + 1}: {why} -> left out")
+    print(f"  pose check: {len(poses)} poses looked at, {len(drop)} left out")
+    return {i: p for i, p in poses.items() if i not in drop}
 
 
 # Real motion from a free AI video model (image -> 3-4 s clip) for the action scenes. Free Hugging Face
