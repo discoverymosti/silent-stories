@@ -51,6 +51,23 @@ if SHORTS_PER_DAY < 2:
     film_days = set().union(*(days for _, _, days in WINDOWS["film"]))
     WINDOWS["short"] = [(start, end, days - film_days) for start, end, days in WINDOWS["short"][-1:]]
 
+# FILM_DAY_SHORTS=0 (the default): on the channel's film day the film is the day's only upload. The
+# lunchtime Short is left out, and the evening Short only goes out if no film got uploaded that day
+# (a backup, so the channel never has an empty film day). FILM_DAY_SHORTS=1 keeps the Shorts too.
+FILM_DAY_SHORTS = (os.getenv("FILM_DAY_SHORTS") or "0").strip() == "1"
+FILM_DAYS = set().union(*(days for _, _, days in WINDOWS["film"]))
+FILM_END = max(end for _, end, _ in WINDOWS["film"])
+
+
+def film_day_blocks_short(local: datetime) -> bool:
+    """True when a Short must wait for, or give way to, the film on a film day."""
+    if FILM_DAY_SHORTS or local.weekday() not in FILM_DAYS:
+        return False
+    if local.hour < FILM_END:
+        return True  # the film is still to come today
+    last = last_upload("film")
+    return bool(last and last.astimezone(TZ).date() == local.date())
+
 
 def last_upload(fmt: str) -> datetime | None:
     """Time of the newest upload of this format in done.txt (lines: idea | url | time | format)."""
@@ -112,6 +129,8 @@ def decide(now: datetime, event: str, manual_format: str, schedule: str = "",
             last = last_upload(fmt)
             if last and last >= opened:
                 continue  # this window's video is already up; another format may still be due
+            if fmt == "short" and film_day_blocks_short(local):
+                return False, "short", f"film day: no Short, the film is the day's upload{late}"
             return True, fmt, f"{fmt} due ({start:02d}:00-{end:02d}:00 {TZ.key} window{late})"
     return False, "short", f"nothing due (outside a window, or this window's video is already up{late})"
 
