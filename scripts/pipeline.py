@@ -2422,6 +2422,17 @@ CF_IMAGE_MODEL = os.getenv("CF_IMAGE_MODEL", "@cf/black-forest-labs/flux-2-klein
 # klein 9B costs ~1,360 of the 10,000 free daily neurons per image, klein 4B ~100-160
 # (FLUX.2 [dev] would be ~4,000-6,000: too much for a daily channel).
 CF_BEST_MODEL = os.getenv("CF_BEST_MODEL", "@cf/black-forest-labs/flux-2-klein-9b")
+# The free allowance (10,000 neurons a day, shared by every run of the day) carries two Shorts of about
+# 4,000 each, but not also a film of 47 pictures: on film days the film used it up and the evening Short
+# got backup pictures. A film may spend only CF_FILM_BUDGET (default 2,000: about 13 pictures, no 9B
+# thumbnail); its other pictures come from AI Horde, which has the time a film run has. 0 = no limit.
+CF_FILM_BUDGET = int(os.getenv("CF_FILM_BUDGET") or 2000)
+CF_COST = {"9b": 1400, "4b": 160, "schnell": 120}  # neurons per picture, measured roughly; a reference adds a bit
+_cf_spent = 0
+
+
+def _cf_cost(model: str, ref: bool) -> int:
+    return next((v for k, v in CF_COST.items() if k in model), 200) + (60 if ref else 0)
 
 
 def gen_image_cloudflare(prompt: str, dest: Path, seed: int, best: bool = False, ref: bytes | None = None) -> bool:
@@ -2435,7 +2446,7 @@ def gen_image_cloudflare(prompt: str, dest: Path, seed: int, best: bool = False,
     base = f"https://api.cloudflare.com/client/v4/accounts/{acct}/ai/run"
     w, h = _gen_size()
     attempts = []
-    for model in dict.fromkeys(([CF_BEST_MODEL] if best else []) + [CF_IMAGE_MODEL]):
+    for model in dict.fromkeys(([CF_BEST_MODEL] if best and not (FILM and CF_FILM_BUDGET) else []) + [CF_IMAGE_MODEL]):
         if "flux-2" in model:  # FLUX.2 models take multipart form fields, steps fixed at 4
             attempts.append((model, {"files": {"prompt": (None, prompt[:2048]),
                                                "width": (None, str(w)), "height": (None, str(h)),
@@ -2445,7 +2456,11 @@ def gen_image_cloudflare(prompt: str, dest: Path, seed: int, best: bool = False,
     if not ref:  # schnell cannot look at a reference, and a redrawn pose without one is a different character
         attempts.append(("@cf/black-forest-labs/flux-1-schnell", {"json": {
             "prompt": f"{prompt} Centered composition, subject in the middle third."[:2048], "steps": 4}}))
+    global _cf_spent
     for model, body in attempts:
+        cost = _cf_cost(model, bool(ref))
+        if FILM and CF_FILM_BUDGET and _cf_spent + cost > CF_FILM_BUDGET:
+            continue  # this picture is left for AI Horde: the day's Shorts need the rest of the allowance
         try:
             # klein sometimes needs more than 2 minutes when Cloudflare is busy (4 of 11 timed out at 120 s)
             r = requests.post(f"{base}/{model}", headers={"Authorization": f"Bearer {token}"},
@@ -2454,6 +2469,7 @@ def gen_image_cloudflare(prompt: str, dest: Path, seed: int, best: bool = False,
             print(f"    cloudflare {model.rsplit('/', 1)[-1]} error: {e}")
             continue
         if r.status_code == 200:
+            _cf_spent += cost
             data = (r.json().get("result") or {}).get("image")
             if data:
                 dest.write_bytes(base64.b64decode(data))

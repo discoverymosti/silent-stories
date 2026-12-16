@@ -178,6 +178,9 @@ jobs:
           SOUND_FX: ${{ vars.SOUND_FX || '0' }}
           # the background of every scene (street, rain, room) was heard as noise under the voice: off; 1 = on
           AMBIENCE: ${{ vars.AMBIENCE || '0' }}
+          # free pictures a film may take from the shared daily allowance (the rest come from AI Horde), so the
+          # evening Short on film days still gets its own; 0 = no limit
+          CF_FILM_BUDGET: ${{ vars.CF_FILM_BUDGET }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
