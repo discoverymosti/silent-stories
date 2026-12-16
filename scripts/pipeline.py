@@ -231,6 +231,11 @@ STYLES = {
     "semi_real": "semi-realistic cinematic digital painting, natural human proportions and believable faces, "
                  "detailed fabric and skin textures, soft painterly brushwork, warm film-like lighting, "
                  "high-end animated feature concept art look",
+    # the entertainment channel's own look since 16 Dec 2026: Indian folk painting, chosen from samples
+    # (style-samples/sheet.jpg) as the most unusual look the picture model draws well
+    "madhubani": "Madhubani folk painting, bold black ink outlines filled with bright natural colours (vermilion, "
+                 "turmeric yellow, indigo, leaf green), every surface patterned with fine lines, leaves, flowers and "
+                 "fish, flat figures with large expressive eyes, painted on handmade paper",
     # documentary look: everything is cut paper on a desk, people are anonymous cut-outs, never a real face
     "collage": "vintage paper-collage documentary artwork, torn and layered aged paper in cream, tan and kraft "
                "brown, cut-out black-and-white halftone photo pieces with white paper edges, old maps and "
@@ -268,6 +273,11 @@ TOON_ONLY = ("Fully animated artwork: every person, animal and object is drawn a
 if VISUAL_STYLE.lower() == "collage":
     TOON_ONLY = ("Paper-collage artwork: every person, machine and place is a paper cut-out glued on the page; people "
                  "are anonymous figures seen small, from behind or in silhouette, never a recognisable face.")
+# a channel look that every video keeps (no genre or series look on top, old screenplays redrawn in it)
+ONE_LOOK = VISUAL_STYLE.lower() == "madhubani"
+if ONE_LOOK:
+    TOON_ONLY = ("Folk painting: every person, animal and object is painted in the Madhubani style with black "
+                 "outlines and patterned fills; nothing looks like a photo, a 3D render or a cartoon.")
 if STYLE_TEST_ON and VISUAL_STYLE == "semi_real":
     TOON_ONLY = ("Painted artwork: every person, animal and object is painted, semi-realistic, "
                  "nothing looks like a photo or live-action footage.")
@@ -300,9 +310,11 @@ _TOON_WORDS = re.compile(r"\b(?:(?:2D|3D|hand-drawn|cel-shaded|flat|stylized|sty
 def realify(sb: dict) -> dict:
     """A screenplay written for the old cartoon look (stored ahead, or recorded) shot in the realistic look:
     the drawn style goes and the cartoon words come out of its characters, places and pictures."""
-    if ANIMATED or not isinstance(sb, dict):
+    if not isinstance(sb, dict) or (ANIMATED and not ONE_LOOK):
         return sb
-    if not sb.get("style") or _TOON_WORDS.search(sb["style"]) or "outline" in sb["style"].lower():
+    if ONE_LOOK:  # the channel's one look, whatever the screenplay was written for
+        sb["style"] = STYLE
+    elif not sb.get("style") or _TOON_WORDS.search(sb["style"]) or "outline" in sb["style"].lower():
         sb["style"] = REAL_STYLE
 
     def clean(t):
@@ -726,8 +738,10 @@ def refill_queue(min_left: int = 2 if FILM else 5) -> None:
                  + "\nWhat worked least (avoid repeating these angles):\n"
                  + "\n".join(f"- {t} ({v} views)" for t, v in perf[-min(3, half):]) + "\n\n")
     prompt = REFILL_PROMPT.format(
-        channel=CHANNEL_NAME, n=n, learn=learn, images="cartoon animation" if ANIMATED else "cinematic images",
-        toon="The videos are CARTOONS: pick ideas that are fun to watch animated. Heroes can be people, animals, "
+        channel=CHANNEL_NAME, n=n, learn=learn, images="Madhubani folk paintings" if ONE_LOOK else "cartoon animation" if ANIMATED else "cinematic images",
+        toon="The videos are Indian FOLK PAINTINGS (Madhubani): pick ideas that look striking painted, with people "
+             "and animals of India, big visible emotions and a visual surprise.\n" if ONE_LOOK else
+             "The videos are CARTOONS: pick ideas that are fun to watch animated. Heroes can be people, animals, "
              "robots or everyday objects that come alive, with big visible emotions and a visual surprise.\n"
         if ANIMATED else "",
         kind="feature-style short film (about 8-9 minutes)" if LONG_FILM else "three-act short-film (about 3 minutes)" if FILM else "YouTube Shorts (about 50 seconds)",
@@ -2135,11 +2149,15 @@ def storyboard(genre: str, idea: str) -> dict:
     series, plot = series_for(idea)
     prompt = STORYBOARD_PROMPT.format(
         genre=genre, idea=plot, channel=CHANNEL_NAME,
-        images="cartoon animation images" if ANIMATED else "cinematic images",
-        style_rule=STYLE_RULE_TOON.format(style=STYLE if STYLE_TEST_ON else
+        images="Madhubani folk-painting images" if ONE_LOOK else "cartoon animation images" if ANIMATED else "cinematic images",
+        style_rule=STYLE_RULE_TOON.format(style=STYLE if STYLE_TEST_ON or ONE_LOOK else
                                           ((series or {}).get("style") or GENRE_STYLE.get(genre) or STYLE))
         if ANIMATED else STYLE_RULE_REAL,
-        cast_rule=(CAST_RULE_TOON if ANIMATED else CAST_RULE_REAL).format(),
+        cast_rule=(CAST_RULE_TOON if ANIMATED else CAST_RULE_REAL).format().replace(
+            "CARTOON characters (stylized people, animals, robots or\n  everyday objects that come alive)",
+            "characters painted in the channel's folk style (people and animals of India)").replace(
+            "fixed character design", "fixed character design (no words like cartoon, 3D or animated)") if ONE_LOOK
+        else (CAST_RULE_TOON if ANIMATED else CAST_RULE_REAL).format(),
         engage_rules=(ENGAGE_RULES_TECH if TECH else ENGAGE_RULES_TOON) if ANIMATED else "")
     if FILM:
         start, end = prompt.index("STORY RULES"), prompt.index("VISUAL RULES")
@@ -2284,7 +2302,7 @@ def storyboard(genre: str, idea: str) -> dict:
     sb.setdefault("style", "cinematic film still, soft natural light, 35mm, shallow depth of field")
     if ANIMATED:
         # one look per video, whatever the storyboard answered: the series' or genre's own, else the channel's
-        sb["style"] = STYLE if STYLE_TEST_ON else ((series or {}).get("style") or GENRE_STYLE.get(genre) or STYLE)
+        sb["style"] = STYLE if STYLE_TEST_ON or ONE_LOOK else ((series or {}).get("style") or GENRE_STYLE.get(genre) or STYLE)
     sb.setdefault("characters", "")
     sb["genre"] = GENRE_ALIASES.get(genre, genre)  # the music is chosen to suit the kind of story
     if sb.get("grade") not in GRADES:
@@ -2346,7 +2364,9 @@ def full_prompt(sb: dict, scene: dict | str) -> str:
     if scene.get("lighting"):
         parts.append(f"Lighting: {scene['lighting']}")
     shape = "widescreen 16:9" if FILM else "vertical 9:16"
-    if ANIMATED:
+    if ONE_LOOK:
+        parts += [f"Format: {shape} folk painting", TOON_ONLY]
+    elif ANIMATED:
         parts += [f"Colour palette: {sb.get('grade', 'warm').replace('_', ' and ')} tones",
                   f"Format: {shape} frame from an animated film", TOON_ONLY]
     else:
@@ -4898,7 +4918,7 @@ def main() -> int:
     print(f"[{genre}] {idea}")
 
     OUT.mkdir(exist_ok=True)
-    sb = realify(sb) if sb else storyboard(genre, idea)
+    sb = realify(sb or storyboard(genre, idea))
     (OUT / "storyboard.json").write_text(json.dumps(sb, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"Title: {sb['title']}  ({len(sb['scenes'])} scenes, mood {sb.get('music_mood')})")
 
