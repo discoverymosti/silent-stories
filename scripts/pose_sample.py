@@ -27,10 +27,13 @@ assert 0 in moves, "second pose failed"
 moves[0].replace(b)
 clip = out / "pose-clip.mp4"
 p.two_looks(a, 4.0, "zoom_in", 0, out / "pose-tmp.mp4", b)
-p.ff("-i", str(out / "pose-tmp.mp4"), "-vf", "scale=432:-2", "-c:v", "libx264", "-crf", "26", "-pix_fmt", "yuv420p",
+tmp = out / "pose-tmp.mp4"
+p.ff("-i", str(tmp), "-vf", "scale=432:-2", "-c:v", "libx264", "-crf", "26", "-pix_fmt", "yuv420p",
      "-movflags", "+faststart", str(clip))
 for x in (a, b):
     p.ff("-i", str(x), "-vf", "scale=432:-2", "-q:v", "3", str(x.with_suffix(".jpg")))
 p.ff("-i", str(a.with_suffix(".jpg")), "-i", str(b.with_suffix(".jpg")), "-filter_complex", "hstack", "-q:v", "3",
      str(out / "pose-pair.jpg"))
+for x in out.glob("pose-tmp*.mp4"):
+    x.unlink()
 print("pose sample made")
