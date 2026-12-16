@@ -187,6 +187,10 @@ VOICE_LEAD = 0.3  # seconds of picture before the first word
 # FREESOUND_API_KEY (freesound.org/apiv2/apply), no credit needed. Without the key: voice and music only.
 SOUND_FX = (not TECH and bool(os.getenv("FREESOUND_API_KEY"))
             and (os.getenv("SOUND_FX") or "1").strip() != "0")
+# The background of every scene (street, rain, a room) ran under the whole voice and was heard as noise
+# (field recordings carry hiss and rumble, and bringing a quiet one up to loudness lifts its hiss too).
+# Off unless AMBIENCE=1; the few sound effects stay, cleaned and kept under the voice.
+AMBIENCE = (os.getenv("AMBIENCE") or "0").strip() == "1"
 SOUND_RULES = """SOUND RULES (a film's sound design: the voice and the score, plus the world of the scene)
 - "sfx": the ONE most telling sound in this scene, as a short plain English search phrase for a sound
   library, e.g. "door creak", "footsteps on gravel", "train horn", "kettle whistle", "glass breaking",
@@ -3870,7 +3874,7 @@ def mix_voice(voice: Path | None, music: Path, lead: float, total: float, dest: 
     if voice:
         ms = int(lead * 1000)
         ins += ["-i", str(voice)]
-        graph += f"[0:a]adelay={ms}|{ms},apad=whole_dur={total:.2f},asplit[v][key];"
+        graph += f"[0:a]adelay={ms}|{ms},apad=whole_dur={total:.2f},asplit=3[v][key][key2];"
     m = len(ins) // 2
     ins += ["-i", str(music)]
     # under the voice the music also gives up the band where speech is understood (2-4 kHz)
@@ -3880,8 +3884,11 @@ def mix_voice(voice: Path | None, music: Path, lead: float, total: float, dest: 
     layers = ["[duck]" if voice else "[m]"] + (["[v]"] if voice else [])
     if bed:
         ins += ["-i", str(bed)]
-        graph += f"[{len(ins) // 2 - 1}:a]apad=whole_dur={total:.2f}[fx];"
+        graph += f"[{len(ins) // 2 - 1}:a]apad=whole_dur={total:.2f}" + (
+            "[fx0];[fx0][key2]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=500[fx];" if voice else "[fx];")
         layers.append("[fx]")
+    elif voice:
+        graph += "[key2]anullsink;"
     graph += f"{''.join(layers)}amix=inputs={len(layers)}:duration=first:normalize=0,alimiter=limit=0.95[a]"
     ff(*ins, "-filter_complex", graph, "-map", "[a]", "-t", f"{total:.2f}", "-c:a", "aac", "-b:a", "192k", str(dest))
 
@@ -3930,12 +3937,12 @@ def sound_bed(scenes: list[dict], starts: list[float], total: float, work: Path,
     for i, (s, t) in enumerate(zip(scenes, starts)):
         end = starts[i + 1] if i + 1 < len(starts) else total
         length = max(0.5, end - t)
-        amb = freesound(s.get("ambience", ""), work, cache, loop=True)
+        amb = freesound(s.get("ambience", ""), work, cache, loop=True) if AMBIENCE else None
         if amb:
             k = len(ins) // 4
             ins += ["-stream_loop", "-1", "-i", str(amb)]
             parts.append(f"[{k}:a]atrim=0:{length:.2f},asetpts=PTS-STARTPTS,aformat=sample_rates=44100:channel_layouts=stereo,"
-                         f"loudnorm=I=-23:TP=-3,aresample=44100,volume=0.35,afade=t=in:d=0.7,afade=t=out:st={max(0.0, length - 0.7):.2f}:d=0.7,"
+                         f"highpass=f=150,lowpass=f=6000,loudnorm=I=-23:TP=-3,aresample=44100,volume=0.18,afade=t=in:d=0.7,afade=t=out:st={max(0.0, length - 0.7):.2f}:d=0.7,"
                          f"adelay={int(t * 1000)}|{int(t * 1000)}[p{len(parts)}]")
         fx = freesound(s.get("sfx", ""), work, cache)
         if fx:
@@ -3944,7 +3951,7 @@ def sound_bed(scenes: list[dict], starts: list[float], total: float, work: Path,
             at = t + min(0.4, length / 4)
             keep = min(4.0, max(0.5, end - at))
             parts.append(f"[{k}:a]atrim=0:{keep:.2f},asetpts=PTS-STARTPTS,aformat=sample_rates=44100:channel_layouts=stereo,"
-                         f"loudnorm=I=-23:TP=-3,aresample=44100,volume=0.8,afade=t=out:st={max(0.0, keep - 0.5):.2f}:d=0.5,"
+                         f"highpass=f=100,lowpass=f=9000,loudnorm=I=-23:TP=-3,aresample=44100,volume=0.5,afade=t=in:d=0.03,afade=t=out:st={max(0.0, keep - 0.5):.2f}:d=0.5,"
                          f"adelay={int(at * 1000)}|{int(at * 1000)}[p{len(parts)}]")
     if not parts:
         print("  sound design: no sounds found")
@@ -3957,7 +3964,7 @@ def sound_bed(scenes: list[dict], starts: list[float], total: float, work: Path,
     except Exception as e:  # noqa: BLE001
         print(f"  sound design skipped ({str(e)[:120]})")
         return None
-    n_amb = sum(1 for s in scenes if cache.get(" ".join(str(s.get("ambience") or "").lower().split())[:60]))
+    n_amb = sum(1 for s in scenes if AMBIENCE and cache.get(" ".join(str(s.get("ambience") or "").lower().split())[:60]))
     n_fx = sum(1 for s in scenes if cache.get(" ".join(str(s.get("sfx") or "").lower().split())[:60]))
     report["sound"] = f"{n_fx} sound effects, ambience in {n_amb} scenes (Freesound, CC0)"
     print(f"  sound design: {report['sound']}")
