@@ -34,7 +34,7 @@ from urllib.parse import quote, unquote
 import requests
 
 ROOT = Path(__file__).resolve().parent.parent
-# VIDEO_FORMAT=short: daily vertical Short (~50 s) from stories.txt
+# VIDEO_FORMAT=short: daily vertical Short (~60 s, SHORT_SECONDS) from stories.txt
 # VIDEO_FORMAT=film:  weekly widescreen short film (~3 min) from films.txt
 FORMAT = os.getenv("VIDEO_FORMAT", "short").lower()
 FILM = FORMAT == "film"
@@ -744,7 +744,7 @@ def refill_queue(min_left: int = 2 if FILM else 5) -> None:
              "The videos are CARTOONS: pick ideas that are fun to watch animated. Heroes can be people, animals, "
              "robots or everyday objects that come alive, with big visible emotions and a visual surprise.\n"
         if ANIMATED else "",
-        kind="feature-style short film (about 8-9 minutes)" if LONG_FILM else "three-act short-film (about 3 minutes)" if FILM else "YouTube Shorts (about 50 seconds)",
+        kind="feature-style short film (about 8-9 minutes)" if LONG_FILM else "three-act short-film (about 3 minutes)" if FILM else "YouTube Shorts (about one minute)",
         genres='genre is always "story".' if FILM else
         'Mix genres: about half "story" (emotional micro-drama), a quarter "explainer" (how something '
         'works) and a quarter "fact" (surprising true fact, must be accurate).',
@@ -1331,11 +1331,14 @@ SCENES
 Return ONLY JSON: {{"scenes": [{{"image_prompt": str, "cast": [str], "location": str, "shot": str, "query": str, "move": str}}]}}"""
 
 # what the code checks after the AI answers (same numbers as the rules in the prompts)
+# SHORT_SECONDS: how long a Short's narration runs (55 s: with its closing line the Short ends at about 60 s)
+SHORT_VOICE = max(30.0, min(170.0, float(os.getenv("SHORT_SECONDS") or 55)))
+SHORT_LENGTH = f"{round(SHORT_VOICE + 5)} seconds"
 SCENES_OK, TOTAL_OK, CAPTION_WORDS = (((40, 58), (470.0, 580.0), 8) if LONG_FILM else
-                                      ((16, 26), (150.0, 190.0), 8) if FILM else ((8, 12), (45.0, 55.0), 7))
-# narrated videos: how long the voice track may be (a Short then ends at about 50 s with its closing
-# line), and the words that fit into it at a storytelling pace
-VOICE_SECONDS = 540.0 if LONG_FILM else 172.0 if FILM else 46.0
+                                      ((16, 26), (150.0, 190.0), 8) if FILM else
+                                      ((8, 13), (SHORT_VOICE - 1, SHORT_VOICE + 9), 7))
+# narrated videos: how long the voice track may be, and the words that fit into it at a storytelling pace
+VOICE_SECONDS = 540.0 if LONG_FILM else 172.0 if FILM else SHORT_VOICE
 
 
 def voice_pace() -> float:
@@ -1763,7 +1766,7 @@ def screenplay_problems(sb: dict) -> list[str]:
     spoken = sum(len(f"{s.get('narration') or ''} {s.get('dialogue') or ''}".split()) for s in scenes) if VOICED else 0
     if VOICED and NARRATION == "clone" and 0 < spoken < NARRATION_WORDS[0] * 0.85:
         out.append(f"the narration has only {spoken} words, so the video would end well before "
-                   f"{'eight minutes' if LONG_FILM else 'three minutes' if FILM else '50 seconds'}; write {NARRATION_WORDS[0]}-{NARRATION_WORDS[1]} words "
+                   f"{'eight minutes' if LONG_FILM else 'three minutes' if FILM else SHORT_LENGTH}; write {NARRATION_WORDS[0]}-{NARRATION_WORDS[1]} words "
                    "in all by giving each scene a fuller line (more story, not padding)")
     if spoken > NARRATION_WORDS[1] * 1.1:
         out.append(f"the narration has {spoken} words, too long to say in {VOICE_SECONDS:.0f} seconds; "
