@@ -1,18 +1,18 @@
 {
  "v": 3,
- "date": "2026-12-14",
- "videos": 43,
+ "date": "2026-12-17",
+ "videos": 44,
  "lessons": [
-  "Do title as a plain statement of what happened or is now true, naming who confirmed or claimed it.",
-  "Avoid question titles and question openings; both question-led videos landed among the least watched.",
-  "Do put an exact count in list-style titles instead of vague plurals like 'tools' or 'myths'.",
-  "Do lead with the concrete result the viewer can picture, not with an explanation of how something works.",
-  "Avoid generic time-saving or tip promises; name the specific outcome and where it happens."
+  "Do state the concrete result in the title as a plain statement of what changes or what the viewer gets, not as a question.",
+  "Do name the specific thing and what visibly happens to it, so the viewer can picture the payoff immediately.",
+  "Do use a number for list videos and say where the items come from, instead of a broad label like 'tools'.",
+  "Avoid vague category words such as 'tools', 'myths' or 'things' without naming one specific example in the title or first line.",
+  "Avoid question titles and insider references (dates, agencies, jargon) that never say what the viewer gains or why it matters to them."
  ],
  "openings": [
-  "A named source confirming or claiming something new, stated as fact",
-  "A concrete result stated plainly, with the exact condition where it works",
-  "A small exact number announcing how many items follow",
-  "An outcome that sounds unlikely but is literally true"
+  "A plain statement of what the viewer gets or can do, in the first sentence.",
+  "A specific named thing followed straight away by its visible result.",
+  "A number of items promised up front, with where they are found.",
+  "A result placed in the viewer's own personal setup, using 'your own'."
  ]
 }
