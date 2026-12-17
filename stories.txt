@@ -7,7 +7,6 @@
 # A line that starts with @key after the genre is an episode of that series in series.json
 #         (@jasoos, @guddu, @ullu, @mithu, @bhoot, @nani, @robo).
 # The top line is published next. Mix genres to find what your audience likes.
-idiom | In a snowy Shimla lane, three children and their puppy follow a 'treasure map' and dig all night under an old deodar tree before fresh snow can cover the spot, only to open a rusty tin box at dawn and find one sleepy mouse yawning at them: 'खोदा पहाड़ निकली चुहिया' (भारी मेहनत, बहुत छोटा नतीजा).
 choice | A young woman bus conductor in Pune spots her own brother riding without a ticket just as the ticket inspector climbs aboard at the next stop, one minute away. 'Aap kya karte? Bhai ka challan kaatte ya use chhupa lete?' She fines him in front of everyone, and he grins and flashes a badge: he is the new inspector in training, sent to test her.
 job | During a cyclone on the Odisha coast near Puri, a lineman learns that the village hospital's backup generator has only ten minutes of diesel left while a newborn lies in the incubator, so he climbs a swaying pole in the howling wind, rubber gloves and safety belt on, to join the snapped wire before the lights die.
 idiom | In a Delhi flat, a cheerful pressure cooker comes alive and whistles proudly over its dal, but the family ignores it and orders fancy food for important guests, food that is an hour late; the hungry guests sneak into the kitchen and devour the dal, praising it as the best they ever tasted: 'घर की मुर्गी दाल बराबर' (घर की अच्छी चीज़ की कद्र नहीं).
