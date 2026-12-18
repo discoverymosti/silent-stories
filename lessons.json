@@ -1,18 +1,18 @@
 {
  "v": 3,
- "date": "2026-12-15",
+ "date": "2026-12-18",
  "videos": 41,
  "lessons": [
-  "Do write titles and descriptions in plain English; Devanagari or mixed-language titles drew 1-3 views versus 32-176.",
-  "Avoid opening the title with a recurring character or series name that new viewers do not yet recognize.",
-  "Do name the main person by an everyday role and pair them with one concrete object or action.",
-  "Avoid teaser questions in titles; state the concrete situation or process plainly instead.",
-  "Do make the first line describe exactly what happens or how something works, without setup or framing."
+  "Do state in the title who did what and why, in plain subject-verb wording, so the whole situation is clear before the click.",
+  "Avoid opening titles with series or character brand names that a new viewer does not know. Lead with the situation itself.",
+  "Avoid vague teaser questions like 'what did she do?'. Name the specific action, object or stake instead.",
+  "Do write titles in plain, searchable English words. The titles that were Devanagari-only drew just 1 to 3 views.",
+  "Do make the first description line add one concrete detail, such as a time, a condition or a consequence."
  ],
  "openings": [
-  "a plain promise to show how something is made, step by step",
-  "an ordinary person, named by role, facing one concrete problem",
-  "a single physical object at the center of a small choice",
-  "a sudden danger discovered in the middle of the action"
+  "One plain sentence that sets up a clear situation and what is at stake",
+  "Someone making a clear choice or sacrifice in the very first line",
+  "The middle of the action, with a specific time or condition named",
+  "A surprising fact stated flatly, with the reason promised next"
  ]
 }
