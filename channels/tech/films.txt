@@ -2,5 +2,4 @@
 # One technology explained properly: what it is, how it works, where you already use it, what people
 # get wrong. The top line is made next; the AI adds more when fewer than 2 are left.
 
-deepdive | How noise-cancelling headphones make silence: microphones, mirror-image sound waves, and why they work better on engines than on voices.
 deepdive | How a QR code works: the three big squares, the hidden error correction that lets a torn code still scan, and what it can and cannot do to your phone.
