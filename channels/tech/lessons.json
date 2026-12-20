@@ -1,18 +1,17 @@
 {
  "v": 3,
- "date": "2026-12-17",
- "videos": 44,
+ "date": "2026-12-20",
+ "videos": 45,
  "lessons": [
-  "Do state the concrete result in the title as a plain statement of what changes or what the viewer gets, not as a question.",
-  "Do name the specific thing and what visibly happens to it, so the viewer can picture the payoff immediately.",
-  "Do use a number for list videos and say where the items come from, instead of a broad label like 'tools'.",
-  "Avoid vague category words such as 'tools', 'myths' or 'things' without naming one specific example in the title or first line.",
-  "Avoid question titles and insider references (dates, agencies, jargon) that never say what the viewer gains or why it matters to them."
+  "Do open with one specific named thing (a product, version, or figure), not a general category word.",
+  "Avoid leading with unexplained jargon or acronyms before stating the plain, concrete stake for the viewer.",
+  "Do give the title one exact, checkable number or count instead of a vague plural noun.",
+  "Avoid stacking multiple technical terms in the opening line without translating at least one into plain words."
  ],
  "openings": [
-  "A plain statement of what the viewer gets or can do, in the first sentence.",
-  "A specific named thing followed straight away by its visible result.",
-  "A number of items promised up front, with where they are found.",
-  "A result placed in the viewer's own personal setup, using 'your own'."
+  "A specific version or model number tied to one exact change.",
+  "An exact number that overturns something people assume without thinking.",
+  "A safeguard shown failing at the one job it had.",
+  "A short, exact count framed as rarely known or tried."
  ]
 }
