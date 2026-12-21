@@ -2463,6 +2463,11 @@ def storyboard(genre: str, idea: str) -> dict:
     if VOICED:
         match_pictures(sb, plot)
     seat_host(sb, host)  # the checks above may have rewritten the scenes
+    if host:
+        seen = [i for i, s in enumerate(sb["scenes"], 1)
+                if host["id"] in ([s["cast"]] if isinstance(s.get("cast"), str) else list(s.get("cast") or []))]
+        print(f"  channel character: {host['name']} is in {len(seen)} of {len(sb['scenes'])} scenes "
+              f"({', '.join(map(str, seen))}), hashtag {host.get('hashtag') or 'none'}")
     for s in sb["scenes"]:
         try:
             secs = float(s.get("seconds", 4.5))
@@ -4482,6 +4487,9 @@ RULES FOR THE CODE
   network, template strings (backticks), images, reading pixels. Use for loops with a fixed count (under 400
   steps a frame). Pair every g.save() with a g.restore(). At most {max} characters of code per scene.
 - No comments in the code. Declare every variable with const or let.
+- These names are already given to you: g u d T z A B P INK DIM RED GREEN W H text pill icon node dot line rings mark
+  glow rrect seg ease out back lerp clamp rnd when. Never declare a variable with one of these names (W is 1080,
+  H is 1920), and do not name anything alert, top, parent or self.
 
 ICONS you may use: {icons}
 
@@ -4561,6 +4569,7 @@ def custom_scenes(sb: dict, plan: list[dict], lengths: list[float], top: int, se
             scenes="\n".join(f"{i}. {L:.1f} s | {p['type']} | {s.get('narration') or s.get('caption') or ''}"
                              for i, (s, p, L) in enumerate(zip(scenes, plan, lengths), 1)))
         good: dict[int, dict] = {}
+        ideas: dict[int, str] = {}
         prompt = brief
         for attempt in range(2):
             got = json.loads(_strip_fences(ask(prompt)))
@@ -4572,14 +4581,15 @@ def custom_scenes(sb: dict, plan: list[dict], lengths: list[float], top: int, se
                     continue
                 if not 0 <= i < len(scenes) - 1 or i in good or i in tried or len(good) + len(tried) >= k:
                     continue
+                if isinstance(raw.get("idea"), str) and raw["idea"].strip():
+                    ideas[i] = " ".join(raw["idea"].split())[:160]
                 spec, why = dg.clean_custom(raw, plan[i].get("title", ""))
                 why = why or _custom_said(spec["code"], said)
                 if why:
                     failed[i] = (raw, why)
                 else:
                     tried[i] = spec
-                    if isinstance(raw.get("idea"), str):
-                        spec["idea"] = raw["idea"][:160]
+                    spec["idea"] = ideas.get(i, "")
             if tried:
                 order = sorted(tried)
                 for i, why in zip(order, _custom_trial([tried[i] for i in order], [lengths[i] for i in order],
