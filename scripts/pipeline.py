@@ -2492,7 +2492,7 @@ CF_BEST_MODEL = os.getenv("CF_BEST_MODEL", "@cf/black-forest-labs/flux-2-klein-9
 # 4,000 each, but not also a film of 47 pictures: on film days the film used it up and the evening Short
 # got backup pictures. A film may spend only CF_FILM_BUDGET (default 2,000: about 13 pictures, no 9B
 # thumbnail); its other pictures come from AI Horde, which has the time a film run has. 0 = no limit.
-CF_FILM_BUDGET = int(os.getenv("CF_FILM_BUDGET") or 2000)
+CF_FILM_BUDGET = int(os.getenv("CF_FILM_BUDGET") or (2000 if (os.getenv("FILM_DAY_SHORTS") or "0").strip() == "1" else 0))
 CF_COST = {"9b": 1400, "4b": 160, "schnell": 120}  # neurons per picture, measured roughly; a reference adds a bit
 _cf_spent = 0
 
@@ -4818,12 +4818,155 @@ Return ONLY JSON: {{"title": str, "description": str, "hashtags": [str], "tags":
   "scenes": [{{"index": int, "caption": str, "seconds": number}}]}}"""
 
 
+CLIP_PROMPT = """You cut {n} vertical YouTube Shorts (TEASERS) from the narrated film below, made by "{channel}".
+Each teaser is one unbroken passage of the film (its own pictures and narration, about 40 seconds), so you only
+choose where each one STARTS. A teaser must make people want to watch the full film and never gives the ending away.
+
+Film title: {title}
+Film story: {description}
+Film scenes (index | seconds | what the narrator says):
+{scenes}
+
+RULES
+- "start": the scene index where the passage begins. Choose only from these indexes: {starts}. Pick starts
+  whose first sentence makes sense on its own and grabs attention (a danger, a secret, a question, a turn).
+  The {n} teasers start at least {gap} scenes apart.
+- "title": max 60 characters, in {language}, different from the film's title and from each other, honest
+  curiosity, no hashtags, no ALL CAPS.
+- "description": 2 short lines in {language}; say it is a scene from the full film.
+- "ending": max 8 words in {language} inviting viewers to watch the full film on the channel.
+- "thumbnail_text": 2-4 words in {language}, sharing no word with the title.
+- "hashtags": 3-5 (no #Shorts). "tags": 8-12 search phrases.
+
+Return ONLY JSON: {{"teasers": [{{"start": int, "title": str, "description": str, "ending": str,
+  "thumbnail_text": str, "hashtags": [str], "tags": [str]}}]}}"""
+
+# TEASERS: how many teaser Shorts are cut from each narrated film (0 = none; default 3 for a long film, 2 otherwise)
+TEASERS = os.getenv("TEASERS", "").strip()
+TEASER_SECONDS = (34.0, 50.0)  # narration length of one teaser
+
+
+def clip_windows(durs: dict[int, float], last: int) -> dict[int, list[int]]:
+    """Every scene index a teaser may start at -> the run of consecutive scenes it then shows: scenes
+    with a picture and a voice line, ending before `last` (the film's final part stays unseen)."""
+    out = {}
+    for i in sorted(durs):
+        run, total = [], 0.0
+        for j in range(i, last):
+            if j not in durs or total + durs[j] > TEASER_SECONDS[1]:
+                break
+            run.append(j)
+            total += durs[j]
+        if total >= TEASER_SECONDS[0]:
+            out[i] = run
+    return out
+
+
+def clip_teasers() -> int:
+    """After a narrated film's upload: teaser Shorts cut from the film itself, each one unbroken passage
+    with the film's pictures and voice, linking to the film. Reuses out/; writes to out/teaser/."""
+    global VOICED
+    VOICED = True  # the teasers carry the film's narration (tags and audio language follow)
+    film_meta, film_sb, film_work = OUT / "metadata.json", OUT / "storyboard.json", OUT / "work"
+    if not (film_meta.exists() and film_sb.exists()):
+        print("No film from this run - no teasers.")
+        return 0
+    film = json.loads(film_sb.read_text(encoding="utf-8"))
+    film_url = json.loads(film_meta.read_text(encoding="utf-8")).get("youtube_url")
+    if not film_url and not SKIP_UPLOAD:
+        print("The film was not uploaded - no teasers.")
+        return 0
+    scenes = film["scenes"]
+    want = int(TEASERS) if TEASERS.isdigit() else 3 if len(scenes) >= 36 else 2
+    durs = {i: audio_seconds(film_work / "voice" / f"scene_{i:02d}.wav") for i, s in enumerate(scenes)
+            if str(s.get("narration") or "").strip() and (film_work / f"img_{i:02d}.png").exists()
+            and (film_work / "voice" / f"scene_{i:02d}.wav").exists()}
+    windows = clip_windows(durs, last=int(len(scenes) * 0.8))  # the last fifth holds the ending
+    if want < 1 or not windows:
+        print(f"No teasers ({len(durs)} film scenes with a picture and a voice line; {want} wanted).")
+        return 0
+    gap = max(len(run) for run in windows.values())  # passages never share a scene
+    decide_tier()
+    plans = []
+    free = lambda st: not any(set(windows[st]) & set(windows[x["start"]]) for x in plans)  # noqa: E731
+    try:
+        ans = json.loads(_strip_fences(ask_ai(CLIP_PROMPT.format(
+            n=want, channel=CHANNEL_NAME, title=film["title"], description=film["description"][:600],
+            language=NARRATION_LANGUAGE, gap=gap, starts=", ".join(map(str, windows)),
+            scenes="\n".join(f"{i} | {durs[i]:.0f} | {scenes[i]['narration'][:160]}" for i in sorted(durs))))))
+        for t in ans.get("teasers") or []:
+            start = int(t.get("start", -1))
+            if start in windows and str(t.get("title") or "").strip() and free(start):
+                plans.append(dict(t, start=start))
+    except (SystemExit, Exception) as e:  # noqa: BLE001 - plain teasers are still worth posting
+        print(f"  teaser plan failed ({str(e)[:120]}); cutting evenly spaced passages")
+    spread = [list(windows)[int(k * (len(windows) - 1) / max(1, want - 1))] for k in range(want)]
+    for start in spread + list(windows):  # fill up: evenly spaced passages first, under the film's own title
+        if len(plans) < want and free(start):
+            plans.append({"start": start, "title": f"{film['title'][:48]} ({len(plans) + 1})",
+                          "description": film["description"].split("\n")[0][:200]})
+    made = 0
+    for n, plan in enumerate(sorted(plans[:want], key=lambda x: x["start"]), 1):
+        try:
+            made += clip_teaser(n, plan, windows[plan["start"]], film, film_work, film_url)
+        except (SystemExit, Exception) as e:  # noqa: BLE001 - one failed teaser must not stop the next
+            print(f"  teaser {n} failed ({type(e).__name__}: {str(e)[:160]})")
+    print(f"Teasers: {made} of {want} made")
+    return 0
+
+
+def clip_teaser(n: int, plan: dict, run: list[int], film: dict, film_work: Path, film_url: str | None) -> int:
+    """One teaser: the film scenes in `run`, vertical, with their own voice lines."""
+    out = OUT / "teaser" if n == 1 else OUT / f"teaser{n}"
+    work = out / "work"
+    work.mkdir(parents=True, exist_ok=True)
+    pieces = [film_work / "voice" / f"scene_{i:02d}.wav" for i in run]
+    sb = {k: plan.get(k) or film.get(k) for k in ("hashtags", "tags", "thumbnail_text")}
+    sb.update(title=" ".join(str(plan["title"]).split()), genre=film.get("genre", "story"),
+              music_mood=film.get("music_mood", "warm"), voice=film.get("voice", "owner's cloned voice"),
+              description=str(plan.get("description") or "").strip()
+              + (f"\n\n▶ Full film: {film_url}" if film_url else ""),
+              ending=str(plan.get("ending") or "").strip() or
+              ("पूरी फ़िल्म चैनल पर देखें" if NARRATION_LANGUAGE.lower() == "hindi" else "Watch the full film on our channel"),
+              scenes=[dict(film["scenes"][i], seconds=round(audio_seconds(w), 2)) for i, w in zip(run, pieces)])
+    sb["scenes"][0]["seconds"] = round(sb["scenes"][0]["seconds"] + VOICE_LEAD, 2)
+    polish_package(sb)
+    voice = work / "voice.wav"
+    ff(*sum((["-i", str(x)] for x in pieces), []), "-filter_complex",
+       "".join(f"[{i}:a]" for i in range(len(pieces))) + f"concat=n={len(pieces)}:v=0:a=1",
+       "-ar", "44100", "-ac", "2", str(voice))
+    set_grade(film.get("grade", "teal_orange"))
+    parts, lengths, report = [], [], {"ai": 0, "stock": 0, "reused": 0, "fallback": 0, "from_film": True}
+    for k, (i, s) in enumerate(zip(run, sb["scenes"])):
+        L = s["seconds"] + XF + (2.8 if k == len(run) - 1 else 0.0)
+        part = work / f"scene_{k:02d}.mp4"
+        portrait_scene(film_work / f"img_{i:02d}.png", L, part)
+        report["ai"] += 1
+        parts.append(part)
+        lengths.append(L)
+    final, total = finish_video(sb, parts, lengths, work, report, voice=voice)
+    report["duration"] = round(total, 1)
+    print(f"  teaser {n}: film scenes {run[0] + 1}-{run[-1] + 1}, {total:.0f} s | {sb['title']}")
+    thumb = out / "thumbnail.jpg"
+    make_thumbnail(sb, film_work / f"img_{run[0]:02d}.png", thumb)
+    meta = build_metadata(sb, report, "story")
+    (out / "metadata.json").write_text(json.dumps({**meta, "report": report}, indent=2, ensure_ascii=False),
+                                       encoding="utf-8")
+    if SKIP_UPLOAD:
+        print("  preview only - the teaser is in the run's artifacts")
+        return 1
+    vid = upload(final, thumb, meta)
+    with DONE.open("a", encoding="utf-8") as f:
+        f.write(f"Teaser {n} of: {film['title']} | https://youtube.com/shorts/{vid} | "
+                f"{datetime.now(timezone.utc):%Y-%m-%dT%H:%MZ} | teaser\n")
+    return 1
+
+
 def teaser_main() -> int:
     """After the weekly film upload (same workflow job): a vertical teaser Short made from the
     film's pictures, linking to the film. Reuses the film's out/ folder; writes to out/teaser/."""
     if NARRATION != "off":
-        print("Narration is on - no silent teaser (it would reuse the film's pictures without your voice).")
-        return 0
+        return clip_teasers()
     film_meta, film_sb, film_work = OUT / "metadata.json", OUT / "storyboard.json", OUT / "work"
     if not (film_meta.exists() and film_sb.exists()):
         print("No film from this run - no teaser.")
