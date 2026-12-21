@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parent.parent
 REPO = "discoverymosti/silent-stories"
 CHANNELS = {"Entertainment": ("publish.yml", ROOT / "done.txt"), "Tech": ("publish-tech.yml", ROOT / "channels/tech/done.txt")}
 KEEP = re.compile(r"^(GO|SKIP):|AI tier:|^\[\w[\w-]*\] |^Title:|  voice: |frame check:|pose check:|second poses:|"
-                  r"opening check:|channel character:|custom animation: \d|title check:|keywords:|picture check:|Rendered |Uploaded as|Teasers:|  teaser \d|"
+                  r"opening check:|finished file:|channel character:|custom animation: \d|title check:|keywords:|picture check:|Rendered |Uploaded as|Teasers:|  teaser \d|"
                   r"not made|is not made|Traceback|##\[error\]|budget|used up|pictures looked at")
 
 

@@ -4851,6 +4851,14 @@ def finish_video(sb: dict, parts: list[Path], lengths: list[float], work: Path, 
     ff("-i", str(joined), "-i", str(music), "-map", "0:v:0", "-map", "1:a:0",
        "-vf", f"ass={subs.as_posix()}" + (f":fontsdir={FONTS_DIR}" if FONTS_DIR else "") + watermark_filter(), *ENC,
        "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", str(final))
+    try:  # measured on the finished file, so a video that stops early shows in the log
+        got = audio_seconds(final)
+        last_word = (scene_starts[0] + VOICE_LEAD + audio_seconds(voice)) if voice else 0.0
+        print(f"  finished file: {got:.1f} s long (planned {total:.1f} s)"
+              + (f"; the voice ends at {last_word:.1f} s" if voice else "")
+              + ("  WARNING: shorter than planned" if got < total - 0.6 or got < last_word else ""))
+    except Exception as e:  # noqa: BLE001 - only a log line
+        print(f"  finished file not measured ({str(e)[:80]})")
     return final, total
 
 
