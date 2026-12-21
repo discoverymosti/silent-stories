@@ -11,12 +11,14 @@ Used by pipeline.py (render_scenes); needs the "playwright" package and a Chrome
 from __future__ import annotations
 
 import base64
+import io
 import difflib
 import json
 import re
 import os
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -150,6 +152,47 @@ def clean_spec(spec) -> dict | None:
     return s
 
 
+# ---------------------------------------------------------------- custom scenes (code written for one video)
+
+# Words the drawing code of a custom scene may not contain: everything that reaches outside the canvas (the
+# page, the network, timers, new code from text), anything that would make two runs differ, and loops that
+# can run for ever. engine.html hides the same objects from the code; this is the first of the two locks.
+_BANNED = re.compile(
+    r"(?<![.\w])(?:top|parent|self|frames)\b|\b(window|document|globalThis|fetch|XMLHttpRequest|WebSocket|EventSource|navigator|"
+    r"location|Function|eval|import|require|constructor|prototype|__proto__|Worker|Image|Blob|URL|postMessage|"
+    r"setTimeout|setInterval|requestAnimationFrame|localStorage|sessionStorage|indexedDB|cookie|Date|performance|"
+    r"while|do|async|await|yield|new|this|arguments|debugger|canvas|toDataURL|getImageData|putImageData|"
+    r"drawImage|createPattern|alert|console)\b|Math\s*\.\s*random|https?:|\\u|\\x|`")
+CUSTOM_MAX = 6000
+
+
+def clean_custom(raw, title: str = "") -> tuple[dict | None, str]:
+    """(spec, "") for drawing code the engine may run, or (None, why not)."""
+    if not isinstance(raw, dict) or not isinstance(raw.get("code"), str) or not raw["code"].strip():
+        return None, "no code"
+    code = raw["code"].strip()
+    if len(code) > CUSTOM_MAX:
+        return None, f"code too long ({len(code)} characters, at most {CUSTOM_MAX})"
+    m = _BANNED.search(code)
+    if m:
+        return None, f"not allowed in the code: {m.group(0)!r}"
+    if code.count("g.save()") != code.count("g.restore()"):
+        return None, "g.save() and g.restore() are not paired"
+    spec = {"type": "custom", "code": code,
+            "icons": [n for n in dict.fromkeys(str(x).strip() for x in raw.get("icons") or []) if n in ICONS][:12]}
+    if title:
+        spec["title"] = title
+    return spec, ""
+
+
+def code_words(code: str) -> list[str]:
+    """The texts the code writes on screen: its quoted strings, without colours and fonts."""
+    found = re.findall(r"'((?:[^'\\\n]|\\.)*)'|\"((?:[^\"\\\n]|\\.)*)\"", code)
+    return [s for s in (a or b for a, b in found)
+            if s.strip() and not re.match(r"^(#[0-9a-fA-F]{3,8}|rgba?\(.*|hsla?\(.*|\d+(px)? .*|center|left|right|round|butt|"
+                                          r"middle|top|bottom|alphabetic|lighter|source-over|screen|use strict)$", s.strip())]
+
+
 def words_spec(text: str) -> dict:
     """The plain stand-in for a scene the AI gave no usable spec for: its key words in big type."""
     words = [w.strip(".,;:!?\"'") for w in str(text).split()][:6] or ["..."]
@@ -205,6 +248,7 @@ class Studio:
             self.errors: list[str] = []
             self.page.on("console", lambda m: self.errors.append(m.text) if "error" in m.text.lower() else None)
             self.page.on("pageerror", lambda e: self.errors.append(str(e)))
+            self.page.route(re.compile(r"^(https?|wss?|ftp):"), lambda r: r.abort())  # the page never needs the network
             self.page.goto((HERE / "engine.html").as_uri())
             self.page.evaluate("o => setup(o)", {"palette": self.seed % 4, "bg": (self.seed // 4) % 3, "icons": ICONS,
                                                  "fonts": _font_urls(self.fonts_dir, self.devanagari)})
@@ -223,6 +267,52 @@ class Studio:
         self.page.evaluate("s => prepare(s)", spec)
         b64 = self.page.evaluate("([s,u,d,t,top]) => frame(s,u,d,t,top,0.95)", [spec, u, d, t0, top])
         dest.write_bytes(base64.b64decode(b64))
+
+    def _gray(self, spec: dict, u: float, d: float, t0: float, top: int):
+        from PIL import Image
+        b64 = self.page.evaluate("([s,u,d,t,top]) => frame(s,u,d,t,top,0.95)", [spec, u, d, t0, top])
+        return Image.open(io.BytesIO(base64.b64decode(b64))).convert("L").resize((270, 480))
+
+    def probe(self, spec: dict, seconds: float, t0: float = 0.0, top: int = 330) -> str:
+        """Tries a custom scene on a few frames: "" when it draws cleanly, something visible, moving, inside
+        its own part of the screen and fast enough; otherwise what is wrong (the text goes back to the
+        writer of the code)."""
+        from PIL import ImageChops
+        empty = {"type": "custom", "code": "", "icons": [], **({"title": spec["title"]} if spec.get("title") else {})}
+        self.errors.clear()
+        self.page.evaluate("s => prepare(s)", spec)
+        times = [seconds * f for f in (0.0, 0.12, 0.3, 0.5, 0.7, 0.88, 0.99)]
+        began = time.time()
+        shots = [self._gray(spec, u, seconds, t0, top) for u in times]
+        took = (time.time() - began) / len(times)
+        if self.errors:
+            return f"the code failed: {self.errors[0][:240]}"
+        self.page.evaluate("s => prepare(s)", empty)
+        blanks = [self._gray(empty, u, seconds, t0, top) for u in times]
+
+        def share(a, b, box) -> float:  # the part of the box where two frames really differ
+            diff = ImageChops.difference(a.crop(box), b.crop(box)).point(lambda v: 255 if v > 26 else 0)
+            return sum(diff.histogram()[255:]) / max(1, diff.size[0] * diff.size[1])
+
+        y0, y1 = (top + (150 if spec.get("title") else 0)) // 4, 1310 // 4
+        zone, below, above = (0, y0, 270, y1), (0, y1 + 10, 270, 480), (0, 0, 270, max(1, (top - 16) // 4))
+        if took > 0.2:
+            return f"too slow: {took:.2f} s per frame (draw less per frame)"
+        for u, shot, blank in zip(times[1:], shots[1:], blanks[1:]):
+            if share(shot, blank, below) > 0.004:
+                return f"at {u:.1f} s something is drawn below y=1310 (captions go there): keep inside z.top..z.bottom"
+            if share(shot, blank, above) > 0.004:
+                return f"at {u:.1f} s something is drawn above z.top (the title goes there): keep inside z.top..z.bottom"
+        if share(shots[5], blanks[5], zone) < 0.03:
+            return "almost nothing is visible near the end of the scene: draw bigger and bolder"
+        if share(shots[2], blanks[2], zone) < 0.008:
+            return "the screen is still empty after the first third of the scene: start drawing sooner"
+        moved = max(share(shots[2], shots[5], zone), share(shots[3], shots[6], zone))
+        if os.getenv("PROBE_DEBUG"):
+            print(f"probe: seen {share(shots[5], blanks[5], zone):.3f} moved {moved:.3f} took {took:.3f}", file=sys.stderr)
+        if moved < 0.25 * share(shots[5], blanks[5], zone):  # the slow zoom alone moves the edges a little
+            return "nothing moves: the drawing must change with u"
+        return ""
 
     def clip(self, spec: dict, seconds: float, dest: Path, t0: float = 0.0, top: int = 330, fps: int = 30,
              enc: list[str] | None = None, fade_at: float = 0.0) -> None:
@@ -423,7 +513,23 @@ class ToonStudio(Studio):
             raise RuntimeError(f"the scene did not draw cleanly: {self.errors[0][:200]}")
 
 
+def check_customs(job: dict) -> list[str]:
+    """What is wrong with each custom scene of a job ("" = fine). Run as its own process (see __main__), so
+    code that never returns can be stopped from outside."""
+    found = []
+    with Studio(job.get("seed", 0), job.get("fonts_dir", ""), bool(job.get("devanagari"))) as studio:
+        for sc in job["scenes"]:
+            try:
+                found.append(studio.probe(sc["spec"], sc["seconds"], sc.get("t0", 0.0), job.get("top", 330)))
+            except Exception as e:  # noqa: BLE001
+                found.append(f"could not be drawn: {str(e)[:200]}")
+    return found
+
+
 if __name__ == "__main__":
+    if sys.argv[1] == "check":  # render.py check job.json result.json
+        Path(sys.argv[3]).write_text(json.dumps(check_customs(json.loads(Path(sys.argv[2]).read_text(encoding="utf-8")))))
+        sys.exit(0)
     specs, out = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8")), Path(sys.argv[2])
     out.mkdir(parents=True, exist_ok=True)
     with Studio(int(sys.argv[3]) if len(sys.argv) > 3 else 0) as studio:

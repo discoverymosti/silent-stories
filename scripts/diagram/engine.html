@@ -43,9 +43,20 @@ function loadIcon(name, color) {
   return new Promise(res => { const im = new Image(); im.onload = () => { IMG[key] = im; res(); }; im.onerror = () => res(); im.src = 'data:image/svg+xml;base64,' + btoa(svg); });
 }
 async function prepare(spec) {
-  const names = new Set(['check', 'x']); (function walk(o) { if (Array.isArray(o)) o.forEach(walk); else if (o && typeof o === 'object') for (const k in o) { if (k === 'icon' && typeof o[k] === 'string') names.add(o[k]); else walk(o[k]); } })(spec);
+  const names = new Set(['check', 'x']); if (spec && Array.isArray(spec.icons)) spec.icons.forEach(n => typeof n === 'string' && names.add(n)); (function walk(o) { if (Array.isArray(o)) o.forEach(walk); else if (o && typeof o === 'object') for (const k in o) { if (k === 'icon' && typeof o[k] === 'string') names.add(o[k]); else walk(o[k]); } })(spec);
   const jobs = []; for (const n of names) for (const col of [A, B, INK, DIM, RED, GREEN, P.bg[1]]) jobs.push(loadIcon(n, col));
-  await Promise.all(jobs); return true;
+  await Promise.all(jobs); if (spec && spec.type === 'custom') compileCustom(spec); return true;
+}
+// A scene whose drawing code was written for this one video (spec.code: the body of a function that paints
+// one frame). It gets the canvas and the helpers of this page and nothing else: the page's own objects are
+// hidden from it, and render.py refuses code that names them before it ever arrives here.
+const HIDDEN = ['window', 'document', 'globalThis', 'self', 'fetch', 'XMLHttpRequest', 'WebSocket', 'navigator', 'location', 'Function', 'Image', 'Worker', 'setTimeout', 'setInterval', 'requestAnimationFrame', 'localStorage', 'c', 'IMG', 'ICONS', 'SCENES', 'CUSTOM', 'setup', 'prepare', 'draw', 'frame'];
+const GIVEN = { text, pill, icon, node, dot, line, rings, mark, glow, rrect, clamp, lerp, ease, out, back, seg, rnd, when, INK, DIM, RED, GREEN, W, H };
+let CUSTOM = { code: null, fn: null }, DIRTY = false;
+function compileCustom(spec) {
+  if (CUSTOM.code === spec.code) return; CUSTOM = { code: spec.code, fn: null };
+  try { CUSTOM.fn = new Function('g', 'u', 'd', 'T', 'z', 'A', 'B', 'P', ...Object.keys(GIVEN), ...HIDDEN, '"use strict";\n' + S(spec.code)); }
+  catch (e) { console.log('scene error: custom code does not compile: ' + e); }
 }
 
 // ---------------------------------------------------------------- drawing helpers
@@ -248,6 +259,11 @@ const SCENES = {
     node(O.icon, 540, y0, 130, B, seg(u, 0.15, 0.6), 0.5); text(O.label, 540 + 170, y0, 52, B, 700, 'left', seg(u, 0.4, 0.8), 330);
     I.forEach((it, i) => { const t0 = when(i, n, d, 0.7), k = seg(u, t0 + 0.25, t0 + 0.65); node(it.icon, xs[i], y1, r, A, k, 0.3); text(it.label, xs[i], y1 + r + 56, 40, INK, 700, 'center', k, Math.min(290, 860 / n)); });
   },
+  // drawing code written for this one video (see compileCustom)
+  custom(s, u, d, T, z) {
+    if (!CUSTOM.fn || CUSTOM.code !== s.code) return;
+    g.save(); try { CUSTOM.fn(g, u, d, T, { top: z.top, bottom: z.bottom, cy: z.cy }, A, B, { ...P, bg: [...P.bg] }, ...Object.values(GIVEN)); } finally { g.restore(); DIRTY = true; }
+  },
   // many of the same thing; one can stand out
   grid(s, u, d, T, z) {
     const cols = 5, rows = 5, sp = 180, x0 = 540 - sp * (cols - 1) / 2, y0 = z.cy - 60 - sp * (rows - 1) / 2, pick = 12, th = Math.max(1.5, d * 0.5), hk = s.highlight ? seg(u, th, th + 0.5) : 0;
@@ -260,6 +276,7 @@ const SCENES = {
 
 // u: seconds into the scene; d: its length; t0: where the scene starts in the video; top: first free pixel row
 function draw(spec, u, d, t0, top, fadeAt) {
+  if (DIRTY) { g.reset(); DIRTY = false; }   // whatever custom code left behind (a clip, a dash) is gone
   g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.shadowBlur = 0; const T = (t0 || 0) + u; background(T);
   const zoneTop = (top || 330) + (spec.title ? 150 : 0), z = { top: zoneTop, bottom: 1310, cy: (zoneTop + 1310) / 2 };
   const zoom = 1 + 0.035 * (1 - out(seg(u, 0, 0.6))) + 0.02 * clamp(u / Math.max(1, d));
