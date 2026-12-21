@@ -70,6 +70,7 @@ jobs:
           FILM_DAY_SHORTS: ${{ vars.FILM_DAY_SHORTS || '0' }}
           SHORT_SECONDS: ${{ vars.SHORT_SECONDS || '55' }}
           HOOK_CHECK: ${{ vars.HOOK_CHECK || '1' }}
+          TEASERS: ${{ vars.TEASERS }}
         run: python3 scripts/due.py
 
       - uses: actions/setup-python@v6
@@ -227,7 +228,7 @@ jobs:
           BANK_SAVE_CMD: scripts/bank_save.sh
         run: |
           python scripts/pipeline.py
-          # after the weekly film: a vertical teaser Short cut from the film's own pictures. Best
+          # after the film: 2-3 teaser Shorts cut from the film's own pictures and narration. Best
           # effort: it must never fail this step, or the film's upload wouldn't be recorded
           if [ "$VIDEO_FORMAT" = film ] && [ "$BANK_WRITE" = 0 ]; then
             VIDEO_FORMAT=teaser python scripts/pipeline.py || echo "::warning::teaser Short failed; the film itself is up"
@@ -259,6 +260,10 @@ jobs:
             out/teaser/work/short.mp4
             out/teaser/thumbnail.jpg
             out/teaser/metadata.json
+            out/teaser2/work/short.mp4
+            out/teaser2/metadata.json
+            out/teaser3/work/short.mp4
+            out/teaser3/metadata.json
           retention-days: 14
           if-no-files-found: ignore
 
