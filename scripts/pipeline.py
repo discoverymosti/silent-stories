@@ -3073,8 +3073,8 @@ Return ONLY JSON: {"bad": [{"n": int, "why": str}]}  ("n" = the picture's number
 FRAME_REDRAWS = int(os.getenv("FRAME_REDRAWS") or (3 if ONE_LOOK else 2))  # each redraw costs one picture of the free allowance
 
 
-# In the paid tier Claude looks at the pictures first (the free Gemini models are often busy: 503 on a film
-# day left 14 broken pictures unseen). CLAUDE_VISION=0 goes back to the free models only.
+# In the paid tier Claude looks at the pictures too (the free Gemini models are often busy: on a film day
+# their 503 replies left pictures unchecked). CLAUDE_VISION=0 goes back to the free models only.
 CLAUDE_VISION_MODEL = os.getenv("CLAUDE_VISION_MODEL") or CLAUDE_MODEL
 CLAUDE_VISION = (os.getenv("CLAUDE_VISION") or "1").strip() != "0"
 
@@ -3108,11 +3108,14 @@ def _claude_seen_broken(parts: list) -> list | None:
 
 
 def _seen_broken(parts: list) -> list | None:
-    """Asks a model that can see which pictures are broken: its list, or None. Claude in the paid
-    tier, else (or if it fails) a free Gemini model."""
-    bad = _claude_seen_broken(parts)
-    if bad is not None or not os.getenv("GEMINI_API_KEY"):
-        return bad
+    """Asks the models that can see which pictures are broken: their list, or None if none answered.
+    In the paid tier Claude looks first, and a free Gemini model looks too: each catches faults the other
+    misses (a test picture's third leg was seen only by Gemini, garbled writing by both), and when the
+    free models are busy Claude's answer still stands."""
+    first = _claude_seen_broken(parts)
+    if not os.getenv("GEMINI_API_KEY"):
+        return first
+    bad = None
     # every free model has its own quota: when the Flash models are used up or busy, Flash-Lite and Gemma
     # (which can see too) still answer
     for model in gemini_candidates("text")[:6]:
@@ -3130,7 +3133,10 @@ def _seen_broken(parts: list) -> list | None:
             break
         except (requests.RequestException, KeyError, IndexError, ValueError, AttributeError) as e:
             print(f"    frame check {model}: {str(e)[:80]}")
-    return bad
+    if not isinstance(first, list) or not isinstance(bad, list):
+        return bad if isinstance(bad, list) else first
+    seen = {str(b.get("n")) for b in first if isinstance(b, dict)}  # both answered: every fault either one found
+    return first + [b for b in bad if isinstance(b, dict) and str(b.get("n")) not in seen]
 
 
 def frame_check(sb: dict, imgs: list[Path], sources: dict, seed: int, only: set | None = None) -> set[int]:
