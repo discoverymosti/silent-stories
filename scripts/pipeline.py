@@ -2177,6 +2177,47 @@ SERIES RULES (this video is an episode of our recurring series "{title}")
 """
 
 
+HOST_RULES = """
+CHANNEL CHARACTER (he is in every video of this channel; viewers recognise the channel by him)
+- {role}.
+- Add him to "cast" EXACTLY as written, with this id: {{"id": "{id}", "name": "{name}", "look": "{look}"}}
+- He is visible in scene 1, in the last scene and in 2 or 3 scenes between them (list "{id}" in those scenes'
+  "cast" and say in the "image_prompt" where he sits and how he reacts); in the other scenes he is not shown.
+- He is small in the frame, never in the middle, and the story's own characters never talk to him.
+- He has no dialogue. The narration may mention him by his name, Rangi, at most once.
+"""
+
+
+def channel_host() -> dict | None:
+    """The channel's recurring character (host.json next to the channel's queue): he appears in every
+    Short of the entertainment channel in the channel's own look. CHANNEL_HOST=0 switches him off."""
+    if TECH or FILM or TEASER or (os.getenv("CHANNEL_HOST") or "1").strip() == "0":
+        return None
+    try:
+        h = json.loads((CH_DIR / "host.json").read_text(encoding="utf-8"))
+        return h if all(str(h.get(k) or "").strip() for k in ("id", "name", "look")) else None
+    except (OSError, ValueError):
+        return None
+
+
+def seat_host(sb: dict, host: dict | None) -> None:
+    """The channel character with his saved look, word for word, and in the first and last picture
+    whatever the AI answered."""
+    if not host or not sb.get("scenes"):
+        return
+    saved = {k: host[k] for k in ("id", "name", "look")}
+    sb["cast"] = [c for c in sb.get("cast") or [] if isinstance(c, dict) and c.get("id") != host["id"]] + [saved]
+    for s in (sb["scenes"][0], sb["scenes"][-1]):
+        ids = [s["cast"]] if isinstance(s.get("cast"), str) else list(s.get("cast") or [])
+        if host["id"] not in ids:
+            s["cast"] = ids + [host["id"]]
+            s["image_prompt"] = (str(s.get("image_prompt") or "").rstrip(" .")
+                                 + f". The {host['name']} watches from a perch at the edge of the picture.")
+    sb["host"] = host["name"]
+    if host.get("hashtag") and host["hashtag"] not in (sb.get("hashtags") or []):
+        sb["hashtags"] = [host["hashtag"]] + [h for h in sb.get("hashtags") or [] if isinstance(h, str)]
+
+
 def series_for(idea: str) -> tuple[dict | None, str]:
     """A queue idea that starts with "@key" is an episode of the recurring series `key` in series.json:
     (the series, the idea without the tag). Anything else: (None, idea)."""
@@ -2267,6 +2308,9 @@ def storyboard(genre: str, idea: str) -> dict:
             cast="\n".join(f'  {{"id": "{c["id"]}", "name": "{c["name"]}", "look": "{c["look"]}"}}' for c in series["cast"]),
             voice_line=('- When a series character speaks, "dialogue_voice" is: ' + ", ".join(
                 f'{c["name"]} = {c.get("voice", "man")}' for c in series["cast"]) + ".\n") if CHARACTERS else "")
+    host = None if series else channel_host()
+    if host:
+        prompt += HOST_RULES.format(**{k: host.get(k, "") for k in ("id", "name", "look", "role")})
     projects = github_alternatives() if TECH and genre == "repos" else []
     if TECH and genre == "repos":
         if len(projects) < 6:
@@ -2331,6 +2375,7 @@ def storyboard(genre: str, idea: str) -> dict:
         sb["series"] = series["title"]
         if series.get("hashtag"):
             sb["hashtags"] = [series["hashtag"]] + [h for h in sb.get("hashtags") or [] if isinstance(h, str)]
+    seat_host(sb, host)
     sb["locations"] = [l for l in sb.get("locations") or [] if isinstance(l, dict) and l.get("look")]
     fix_screenplay(sb, plot)
     hook_fix(sb, plot)
@@ -2340,6 +2385,7 @@ def storyboard(genre: str, idea: str) -> dict:
         gender_check(sb)
     if VOICED:
         match_pictures(sb, plot)
+    seat_host(sb, host)  # the checks above may have rewritten the scenes
     for s in sb["scenes"]:
         try:
             secs = float(s.get("seconds", 4.5))
