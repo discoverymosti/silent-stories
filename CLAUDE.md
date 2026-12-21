@@ -1,0 +1,51 @@
+# Rules for working in this repository
+
+This repository makes and uploads videos for two YouTube channels, fully automatically, with GitHub Actions.
+
+| Channel | Language and audience | Files |
+|---|---|---|
+| DiscoveryMosti (Entertainment) | Hindi, viewers in India | repository root (`stories.txt`, `done.txt`, `host.json`) |
+| Discovery Mosti TECH | English, viewers in the USA | `channels/tech/` |
+
+## The owner's standing rules
+
+- **Pull requests:** open one only when the owner asks. Merge only when the owner says "Merge the pull request", each time.
+- **Branches:** push only to the session's own branch. Never force-push. Bring in main with `git fetch origin main && git merge --no-edit origin/main`.
+- **Secrets:** API keys live only in GitHub secrets. Never print, paste or commit one. If a workflow log shows part of a secret, delete that run and tell the owner.
+- **Privacy:** never send the owner's name, email or other personal details to an outside service.
+- **People in videos:** invented people only. Never a real person's face, name or voice (the narration is the owner's own cloned voice).
+- **Honest videos:** titles, tags and thumbnails promise only what the video shows. Facts in explainers are checked.
+- **Tests:** say plainly what was tested and what was not. Sound cannot be checked by listening here; say so.
+- **Writing to the owner:** short, plain English, the result first. The owner is not a programmer.
+
+## How it runs
+
+- `scripts/pipeline.py` makes one video per run: idea, screenplay, pictures, voice, music, edit, upload.
+- `.github/workflows/publish.yml` (Entertainment) and `publish-tech.yml` (Tech) run it. `scripts/due.py` decides first whether a video is due, so starting a run is always safe.
+- Publishing windows (in the audience's time): Shorts 11-15 and 18-22 every day; long videos 14-18 on Wednesday and Sunday (Entertainment) and Saturday (Tech).
+- On a long-video day the long video is the only upload; the evening Short goes out only if it failed.
+- Settings are GitHub repository variables read in the workflows (for example `SHORT_SECONDS`, `TEASERS`, `CHANNEL_HOST`, `HOOK_CHECK`, `TITLE_CHECK`, `FILM_DAY_SHORTS`, `MAIN_LOOK`). Each has a working default in the code; add an off switch for every new feature the same way.
+- Variables and secrets cannot be changed from a session: give the owner the exact name and value to set.
+
+## The look and the formats
+
+- Entertainment: Madhubani folk paintings (`VISUAL_STYLE=madhubani`), detailed AI pictures, about one minute per Short. The parrot Rangi (`host.json`) is in every Short.
+- Entertainment Short formats: idiom story, "what would you do?" dilemma, unsung Indian job. Tech: hidden feature, spec explained, AI explained, plus daily news.
+- After a narrated film, 2-3 teaser Shorts are cut from the film itself.
+
+## Writers and pictures
+
+- Text: Claude while the paid period lasts (`PAID_UNTIL`, `PAID_BUDGET_USD`, `PAID_CREDIT_USD`; spending is logged in `spend.txt`), then the AIReiter Coding Plan, then Gemini and free services. Nothing is ever charged beyond the credit.
+- Pictures: free services only, mainly Cloudflare (10,000 neurons a day, shared by all runs). Every picture is checked (limbs, duplicates, garbled writing) and redrawn if broken.
+
+## Checking work
+
+- `check-ai.yml` (run by hand) tests every AI key and shows the paid tier.
+- `style-samples.yml` draws sample pictures when a request file under `style-samples/` is pushed (`host-request.txt` draws the channel character).
+- New pipeline steps are "best effort": a failed check or rewrite keeps the first draft and never stops a video.
+- Test a change with stand-in data before pushing, then read the first real run's log.
+
+## GitHub access from a session
+
+- Use `gh api` (REST) only. Use `www.youtube.com`, not `youtube.com`.
+- Run artifacts cannot be downloaded; read the run logs instead.
