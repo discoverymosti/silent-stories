@@ -248,6 +248,7 @@ def main() -> int:
                 else:
                     wav = speak(text)
                 wav = wav.squeeze().detach().cpu()
+                uncut = wav
                 # no sound after the last word. A character's short line is checked closely; a narration line
                 # is longer and has its own pauses, so it is only cut when it runs far past its words, and only
                 # at a real pause near the time the words should be over (never at a mere dip in loudness).
@@ -283,6 +284,12 @@ def main() -> int:
             f.setsampwidth(2)
             f.setframerate(model.sr)
             f.writeframes(pcm)
+        if os.environ.get("VOICE_KEEP_RAW") == "1":  # for the ending check: the same take before anything was cut
+            with wave.open(str(out / f"raw_{name}"), "wb") as f:
+                f.setnchannels(1)
+                f.setsampwidth(2)
+                f.setframerate(model.sr)
+                f.writeframes((uncut.clamp(-1, 1) * 32767).to(torch.int16).numpy().tobytes())
         pitch[name] = pitch_of(wav)
         print(f"  {name} [{voice}]: {seconds:.1f} s of speech in {time.time() - t1:.0f} s, pitch {pitch[name]} Hz")
     (out / "pitch.json").write_text(json.dumps(pitch), encoding="utf-8")

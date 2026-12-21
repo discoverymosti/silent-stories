@@ -162,7 +162,7 @@ _BANNED = re.compile(
     r"location|Function|eval|import|require|constructor|prototype|__proto__|Worker|Image|Blob|URL|postMessage|"
     r"setTimeout|setInterval|requestAnimationFrame|localStorage|sessionStorage|indexedDB|cookie|Date|performance|"
     r"while|do|async|await|yield|new|this|arguments|debugger|canvas|toDataURL|getImageData|putImageData|"
-    r"drawImage|createPattern|alert|console)\b|Math\s*\.\s*random|https?:|\\u|\\x|`")
+    r"drawImage|createPattern|console)\b|Math\s*\.\s*random|https?:|\\u|\\x|`")
 CUSTOM_MAX = 6000
 
 
