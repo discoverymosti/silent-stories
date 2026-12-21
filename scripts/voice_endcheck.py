@@ -71,7 +71,11 @@ def main() -> int:
     code = {"hindi": "hi", "english": "en"}.get(language, None)
 
     def heard(path: Path) -> str:
-        segs, _ = model.transcribe(str(path), language=code, beam_size=5, condition_on_previous_text=False)
+        import numpy as np
+        pcm = subprocess.run(["ffmpeg", "-nostdin", "-loglevel", "error", "-i", str(path), "-f", "s16le", "-ac", "1",
+                              "-ar", "16000", "-"], capture_output=True, check=True).stdout
+        audio = np.frombuffer(pcm, dtype=np.int16).astype("float32") / 32768.0
+        segs, _ = model.transcribe(audio, language=code, beam_size=5, condition_on_previous_text=False)
         return " ".join(s.text.strip() for s in segs).strip()
 
     lost_lines = 0

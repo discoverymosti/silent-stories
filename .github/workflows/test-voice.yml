@@ -47,6 +47,7 @@ jobs:
           pip install -r requirements-voice.txt
           pip install -r requirements.txt
       - name: Speak
+        if: ${{ !inputs.ending_check }}
         env:
           LANGUAGE: ${{ inputs.language }}
           NARRATOR_VOICE: ${{ inputs.language == 'English' && (vars.TECH_NARRATOR_VOICE || 'own') || 'own' }}
