@@ -70,6 +70,7 @@ jobs:
           FILM_DAY_SHORTS: ${{ vars.FILM_DAY_SHORTS || '0' }}
           SHORT_SECONDS: ${{ vars.SHORT_SECONDS || '55' }}
           HOOK_CHECK: ${{ vars.HOOK_CHECK || '1' }}
+          TITLE_CHECK: ${{ vars.TITLE_CHECK || '1' }}
           TEASERS: ${{ vars.TEASERS }}
           CHANNEL_HOST: ${{ vars.CHANNEL_HOST || '1' }}
         run: python3 scripts/due.py
