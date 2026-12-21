@@ -1,18 +1,18 @@
 {
  "v": 3,
- "date": "2026-12-18",
- "videos": 41,
+ "date": "2026-12-21",
+ "videos": 43,
  "lessons": [
-  "Do state in the title who did what and why, in plain subject-verb wording, so the whole situation is clear before the click.",
-  "Avoid opening titles with series or character brand names that a new viewer does not know. Lead with the situation itself.",
-  "Avoid vague teaser questions like 'what did she do?'. Name the specific action, object or stake instead.",
-  "Do write titles in plain, searchable English words. The titles that were Devanagari-only drew just 1 to 3 views.",
-  "Do make the first description line add one concrete detail, such as a time, a condition or a consequence."
+  "Do put one specific person doing one specific action in the title, with the consequence or reason attached.",
+  "Avoid titles that hide the outcome behind a question like 'what did she do?'. Name the situation plainly.",
+  "Do state the stakes or the 'because' in the title, so the viewer knows what is at risk.",
+  "Avoid opening titles with a series or brand label. Lead with the event and keep the label for the end.",
+  "Do make the description's first line a concrete event with a clear turn, not a general statement or a how-it-works setup."
  ],
  "openings": [
-  "One plain sentence that sets up a clear situation and what is at stake",
-  "Someone making a clear choice or sacrifice in the very first line",
-  "The middle of the action, with a specific time or condition named",
-  "A surprising fact stated flatly, with the reason promised next"
+  "A character makes a specific choice that costs them something",
+  "A sudden discovery in the middle of the action",
+  "A plan stated up front, with a hint it will go wrong",
+  "A plain statement of the situation and what is at stake"
  ]
 }
