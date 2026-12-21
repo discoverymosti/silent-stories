@@ -1,7 +1,6 @@
 # Discovery Mosti TECH idea queue: one per line, "genre | idea" (hidden, spec, ai, news; FORMAT_MIX=0 brings back explainer, tip, product, list, myths, hacks, versus, repos).
 # The top line is used next. When fewer than 5 are left the AI adds more, and one fresh tech news
 # story (Hacker News front page) is put on top at most once a day.
-ai | A chatbot can invent a book title or study that does not exist because it builds answers by predicting the most likely next word, not by looking facts up: a word-by-word conveyor belt makes a fake citation look perfectly real, and the tip is to always click through and check any source it gives you.
 hidden | The little cylinder near the end of a laptop charger cable is a ferrite bead: a cutaway shows its magnetic ceramic core soaking up high-frequency electrical noise travelling along the wire, and without it the cable could act like an antenna and spray interference into nearby radios and electronics.
 spec | IP68 is two separate digits: the 6 means fully dust-tight and the 8 means it survived continuous submersion beyond 1 meter under conditions the maker chooses, usually in fresh water, ending in the rule that IP68 does not mean pool-, sea- or shower-proof and is rarely covered by warranty.
 ai | In a very long chat an AI starts ignoring the rules you set at the beginning because it can only see a limited window of text: animated pages slide out of its view as new messages pile in, and the tip is to start a fresh chat with a short summary when things drift.
