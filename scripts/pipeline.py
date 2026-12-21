@@ -4439,6 +4439,173 @@ def plan_diagrams(sb: dict) -> list[dict] | None:
     return None
 
 
+# CUSTOM_SCENES (default 3; 0 = off): in every code-drawn Short, Claude writes fresh animation code for the
+# few scenes a ready-made diagram shows least well, so no two videos look the same. The code only paints the
+# canvas of scripts/diagram/engine.html; it is refused if it names anything else, and every scene is tried
+# out first (it must draw without an error, show something, move, and stay out of the caption area). A scene
+# that fails gets one repair, then keeps its ready-made diagram: custom code can never stop a video.
+CUSTOM_SCENES = int(os.getenv("CUSTOM_SCENES") or 3)
+
+CUSTOM_PROMPT = """You are the motion designer of "{channel}". Below are the {n} scenes of a vertical Short. Each
+already has a ready-made animated diagram. Choose the {k} scenes whose idea a ready-made diagram shows LEAST
+well, and for each write your own animation: one made for that exact sentence, that a viewer has not seen
+before and that makes the idea click (how the thing moves, flows, grows, breaks, compares).
+
+Never choose scene {n} (the closing line is written over it). Spread your choices through the video.
+
+WHAT YOU WRITE: the BODY of a JavaScript function that paints ONE frame on a 1080 x 1920 canvas. It is called
+30 times a second. The background is already painted; you draw on top of it.
+  g     the canvas 2D context (fillRect, arc, bezierCurveTo, gradients, globalAlpha, save/restore ...)
+  u     seconds since this scene began;  d  the scene's length in seconds;  T  seconds since the video began
+  z     your area: draw ONLY between y = z.top and y = z.bottom (z.cy is its middle), x from 60 to 1020.
+        Everything below z.bottom belongs to the captions.
+  A, B  the two accent colours of this video;  INK (white text), DIM (grey), RED, GREEN
+  P     {{panel, line, node}}: darker colours for cards, guide lines and badge fills
+HELPERS (use them: they match the look of the other scenes)
+  text(string, x, y, size, color=INK, weight=700, align='center', alpha=1, maxWidth=960)
+  pill(string, x, y, size, color, k)            a rounded label that pops in as k goes 0 to 1
+  icon(name, x, y, size, color=A, alpha=1, rotation=0)       only icons you list in "icons"
+  node(name, x, y, radius, color=A, k=1, lit=0)  an icon in a round badge; k pops it in, lit 0..1 glows
+  dot(x, y, radius, color, alpha=1)   line(x1, y1, x2, y2, color, width=5, p=1, dash, dashOffset)   p draws it 0..1
+  rings(x, y, T, color, n=3, r0=0, r1=160, alpha=0.6)   pulsing rings      mark('check' or 'x', x, y, radius, k)
+  glow(color, blur)   rrect(x, y, w, h, radius) then g.fill() or g.stroke()
+  seg(u, a, b)  0..1 while u goes from a to b seconds      ease(p)  out(p)  back(p)   easing of a 0..1 value
+  lerp(a, b, p)   clamp(x, 0, 1)   rnd(i)  the same pseudo-random 0..1 for the same i
+RULES FOR THE CODE
+- Pure drawing from u: no state kept between frames, the same u always paints the same picture.
+- Animate the whole time: things enter in the first {enter} seconds (never an empty screen after 0.4 s), the
+  main action plays through the middle, and something still moves gently at the end (use T for idle motion).
+- Big and bold for a phone: text at least 40 px, lines at least 4 px, the drawing fills most of the area.
+- At most 3 short labels (1-3 words each), no sentences. Text must not overlap other text or run off screen.
+- Every number, year, unit and name on screen must be said in the narration of the video. English only.
+- Not allowed (the code is refused): while / do loops, new, this, window, document, Math.random, Date, timers,
+  network, template strings (backticks), images, reading pixels. Use for loops with a fixed count (under 400
+  steps a frame). Pair every g.save() with a g.restore(). At most {max} characters of code per scene.
+- No comments in the code. Declare every variable with const or let.
+
+ICONS you may use: {icons}
+
+SCENES (number. length | ready-made diagram | what the voice says)
+{scenes}
+
+Return ONLY JSON: {{"scenes": [{{"scene": NUMBER, "idea": "one line: what moves and why it explains the sentence",
+"icons": ["icon-name", ...], "code": "the function body"}}, ...]}}"""
+
+CUSTOM_REPAIR_PROMPT = """You wrote animation code for scenes of a vertical Short of "{channel}". Some of it was tried
+out and did not pass. Fix ONLY these scenes and return them again, complete.
+
+{brief}
+
+WHAT FAILED
+{failed}
+
+Return ONLY JSON: {{"scenes": [{{"scene": NUMBER, "icons": [...], "code": "the fixed function body"}}, ...]}}"""
+
+
+def _custom_trial(specs: list[dict], lengths: list[float], top: int, seed: int, work: Path) -> list[str]:
+    """Tries the custom scenes in a browser of their own; what is wrong with each ("" = fine)."""
+    job, res = work / "custom_job.json", work / "custom_result.json"
+    res.unlink(missing_ok=True)
+    job.write_text(json.dumps({"seed": seed, "fonts_dir": str(FONTS_DIR), "devanagari": "devanagari" in FONT.lower(),
+                               "top": top, "scenes": [{"spec": s, "seconds": L} for s, L in zip(specs, lengths)]}),
+                   encoding="utf-8")
+    proc = subprocess.Popen([sys.executable, str(Path(__file__).parent / "diagram" / "render.py"), "check",
+                             str(job), str(res)], start_new_session=True,
+                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    try:
+        proc.wait(timeout=60 + 30 * len(specs))
+    except subprocess.TimeoutExpired:  # code that never returns: the whole browser goes
+        import signal
+        try:
+            os.killpg(proc.pid, signal.SIGKILL)
+        except OSError:
+            proc.kill()
+        return ["the code did not finish drawing (a loop that never ends?)"] * len(specs)
+    try:
+        found = json.loads(res.read_text(encoding="utf-8"))
+        return found if isinstance(found, list) and len(found) == len(specs) else ["the trial gave no result"] * len(specs)
+    except (OSError, ValueError):
+        return ["the trial gave no result"] * len(specs)
+
+
+def _custom_said(code: str, said: str) -> str:
+    """"" when every number the code writes on screen is said in the video; otherwise the first that is not."""
+    from diagram import render as dg
+    heard = set(re.findall(r"\d+(?:\.\d+)?", said.replace(",", "")))
+    for words in dg.code_words(code):
+        for num in re.findall(r"\d+(?:\.\d+)?", words.replace(",", "")):
+            if num not in heard:
+                return f"the number {num} (in {words[:40]!r}) is not said in the narration: remove it"
+    return ""
+
+
+def custom_scenes(sb: dict, plan: list[dict], lengths: list[float], top: int, seed: int, work: Path) -> int:
+    """Swaps up to CUSTOM_SCENES ready-made diagrams of the plan for animation code written for this video
+    (each keeps its ready-made diagram as "fallback"). Returns how many were swapped; never raises."""
+    scenes = sb["scenes"]
+    k = min(CUSTOM_SCENES, max(0, (len(scenes) - 1) // 3))
+    if k <= 0:
+        return 0
+    if os.getenv("ANTHROPIC_API_KEY") and paid_ok(1.0):
+        ask = ask_claude
+    elif CODING_KEY and not _coding_off:
+        ask = ask_coding_plan
+    else:
+        print("  custom animation: skipped (no Claude writer available this run)")
+        return 0
+    try:
+        from diagram import render as dg
+        said = " ".join(str(s.get("narration") or s.get("caption") or "") for s in scenes) + " " + sb.get("title", "")
+        brief = CUSTOM_PROMPT.format(
+            channel=CHANNEL_NAME, n=len(scenes), k=k, enter="0.8", max=dg.CUSTOM_MAX, icons=" ".join(dg.ICONS),
+            scenes="\n".join(f"{i}. {L:.1f} s | {p['type']} | {s.get('narration') or s.get('caption') or ''}"
+                             for i, (s, p, L) in enumerate(zip(scenes, plan, lengths), 1)))
+        good: dict[int, dict] = {}
+        prompt = brief
+        for attempt in range(2):
+            got = json.loads(_strip_fences(ask(prompt)))
+            tried, failed = {}, {}
+            for raw in (got.get("scenes") if isinstance(got, dict) else got) or []:
+                try:
+                    i = int(raw.get("scene")) - 1
+                except (AttributeError, TypeError, ValueError):
+                    continue
+                if not 0 <= i < len(scenes) - 1 or i in good or i in tried or len(good) + len(tried) >= k:
+                    continue
+                spec, why = dg.clean_custom(raw, plan[i].get("title", ""))
+                why = why or _custom_said(spec["code"], said)
+                if why:
+                    failed[i] = (raw, why)
+                else:
+                    tried[i] = spec
+                    if isinstance(raw.get("idea"), str):
+                        spec["idea"] = raw["idea"][:160]
+            if tried:
+                order = sorted(tried)
+                for i, why in zip(order, _custom_trial([tried[i] for i in order], [lengths[i] for i in order],
+                                                       top, seed, work)):
+                    if why:
+                        failed[i] = ({"code": tried[i]["code"], "icons": tried[i]["icons"]}, why)
+                    else:
+                        good[i] = tried[i]
+            for i, (_, why) in sorted(failed.items()):
+                print(f"  custom animation: scene {i + 1} not usable ({why[:110]})" + ("; one repair" if attempt == 0 else ""))
+            if not failed or attempt == 1:
+                break
+            prompt = CUSTOM_REPAIR_PROMPT.format(channel=CHANNEL_NAME, brief=brief.split("Return ONLY JSON")[0], failed="\n\n".join(
+                f"SCENE {i + 1}: {why}\nICONS: {' '.join(map(str, raw.get('icons') or []))}\nCODE:\n{str(raw.get('code') or '')[:dg.CUSTOM_MAX]}"
+                for i, (raw, why) in sorted(failed.items())))
+        for i, spec in good.items():
+            spec["fallback"] = plan[i]
+            plan[i] = spec
+            print(f"  custom animation: scene {i + 1} ({spec['fallback']['type']} -> custom) {spec.get('idea', '')}")
+        print(f"  custom animation: {len(good)} of {k} scenes drawn by code written for this video")
+        return len(good)
+    except (Exception, SystemExit) as e:  # noqa: BLE001 - the ready-made diagrams are still there
+        print(f"  custom animation: not this time ({type(e).__name__}: {' '.join(str(e).split())[:140]})")
+        return 0
+
+
 def diagram_scenes(sb: dict, work: Path, lengths: list[float]) -> dict[int, Path]:
     """Every scene as a code-drawn clip (work/scene_NN.mp4) and work/thumb_src.jpg; {} when that isn't possible."""
     try:
@@ -4450,6 +4617,8 @@ def diagram_scenes(sb: dict, work: Path, lengths: list[float]) -> dict[int, Path
         # the banner of list videos and "#1 ..." labels sit on top: the diagrams start below them
         top = 540 if sb.get("headline") or any(re.match(r"#\s*\d", s.get("caption", "")) for s in scenes) else 330
         seed = sum(map(ord, sb.get("title", ""))) or 1
+        if CUSTOM_SCENES > 0:
+            custom_scenes(sb, plan, lengths, top, seed, work)
         (work / "diagrams.json").write_text(json.dumps(plan, indent=1, ensure_ascii=False), encoding="utf-8")
         drawn, t0 = {}, 0.0
         with dg.Studio(seed, FONTS_DIR, "devanagari" in FONT.lower()) as studio:
@@ -4459,9 +4628,19 @@ def diagram_scenes(sb: dict, work: Path, lengths: list[float]) -> dict[int, Path
                 try:
                     studio.clip(spec, L, part, t0, top, FPS, ENC, fade)
                 except RuntimeError as e:
-                    print(f"  diagrams: scene {i + 1} ({spec['type']}) failed ({str(e)[:100]}); plain words instead")
-                    plan[i] = spec = dg.words_spec(s.get("caption") or s.get("narration") or sb["title"])
-                    studio.clip(spec, L, part, t0, top, FPS, ENC, fade)
+                    if spec.get("fallback"):  # custom code that failed after all: its ready-made diagram
+                        print(f"  diagrams: scene {i + 1} (custom) failed ({str(e)[:100]}); its ready-made diagram instead")
+                        plan[i] = spec = spec["fallback"]
+                        try:
+                            studio.clip(spec, L, part, t0, top, FPS, ENC, fade)
+                        except RuntimeError as e2:
+                            e = e2
+                        else:
+                            e = None
+                    if e is not None:
+                        print(f"  diagrams: scene {i + 1} ({spec['type']}) failed ({str(e)[:100]}); plain words instead")
+                        plan[i] = spec = dg.words_spec(s.get("caption") or s.get("narration") or sb["title"])
+                        studio.clip(spec, L, part, t0, top, FPS, ENC, fade)
                 drawn[i] = part
                 s["diagram"] = spec["type"]
                 t0 += s["seconds"]

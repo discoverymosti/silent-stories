@@ -74,6 +74,7 @@ jobs:
           HOOK_CHECK: ${{ vars.HOOK_CHECK || '1' }}
           TITLE_CHECK: ${{ vars.TITLE_CHECK || '1' }}
           CLAUDE_VISION: ${{ vars.CLAUDE_VISION || '1' }}
+          CUSTOM_SCENES: ${{ vars.CUSTOM_SCENES || '3' }}
         run: python3 scripts/due.py
 
       - uses: actions/setup-python@v6

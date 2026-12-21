@@ -24,7 +24,7 @@ This repository makes and uploads videos for two YouTube channels, fully automat
 - `.github/workflows/publish.yml` (Entertainment) and `publish-tech.yml` (Tech) run it. `scripts/due.py` decides first whether a video is due, so starting a run is always safe.
 - Publishing windows (in the audience's time): Shorts 11-15 and 18-22 every day; long videos 14-18 on Wednesday and Sunday (Entertainment) and Saturday (Tech).
 - On a long-video day the long video is the only upload; the evening Short goes out only if it failed.
-- Settings are GitHub repository variables read in the workflows (for example `SHORT_SECONDS`, `TEASERS`, `CHANNEL_HOST`, `HOOK_CHECK`, `TITLE_CHECK`, `FILM_DAY_SHORTS`, `MAIN_LOOK`). Each has a working default in the code; add an off switch for every new feature the same way.
+- Settings are GitHub repository variables read in the workflows (for example `SHORT_SECONDS`, `TEASERS`, `CHANNEL_HOST`, `HOOK_CHECK`, `TITLE_CHECK`, `FILM_DAY_SHORTS`, `MAIN_LOOK`, `CUSTOM_SCENES`). Each has a working default in the code; add an off switch for every new feature the same way.
 - Variables and secrets cannot be changed from a session: give the owner the exact name and value to set.
 
 ## The look and the formats
@@ -32,6 +32,7 @@ This repository makes and uploads videos for two YouTube channels, fully automat
 - Entertainment: Madhubani folk paintings (`VISUAL_STYLE=madhubani`), detailed AI pictures, about one minute per Short. The parrot Rangi (`host.json`) is in every Short.
 - Entertainment Short formats: idiom story, "what would you do?" dilemma, unsung Indian job. Tech: hidden feature, spec explained, AI explained, plus daily news.
 - After a narrated film, 2-3 teaser Shorts are cut from the film itself.
+- Tech Shorts are animated diagrams drawn by code (`scripts/diagram`). In each one Claude writes fresh animation code for up to 3 scenes (`CUSTOM_SCENES`, 0 = off); code that fails its trial keeps the ready-made diagram.
 
 ## Writers and pictures
 
