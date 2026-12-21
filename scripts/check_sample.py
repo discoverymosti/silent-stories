@@ -19,6 +19,7 @@ for n, name in enumerate(["pose-a.jpg", "pose-b.jpg", "madhubani-1.jpg"]):
 scene = ("An old cycle-rickshaw puller in a yellow raincoat and a schoolgirl with a red school bag beside his "
          "rickshaw in the rain")
 sb = {"scenes": [{"image_prompt": scene, "move": scene} for _ in range(3)], "cast": []}
+p.decide_tier()  # in the paid tier Claude looks at the pictures
 kept = p.pose_check(sb, poses)
 print("kept:", sorted(kept), "left out:", sorted(set(poses) - set(kept)))
 shutil.rmtree(work, ignore_errors=True)

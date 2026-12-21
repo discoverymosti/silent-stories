@@ -21,12 +21,19 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - run: pip install -q requests pillow
+      - run: pip install -q requests pillow anthropic
       - name: Draw
         env:
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          AI_TIER: ${{ vars.AI_TIER || 'auto' }}
+          PAID_UNTIL: ${{ vars.PAID_UNTIL }}
+          PAID_MIN_REVENUE_USD: ${{ vars.PAID_MIN_REVENUE_USD }}
+          PAID_BUDGET_USD: ${{ vars.PAID_BUDGET_USD }}
+          FREE_ONLY: ${{ vars.FREE_ONLY }}
+          PAID_CREDIT_USD: ${{ vars.PAID_CREDIT_USD }}
           VIDU_API_KEY: ${{ secrets.VIDU_API_KEY }}
           VISUAL_STYLE: ${{ vars.MAIN_LOOK || 'madhubani' }}
         run: |
