@@ -3073,8 +3073,48 @@ Return ONLY JSON: {"bad": [{"n": int, "why": str}]}  ("n" = the picture's number
 FRAME_REDRAWS = int(os.getenv("FRAME_REDRAWS") or (3 if ONE_LOOK else 2))  # each redraw costs one picture of the free allowance
 
 
+# In the paid tier Claude looks at the pictures too (the free Gemini models are often busy: on a film day
+# their 503 replies left pictures unchecked). CLAUDE_VISION=0 goes back to the free models only.
+CLAUDE_VISION_MODEL = os.getenv("CLAUDE_VISION_MODEL") or CLAUDE_MODEL
+CLAUDE_VISION = (os.getenv("CLAUDE_VISION") or "1").strip() != "0"
+
+
+def can_see() -> bool:
+    """A model that can look at pictures is available (Claude in the paid tier, or a Gemini key)."""
+    return bool(os.getenv("GEMINI_API_KEY") or (CLAUDE_VISION and os.getenv("ANTHROPIC_API_KEY") and PAID))
+
+
+def _claude_seen_broken(parts: list) -> list | None:
+    """The same question to Claude (paid tier): the list of broken pictures, or None."""
+    if not (CLAUDE_VISION and os.getenv("ANTHROPIC_API_KEY") and paid_ok(0.25)):
+        return None
+    try:
+        import anthropic
+        content = [{"type": "text", "text": x["text"]} if "text" in x else
+                   {"type": "image", "source": {"type": "base64", "media_type": x["inline_data"]["mime_type"],
+                                                "data": x["inline_data"]["data"]}} for x in parts]
+        msg = anthropic.Anthropic(max_retries=1, timeout=300).messages.create(
+            model=CLAUDE_VISION_MODEL, max_tokens=8000, system="Reply with valid JSON only, no other text.",
+            messages=[{"role": "user", "content": content}])
+        inp, out = CLAUDE_PRICES.get(msg.model, CLAUDE_PRICES.get(CLAUDE_VISION_MODEL, (4.0, 20.0)))
+        log_spend(f"claude {msg.model}", (msg.usage.input_tokens * inp + msg.usage.output_tokens * out) / 1e6)
+        bad = json.loads(_strip_fences(next((b.text for b in msg.content if b.type == "text"), ""))).get("bad")
+        if isinstance(bad, list):
+            print(f"    pictures looked at by {msg.model}")
+            return bad
+    except Exception as e:  # noqa: BLE001 - the free models are still asked
+        print(f"    frame check Claude: {' '.join(str(e).split())[:100]}")
+    return None
+
+
 def _seen_broken(parts: list) -> list | None:
-    """Asks a free Gemini model that can see which pictures are broken: its list, or None."""
+    """Asks the models that can see which pictures are broken: their list, or None if none answered.
+    In the paid tier Claude looks first, and a free Gemini model looks too: each catches faults the other
+    misses (a test picture's third leg was seen only by Gemini, garbled writing by both), and when the
+    free models are busy Claude's answer still stands."""
+    first = _claude_seen_broken(parts)
+    if not os.getenv("GEMINI_API_KEY"):
+        return first
     bad = None
     # every free model has its own quota: when the Flash models are used up or busy, Flash-Lite and Gemma
     # (which can see too) still answer
@@ -3093,7 +3133,10 @@ def _seen_broken(parts: list) -> list | None:
             break
         except (requests.RequestException, KeyError, IndexError, ValueError, AttributeError) as e:
             print(f"    frame check {model}: {str(e)[:80]}")
-    return bad
+    if not isinstance(first, list) or not isinstance(bad, list):
+        return bad if isinstance(bad, list) else first
+    seen = {str(b.get("n")) for b in first if isinstance(b, dict)}  # both answered: every fault either one found
+    return first + [b for b in bad if isinstance(b, dict) and str(b.get("n")) not in seen]
 
 
 def frame_check(sb: dict, imgs: list[Path], sources: dict, seed: int, only: set | None = None) -> set[int]:
@@ -3102,7 +3145,7 @@ def frame_check(sb: dict, imgs: list[Path], sources: dict, seed: int, only: set 
     that can see (the free Gemini models can); without one, or on any doubt, the pictures stay.
     Returns the scenes whose picture is still broken."""
     idx = [i for i in range(len(sb["scenes"])) if sources.get(i) and imgs[i].exists() and (only is None or i in only)]
-    if not (idx and FRAME_REDRAWS > 0 and os.getenv("GEMINI_API_KEY")):
+    if not (idx and FRAME_REDRAWS > 0 and can_see()):
         return set()
     cast = {c.get("id"): c for c in sb.get("cast") or [] if isinstance(c, dict)}
     roster = "; ".join(f"{c.get('name', k)}: {c.get('look', '')}" for k, c in cast.items())
@@ -3185,7 +3228,7 @@ def second_poses(sb: dict, imgs: list[Path], sources: dict, seed: int, skip: set
 def pose_check(sb: dict, poses: dict[int, Path]) -> dict[int, Path]:
     """The second poses looked at like the first pictures: a pose with a deformed body (a third leg, a
     missing hand) is left out, and its scene keeps its one good picture."""
-    if not (poses and os.getenv("GEMINI_API_KEY")):
+    if not (poses and can_see()):
         return poses
     cast = {c.get("id"): c for c in sb.get("cast") or [] if isinstance(c, dict)}
     roster = "; ".join(f"{c.get('name', k)}: {c.get('look', '')}" for k, c in cast.items())

@@ -71,6 +71,7 @@ jobs:
           SHORT_SECONDS: ${{ vars.SHORT_SECONDS || '55' }}
           HOOK_CHECK: ${{ vars.HOOK_CHECK || '1' }}
           TITLE_CHECK: ${{ vars.TITLE_CHECK || '1' }}
+          CLAUDE_VISION: ${{ vars.CLAUDE_VISION || '1' }}
           TEASERS: ${{ vars.TEASERS }}
           CHANNEL_HOST: ${{ vars.CHANNEL_HOST || '1' }}
         run: python3 scripts/due.py
