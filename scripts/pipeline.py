@@ -2130,8 +2130,85 @@ def package_problems(title: str, thumb: str) -> list[str]:
     return out
 
 
+TITLE_PICK_PROMPT = """You are the YouTube packaging editor of "{channel}" ({kind}). Viewers decide from the title and the
+thumbnail text whether to watch; search and recommendations use the title, the tags and the hashtags to find
+the right viewers. Write a better package for this video.
+
+What the video is about: {story}
+Current title: {title}
+Current thumbnail text: {thumb}
+Current tags: {tags}
+
+TITLES: write 3 different titles and pick the best.
+- Max 60 characters (phones show about 40: the main subject is in the first 4 words).
+- In the same language and script as the current title. Honest: promise only what the video shows.
+- Each uses a different angle: (1) the question the video answers, (2) the surprising fact, number or
+  turn, (3) what is at stake for the person in it.
+- Contains the one keyword a viewer would type to find this video. No hashtags, no ALL CAPS, no emojis,
+  no vague hype words (amazing, shocking, secret, ultimate, best).
+- Each title has its own "thumbnail_text": 2-4 words in English capital letters that add what the title
+  does not say and share no word with it.
+
+KEYWORDS: what real viewers type into YouTube search for this topic.
+- "tags": 10-14 search phrases of 2-4 words, most specific first: the exact topic, the kind of video, the
+  place or field, then the broad category. {tag_language} No single generic words, no repeats, no
+  channel name, no misleading or trending terms that the video is not about.
+- "hashtags": 3-5, the first one the most specific (no #Shorts, no channel tag).
+- "keyword": the one main search phrase; it appears in the best title.
+
+Return ONLY JSON: {{"titles": [{{"title": str, "thumbnail_text": str}}], "best": int (1-3), "why": str,
+  "keyword": str, "tags": [str], "hashtags": [str]}}"""
+
+# TITLE_CHECK=1 (the default): three titles are written and the best kept, with search keywords; 0 = off
+TITLE_CHECK = (os.getenv("TITLE_CHECK") or "1").strip() != "0"
+
+
+def title_pick(sb: dict) -> None:
+    """Three titles with their thumbnail texts, the best one kept, and search keywords (tags, hashtags)
+    written for what viewers type. Best effort: on any doubt the package stays as written."""
+    if not TITLE_CHECK or TEASER or sb.get("series") or sb.get("title_checked"):
+        return
+    sb["title_checked"] = True
+    hindi = NARRATION_LANGUAGE.lower() == "hindi" and not TECH
+    try:
+        ans = json.loads(_strip_fences(ask_ai(TITLE_PICK_PROMPT.format(
+            channel=CHANNEL_NAME, title=sb["title"], thumb=sb.get("thumbnail_text") or "",
+            kind=("technology explained" if TECH else "narrated stories") + (", long video" if FILM else ", Shorts"),
+            story=(str(sb.get("description") or "") + " " + " ".join(
+                str(x.get("narration") or x.get("caption") or "") for x in sb.get("scenes") or []))[:1500],
+            tags=", ".join(str(t) for t in sb.get("tags") or [])[:300],
+            tag_language=("Mix Hindi in Devanagari, Hindi typed in Latin letters (Hinglish) and a few English "
+                          "phrases, as Indian viewers search." if hindi else "In English.")))))
+        options = [(" ".join(str(t.get("title") or "").split()), " ".join(str(t.get("thumbnail_text") or "").split()).upper())
+                   for t in ans.get("titles") or [] if isinstance(t, dict)]
+        options = [(t, th) for t, th in options if t and th]
+        best = int(ans.get("best") or 1) - 1
+    except (SystemExit, Exception) as e:  # noqa: BLE001 - the package as written is still usable
+        print(f"  title check: not possible this time ({str(e)[:100]})")
+        return
+    if options:
+        # fewest rule problems first; among equals the editor's own pick, then its order
+        rank = sorted(range(len(options)), key=lambda i: (len(package_problems(*options[i])), i != best, i))
+        title, thumb = options[rank[0]]
+        if len(package_problems(title, thumb)) <= len(package_problems(sb["title"], str(sb.get("thumbnail_text") or ""))):
+            print(f"  title check: \"{title}\" + [{thumb}] chosen from {len(options)} "
+                  f"(was \"{sb['title']}\"){': ' + str(ans.get('why'))[:100] if ans.get('why') else ''}")
+            sb["title"], sb["thumbnail_text"] = title, thumb
+    tags = list(dict.fromkeys(" ".join(str(t).split()) for t in ans.get("tags") or [] if isinstance(t, str) and t.strip()))
+    if len(tags) >= 6:  # the old tags stay behind the new ones (the upload keeps what fits in 480 characters)
+        sb["tags"] = tags[:14] + [t for t in sb.get("tags") or [] if isinstance(t, str) and t not in tags]
+        print(f"  keywords: {', '.join(tags[:6])} ... (main: {str(ans.get('keyword') or '')[:40]})")
+    tagged = [h for h in ans.get("hashtags") or [] if isinstance(h, str) and h.strip()]
+    if tagged:
+        own = [h for h in sb.get("hashtags") or [] if isinstance(h, str)]
+        keep = [h for h in own if h.lower() == "#rangikikahani" or h == sb.get("series_tag")]
+        sb["hashtags"] = list(dict.fromkeys(keep + tagged + own))[:4]  # the channel tag and #Shorts follow; 6 fit
+
+
 def polish_package(sb: dict) -> None:
-    """Check the title + thumbnail text and let the AI fix weak points once (best effort)."""
+    """Three titles, the best kept (title_pick); then check the title + thumbnail text and let the AI
+    fix weak points once (best effort)."""
+    title_pick(sb)
     thumb = str(sb.get("thumbnail_text") or "")
     problems = package_problems(sb["title"], thumb)
     if not problems:
@@ -4666,7 +4743,9 @@ def build_metadata(sb: dict, report: dict, genre: str = "story") -> dict:
     hashtags = list(dict.fromkeys(hashtags + [CHANNEL_TAG, "#ShortFilm" if FILM else "#Shorts"]))[:6]
     tags, total = [], 0
     extra = ["tech explained", "technology", "tech shorts"] if TECH else (["narrated story", "storytelling", "short film"] if VOICED else ["silent stories", "no words story", "short film"])
-    if ANIMATED:
+    if ONE_LOOK and VISUAL_STYLE == "madhubani":
+        extra += ["madhubani art", "folk art story", "hindi kahani"]
+    elif ANIMATED:
         extra += ["animation", "cartoon", "animated explainer" if TECH else "animated story"]
     for t in [clean_tag(x) for x in sb.get("tags", [])] + [CHANNEL_NAME] + extra:
         if t and t.lower() not in (x.lower() for x in tags) and total + len(t) + 3 < 480:
