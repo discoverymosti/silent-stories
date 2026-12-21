@@ -3065,11 +3065,40 @@ to a viewer:
   different person than the character list below says (a wrong age, beard, skin or outfit);
 - a stray person in a clearly different drawing style from the rest (realistic, a different cartoon
   style) or someone who does not belong to the scene at all;
-- speech bubbles, signs, screens or papers covered in scribbles or fake writing.
+- speech bubbles, signs, screens or papers covered in scribbles or fake writing;
+- the same thing drawn twice on one person where the description has one (two school bags, two hats, two
+  kettles in one hand).
 Small differences from the description, an odd background or a slightly different pose are FINE: do not
 report them. When in doubt, the picture is fine.
 
-Return ONLY JSON: {"bad": [{"n": int, "why": str}]}  ("n" = the picture's number; [] if all are fine)"""
+BEFORE you judge, count. For every person or animal character in every picture, trace each leg from the hip
+down to its foot and each arm from the shoulder to its hand, and write down how many legs, feet, arms and
+hands you can see ("people" below). Count what is drawn, not what a body should have: a raised or bent leg
+next to two standing legs is a THIRD leg. Limbs hidden behind something or cut off by the frame are simply
+not counted. A person with more than 2 legs, 2 feet, 2 arms or 2 hands is BROKEN and goes into "bad".
+
+Return ONLY JSON: {"people": [{"n": int, "who": str, "legs": int, "feet": int, "arms": int, "hands": int}],
+  "bad": [{"n": int, "why": str}]}  ("n" = the picture's number; "bad" is [] if all are fine)"""
+LOOK_PX = int(os.getenv("LOOK_PX") or 768)  # the longer side of the copy the checker sees (448 hid a third leg)
+
+
+def _counted_bad(ans: dict) -> list:
+    """The checker's own "bad" list, plus every picture where its limb count shows a person with more
+    than two legs, feet, arms or hands (models count such a limb and still call the picture fine)."""
+    bad = [b for b in ans.get("bad") or [] if isinstance(b, dict)] if isinstance(ans.get("bad"), list) else None
+    if bad is None:
+        return None
+    seen = {str(b.get("n")) for b in bad}
+    for person in ans.get("people") or []:
+        try:
+            extra = [k for k in ("legs", "feet", "arms", "hands") if int(person.get(k) or 0) > 2]
+        except (TypeError, ValueError, AttributeError):
+            continue
+        if extra and str(person.get("n")) not in seen:
+            seen.add(str(person.get("n")))
+            bad.append({"n": person.get("n"), "why": f"{person.get('who') or 'a person'} is drawn with "
+                        + " and ".join(f"{person[k]} {k}" for k in extra)})
+    return bad
 FRAME_REDRAWS = int(os.getenv("FRAME_REDRAWS") or (3 if ONE_LOOK else 2))  # each redraw costs one picture of the free allowance
 
 
@@ -3098,9 +3127,9 @@ def _claude_seen_broken(parts: list) -> list | None:
             messages=[{"role": "user", "content": content}])
         inp, out = CLAUDE_PRICES.get(msg.model, CLAUDE_PRICES.get(CLAUDE_VISION_MODEL, (4.0, 20.0)))
         log_spend(f"claude {msg.model}", (msg.usage.input_tokens * inp + msg.usage.output_tokens * out) / 1e6)
-        bad = json.loads(_strip_fences(next((b.text for b in msg.content if b.type == "text"), ""))).get("bad")
+        bad = _counted_bad(json.loads(_strip_fences(next((b.text for b in msg.content if b.type == "text"), ""))))
         if isinstance(bad, list):
-            print(f"    pictures looked at by {msg.model}")
+            print(f"    pictures looked at by {msg.model}: {len(bad)} fault(s)")
             return bad
     except Exception as e:  # noqa: BLE001 - the free models are still asked
         print(f"    frame check Claude: {' '.join(str(e).split())[:100]}")
@@ -3129,7 +3158,8 @@ def _seen_broken(parts: list) -> list | None:
                 print(f"    frame check {model} -> {r.status_code}")
                 continue
             text = "".join(p.get("text", "") for p in r.json()["candidates"][0]["content"]["parts"] if not p.get("thought"))
-            bad = json.loads(_strip_fences(text)).get("bad")
+            bad = _counted_bad(json.loads(_strip_fences(text)))
+            print(f"    pictures looked at by {model}: {len(bad) if isinstance(bad, list) else 'no answer'} fault(s)")
             break
         except (requests.RequestException, KeyError, IndexError, ValueError, AttributeError) as e:
             print(f"    frame check {model}: {str(e)[:80]}")
@@ -3153,7 +3183,7 @@ def frame_check(sb: dict, imgs: list[Path], sources: dict, seed: int, only: set 
     try:
         for i in idx:
             small = imgs[i].with_name(f"look_{i:02d}.jpg")
-            ff("-i", str(imgs[i]), "-vf", "scale=448:448:force_original_aspect_ratio=decrease", "-q:v", "5", str(small))
+            ff("-i", str(imgs[i]), "-vf", f"scale={LOOK_PX}:{LOOK_PX}:force_original_aspect_ratio=decrease", "-q:v", "4", str(small))
             who = ", ".join(cast[c].get("name", c) for c in sb["scenes"][i].get("cast") or [] if c in cast)
             parts += [{"text": f"Picture {i + 1} should show: {sb['scenes'][i]['image_prompt'][:300]}"
                                + (f" (characters in it: {who})" if who else "")},
@@ -3236,7 +3266,7 @@ def pose_check(sb: dict, poses: dict[int, Path]) -> dict[int, Path]:
     try:
         for i, path in poses.items():
             small = path.with_name(f"lookpose_{i:02d}.jpg")
-            ff("-i", str(path), "-vf", "scale=448:448:force_original_aspect_ratio=decrease", "-q:v", "5", str(small))
+            ff("-i", str(path), "-vf", f"scale={LOOK_PX}:{LOOK_PX}:force_original_aspect_ratio=decrease", "-q:v", "4", str(small))
             s = sb["scenes"][i]
             parts += [{"text": f"Picture {i + 1} should show: {str(s.get('move') or s['image_prompt'])[:300]}"},
                       {"inline_data": {"mime_type": "image/jpeg", "data": base64.b64encode(small.read_bytes()).decode()}}]
