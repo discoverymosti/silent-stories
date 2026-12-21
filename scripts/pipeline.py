@@ -1834,6 +1834,63 @@ def fix_screenplay(sb: dict, idea: str) -> None:
         print("  the rewrite was no better; keeping the first draft")
 
 
+HOOK_PROMPT = """You are the retention editor of "{channel}", a YouTube Shorts channel. A viewer decides in the
+first 2 seconds whether to keep watching or swipe away. Judge ONLY the opening (scene 1) of this Short.
+
+Idea: {idea}
+Scene 1 now: {scene}
+What follows (for context, do not rewrite): {rest}
+
+A strong opening:
+- starts in the middle of the action, or with the most surprising fact, number or question of the video;
+- names what is at stake within the first 8 spoken words;
+- has no greeting, no "today we", no "did you know", no channel name, no slow scene-setting;
+- shows the most striking picture of the story, clear at a glance on a phone;
+- promises something that the rest of the video really delivers (no clickbait, no invented facts).
+
+Score the opening from 1 (people swipe away) to 10 (impossible to swipe away). If the score is below 8,
+rewrite scene 1: "narration" in {language} with {words} words (same speaker and tense as the rest, it must
+lead into scene 2 without a gap), "caption" of at most {cap} words in the caption's present language, and
+"image_prompt" in English showing the same characters and place at their most striking moment.
+
+Return ONLY JSON: {{"score": int, "why": str, "scene": {{"narration": str, "caption": str, "image_prompt": str}} or null}}"""
+
+# HOOK_CHECK=1 (the default): an editor pass on the first 2 seconds of every Short; 0 switches it off
+HOOK_CHECK = (os.getenv("HOOK_CHECK") or "1").strip() != "0"
+
+
+def hook_fix(sb: dict, idea: str) -> None:
+    """Let the AI judge scene 1 of a Short as a scroll-stopper and rewrite it when it is weak
+    (best effort: on any doubt the scene stays as written)."""
+    if not HOOK_CHECK or FILM or TEASER or not sb.get("scenes"):
+        return
+    first = sb["scenes"][0]
+    keys = ("narration", "caption", "image_prompt") if VOICED else ("caption", "image_prompt")
+    n = len(str(first.get("narration") or "").split())
+    try:
+        ans = json.loads(_strip_fences(ask_ai(HOOK_PROMPT.format(
+            channel=CHANNEL_NAME, idea=idea, language=NARRATION_LANGUAGE, cap=CAPTION_WORDS,
+            words=f"{max(6, n - 3)}-{n + 3}" if n else "0",
+            scene=json.dumps({k: first.get(k) for k in keys}, ensure_ascii=False),
+            rest=json.dumps([s.get("narration") or s.get("caption") for s in sb["scenes"][1:]],
+                            ensure_ascii=False)[:2500]))))
+        score, new = int(ans.get("score") or 0), ans.get("scene")
+    except (SystemExit, Exception) as e:  # noqa: BLE001 - the opening as written is still usable
+        print(f"  opening check: not possible this time ({str(e)[:100]})")
+        return
+    if score >= 8 or not isinstance(new, dict):
+        print(f"  opening check: {score}/10, kept")
+        return
+    text = {k: " ".join(str(new.get(k) or "").split()) for k in keys}
+    words = len(text.get("narration", "").split())
+    if (not text["image_prompt"] or len(text["caption"].split()) > CAPTION_WORDS
+            or (VOICED and not max(4, n - 6) <= words <= n + 6)):
+        print(f"  opening check: {score}/10, but the rewrite broke the rules; kept the first draft")
+        return
+    first.update(text)
+    print(f"  opening check: {score}/10 ({str(ans.get('why') or '')[:120]}); scene 1 rewritten")
+
+
 FACT_CHECK_PROMPT = """You are the fact checker of "{channel}", a channel that explains technology. Below is the
 script of a video about: {idea}
 
@@ -2276,6 +2333,7 @@ def storyboard(genre: str, idea: str) -> dict:
             sb["hashtags"] = [series["hashtag"]] + [h for h in sb.get("hashtags") or [] if isinstance(h, str)]
     sb["locations"] = [l for l in sb.get("locations") or [] if isinstance(l, dict) and l.get("look")]
     fix_screenplay(sb, plot)
+    hook_fix(sb, plot)
     if TECH or genre in ("explainer", "fact"):  # also the entertainment channel's educational videos
         fact_check(sb, plot)
     if VOICED and NARRATION_LANGUAGE.lower() == "hindi":
