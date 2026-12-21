@@ -11,6 +11,10 @@ on:
         type: choice
         options: [Hindi, English]
         default: Hindi
+      ending_check:
+        description: "Also check with speech-to-text whether the end of a line is cut off"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -52,6 +56,17 @@ jobs:
           mkdir -p out
           # your cloned narrator voice, and one line as each kind of character in your own voice, shifted slightly
           VOICE_TEST_DIR=voices NARRATION_LANGUAGE="$LANGUAGE" NARRATION=clone python scripts/pipeline.py
+      - name: Ending check (are the last words of a line cut off?)
+        if: ${{ inputs.ending_check }}
+        env:
+          LANGUAGE: ${{ inputs.language }}
+          NARRATOR_VOICE: ${{ inputs.language == 'English' && (vars.TECH_NARRATOR_VOICE || 'own') || 'own' }}
+          VOICE_CFG: ${{ vars.VOICE_CFG }}
+          VOICE_EXAGGERATION: ${{ vars.VOICE_EXAGGERATION }}
+          VOICE_TEMPERATURE: ${{ vars.VOICE_TEMPERATURE }}
+        run: |
+          pip install -q faster-whisper
+          python scripts/voice_endcheck.py "$(ls voice/sample.* | head -1)" "$LANGUAGE" out/endcheck
       - uses: actions/upload-artifact@v7
         with:
           name: my-cloned-voice
