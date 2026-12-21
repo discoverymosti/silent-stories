@@ -3075,7 +3075,7 @@ FRAME_REDRAWS = int(os.getenv("FRAME_REDRAWS") or (3 if ONE_LOOK else 2))  # eac
 
 # In the paid tier Claude looks at the pictures first (the free Gemini models are often busy: 503 on a film
 # day left 14 broken pictures unseen). CLAUDE_VISION=0 goes back to the free models only.
-CLAUDE_VISION_MODEL = os.getenv("CLAUDE_VISION_MODEL") or "claude-sonnet-5-5"
+CLAUDE_VISION_MODEL = os.getenv("CLAUDE_VISION_MODEL") or CLAUDE_MODEL
 CLAUDE_VISION = (os.getenv("CLAUDE_VISION") or "1").strip() != "0"
 
 
