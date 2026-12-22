@@ -4220,7 +4220,9 @@ def mix_voice(voice: Path | None, music: Path, lead: float, total: float, dest: 
     if voice:
         ms = int(lead * 1000)
         ins += ["-i", str(voice)]
-        graph += f"[0:a]adelay={ms}|{ms},apad=whole_dur={total:.2f},asplit=3[v][key][key2];"
+        # split only as often as it is used: a spare branch into anullsink ended the whole mix after about
+        # 14 seconds with newer ffmpeg builds (the Shorts of 21-22 Dec were cut off there)
+        graph += f"[0:a]adelay={ms}|{ms},apad=whole_dur={total:.2f}," + ("asplit=3[v][key][key2];" if bed else "asplit=2[v][key];")
     m = len(ins) // 2
     ins += ["-i", str(music)]
     # under the voice the music also gives up the band where speech is understood (2-4 kHz)
@@ -4233,8 +4235,6 @@ def mix_voice(voice: Path | None, music: Path, lead: float, total: float, dest: 
         graph += f"[{len(ins) // 2 - 1}:a]apad=whole_dur={total:.2f}" + (
             "[fx0];[fx0][key2]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=500[fx];" if voice else "[fx];")
         layers.append("[fx]")
-    elif voice:
-        graph += "[key2]anullsink;"
     graph += f"{''.join(layers)}amix=inputs={len(layers)}:duration=first:normalize=0,alimiter=limit=0.95[a]"
     ff(*ins, "-filter_complex", graph, "-map", "[a]", "-t", f"{total:.2f}", "-c:a", "aac", "-b:a", "192k", str(dest))
 
@@ -4851,14 +4851,15 @@ def finish_video(sb: dict, parts: list[Path], lengths: list[float], work: Path, 
     ff("-i", str(joined), "-i", str(music), "-map", "0:v:0", "-map", "1:a:0",
        "-vf", f"ass={subs.as_posix()}" + (f":fontsdir={FONTS_DIR}" if FONTS_DIR else "") + watermark_filter(), *ENC,
        "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", str(final))
-    try:  # measured on the finished file, so a video that stops early shows in the log
-        got = audio_seconds(final)
-        last_word = (scene_starts[0] + VOICE_LEAD + audio_seconds(voice)) if voice else 0.0
-        print(f"  finished file: {got:.1f} s long (planned {total:.1f} s)"
-              + (f"; the voice ends at {last_word:.1f} s" if voice else "")
-              + ("  WARNING: shorter than planned" if got < total - 0.6 or got < last_word else ""))
-    except Exception as e:  # noqa: BLE001 - only a log line
-        print(f"  finished file not measured ({str(e)[:80]})")
+    # measured on the finished file: a video that stops early is never uploaded (the run fails and the next
+    # timer makes the video again)
+    got = audio_seconds(final)
+    last_word = (scene_starts[0] + VOICE_LEAD + audio_seconds(voice)) if voice else 0.0
+    print(f"  finished file: {got:.1f} s long (planned {total:.1f} s)"
+          + (f"; the voice ends at {last_word:.1f} s" if voice else ""))
+    if got and (got < total - 1.5 or got < last_word - 0.3):
+        raise SystemExit(f"The finished video is {got:.1f} s long but {total:.1f} s were planned: it was cut off, "
+                         "so it is not uploaded.")
     return final, total
 
 

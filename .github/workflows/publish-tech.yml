@@ -92,7 +92,7 @@ jobs:
           # apt on hosted runners sometimes hangs for 10+ min, so prefer a static build
           FONTS="$HOME/fonts"; mkdir -p "$FONTS" "$HOME/ffmpeg"
           if curl -fsSL --retry 3 --max-time 180 \
-               https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-linux64-gpl.tar.xz \
+               https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-n8.1-latest-linux64-gpl-8.1.tar.xz \
              | tar -xJ --strip-components=1 -C "$HOME/ffmpeg"; then
             echo "$HOME/ffmpeg/bin" >> "$GITHUB_PATH"; export PATH="$HOME/ffmpeg/bin:$PATH"
           else
