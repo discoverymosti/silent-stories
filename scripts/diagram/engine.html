@@ -130,7 +130,8 @@ function moodOf(s) {
 }
 function bit(s, u, d, T, top) {
   const mood = moodOf(s), big = s.hi ? 1 - ease(seg(u, 0.9, 1.5)) : 0, enter = s.hi ? back(seg(u, 0.05, 0.5)) : 1;
-  const x = lerp(952, 880, big), y = lerp(top - 128, top - 100, big) + Math.sin(T * 1.8) * 5, k = (0.92 + 0.5 * big) * enter;
+  const size = top > 400 ? 1.2 : 1.45;          // smaller only when a banner sits above the diagram
+  const x = lerp(928, 860, big), y = lerp(top - 30 - 88 * size, top + 20 - 88 * size, big) + Math.sin(T * 1.8) * 5, k = (size + 0.45 * big) * enter;
   if (k <= 0.02) return;
   const ink = NOTE ? INK : A, fill = NOTE ? P.node : P.panel, wave = (s.hi && u < 2.2) || (s.bye && u > Math.max(0.4, d - 2.6));
   const blink = (T % 3.7) > 3.55 ? 0.12 : 1, tilt = Math.sin(T * 0.9) * 0.05 + (mood === 'wow' ? -0.08 : 0);
