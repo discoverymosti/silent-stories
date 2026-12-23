@@ -4453,6 +4453,11 @@ CUSTOM_SCENES = int(os.getenv("CUSTOM_SCENES") or 3)
 # DIAGRAM_LOOK: how the code-drawn scenes look. "notebook" is the TECH channel's own look (cream graph paper,
 # ink and marker colours, lines that wobble as if drawn by hand); "neon" is the earlier dark look.
 DIAGRAM_LOOK = (os.getenv("DIAGRAM_LOOK") or "neon").strip().lower()
+# DIAGRAM_HOST=1: Bit, the TECH channel's own character (a small robot drawn by scripts/diagram/engine.html),
+# is in the corner of every code-drawn scene: he waves hello in the first scene and goodbye in the last, and
+# reacts to what each scene shows. He is drawn by code, so he looks the same in every video.
+DIAGRAM_HOST = (os.getenv("DIAGRAM_HOST") or "0").strip() == "1"
+DIAGRAM_HOST_NAME, DIAGRAM_HOST_TAG = "Bit", "#BitExplains"
 
 CUSTOM_PROMPT = """You are the motion designer of "{channel}". Below are the {n} scenes of a vertical Short. Each
 already has a ready-made animated diagram. Choose the {k} scenes whose idea a ready-made diagram shows LEAST
@@ -4636,6 +4641,11 @@ def diagram_scenes(sb: dict, work: Path, lengths: list[float]) -> dict[int, Path
         seed = sum(map(ord, sb.get("title", ""))) or 1
         if CUSTOM_SCENES > 0:
             custom_scenes(sb, plan, lengths, top, seed, work)
+        if DIAGRAM_HOST:
+            for spec, key in ((plan[0], "hi"), (plan[-1], "bye")):
+                spec[key] = True
+                if isinstance(spec.get("fallback"), dict):
+                    spec["fallback"][key] = True
         (work / "diagrams.json").write_text(json.dumps(plan, indent=1, ensure_ascii=False), encoding="utf-8")
         drawn, t0 = {}, 0.0
         with dg.Studio(seed, FONTS_DIR, "devanagari" in FONT.lower()) as studio:
@@ -4663,6 +4673,11 @@ def diagram_scenes(sb: dict, work: Path, lengths: list[float]) -> dict[int, Path
                 t0 += s["seconds"]
             best = next((i for i, p in enumerate(plan) if p["type"] in ("hero", "orbit", "network", "inside")), 0)
             studio.still(plan[best], lengths[best] * 0.8, lengths[best], work / "thumb_src.jpg", 0.0, 760)
+        if DIAGRAM_HOST:
+            sb["host"] = DIAGRAM_HOST_NAME
+            sb["hashtags"] = ([DIAGRAM_HOST_TAG] + [h for h in sb.get("hashtags") or []
+                                                    if isinstance(h, str) and h != DIAGRAM_HOST_TAG])[:4]  # room for #Shorts
+            print(f"  channel character: {DIAGRAM_HOST_NAME} the robot is in all {len(drawn)} scenes, hashtag {DIAGRAM_HOST_TAG}")
         return drawn
     except Exception as e:  # noqa: BLE001 - whatever goes wrong here, the video is made with pictures instead
         print(f"  diagrams: not possible this time ({type(e).__name__}: {str(e)[:160]}); using pictures")
