@@ -4100,7 +4100,8 @@ def speak_lines(lines: list, sample: Path, out: Path) -> None:
     Writes out/line_NN.wav (or the item's "file") and out/pitch.json (scripts/clone_voice.py)."""
     (out / "lines.json").write_text(json.dumps(lines, ensure_ascii=False), encoding="utf-8")
     subprocess.run([sys.executable, str(Path(__file__).with_name("clone_voice.py")), str(sample),
-                    str(out / "lines.json"), str(out), NARRATION_LANGUAGE], check=True, timeout=5400)
+                    str(out / "lines.json"), str(out), NARRATION_LANGUAGE], check=True,
+                   timeout=max(5400, 300 * len(lines)))   # a film has 60+ lines: 90 minutes was too short for it
     # (VOICE_CFG, VOICE_EXAGGERATION and VOICE_TEMPERATURE reach the script through the environment)
 
 
