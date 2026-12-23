@@ -76,6 +76,7 @@ jobs:
           CLAUDE_VISION: ${{ vars.CLAUDE_VISION || '1' }}
           CUSTOM_SCENES: ${{ vars.CUSTOM_SCENES || '3' }}
           DIAGRAM_LOOK: ${{ vars.TECH_LOOK || 'notebook' }}
+          DIAGRAM_HOST: ${{ vars.TECH_HOST || '1' }}
         run: python3 scripts/due.py
 
       - uses: actions/setup-python@v6

@@ -239,6 +239,7 @@ class Studio:
     def __init__(self, seed: int = 0, fonts_dir: str = "", devanagari: bool = False, look: str = ""):
         self.seed, self.fonts_dir, self.devanagari = seed, fonts_dir, devanagari
         self.look = look or os.getenv("DIAGRAM_LOOK", "neon")  # "notebook": the TECH channel's own look (engine.html)
+        self.host = os.getenv("DIAGRAM_HOST", "0") == "1"  # Bit, the channel character, in the corner of every scene
 
     def __enter__(self):
         from playwright.sync_api import sync_playwright
@@ -251,7 +252,7 @@ class Studio:
             self.page.on("pageerror", lambda e: self.errors.append(str(e)))
             self.page.route(re.compile(r"^(https?|wss?|ftp):"), lambda r: r.abort())  # the page never needs the network
             self.page.goto((HERE / "engine.html").as_uri())
-            self.page.evaluate("o => setup(o)", {"palette": self.seed % 4, "bg": (self.seed // 4) % 3, "icons": ICONS, "look": self.look,
+            self.page.evaluate("o => setup(o)", {"palette": self.seed % 4, "bg": (self.seed // 4) % 3, "icons": ICONS, "look": self.look, "host": self.host,
                                                  "fonts": _font_urls(self.fonts_dir, self.devanagari)})
         except Exception:
             self._pw.stop()

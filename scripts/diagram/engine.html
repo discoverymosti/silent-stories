@@ -21,7 +21,7 @@ let INK = '#eef3ff', DIM = '#93a0c4', RED = '#ff5d6c', GREEN = '#52e08a';
 const NOTE_PALETTES = [
   { A: '#1f4fd8', B: '#e8590c' }, { A: '#0b7a75', B: '#d9480f' }, { A: '#5f3dc4', B: '#e67700' }, { A: '#1864ab', B: '#c2255c' },
 ].map(c => ({ ...c, bg: ['#f7f2e6', '#ede5d2'], panel: '#fffdf7', line: '#8f8263', node: '#fffaf0' }));
-let NOTE = false, NOW = 0, HILITE = '#3a2f14';
+let NOTE = false, NOW = 0, HILITE = '#3a2f14', HOST = false;
 // hand-drawn wobble: a small offset that changes about six times a second ("boiling" lines)
 const wob = (seed, amp = 3) => NOTE ? (rnd(seed * 1.37 + Math.floor(NOW * 6) * 7.13) - 0.5) * 2 * amp : 0;
 function roughLine(x1, y1, x2, y2) {            // the current path gets a line from 1 to 2, slightly uneven in the notebook look
@@ -50,7 +50,7 @@ const S = v => (v === undefined || v === null) ? '' : String(v);
 const when = (i, n, d, first = 0.35) => first + i * Math.min(0.7, Math.max(0.22, (d * 0.6 - first) / Math.max(1, n)));
 
 async function setup(o) {
-  NOTE = o.look === 'notebook';
+  NOTE = o.look === 'notebook'; HOST = !!o.host;
   if (NOTE) { INK = '#1c2333'; DIM = '#6f6a5c'; RED = '#d6293e'; GREEN = '#1f9d55'; HILITE = '#ffe3b8'; }
   P = (NOTE ? NOTE_PALETTES : PALETTES)[(o.palette || 0) % PALETTES.length]; A = P.A; B = P.B; BGKIND = (o.bg || 0) % 3; ICONS = o.icons || {};
   if (o.fonts) { try {
@@ -118,6 +118,48 @@ function mark(kind, x, y, r, k) {                                      // a roun
   glow(col, 30); g.fillStyle = col; g.beginPath(); g.arc(0, 0, r, 0, 7); g.fill(); g.shadowBlur = 0; icon(kind === 'x' ? 'x' : 'check', 0, 0, r * 1.3, P.bg[1]); g.restore();
 }
 
+// Bit, the channel's own character: a small robot doodled in the corner of the page. He is in every scene of
+// every video, drawn from this code alone, so he always looks the same. He waves hello in the first scene
+// (spec.hi) and goodbye in the last (spec.bye), blinks, and reacts to what the scene shows.
+function moodOf(s) {
+  if (s.hi || s.bye) return 'happy';
+  if (s.type === 'stat' || s.type === 'meter' || s.type === 'equation' || s.type === 'grid') return 'wow';
+  if ((s.type === 'hero' && (s.mark === 'x' || s.effect === 'shake')) || (s.type === 'signal' && s.blocked)) return 'worry';
+  if (s.type === 'compare' || s.type === 'list' || (s.type === 'hero' && s.mark === 'check')) return 'happy';
+  return 'look';
+}
+function bit(s, u, d, T, top) {
+  const mood = moodOf(s), big = s.hi ? 1 - ease(seg(u, 0.9, 1.5)) : 0, enter = s.hi ? back(seg(u, 0.05, 0.5)) : 1;
+  const x = lerp(952, 880, big), y = lerp(top - 128, top - 100, big) + Math.sin(T * 1.8) * 5, k = (0.92 + 0.5 * big) * enter;
+  if (k <= 0.02) return;
+  const ink = NOTE ? INK : A, fill = NOTE ? P.node : P.panel, wave = (s.hi && u < 2.2) || (s.bye && u > Math.max(0.4, d - 2.6));
+  const blink = (T % 3.7) > 3.55 ? 0.12 : 1, tilt = Math.sin(T * 0.9) * 0.05 + (mood === 'wow' ? -0.08 : 0);
+  g.save(); g.translate(x, y); g.scale(k, k); g.rotate(tilt); g.lineCap = 'round'; g.lineJoin = 'round'; g.lineWidth = 6; g.strokeStyle = ink;
+  // legs and body
+  g.beginPath(); roughLine(-16, 62, -18, 86); roughLine(16, 62, 18, 86); g.stroke();
+  g.beginPath(); g.roundRect(-30, 26, 60, 40, 12); g.fillStyle = fill; g.fill(); g.stroke();
+  g.fillStyle = B; g.beginPath(); g.arc(0, 46, 7 + 1.5 * Math.sin(T * 4), 0, 7); g.fill();          // the light on his chest
+  // arms: the left one hangs, the right one waves or points at the page
+  g.beginPath(); roughLine(-30, 38, -48, 58 + 3 * Math.sin(T * 2)); g.stroke();
+  const a = wave ? -0.95 + Math.sin(T * 9) * 0.45 : (mood === 'wow' ? -0.8 : mood === 'look' ? 2.6 + Math.sin(T * 1.3) * 0.08 : 0.9);
+  g.beginPath(); roughLine(30, 38, 30 + Math.cos(a) * 34, 38 + Math.sin(a) * 34); g.stroke();
+  // antenna
+  const sway = Math.sin(T * 2.6) * 7 + (mood === 'wow' ? 6 : 0);
+  g.beginPath(); roughLine(0, -44, sway, -74); g.stroke(); g.save(); glow(B, mood === 'wow' ? 30 : 12); g.fillStyle = B; g.beginPath(); g.arc(sway, -80, 9, 0, 7); g.fill(); g.restore();
+  // head
+  g.beginPath(); g.roundRect(-52, -44, 104, 74, 22); g.fillStyle = fill; g.fill(); g.stroke();
+  g.fillStyle = ink; const ex = mood === 'look' ? -5 : 0, ey = mood === 'look' ? 4 : 0;
+  for (const sx of [-21, 21]) {
+    if (mood === 'happy') { g.beginPath(); g.arc(sx, -8, 10, Math.PI * 1.1, Math.PI * 1.9); g.stroke(); }
+    else { g.beginPath(); g.ellipse(sx + ex, -10 + ey, mood === 'wow' ? 11 : 8, (mood === 'wow' ? 12 : 9) * blink, 0, 0, 7); g.fill(); }
+    if (mood === 'worry') { g.beginPath(); g.moveTo(sx - 12 * Math.sign(sx), -26); g.lineTo(sx + 8 * Math.sign(sx), -32); g.stroke(); }
+  }
+  g.lineWidth = 5; g.beginPath();
+  if (mood === 'wow') g.ellipse(0, 14, 7, 8, 0, 0, 7); else if (mood === 'worry') { g.moveTo(-12, 17); g.quadraticCurveTo(0, 9, 12, 17); } else g.arc(0, 8, 13, Math.PI * 0.15, Math.PI * 0.85);
+  g.stroke();
+  g.fillStyle = B; g.globalAlpha *= 0.35; for (const sx of [-37, 37]) { g.beginPath(); g.arc(sx, 8, 7, 0, 7); g.fill(); }   // cheeks
+  g.restore();
+}
 function paper(T) {                             // the notebook page: the same in every video, so the channel is known at a glance
   const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, P.bg[0]); gr.addColorStop(1, P.bg[1]); g.fillStyle = gr; g.fillRect(0, 0, W, H);
   g.save(); g.lineWidth = 2;
@@ -319,6 +361,7 @@ function draw(spec, u, d, t0, top, fadeAt) {
   if (spec.title) { const k = seg(u, 0.1, 0.5); text(S(spec.title).toUpperCase(), 540, (top || 330) + 60 - 20 * (1 - out(k)), 66, INK, 700, 'center', k, 940); }
   try { (SCENES[spec.type] || SCENES.words)(spec, u, d, T, z); } catch (e) { console.log('scene error: ' + e); }
   g.restore();
+  if (HOST) { g.save(); if (fadeAt > 0) g.globalAlpha = 1 - 0.9 * ease(seg(u, fadeAt, fadeAt + 0.45)); try { bit(spec, u, d, T, top || 330); } catch (e) { console.log('scene error: character: ' + e); } g.restore(); }
 }
 function frame(spec, u, d, t0, top, q, fadeAt) { draw(spec, u, d, t0, top, fadeAt); return c.toDataURL('image/jpeg', q || 0.93).split(',')[1]; }
 </script>
