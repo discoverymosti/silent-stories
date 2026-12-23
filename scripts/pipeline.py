@@ -4450,6 +4450,9 @@ def plan_diagrams(sb: dict) -> list[dict] | None:
 # out first (it must draw without an error, show something, move, and stay out of the caption area). A scene
 # that fails gets one repair, then keeps its ready-made diagram: custom code can never stop a video.
 CUSTOM_SCENES = int(os.getenv("CUSTOM_SCENES") or 3)
+# DIAGRAM_LOOK: how the code-drawn scenes look. "notebook" is the TECH channel's own look (cream graph paper,
+# ink and marker colours, lines that wobble as if drawn by hand); "neon" is the earlier dark look.
+DIAGRAM_LOOK = (os.getenv("DIAGRAM_LOOK") or "neon").strip().lower()
 
 CUSTOM_PROMPT = """You are the motion designer of "{channel}". Below are the {n} scenes of a vertical Short. Each
 already has a ready-made animated diagram. Choose the {k} scenes whose idea a ready-made diagram shows LEAST
@@ -4464,8 +4467,9 @@ WHAT YOU WRITE: the BODY of a JavaScript function that paints ONE frame on a 108
   u     seconds since this scene began;  d  the scene's length in seconds;  T  seconds since the video began
   z     your area: draw ONLY between y = z.top and y = z.bottom (z.cy is its middle), x from 60 to 1020.
         Everything below z.bottom belongs to the captions.
-  A, B  the two accent colours of this video;  INK (white text), DIM (grey), RED, GREEN
-  P     {{panel, line, node}}: darker colours for cards, guide lines and badge fills
+  A, B  the two accent colours of this video;  INK (the text colour), DIM (muted), RED, GREEN
+  P     {{panel, line, node}}: quiet colours for cards, guide lines and badge fills
+  {paper}
 HELPERS (use them: they match the look of the other scenes)
   text(string, x, y, size, color=INK, weight=700, align='center', alpha=1, maxWidth=960)
   pill(string, x, y, size, color, k)            a rounded label that pops in as k goes 0 to 1
@@ -4566,6 +4570,9 @@ def custom_scenes(sb: dict, plan: list[dict], lengths: list[float], top: int, se
         said = " ".join(str(s.get("narration") or s.get("caption") or "") for s in scenes) + " " + sb.get("title", "")
         brief = CUSTOM_PROMPT.format(
             channel=CHANNEL_NAME, n=len(scenes), k=k, enter="0.8", max=dg.CUSTOM_MAX, icons=" ".join(dg.ICONS),
+            paper=("The page is light cream graph paper (a notebook): draw in A, B, INK and DIM only, never in white or "
+                   "pale colours, and no neon glows." if DIAGRAM_LOOK == "notebook" else
+                   "The background is dark: draw in A, B, INK and DIM, never in dark colours."),
             scenes="\n".join(f"{i}. {L:.1f} s | {p['type']} | {s.get('narration') or s.get('caption') or ''}"
                              for i, (s, p, L) in enumerate(zip(scenes, plan, lengths), 1)))
         good: dict[int, dict] = {}

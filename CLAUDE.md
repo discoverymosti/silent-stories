@@ -32,7 +32,7 @@ This repository makes and uploads videos for two YouTube channels, fully automat
 - Entertainment: Madhubani folk paintings (`VISUAL_STYLE=madhubani`), detailed AI pictures, about one minute per Short. The parrot Rangi (`host.json`) is in every Short.
 - Entertainment Short formats: idiom story, "what would you do?" dilemma, unsung Indian job. Tech: hidden feature, spec explained, AI explained, plus daily news.
 - After a narrated film, 2-3 teaser Shorts are cut from the film itself.
-- Tech Shorts are animated diagrams drawn by code (`scripts/diagram`). In each one Claude writes fresh animation code for up to 3 scenes (`CUSTOM_SCENES`, 0 = off); code that fails its trial keeps the ready-made diagram.
+- Tech Shorts are animated diagrams drawn by code (`scripts/diagram`) in the channel's own notebook look: cream graph paper, ink and marker colours, hand-drawn wobble (`TECH_LOOK`, `neon` = the earlier dark look). In each one Claude writes fresh animation code for up to 3 scenes (`CUSTOM_SCENES`, 0 = off); code that fails its trial keeps the ready-made diagram.
 
 ## Writers and pictures
 

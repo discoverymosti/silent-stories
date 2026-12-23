@@ -14,7 +14,28 @@ const PALETTES = [
   { A: '#4ade80', B: '#ffb53f', bg: ['#0a1f24', '#04100f'], panel: '#10292c', line: '#1f5a55', node: '#123236' },
   { A: '#38bdf8', B: '#ff8ad0', bg: ['#0b1730', '#050a17'], panel: '#12203f', line: '#28478a', node: '#152850' },
 ];
-const INK = '#eef3ff', DIM = '#93a0c4', RED = '#ff5d6c', GREEN = '#52e08a';
+let INK = '#eef3ff', DIM = '#93a0c4', RED = '#ff5d6c', GREEN = '#52e08a';
+// LOOK 'notebook': the TECH channel's own look. Every video is a page of an engineer's notebook: cream graph
+// paper with a red margin line, drawings in ink blue and marker orange, and lines that wobble a little as if
+// drawn by hand. 'neon' is the earlier dark look with glowing icons.
+const NOTE_PALETTES = [
+  { A: '#1f4fd8', B: '#e8590c' }, { A: '#0b7a75', B: '#d9480f' }, { A: '#5f3dc4', B: '#e67700' }, { A: '#1864ab', B: '#c2255c' },
+].map(c => ({ ...c, bg: ['#f7f2e6', '#ede5d2'], panel: '#fffdf7', line: '#8f8263', node: '#fffaf0' }));
+let NOTE = false, NOW = 0, HILITE = '#3a2f14';
+// hand-drawn wobble: a small offset that changes about six times a second ("boiling" lines)
+const wob = (seed, amp = 3) => NOTE ? (rnd(seed * 1.37 + Math.floor(NOW * 6) * 7.13) - 0.5) * 2 * amp : 0;
+function roughLine(x1, y1, x2, y2) {            // the current path gets a line from 1 to 2, slightly uneven in the notebook look
+  if (!NOTE) { g.moveTo(x1, y1); g.lineTo(x2, y2); return; }
+  const len = Math.hypot(x2 - x1, y2 - y1), n = Math.max(2, Math.min(12, Math.round(len / 70))), nx = -(y2 - y1) / (len || 1), ny = (x2 - x1) / (len || 1), s = x1 * 0.013 + y1 * 0.029 + x2 * 0.007;
+  g.moveTo(x1 + wob(s, 1.5), y1 + wob(s + 1, 1.5));
+  for (let i = 1; i <= n; i++) { const p = i / n, o = i < n ? wob(s + i * 3.1, 2.6) : wob(s + 99, 1.5); g.lineTo(lerp(x1, x2, p) + nx * o, lerp(y1, y2, p) + ny * o); }
+}
+function roughCircle(x, y, r) {                 // a full circle on the current path; not quite round in the notebook look
+  if (!NOTE) { g.arc(x, y, r, 0, 7); return; }
+  const n = 28, s = x * 0.017 + y * 0.011 + r * 0.05;
+  for (let i = 0; i <= n; i++) { const a = i / n * Math.PI * 2 + 0.4, rr = r + wob(s + (i % n) * 2.3, Math.max(1.2, r * 0.022)); i ? g.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr) : g.moveTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); }
+  g.closePath();
+}
 let P = PALETTES[0], A = P.A, B = P.B, BGKIND = 0, F = '"DejaVu Sans", sans-serif', ICONS = {}, IMG = {};
 
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
@@ -29,7 +50,9 @@ const S = v => (v === undefined || v === null) ? '' : String(v);
 const when = (i, n, d, first = 0.35) => first + i * Math.min(0.7, Math.max(0.22, (d * 0.6 - first) / Math.max(1, n)));
 
 async function setup(o) {
-  P = PALETTES[(o.palette || 0) % PALETTES.length]; A = P.A; B = P.B; BGKIND = (o.bg || 0) % 3; ICONS = o.icons || {};
+  NOTE = o.look === 'notebook';
+  if (NOTE) { INK = '#1c2333'; DIM = '#6f6a5c'; RED = '#d6293e'; GREEN = '#1f9d55'; HILITE = '#ffe3b8'; }
+  P = (NOTE ? NOTE_PALETTES : PALETTES)[(o.palette || 0) % PALETTES.length]; A = P.A; B = P.B; BGKIND = (o.bg || 0) % 3; ICONS = o.icons || {};
   if (o.fonts) { try {
     for (const [w, url] of [[400, o.fonts.regular], [700, o.fonts.bold]]) if (url) { const f = new FontFace('Explainer', `url("${url}")`, { weight: String(w) }); await f.load(); document.fonts.add(f); }
     F = 'Explainer, "DejaVu Sans", sans-serif'; } catch (e) { console.log('font not loaded: ' + e); } }
@@ -51,16 +74,16 @@ async function prepare(spec) {
 // one frame). It gets the canvas and the helpers of this page and nothing else: the page's own objects are
 // hidden from it, and render.py refuses code that names them before it ever arrives here.
 const HIDDEN = ['window', 'document', 'globalThis', 'self', 'fetch', 'XMLHttpRequest', 'WebSocket', 'navigator', 'location', 'Function', 'Image', 'Worker', 'setTimeout', 'setInterval', 'requestAnimationFrame', 'localStorage', 'c', 'IMG', 'ICONS', 'SCENES', 'CUSTOM', 'setup', 'prepare', 'draw', 'frame'];
-const GIVEN = { text, pill, icon, node, dot, line, rings, mark, glow, rrect, clamp, lerp, ease, out, back, seg, rnd, when, INK, DIM, RED, GREEN, W, H };
+const GIVEN = () => ({ text, pill, icon, node, dot, line, rings, mark, glow, rrect, clamp, lerp, ease, out, back, seg, rnd, when, INK, DIM, RED, GREEN, W, H });
 let CUSTOM = { code: null, fn: null }, DIRTY = false;
 function compileCustom(spec) {
   if (CUSTOM.code === spec.code) return; CUSTOM = { code: spec.code, fn: null };
-  try { CUSTOM.fn = new Function('g', 'u', 'd', 'T', 'z', 'A', 'B', 'P', ...Object.keys(GIVEN), ...HIDDEN, '"use strict";\n' + S(spec.code)); }
+  try { CUSTOM.fn = new Function('g', 'u', 'd', 'T', 'z', 'A', 'B', 'P', ...Object.keys(GIVEN()), ...HIDDEN, '"use strict";\n' + S(spec.code)); }
   catch (e) { console.log('scene error: custom code does not compile: ' + e); }
 }
 
 // ---------------------------------------------------------------- drawing helpers
-function glow(color, blur) { g.shadowColor = color; g.shadowBlur = blur; }
+function glow(color, blur) { g.shadowColor = NOTE ? 'rgba(70,52,20,0.30)' : color; g.shadowBlur = NOTE ? blur * 0.3 : blur; }   // on paper: a soft shadow, not a glow
 function fit(s, size, maxW, weight = 700) { g.font = `${weight} ${size}px ${F}`; while (size > 22 && g.measureText(s).width > maxW) { size -= 2; g.font = `${weight} ${size}px ${F}`; } return size; }
 function text(s, x, y, size, color = INK, weight = 700, align = 'center', alpha = 1, maxW = 960) {
   s = S(s); if (!s || alpha <= 0) return 0; g.save(); g.globalAlpha *= clamp(alpha); size = fit(s, size, maxW, weight);
@@ -79,23 +102,34 @@ function icon(name, x, y, size, color = A, alpha = 1, rot = 0) {
 }
 function node(name, x, y, r, color = A, k = 1, lit = 0) {              // an icon in a round badge; lit 0..1 adds a glow
   if (k <= 0) return; g.save(); g.translate(x, y); const s = back(k); g.scale(s, s); g.globalAlpha *= clamp(k * 2);
-  if (lit > 0) glow(color, 50 * lit); g.beginPath(); g.arc(0, 0, r, 0, 7); g.fillStyle = P.node; g.fill(); g.lineWidth = Math.max(4, r * 0.055); g.strokeStyle = color; g.stroke();
+  if (lit > 0) glow(color, 50 * lit); g.beginPath(); roughCircle(0, 0, r); g.fillStyle = P.node; g.fill(); g.lineWidth = Math.max(4, r * (NOTE ? 0.07 : 0.055)); g.strokeStyle = color; g.stroke();
   g.shadowBlur = 0; icon(name, 0, 0, r * 1.15, color); g.restore();
 }
 function dot(x, y, r, color, alpha = 1) { if (alpha <= 0 || r <= 0) return; g.save(); g.globalAlpha *= clamp(alpha); glow(color, 24); g.fillStyle = color; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); g.restore(); }
 function line(x1, y1, x2, y2, color, width = 5, p = 1, dash, offset = 0) {
   if (p <= 0) return; g.save(); g.strokeStyle = color; g.lineWidth = width; g.lineCap = 'round'; if (dash) { g.setLineDash(dash); g.lineDashOffset = offset; }
-  g.beginPath(); g.moveTo(x1, y1); g.lineTo(lerp(x1, x2, clamp(p)), lerp(y1, y2, clamp(p))); g.stroke(); g.restore();
+  g.beginPath(); roughLine(x1, y1, lerp(x1, x2, clamp(p)), lerp(y1, y2, clamp(p))); g.stroke(); g.restore();
 }
 function rings(x, y, t, color, n = 3, r0 = 0, r1 = 160, alpha = 0.6) {
-  for (let k = 0; k < n; k++) { const p = (t * 0.55 + k / n) % 1; g.save(); g.globalAlpha *= (1 - p) * alpha; g.strokeStyle = color; g.lineWidth = 5; g.beginPath(); g.arc(x, y, lerp(r0, r1, p), 0, 7); g.stroke(); g.restore(); }
+  for (let k = 0; k < n; k++) { const p = (t * 0.55 + k / n) % 1; g.save(); g.globalAlpha *= (1 - p) * alpha; g.strokeStyle = color; g.lineWidth = 5; g.beginPath(); roughCircle(x, y, lerp(r0, r1, p)); g.stroke(); g.restore(); }
 }
 function mark(kind, x, y, r, k) {                                      // a round check or cross that pops in
   if (k <= 0 || !kind || kind === 'none') return; const col = kind === 'x' ? RED : GREEN; g.save(); g.translate(x, y); const s = back(k); g.scale(s, s);
   glow(col, 30); g.fillStyle = col; g.beginPath(); g.arc(0, 0, r, 0, 7); g.fill(); g.shadowBlur = 0; icon(kind === 'x' ? 'x' : 'check', 0, 0, r * 1.3, P.bg[1]); g.restore();
 }
 
+function paper(T) {                             // the notebook page: the same in every video, so the channel is known at a glance
+  const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, P.bg[0]); gr.addColorStop(1, P.bg[1]); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+  g.save(); g.lineWidth = 2;
+  for (let x = 30; x < W; x += 60) { g.globalAlpha = (x - 30) % 300 ? 0.20 : 0.36; g.strokeStyle = '#8fb1d6'; g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H); g.stroke(); }
+  for (let y = 30; y < H; y += 60) { g.globalAlpha = (y - 30) % 300 ? 0.20 : 0.36; g.strokeStyle = '#8fb1d6'; g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); }
+  g.globalAlpha = 0.5; g.strokeStyle = '#e0626f'; g.lineWidth = 3; for (const x of [40, 48]) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H); g.stroke(); }
+  for (let i = 0; i < 260; i++) { g.globalAlpha = 0.05 + 0.05 * rnd(i + 900); g.fillStyle = i % 2 ? '#5b4a2a' : '#ffffff'; g.beginPath(); g.arc(rnd(i + 11) * W, rnd(i + 77) * H, 1 + 2 * rnd(i + 300), 0, 7); g.fill(); }   // paper grain
+  const s = 0.5 + 0.5 * Math.sin(T * 0.35); g.globalAlpha = 0.07 + 0.03 * s; const lg = g.createRadialGradient(300 + 200 * s, 500, 100, 540, 900, 1300); lg.addColorStop(0, '#ffffff'); lg.addColorStop(1, 'rgba(120,90,40,0.9)'); g.fillStyle = lg; g.fillRect(0, 0, W, H);   // light moving slowly over the page
+  g.restore();
+}
 function background(T) {
+  if (NOTE) return paper(T);
   const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, P.bg[0]); gr.addColorStop(1, P.bg[1]); g.fillStyle = gr; g.fillRect(0, 0, W, H);
   if (BGKIND === 0) for (let i = 0; i < 90; i++) {                    // drifting, twinkling stars
     const x = (rnd(i) * W + T * (3 + 6 * rnd(i + 500))) % W, y = rnd(i + 100) * H;
@@ -206,7 +240,7 @@ const SCENES = {
     for (let i = n - 1; i >= 0; i--) { const y = yb - (n - 1 - i) * gap, k = seg(u, 0.15 + (n - 1 - i) * 0.12, 0.6 + (n - 1 - i) * 0.12), isHi = i === hi, col = isHi && hk > 0 ? B : (i % 2 ? P.A : INK);
       g.save(); g.globalAlpha = clamp(k * 2) * (hi >= 0 && !isHi ? 1 - 0.5 * hk : 1); g.translate(0, -60 * (1 - out(k)));
       g.beginPath(); g.moveTo(cx - hw, y); g.lineTo(cx, y + hh); g.lineTo(cx + hw, y); g.lineTo(cx + hw, y + 26); g.lineTo(cx, y + hh + 26); g.lineTo(cx - hw, y + 26); g.closePath(); g.fillStyle = P.bg[1]; g.fill(); g.lineWidth = 4; g.strokeStyle = col; g.stroke();
-      if (isHi) glow(B, 40 * hk); g.beginPath(); g.moveTo(cx - hw, y); g.lineTo(cx, y - hh); g.lineTo(cx + hw, y); g.lineTo(cx, y + hh); g.closePath(); g.fillStyle = isHi && hk > 0 ? '#3a2f14' : P.node; g.fill(); g.strokeStyle = col; g.lineWidth = 5; g.stroke(); g.shadowBlur = 0;
+      if (isHi) glow(B, 40 * hk); g.beginPath(); g.moveTo(cx - hw, y); g.lineTo(cx, y - hh); g.lineTo(cx + hw, y); g.lineTo(cx, y + hh); g.closePath(); g.fillStyle = isHi && hk > 0 ? HILITE : P.node; g.fill(); g.strokeStyle = col; g.lineWidth = 5; g.stroke(); g.shadowBlur = 0;
       line(cx + hw + 10, y, cx + hw + 50, y, col, 4, open); text(Ls[i], cx + hw + 64, y, 54, col === P.A ? INK : col, 700, 'left', open * k, 1050 - (cx + hw + 64)); g.restore(); }
   },
   // a hub with 3-6 things around it and traffic on the links
@@ -262,7 +296,7 @@ const SCENES = {
   // drawing code written for this one video (see compileCustom)
   custom(s, u, d, T, z) {
     if (!CUSTOM.fn || CUSTOM.code !== s.code) return;
-    g.save(); try { CUSTOM.fn(g, u, d, T, { top: z.top, bottom: z.bottom, cy: z.cy }, A, B, { ...P, bg: [...P.bg] }, ...Object.values(GIVEN)); } finally { g.restore(); DIRTY = true; }
+    g.save(); try { CUSTOM.fn(g, u, d, T, { top: z.top, bottom: z.bottom, cy: z.cy }, A, B, { ...P, bg: [...P.bg] }, ...Object.values(GIVEN())); } finally { g.restore(); DIRTY = true; }
   },
   // many of the same thing; one can stand out
   grid(s, u, d, T, z) {
@@ -277,7 +311,7 @@ const SCENES = {
 // u: seconds into the scene; d: its length; t0: where the scene starts in the video; top: first free pixel row
 function draw(spec, u, d, t0, top, fadeAt) {
   if (DIRTY) { g.reset(); DIRTY = false; }   // whatever custom code left behind (a clip, a dash) is gone
-  g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.shadowBlur = 0; const T = (t0 || 0) + u; background(T);
+  g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.shadowBlur = 0; const T = (t0 || 0) + u; NOW = T; background(T);
   const zoneTop = (top || 330) + (spec.title ? 150 : 0), z = { top: zoneTop, bottom: 1310, cy: (zoneTop + 1310) / 2 };
   const zoom = 1 + 0.035 * (1 - out(seg(u, 0, 0.6))) + 0.02 * clamp(u / Math.max(1, d));
   g.save(); g.translate(540, z.cy); g.scale(zoom, zoom); g.translate(-540, -z.cy);
