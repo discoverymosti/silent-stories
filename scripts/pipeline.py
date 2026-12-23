@@ -3171,7 +3171,10 @@ def _seen_broken(parts: list) -> list | None:
     if not isinstance(first, list) or not isinstance(bad, list):
         return bad if isinstance(bad, list) else first
     seen = {str(b.get("n")) for b in first if isinstance(b, dict)}  # both answered: every fault either one found
-    return first + [b for b in bad if isinstance(b, dict) and str(b.get("n")) not in seen]
+    both = {str(b.get("n")) for b in bad if isinstance(b, dict)} & seen
+    # the faults both saw come first: when there are more faults than redraws, the surest ones are drawn again
+    return (sorted(first, key=lambda b: not (isinstance(b, dict) and str(b.get("n")) in both))
+            + [b for b in bad if isinstance(b, dict) and str(b.get("n")) not in seen])
 
 
 def frame_check(sb: dict, imgs: list[Path], sources: dict, seed: int, only: set | None = None) -> set[int]:
@@ -3201,8 +3204,10 @@ def frame_check(sb: dict, imgs: list[Path], sources: dict, seed: int, only: set 
         return set()
     found = [(int(b["n"]) - 1, " ".join(str(b.get("why") or "").split())[:90]) for b in bad
              if isinstance(b, dict) and str(b.get("n", "")).isdigit() and int(b["n"]) - 1 in idx]
+    # a film has about 50 pictures, a Short 10: the same share of them may be drawn again (a third)
+    cap = max(FRAME_REDRAWS, len(sb["scenes"]) // 3) if FILM else FRAME_REDRAWS
     redrawn, still = 0, {i for i, _ in found}
-    for i, why in found[:FRAME_REDRAWS]:
+    for i, why in found[:cap]:
         fresh = imgs[i].with_name(f"redo_{i:02d}.png")
         src = gen_image(full_prompt(sb, sb["scenes"][i]), fresh, seed + 7000 + i)
         if src and fresh.exists():  # the old picture goes only when the new one is really there
@@ -3213,7 +3218,7 @@ def frame_check(sb: dict, imgs: list[Path], sources: dict, seed: int, only: set 
         print(f"    picture {i + 1}: {why} -> {'drawn again' if src else 'waiting for AI Horde' if only is None else 'kept'}")
     # the fast services are used up: AI Horde (free, slower) draws them again, and the new ones are looked at too
     jobs = {i: (full_prompt(sb, sb["scenes"][i]), imgs[i].with_name(f"horde_{i:02d}.png"))
-            for i, _ in found[:FRAME_REDRAWS] if i in still} if only is None else {}
+            for i, _ in found[:cap] if i in still} if only is None else {}
     done = horde_batch(jobs, minutes=25)
     for i in done:
         if jobs[i][1].exists():
@@ -4957,8 +4962,8 @@ def build_video(sb: dict, work: Path, recording: Path | None = None,
             if drawn:
                 pictures, broken, sources, thumb_img = False, set(), {}, work / "thumb_src.jpg"
         if len(broken) > max(1, len(scenes) // 4):  # too many to hide in the edit: better no video than a bad one
-            raise SystemExit(f"{len(broken)} of {len(scenes)} pictures are broken and could not be drawn again "
-                             "(the free picture services are used up for now); this video is not made. "
+            raise SystemExit(f"{len(broken)} of {len(scenes)} pictures are still broken after the redraws "
+                             "(too many to hide in the edit); this video is not made. "
                              "The next upload check tries again.")
         for i in broken:  # a broken picture is not shown: its scene is cut from a neighbouring good one
             sources[i] = None
