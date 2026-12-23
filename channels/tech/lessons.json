@@ -1,17 +1,18 @@
 {
  "v": 3,
- "date": "2026-12-20",
- "videos": 45,
+ "date": "2026-12-23",
+ "videos": 44,
  "lessons": [
-  "Do open with one specific named thing (a product, version, or figure), not a general category word.",
-  "Avoid leading with unexplained jargon or acronyms before stating the plain, concrete stake for the viewer.",
-  "Do give the title one exact, checkable number or count instead of a vague plural noun.",
-  "Avoid stacking multiple technical terms in the opening line without translating at least one into plain words."
+  "Do state the concrete payoff in plain words in the title and first line, so the viewer knows exactly what they will understand.",
+  "Do open with a simple, familiar statement of what the thing is or does, in everyday language.",
+  "Avoid titles built on jargon, version codes or abstract terms; name the specific thing the viewer will see or feel.",
+  "Do frame the first line around the viewer's own experience, like what they notice or do, before explaining mechanics.",
+  "Avoid opening with a vague yes-or-no question about hidden history or unclear claims; promise a specific, checkable explanation instead."
  ],
  "openings": [
-  "A specific version or model number tied to one exact change.",
-  "An exact number that overturns something people assume without thinking.",
-  "A safeguard shown failing at the one job it had.",
-  "A short, exact count framed as rarely known or tried."
+  "A plain one-sentence definition of what the thing does for the viewer",
+  "A direct statement of something the viewer can notice in daily life",
+  "A clear before-and-after contrast between two ways of doing the same thing",
+  "A concrete announcement of something new, stated in simple words"
  ]
 }
