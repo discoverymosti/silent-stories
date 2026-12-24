@@ -1,18 +1,18 @@
 {
  "v": 3,
- "date": "2026-12-21",
+ "date": "2026-12-24",
  "videos": 43,
  "lessons": [
-  "Do put one specific person doing one specific action in the title, with the consequence or reason attached.",
-  "Avoid titles that hide the outcome behind a question like 'what did she do?'. Name the situation plainly.",
-  "Do state the stakes or the 'because' in the title, so the viewer knows what is at risk.",
-  "Avoid opening titles with a series or brand label. Lead with the event and keep the label for the end.",
-  "Do make the description's first line a concrete event with a clear turn, not a general statement or a how-it-works setup."
+  "Do name the main character and the concrete situation in the title, so the viewer instantly sees who it is about and what is at stake.",
+  "Do put a clear stake or ticking deadline in the title or first line, such as a short time left or a risk.",
+  "Do write titles in plain, simple English with a single concrete action, rather than a long explanation.",
+  "Avoid titles that open with a bare topic label or a how-it-works question; show a person facing a specific problem instead.",
+  "Do state the turning point or choice in the title or description, and make sure the video delivers exactly that payoff."
  ],
  "openings": [
-  "A character makes a specific choice that costs them something",
-  "A sudden discovery in the middle of the action",
-  "A plan stated up front, with a hint it will go wrong",
-  "A plain statement of the situation and what is at stake"
+  "The middle of the action, with a person already facing a problem",
+  "A clear deadline or countdown that is already running",
+  "A specific character making a surprising choice for someone else",
+  "A concrete object or detail that is about to matter"
  ]
 }
