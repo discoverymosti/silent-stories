@@ -1,7 +1,6 @@
 # Discovery Mosti TECH idea queue: one per line, "genre | idea" (hidden, spec, ai, news; FORMAT_MIX=0 brings back explainer, tip, product, list, myths, hacks, versus, repos).
 # The top line is used next. When fewer than 5 are left the AI adds more, and one fresh tech news
 # story (Hacker News front page) is put on top at most once a day.
-ai | In a very long chat an AI starts ignoring the rules you set at the beginning because it can only see a limited window of text: animated pages slide out of its view as new messages pile in, and the tip is to start a fresh chat with a short summary when things drift.
 hidden | The black dotted border around a car windshield is a ceramic 'frit' band baked into the glass: a cutaway shows it giving the glue a rough surface to grip and shielding that glue from sunlight, while the fading dots help the glass heat more evenly, and without it the bonding adhesive would break down in the sun.
 hidden | The small bump on the Home key area of an old TV remote and the raised dot on the number 5 of a phone keypad: a zoomed-in cutaway shows the dot is a touch landmark so fingers can find every other digit without looking, and without it blind dialing turns into guesswork.
 spec | Watts on a phone charger: animated water pipes show watts as volts times amps (the flow of energy), reveal that a 100W charger only delivers what the phone asks for, and end with the rule that a higher wattage helps only if your phone can accept it.
