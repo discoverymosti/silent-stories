@@ -2,4 +2,7 @@
 # One technology explained properly: what it is, how it works, where you already use it, what people
 # get wrong. The top line is made next; the AI adds more when fewer than 2 are left.
 
-deepdive | How a QR code works: the three big squares, the hidden error correction that lets a torn code still scan, and what it can and cannot do to your phone.
+deepdive | SSDs and flash memory: a cutaway of a tiny chip shows electrons trapped in cells behind an insulating layer to store data as charge, why a drive must erase whole blocks before rewriting, and the surprising insight that every cell wears out after a limited number of writes, so a controller secretly spreads the wear evenly.
+deepdive | Bluetooth: an animated radio-wave cutaway shows two devices pairing, then hopping across 79 channels (or 40 in Bluetooth Low Energy) many times a second to dodge Wi-Fi and microwave interference, with the surprising insight that the name comes from a Viking king, Harald Bluetooth, who united tribes, just as the standard unites devices.
+deepdive | OLED versus LCD screens: a layer-by-layer cutaway shows an LCD's always-on backlight filtered through liquid crystals while each OLED pixel makes its own light, with the surprising insight that an OLED black pixel is truly switched off, which is why blacks look perfect and why static images can eventually burn in.
+deepdive | NFC tap-to-pay: a cutaway shows a payment terminal's coil powering a tiny antenna by magnetic induction, then your phone swapping a one-time token instead of your real card number, with the surprising insight that the signal only works within a few centimeters, and the card number is never actually sent to the shop.
