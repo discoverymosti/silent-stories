@@ -152,6 +152,24 @@ def noise_tail(y, sr: int) -> int:
     return len(y)
 
 
+def load_model(cls):
+    """The voice model: the usual download, or, when that leaves the model incomplete (the model's page changed
+    and a file this version needs is gone from the newest copy), the newest complete copy saved by earlier runs."""
+    try:
+        return cls.from_pretrained(device="cpu")  # the string: the package compares it to "cpu"
+    except Exception as first:  # noqa: BLE001 - any failure here: the saved copies are tried before giving up
+        print(f"  voice model: the fresh copy is not usable ({type(first).__name__}: {str(first)[-90:]}); trying saved copies")
+        saved = Path.home() / ".cache/huggingface/hub/models--ResembleAI--chatterbox/snapshots"
+        for d in sorted((x for x in saved.glob("*") if x.is_dir()), key=lambda x: -x.stat().st_mtime):
+            try:
+                model = cls.from_local(d, "cpu")
+            except Exception:  # noqa: BLE001
+                continue
+            print(f"  voice model: using the saved copy {d.name[:12]}")
+            return model
+        raise first
+
+
 def main() -> int:
     # the workflow passes HF_TOKEN even when that secret is not set: an empty token makes the model
     # download send an invalid "Bearer " header and fail. The model is public; no token is needed.
@@ -186,12 +204,12 @@ def main() -> int:
     t0 = time.time()
     if code == "en":
         from chatterbox.tts import ChatterboxTTS
-        model = ChatterboxTTS.from_pretrained(device="cpu")
+        model = load_model(ChatterboxTTS)
         speak = lambda text: model.generate(text, exaggeration=exaggeration, cfg_weight=cfg,  # noqa: E731
                                             temperature=temperature)
     else:
         from chatterbox.mtl_tts import ChatterboxMultilingualTTS
-        model = ChatterboxMultilingualTTS.from_pretrained(device="cpu")  # the string: the package compares it to "cpu"
+        model = load_model(ChatterboxMultilingualTTS)
         speak = lambda text: model.generate(text, language_id=code, exaggeration=exaggeration,  # noqa: E731
                                             cfg_weight=cfg, temperature=temperature)
     builtin = model.conds  # the model's own stock voice: what characters speak in
