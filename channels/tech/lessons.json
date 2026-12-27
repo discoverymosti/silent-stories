@@ -1,18 +1,18 @@
 {
  "v": 3,
- "date": "2026-12-23",
- "videos": 44,
+ "date": "2026-12-27",
+ "videos": 45,
  "lessons": [
-  "Do state the concrete payoff in plain words in the title and first line, so the viewer knows exactly what they will understand.",
-  "Do open with a simple, familiar statement of what the thing is or does, in everyday language.",
-  "Avoid titles built on jargon, version codes or abstract terms; name the specific thing the viewer will see or feel.",
-  "Do frame the first line around the viewer's own experience, like what they notice or do, before explaining mechanics.",
-  "Avoid opening with a vague yes-or-no question about hidden history or unclear claims; promise a specific, checkable explanation instead."
+  "Do put a concrete, specific detail in the title: a number, a named version, or a clear comparison the viewer can picture.",
+  "Do name the viewer's own device or situation in the first line, so the payoff feels personal and immediate.",
+  "Do state the video's main point plainly in the first spoken line, then spend the rest showing how it works.",
+  "Avoid titles built on an abstract mechanism or a hidden-secret tease; name the concrete outcome the viewer gets instead.",
+  "Avoid vague labels like 'it' or 'the cylinder' in packaging; use the specific term or result the viewer would search for."
  ],
  "openings": [
-  "A plain one-sentence definition of what the thing does for the viewer",
-  "A direct statement of something the viewer can notice in daily life",
-  "A clear before-and-after contrast between two ways of doing the same thing",
-  "A concrete announcement of something new, stated in simple words"
+  "A plain claim that something the viewer owns can do more than expected",
+  "A specific number set against another to challenge what the viewer assumes",
+  "A question about whether a named thing works with another named thing",
+  "A statement of what changes in the viewer's own daily experience"
  ]
 }
