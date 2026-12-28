@@ -1,18 +1,18 @@
 {
  "v": 3,
- "date": "2026-12-24",
+ "date": "2026-12-28",
  "videos": 43,
  "lessons": [
-  "Do name the main character and the concrete situation in the title, so the viewer instantly sees who it is about and what is at stake.",
-  "Do put a clear stake or ticking deadline in the title or first line, such as a short time left or a risk.",
-  "Do write titles in plain, simple English with a single concrete action, rather than a long explanation.",
-  "Avoid titles that open with a bare topic label or a how-it-works question; show a person facing a specific problem instead.",
-  "Do state the turning point or choice in the title or description, and make sure the video delivers exactly that payoff."
+  "Do name a concrete person, object or place in the title instead of a generic or abstract label.",
+  "Do put a ticking clock or a specific number (minutes, count) in the title or first line.",
+  "Do start the title and first spoken line mid-action, at the moment something goes wrong.",
+  "Avoid titles that only state a general topic or ask a textbook question; name the specific situation the viewer will see.",
+  "Do end the description line with a concrete outcome at stake, stated plainly and one the video actually delivers."
  ],
  "openings": [
-  "The middle of the action, with a person already facing a problem",
-  "A clear deadline or countdown that is already running",
-  "A specific character making a surprising choice for someone else",
-  "A concrete object or detail that is about to matter"
+  "The middle of the action, with a problem already underway",
+  "A countdown or small number of minutes before something must happen",
+  "A specific named person facing a sudden obstacle",
+  "A single precise detail that makes the viewer ask what happens next"
  ]
 }
