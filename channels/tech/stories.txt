@@ -1,7 +1,6 @@
 # Discovery Mosti TECH idea queue: one per line, "genre | idea" (hidden, spec, ai, news; FORMAT_MIX=0 brings back explainer, tip, product, list, myths, hacks, versus, repos).
 # The top line is used next. When fewer than 5 are left the AI adds more, and one fresh tech news
 # story (Hacker News front page) is put on top at most once a day.
-spec | Watts on a phone charger: animated water pipes show watts as volts times amps (the flow of energy), reveal that a 100W charger only delivers what the phone asks for, and end with the rule that a higher wattage helps only if your phone can accept it.
 ai | Why a chatbot gives a different answer to the same question: a cartoon word-picker rolls dice among likely next words (random sampling), so wording varies each time, ending with the tip to ask for a specific format or re-ask when you need to compare answers.
 hidden | The tiny notch cut into the corner of an SD card: a cutaway of a camera card slot shows the angled corner only lets the card slide in one way, protecting the metal contacts from being inserted backwards.
 spec | Megahertz-free but real: the 'GB of RAM' number on a phone box is decoded as a desk workspace where open apps are spread out; more desk helps when juggling many apps, but past what you use it is only marketing, ending with the rule to match RAM to how many apps you keep open.
