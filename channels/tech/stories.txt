@@ -1,7 +1,6 @@
 # Discovery Mosti TECH idea queue: one per line, "genre | idea" (hidden, spec, ai, news; FORMAT_MIX=0 brings back explainer, tip, product, list, myths, hacks, versus, repos).
 # The top line is used next. When fewer than 5 are left the AI adds more, and one fresh tech news
 # story (Hacker News front page) is put on top at most once a day.
-ai | Why a chatbot gives a different answer to the same question: a cartoon word-picker rolls dice among likely next words (random sampling), so wording varies each time, ending with the tip to ask for a specific format or re-ask when you need to compare answers.
 hidden | The tiny notch cut into the corner of an SD card: a cutaway of a camera card slot shows the angled corner only lets the card slide in one way, protecting the metal contacts from being inserted backwards.
 spec | Megahertz-free but real: the 'GB of RAM' number on a phone box is decoded as a desk workspace where open apps are spread out; more desk helps when juggling many apps, but past what you use it is only marketing, ending with the rule to match RAM to how many apps you keep open.
 ai | Why a chatbot forgets the start of a very long conversation: an animated sliding window (the context window) shows older messages falling off the edge, ending with the tip to restate key details or start a fresh chat with a short summary.
