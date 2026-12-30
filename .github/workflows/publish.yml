@@ -27,6 +27,10 @@ on:
         type: choice
         options: [short, film]
         default: short
+      look:
+        description: "Look for this one video, e.g. poster (empty = the channel's own look or its look test)"
+        type: string
+        default: ""
       only_if_due:
         description: "Timer mode: upload only if this window's video isn't up yet (format and preview are ignored)"
         type: boolean
@@ -174,7 +178,7 @@ jobs:
           VISUAL_MODE: ${{ vars.VISUAL_MODE || 'ai' }}
           # the entertainment channel's look: Indian Madhubani folk painting for every video (style-samples/sheet.jpg);
           # MAIN_LOOK=real for realistic pictures, 2d for the cartoons
-          VISUAL_STYLE: ${{ vars.MAIN_LOOK || 'madhubani' }}
+          VISUAL_STYLE: ${{ inputs.look || vars.MAIN_LOOK || 'madhubani' }}
           # this is the story channel: painted pictures with characters for every story and series episode.
           # Only its one-off "explainer" and "fact" Shorts are drawn by code (scripts/diagram), as on TECH; 0 = never
           DIAGRAMS: ${{ vars.DIAGRAMS || '1' }}
@@ -184,10 +188,10 @@ jobs:
           # Shorts as detailed AI Madhubani paintings that move (painted key poses, camera moves). MAIN_TOON=1 =
           # simple cartoons drawn by code instead (scripts/diagram/toon.html, painted with a Madhubani skin)
           TOON: ${{ vars.MAIN_TOON || '0' }}
-          # style test: every other Short in a semi-realistic painted look until this date, to compare views
-          # no second look is being tried (set the variable to test another style)
-          STYLE_TEST: ${{ vars.STYLE_TEST }}
-          STYLE_TEST_UNTIL: ${{ vars.STYLE_TEST_UNTIL || '2026-12-12' }}
+          # look test: one of each day's two Shorts in this second look until this date (the last day), the looks
+          # swapping time slots daily, to compare views (style_test.txt). STYLE_TEST=0 = off
+          STYLE_TEST: ${{ inputs.look && '0' || vars.STYLE_TEST || 'poster' }}
+          STYLE_TEST_UNTIL: ${{ vars.STYLE_TEST_UNTIL || '2027-01-13' }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           AIREITER_CODING_KEY: ${{ secrets.AIREITER_CODING_KEY }}  # empty: stories use ANTHROPIC_API_KEY; VIDU_API_KEY is for video only
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}

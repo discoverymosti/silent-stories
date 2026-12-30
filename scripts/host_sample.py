@@ -5,6 +5,11 @@ import sys
 from pathlib import Path
 
 os.environ.setdefault("CHANNEL", "main")
+# the request file may name another channel look ("poster | ..."); its pictures get that name
+_ask = Path("style-samples/host-request.txt").read_text(encoding="utf-8").split("|")[0].split()
+LOOK = _ask[0] if len(_ask) == 1 and _ask[0].isalpha() else ""
+if LOOK:
+    os.environ["VISUAL_STYLE"] = LOOK
 sys.path.insert(0, str(Path(__file__).parent))
 import pipeline as p  # noqa: E402
 from PIL import Image  # noqa: E402
@@ -31,7 +36,7 @@ for s in sb["scenes"]:
 out = Path("style-samples")
 out.mkdir(exist_ok=True)
 for n, s in enumerate(sb["scenes"], 1):
-    dest = out / f"host-{n}.png"
+    dest = out / f"host-{LOOK + '-' if LOOK else ''}{n}.png"
     dest.unlink(missing_ok=True)
     ok = p.gen_image_cloudflare(p.full_prompt(sb, s), dest, 7300 + n)
     print(f"host {n}: {'ok' if ok else 'FAILED'}")

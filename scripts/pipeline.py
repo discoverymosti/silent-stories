@@ -238,6 +238,10 @@ STYLES = {
     "madhubani": "Madhubani folk painting, bold black ink outlines filled with bright natural colours (vermilion, "
                  "turmeric yellow, indigo, leaf green), every surface patterned with fine lines, leaves, flowers and "
                  "fish, flat figures with large expressive eyes, painted on handmade paper",
+    # the second look tried on the entertainment channel (STYLE_TEST): a hand-painted Indian film poster
+    "poster": "hand-painted 1970s Indian cinema poster art, bold visible brushstrokes, dramatic lighting, vivid "
+              "saturated colours, larger-than-life expressions on natural Indian faces, thick poster paint, the "
+              "painting fills the whole frame edge to edge",
     # documentary look: everything is cut paper on a desk, people are anonymous cut-outs, never a real face
     "collage": "vintage paper-collage documentary artwork, torn and layered aged paper in cream, tan and kraft "
                "brown, cut-out black-and-white halftone photo pieces with white paper edges, old maps and "
@@ -246,28 +250,45 @@ STYLES = {
                "palette with one mustard-yellow or red accent, flat top-down composition",
 }
 VISUAL_STYLE = " ".join((os.getenv("VISUAL_STYLE") or "cartoon").split())
-# Style test: until STYLE_TEST_UNTIL, every other Short of this channel uses STYLE_TEST instead, and
-# style_test.txt records which video had which look so their views can be compared (style_report()).
+# Style test: until STYLE_TEST_UNTIL (the last day, India time) one of each day's two Shorts uses STYLE_TEST instead
+# of the channel's look. The looks swap time slots every day, so over two weeks each look gets every weekday and both
+# slots equally often. The look depends only on the day and the slot: a failed upload that is tried again keeps its
+# look. style_test.txt records which video had which look so their views can be compared (style_report()).
 STYLE_TEST = (os.getenv("STYLE_TEST") or "").strip()
+if STYLE_TEST == "0":
+    STYLE_TEST = ""
 STYLE_TEST_LOG = CH_DIR / "style_test.txt"
+STYLE_TEST_ZONE = timezone(timedelta(hours=5, minutes=30))  # this channel's viewers are in India
 
 
-def _style_test_turn() -> bool:
+def style_test_running(now: datetime | None = None) -> bool:
     until = (os.getenv("STYLE_TEST_UNTIL") or "").strip()
-    if not STYLE_TEST or os.getenv("VIDEO_FORMAT", "short") != "short":
+    if not STYLE_TEST or os.getenv("VIDEO_FORMAT", "short").lower() != "short":
         return False
     try:
-        if until and datetime.now(timezone.utc).date() > datetime.strptime(until, "%Y-%m-%d").date():
-            return False
+        day = (now or datetime.now(timezone.utc)).astimezone(STYLE_TEST_ZONE).date()
+        return not until or day <= datetime.strptime(until, "%Y-%m-%d").date()
     except ValueError:
         return False
-    done = len(STYLE_TEST_LOG.read_text(encoding="utf-8").splitlines()) if STYLE_TEST_LOG.exists() else 0
-    return done % 2 == 1  # first test video is the normal look, then they alternate
 
 
+def style_test_slot(when: datetime) -> str:
+    """The lunchtime or the evening Short (they go out from 11:00 and from 18:00 India time)."""
+    return "midday" if when.astimezone(STYLE_TEST_ZONE).hour < 17 else "evening"
+
+
+def _style_test_turn(now: datetime | None = None) -> bool:
+    now = now or datetime.now(timezone.utc)
+    if not style_test_running(now):
+        return False
+    day = now.astimezone(STYLE_TEST_ZONE).date().toordinal()
+    return (day + (style_test_slot(now) == "evening")) % 2 == 1
+
+
+BASE_STYLE = VISUAL_STYLE
 STYLE_TEST_ON = _style_test_turn()
 if STYLE_TEST_ON:
-    BASE_STYLE, VISUAL_STYLE = VISUAL_STYLE, STYLE_TEST
+    VISUAL_STYLE = STYLE_TEST
 ANIMATED = VISUAL_STYLE.lower() != "real"
 STYLE = STYLES.get(VISUAL_STYLE.lower(), VISUAL_STYLE) if ANIMATED else ""
 TOON_ONLY = ("Fully animated artwork: every person, animal and object is drawn as a stylized cartoon character, "
@@ -276,10 +297,24 @@ if VISUAL_STYLE.lower() == "collage":
     TOON_ONLY = ("Paper-collage artwork: every person, machine and place is a paper cut-out glued on the page; people "
                  "are anonymous figures seen small, from behind or in silhouette, never a recognisable face.")
 # a channel look that every video keeps (no genre or series look on top, old screenplays redrawn in it)
-ONE_LOOK = VISUAL_STYLE.lower() == "madhubani"
+# name of the look -> what its pictures are called, its rule for every picture, its search tags
+ONE_LOOKS = {
+    "madhubani": {
+        "art": "Madhubani folk painting", "short": "folk painting", "cast": "the channel's folk style",
+        "rule": "Folk painting: every person, animal and object is painted in the Madhubani style with black "
+                "outlines and patterned fills; nothing looks like a photo, a 3D render or a cartoon.",
+        "tags": ["madhubani art", "folk art story", "hindi kahani"]},
+    "poster": {
+        "art": "hand-painted Indian film-poster painting", "short": "hand-painted poster art",
+        "cast": "the style of a hand-painted Indian film poster",
+        "rule": "Painted artwork: every person, animal and object is painted by hand with visible brushstrokes, and "
+                "every face is an invented person; nothing looks like a photo, a 3D render or a cartoon.",
+        "tags": ["painted story", "poster art story", "hindi kahani"]},
+}
+ART_LOOK = ONE_LOOKS.get(VISUAL_STYLE.lower(), {})
+ONE_LOOK = bool(ART_LOOK)
 if ONE_LOOK:
-    TOON_ONLY = ("Folk painting: every person, animal and object is painted in the Madhubani style with black "
-                 "outlines and patterned fills; nothing looks like a photo, a 3D render or a cartoon.")
+    TOON_ONLY = ART_LOOK["rule"]
 if STYLE_TEST_ON and VISUAL_STYLE == "semi_real":
     TOON_ONLY = ("Painted artwork: every person, animal and object is painted, semi-realistic, "
                  "nothing looks like a photo or live-action footage.")
@@ -445,7 +480,7 @@ def mark_done(idea: str, video_id: str | None) -> None:
         f.write(f"{idea} | {(base + video_id) if video_id else 'not uploaded'} | {stamp} | {FORMAT}\n")
     if video_id and bank_file(idea).exists():
         bank_file(idea).unlink()
-    if video_id and STYLE_TEST and FORMAT == "short":
+    if video_id and style_test_running() and FORMAT == "short":
         with STYLE_TEST_LOG.open("a", encoding="utf-8") as f:
             f.write(f"{video_id} | {VISUAL_STYLE.split()[0][:30]} | {stamp}\n")
 
@@ -740,8 +775,8 @@ def refill_queue(min_left: int = 2 if FILM else 5) -> None:
                  + "\nWhat worked least (avoid repeating these angles):\n"
                  + "\n".join(f"- {t} ({v} views)" for t, v in perf[-min(3, half):]) + "\n\n")
     prompt = REFILL_PROMPT.format(
-        channel=CHANNEL_NAME, n=n, learn=learn, images="Madhubani folk paintings" if ONE_LOOK else "cartoon animation" if ANIMATED else "cinematic images",
-        toon="The videos are Indian FOLK PAINTINGS (Madhubani): pick ideas that look striking painted, with people "
+        channel=CHANNEL_NAME, n=n, learn=learn, images=f"{ART_LOOK['art']}s" if ONE_LOOK else "cartoon animation" if ANIMATED else "cinematic images",
+        toon=f"The videos are PAINTINGS ({ART_LOOK['art']}s): pick ideas that look striking painted, with people "
              "and animals of India, big visible emotions and a visual surprise.\n" if ONE_LOOK else
              "The videos are CARTOONS: pick ideas that are fun to watch animated. Heroes can be people, animals, "
              "robots or everyday objects that come alive, with big visible emotions and a visual surprise.\n"
@@ -914,27 +949,33 @@ def channel_results(limit: int = 50) -> list[dict]:
 
 
 def style_report() -> None:
-    """Style test: average views of each look, for videos at least two days old."""
+    """Style test: the views of each look, for videos at least two days old. The middle value (median) counts:
+    one lucky video would pull an average."""
     if not (STYLE_TEST and STYLE_TEST_LOG.exists() and os.getenv("YT_CLIENT_ID")):
         return
-    rows = [l.split("|") for l in STYLE_TEST_LOG.read_text(encoding="utf-8").splitlines() if l.count("|") >= 2]
-    look = {r[0].strip(): r[1].strip() for r in rows}
+    looks = {x.split()[0][:30] for x in (BASE_STYLE, STYLE_TEST)}  # not the rows of an earlier test
+    rows = [[x.strip() for x in l.split("|")] for l in STYLE_TEST_LOG.read_text(encoding="utf-8").splitlines()
+            if l.count("|") >= 2]
+    look = {r[0]: r[1] for r in rows if r[1] in looks}
     if not look:
         return
     try:
         items = youtube_client().videos().list(part="snippet,statistics", id=",".join(list(look)[-50:]),
                                                maxResults=50).execute().get("items", [])
     except (SystemExit, Exception) as e:  # noqa: BLE001
-        print(f"  style test: stats unavailable ({e})")
+        print(f"  look test: stats unavailable ({e})")
         return
     now, per = datetime.now(timezone.utc), {}
     for i in items:
-        age = (now - datetime.fromisoformat(i["snippet"]["publishedAt"].replace("Z", "+00:00"))).total_seconds() / 86400
-        if age >= 2:
-            per.setdefault(look[i["id"]], []).append(int(i.get("statistics", {}).get("viewCount", 0)))
+        when = datetime.fromisoformat(i["snippet"]["publishedAt"].replace("Z", "+00:00"))
+        if (now - when).total_seconds() >= 2 * 86400:
+            per.setdefault(look[i["id"]], []).append(
+                (int(i.get("statistics", {}).get("viewCount", 0)), style_test_slot(when)))
     for name, v in sorted(per.items()):
-        print(f"  style test: {name}: {len(v)} videos, average {sum(v) / len(v):.0f} views, views {sorted(v)}")
-    print(f"  style test: this video uses {VISUAL_STYLE.split()[0][:30]}")
+        views = sorted(n for n, _ in v)
+        mid = (views[(len(views) - 1) // 2] + views[len(views) // 2]) / 2
+        print(f"  look test: {name}: {len(v)} Shorts, middle value {mid:g} views, views {views}, "
+              f"{sum(1 for _, s in v if s == 'midday')} midday / {sum(1 for _, s in v if s == 'evening')} evening")
 
 
 def learn_lessons() -> dict:
@@ -2295,6 +2336,8 @@ def channel_host() -> dict | None:
         return None
     try:
         h = json.loads((CH_DIR / "host.json").read_text(encoding="utf-8"))
+        # the same character painted for another channel look (host.json "looks")
+        h["look"] = (h.get("looks") or {}).get(VISUAL_STYLE.lower()) or h.get("look")
         return h if all(str(h.get(k) or "").strip() for k in ("id", "name", "look")) else None
     except (OSError, ValueError):
         return None
@@ -2355,13 +2398,13 @@ def storyboard(genre: str, idea: str) -> dict:
     series, plot = series_for(idea)
     prompt = STORYBOARD_PROMPT.format(
         genre=genre, idea=plot, channel=CHANNEL_NAME,
-        images="Madhubani folk-painting images" if ONE_LOOK else "cartoon animation images" if ANIMATED else "cinematic images",
+        images=f"{ART_LOOK['art']} images" if ONE_LOOK else "cartoon animation images" if ANIMATED else "cinematic images",
         style_rule=STYLE_RULE_TOON.format(style=STYLE if STYLE_TEST_ON or ONE_LOOK else
                                           ((series or {}).get("style") or GENRE_STYLE.get(genre) or STYLE))
         if ANIMATED else STYLE_RULE_REAL,
         cast_rule=(CAST_RULE_TOON if ANIMATED else CAST_RULE_REAL).format().replace(
             "CARTOON characters (stylized people, animals, robots or\n  everyday objects that come alive)",
-            "characters painted in the channel's folk style (people and animals of India)").replace(
+            f"characters painted in {ART_LOOK.get('cast')} (people and animals of India)").replace(
             "fixed character design", "fixed character design (no words like cartoon, 3D or animated)") if ONE_LOOK
         else (CAST_RULE_TOON if ANIMATED else CAST_RULE_REAL).format(),
         engage_rules=(ENGAGE_RULES_TECH if TECH else ENGAGE_RULES_TOON) if ANIMATED else "")
@@ -2582,7 +2625,7 @@ def full_prompt(sb: dict, scene: dict | str) -> str:
         parts.append(f"Lighting: {scene['lighting']}")
     shape = "widescreen 16:9" if FILM else "vertical 9:16"
     if ONE_LOOK:
-        parts += [f"Format: {shape} folk painting", TOON_ONLY]
+        parts += [f"Format: {shape} {ART_LOOK['short']}", TOON_ONLY]
     elif ANIMATED:
         parts += [f"Colour palette: {sb.get('grade', 'warm').replace('_', ' and ')} tones",
                   f"Format: {shape} frame from an animated film", TOON_ONLY]
@@ -4836,7 +4879,7 @@ def toon_scenes(sb: dict, work: Path, lengths: list[float]) -> dict[int, Path]:
         (work / "toon.json").write_text(json.dumps({"cast": cast, "scenes": specs}, indent=1, ensure_ascii=False),
                                         encoding="utf-8")
         drawn, t0 = {}, 0.0
-        os.environ["TOON_SKIN"] = "madhubani" if ONE_LOOK else ""  # the moving cartoon painted as folk art
+        os.environ["TOON_SKIN"] = "madhubani" if VISUAL_STYLE == "madhubani" else ""  # the moving cartoon painted as folk art
         with dg.ToonStudio(0, FONTS_DIR, "devanagari" in FONT.lower()) as studio:
             for i, (s, spec, L) in enumerate(zip(scenes, specs, lengths)):
                 part = work / f"scene_{i:02d}.mp4"
@@ -5065,8 +5108,8 @@ def build_metadata(sb: dict, report: dict, genre: str = "story") -> dict:
     hashtags = list(dict.fromkeys(hashtags + [CHANNEL_TAG, "#ShortFilm" if FILM else "#Shorts"]))[:6]
     tags, total = [], 0
     extra = ["tech explained", "technology", "tech shorts"] if TECH else (["narrated story", "storytelling", "short film"] if VOICED else ["silent stories", "no words story", "short film"])
-    if ONE_LOOK and VISUAL_STYLE == "madhubani":
-        extra += ["madhubani art", "folk art story", "hindi kahani"]
+    if ONE_LOOK:
+        extra += ART_LOOK["tags"]
     elif ANIMATED:
         extra += ["animation", "cartoon", "animated explainer" if TECH else "animated story"]
     for t in [clean_tag(x) for x in sb.get("tags", [])] + [CHANNEL_NAME] + extra:
@@ -5634,6 +5677,9 @@ def main() -> int:
     print(f"[{genre}] {idea}")
 
     OUT.mkdir(exist_ok=True)
+    if style_test_running():
+        print(f"  look test: this Short is in the look '{VISUAL_STYLE.split()[0][:30]}' "
+              f"({style_test_slot(datetime.now(timezone.utc))} slot)")
     sb = realify(sb or storyboard(genre, idea))
     (OUT / "storyboard.json").write_text(json.dumps(sb, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"Title: {sb['title']}  ({len(sb['scenes'])} scenes, mood {sb.get('music_mood')})")

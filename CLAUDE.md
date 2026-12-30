@@ -30,6 +30,7 @@ This repository makes and uploads videos for two YouTube channels, fully automat
 ## The look and the formats
 
 - Entertainment: Madhubani folk paintings (`VISUAL_STYLE=madhubani`), detailed AI pictures, about one minute per Short. The parrot Rangi (`host.json`) is in every Short.
+- Look test, 31 Dec 2026 to 13 Jan 2027 (`STYLE_TEST`, 0 = off; `STYLE_TEST_UNTIL`): each day one Entertainment Short is Madhubani and the other a hand-painted film poster (`poster`), swapping slots daily. `style_test.txt` lists which video had which look; compare the middle value (median) of the views, 10 Shorts each. Films stay Madhubani.
 - Entertainment Short formats: idiom story, "what would you do?" dilemma, unsung Indian job. Tech: hidden feature, spec explained, AI explained, plus daily news.
 - After a narrated film, 2-3 teaser Shorts are cut from the film itself.
 - Bit, a small robot drawn by code, is in the corner of every Tech Short (`TECH_HOST`, 0 = off; hashtag `#BitExplains`).
