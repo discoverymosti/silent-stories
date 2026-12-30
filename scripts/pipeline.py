@@ -106,7 +106,9 @@ PAID_BUDGET = float(os.getenv("PAID_BUDGET_USD") or 85)
 # all-time ceiling on the logged paid cost: the size of the promotional API credit, less a margin
 # because the log runs a little under the real bill. Once reached, everything is free again for good,
 # so the credit is used up but nothing beyond it is ever spent.
-PAID_CREDIT = float(os.getenv("PAID_CREDIT_USD") or 85)
+PAID_CREDIT = float(os.getenv("PAID_CREDIT_USD") or 165)  # the owner's credit; the variable changes it
+WROTE: dict = {}      # which AI answered how many text steps in this run (for the "written by" line)
+PAID_OFF_WHY = ""     # why the paid tier was switched off during this run, in plain words
 # while the credit lasts Claude does every text step (ideas, stories, scene plans, checks, music pick,
 # translations), not only the stories. PAID_HEAVY=0 goes back to stories only.
 PAID_HEAVY = (os.getenv("PAID_HEAVY") or "1").strip() != "0"
@@ -1007,18 +1009,35 @@ def log_spend(what: str, usd: float, log: Path | None = None) -> None:
         f.write(f"{datetime.now(timezone.utc):%Y-%m-%dT%H:%MZ} | {what} | {usd:.4f}\n")
 
 
+def written_by() -> None:
+    """One line saying which AI wrote this video, and a clear warning (log, run page, summary) when the paid
+    tier is meant to be on but Claude wrote nothing: that went unnoticed for a week in December 2026."""
+    who = ", ".join(f"{k} x{v}" for k, v in sorted(WROTE.items(), key=lambda kv: -kv[1])) or "saved earlier (no AI text step in this run)"
+    print(f"  written by: {who}")
+    meant = AI_TIER == "paid" and bool(os.getenv("ANTHROPIC_API_KEY")) and not paid_period_over()
+    warn = ""
+    if meant and WROTE and not WROTE.get("Claude"):
+        warn = ("Claude wrote nothing in this video although the paid tier is on: "
+                + (PAID_OFF_WHY or "Claude did not answer") + ". The video was written by the backup AI.")
+        print(f"::warning title=Claude is off::{warn}")
+        print(f"  CLAUDE OFF: {warn}")
+    if os.getenv("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
+            f.write(f"\n**Written by:** {who}\n" + (f"\n> **Warning: Claude is off.** {warn}\n" if warn else ""))
+
+
 def paid_ok(cost: float = 0.0) -> bool:
     """Paid models allowed for a call that may cost `cost`: paid tier on and the budget not reached."""
-    global PAID
+    global PAID, PAID_OFF_WHY
     if PAID and paid_period_over():
         print(f"  the paid period ended ({PAID_UNTIL}): free models only from here")
-        PAID = False
+        PAID, PAID_OFF_WHY = False, f"the paid period ended on {PAID_UNTIL}"
     if PAID and month_spend() + cost > PAID_BUDGET:
         print(f"  this month's paid AI budget (${PAID_BUDGET:g}) is reached: free models only from here")
-        PAID = False
+        PAID, PAID_OFF_WHY = False, f"this month's budget PAID_BUDGET_USD (${PAID_BUDGET:g}) is reached"
     if PAID and month_spend(month="", what="claude") + cost > PAID_CREDIT:
         print(f"  the API credit (${PAID_CREDIT:g}) is used up: free models only from here")
-        PAID = False
+        PAID, PAID_OFF_WHY = False, f"the credit limit PAID_CREDIT_USD (${PAID_CREDIT:g}) is reached"
     return PAID
 
 
@@ -1495,6 +1514,7 @@ def ask_gemini(prompt: str, models: list[str] | None = None, patient: bool = Fal
                     text = "".join(p.get("text", "") for p in parts if not p.get("thought"))
                     json.loads(_strip_fences(text))
                     print(f"  answer by {model}")
+                    WROTE["Gemini"] = WROTE.get("Gemini", 0) + 1
                     return text
                 except (KeyError, IndexError, ValueError) as e:
                     last = f"bad response: {e}"
@@ -1615,6 +1635,7 @@ def ask_openai_compatible(name: str, url: str, key: str, models: list[str], prom
             print(f"  {name}/{model} bad response: {e} | {r.headers.get('content-type')} | {r.text[:300]!r}")
             continue
         print(f"  answer by {name}/{model}")
+        WROTE[name] = WROTE.get(name, 0) + 1
         return text
     return None
 
@@ -1680,6 +1701,7 @@ def ask_coding_plan(prompt: str) -> str:
     text = next((b.text for b in msg.content if b.type == "text"), "")
     json.loads(_strip_fences(text))
     print(f"  answer by Coding Plan {CODING_MODEL}")
+    WROTE["Coding Plan"] = WROTE.get("Coding Plan", 0) + 1
     return text
 
 
@@ -1709,6 +1731,7 @@ def ask_claude(prompt: str) -> str:
     text = next((b.text for b in msg.content if b.type == "text"), "")
     json.loads(_strip_fences(text))
     print(f"  answer by {msg.model}")
+    WROTE["Claude"] = WROTE.get("Claude", 0) + 1
     return text
 
 
@@ -5633,6 +5656,7 @@ def main() -> int:
                 f.write(f"\n**Voice problem.** {note}\n")
         return 1
     final, thumb = OUT / "short.mp4", OUT / "thumbnail.jpg"
+    written_by()
     shutil.move(video, final)
     shutil.move(OUT / "work" / "thumbnail.jpg", thumb)
     meta = build_metadata(sb, report, genre)
