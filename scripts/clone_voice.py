@@ -152,11 +152,33 @@ def noise_tail(y, sr: int) -> int:
     return len(y)
 
 
+# The voice model is fetched from its maker's page. VOICE_MODEL_REV pins one exact version of it, so the voice
+# stays the same from video to video and a change on that page cannot break or alter it ("main" = always the
+# newest, the earlier behaviour).
+VOICE_MODEL_REV = (os.environ.get("VOICE_MODEL_REV") or "5bb1f6ee58e50c3b8d408bc82a6d3740c2db6e18").strip()
+MODEL_FILES = {"ChatterboxTTS": ["ve.safetensors", "t3_cfg.safetensors", "s3gen.safetensors", "tokenizer.json", "conds.pt"],
+               "ChatterboxMultilingualTTS": ["ve.pt", "t3_mtl23ls_v2.safetensors", "s3gen.pt",
+                                             "grapheme_mtl_merged_expanded_v1.json", "conds.pt", "Cangjie5_TC.json"]}
+
+
 def load_model(cls):
-    """The voice model: the usual download, or, when that leaves the model incomplete (the model's page changed
-    and a file this version needs is gone from the newest copy), the newest complete copy saved by earlier runs."""
+    """The voice model: the pinned version first; if that cannot be loaded, the newest one; and if that is
+    incomplete too (a download that did not finish), the newest complete copy saved by earlier runs."""
+    if VOICE_MODEL_REV and VOICE_MODEL_REV != "main":
+        try:
+            from huggingface_hub import snapshot_download
+            d = snapshot_download(repo_id="ResembleAI/chatterbox", repo_type="model", revision=VOICE_MODEL_REV,
+                                  allow_patterns=MODEL_FILES[cls.__name__], token=os.getenv("HF_TOKEN"))
+            model = cls.from_local(Path(d), "cpu")
+            print(f"  voice model: fixed version {VOICE_MODEL_REV[:12]}")
+            return model
+        except Exception as e:  # noqa: BLE001 - a pin that stopped working must never stop the video
+            print(f"  voice model: the fixed version {VOICE_MODEL_REV[:12]} is not usable "
+                  f"({type(e).__name__}: {str(e)[-90:]}); trying the newest")
     try:
-        return cls.from_pretrained(device="cpu")  # the string: the package compares it to "cpu"
+        model = cls.from_pretrained(device="cpu")  # the string: the package compares it to "cpu"
+        print("  voice model: the newest version (not pinned)")
+        return model
     except Exception as first:  # noqa: BLE001 - any failure here: the saved copies are tried before giving up
         print(f"  voice model: the fresh copy is not usable ({type(first).__name__}: {str(first)[-90:]}); trying saved copies")
         saved = Path.home() / ".cache/huggingface/hub/models--ResembleAI--chatterbox/snapshots"

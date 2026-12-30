@@ -1,0 +1,130 @@
+#!/usr/bin/env python3
+"""Safety check run on every push (.github/workflows/check.yml): quick tests that catch mistakes which have
+reached the channels before. It makes no video, calls no AI and needs no secret. Exit code 1 = do not merge.
+
+1. every script compiles, and the main pipeline loads for both channels;
+2. every workflow file is valid YAML;
+3. every setting (repository variable) the video maker reads is passed to the step that makes the video,
+   not only to another step (December 2026: the Tech look was set on the wrong step, so it never arrived);
+4. the code of the drawing engine is valid JavaScript.
+"""
+from __future__ import annotations
+
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+import yaml
+
+ROOT = Path(__file__).resolve().parent.parent
+MAKER = "Make the Short"                                   # the step that runs scripts/pipeline.py
+READERS = ["scripts/pipeline.py", "scripts/clone_voice.py", "scripts/diagram/render.py"]  # what that step runs
+PUBLISH = ["publish.yml", "publish-tech.yml"]
+problems: list[str] = []
+
+
+def check(ok: bool, what: str) -> None:
+    print(("  ok   " if ok else "  FAIL ") + what)
+    if not ok:
+        problems.append(what)
+
+
+def read_names() -> set[str]:
+    """Every environment name the video maker reads."""
+    names: set[str] = set()
+    for f in READERS:
+        text = (ROOT / f).read_text(encoding="utf-8")
+        names |= set(re.findall(r"""os\.(?:getenv|environ\.get)\(\s*["']([A-Z][A-Z0-9_]+)["']""", text))
+        names |= set(re.findall(r"""os\.environ\[\s*["']([A-Z][A-Z0-9_]+)["']\s*\]""", text))
+    return names
+
+
+def settings_reach_maker(workflow: dict, name: str, reads: set[str]) -> None:
+    for job in workflow.get("jobs", {}).values():
+        steps = job.get("steps") or []
+        maker = next((s for s in steps if s.get("name") == MAKER), None)
+        check(maker is not None, f"{name}: has a step called '{MAKER}'")
+        if maker is None:
+            continue
+        have = set(maker.get("env") or {}) | set(job.get("env") or {}) | set(workflow.get("env") or {})
+        for s in steps:
+            if s is maker:
+                continue
+            for key, value in (s.get("env") or {}).items():
+                if "vars." in str(value) and key in reads and key not in have:
+                    check(False, f"{name}: setting {key} is on the step '{s.get('name')}' but not on '{MAKER}', "
+                                 "so the video maker never receives it")
+        check(True, f"{name}: {len(have & reads)} settings reach '{MAKER}'")
+
+
+def main() -> int:
+    print("1. scripts")
+    for f in sorted((ROOT / "scripts").rglob("*.py")):
+        try:
+            compile(f.read_text(encoding="utf-8"), str(f), "exec")
+            ok = True
+        except SyntaxError as e:
+            ok = False
+            print(f"       {f.name} line {e.lineno}: {e.msg}")
+        if not ok:
+            check(False, f"{f.relative_to(ROOT)} compiles")
+    check(not problems, "every script compiles")
+    for env in ({}, {"TECH": "1", "CHANNEL": "tech", "DIAGRAMS": "1"}, {"VIDEO_FORMAT": "film"}):
+        r = subprocess.run([sys.executable, "-c", "import sys; sys.argv=['pipeline.py']; import pipeline"],
+                           cwd=ROOT / "scripts", env={**os.environ, **env}, capture_output=True, text=True, timeout=120)
+        check(r.returncode == 0, f"the pipeline loads ({' '.join(f'{k}={v}' for k, v in env.items()) or 'main channel'})")
+        if r.returncode:
+            print("       " + r.stderr.strip()[-400:].replace("\n", "\n       "))
+
+    print("2. workflows")
+    flows: dict[str, dict] = {}
+    for f in sorted((ROOT / ".github/workflows").glob("*.yml")):
+        try:
+            flows[f.name] = yaml.safe_load(f.read_text(encoding="utf-8"))
+            ok = isinstance(flows[f.name], dict) and "jobs" in flows[f.name]
+        except yaml.YAMLError as e:
+            ok = False
+            print(f"       {str(e)[:300]}")
+        if not ok:
+            check(False, f"{f.name} is a valid workflow file")
+    check(all(isinstance(v, dict) for v in flows.values()), f"{len(flows)} workflow files are valid")
+
+    print("3. settings reach the video maker")
+    reads = read_names()
+    for name in PUBLISH:
+        if isinstance(flows.get(name), dict):
+            settings_reach_maker(flows[name], name, reads)
+        else:
+            check(False, f"{name} exists")
+
+    print("4. drawing engine")
+    node = shutil.which("node")
+    for f in sorted((ROOT / "scripts/diagram").glob("*.html")):
+        code = "\n".join(re.findall(r"<script(?![^>]*\bsrc=)[^>]*>(.*?)</script>", f.read_text(encoding="utf-8"), re.S))
+        if not node:
+            print(f"  skip {f.name} (node is not installed here)")
+            continue
+        with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False, encoding="utf-8") as tmp:
+            tmp.write(code)
+        r = subprocess.run([node, "--check", tmp.name], capture_output=True, text=True, timeout=60)
+        os.unlink(tmp.name)
+        check(r.returncode == 0, f"{f.name} is valid JavaScript")
+        if r.returncode:
+            print("       " + r.stderr.strip()[:400].replace("\n", "\n       "))
+
+    print(f"\n{'PROBLEMS: ' + str(len(problems)) if problems else 'All checks passed.'}")
+    for p in problems:
+        print(f"- {p}")
+    if os.getenv("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
+            f.write("**Safety check: " + (f"{len(problems)} problem(s). Do not merge.**\n\n" + "".join(f"- {p}\n" for p in problems)
+                                          if problems else "all checks passed.**\n"))
+    return 1 if problems else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

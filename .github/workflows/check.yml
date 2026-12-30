@@ -1,0 +1,32 @@
+name: Safety check
+
+# Runs on every push to a work branch (not on main's own bookkeeping commits): quick tests that catch
+# mistakes before a pull request is merged. It makes no video, calls no AI and uses no secret.
+# A green tick on the pull request = safe to merge; a red cross = do not merge (scripts/selfcheck.py).
+
+on:
+  push:
+    branches-ignore: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install what the checks need
+        run: pip install -q -r requirements.txt pyyaml
+      - name: Safety check
+        run: python scripts/selfcheck.py
