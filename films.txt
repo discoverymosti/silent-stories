@@ -3,7 +3,6 @@
 # motivational, emotional.
 # Give each film a character with a goal, an obstacle, a turning point and a payoff. The top line is made next.
 
-adventure | A lighthouse keeper's grandson and a retired fisherman sail a patched-up boat through fog, a whale's path and a rocky strait to return a lost message bottle to the island it came from.
 romance | A bus conductor and a schoolteacher share the same last seat on the evening bus for a year without learning each other's names, and on the day the route is cancelled each sets out across the city to find the other.
 story | A lonely harbor master leaves a fresh fish scrap for a stray heron on the quiet pier every sunset, until one foggy evening the bird's loud warning call alerts him to a small stranded rowboat drifting helplessly toward the rocky breakwater.
 story | A master blacksmith painstakingly hand-forges a delicate iron weather vane in the shape of a flying swallow, only to be surprised when a migrating flock of real swallows perches along its wings the moment he mounts it atop the village chapel.
