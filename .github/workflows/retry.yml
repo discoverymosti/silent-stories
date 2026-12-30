@@ -1,0 +1,59 @@
+name: Try a failed upload again
+
+# When an automatic upload run fails (a download that did not finish, the free picture allowance used up,
+# a busy AI service), this waits and starts the upload check again: scripts/due.py then makes the video
+# only if the window is still open and nothing was uploaded meanwhile, so trying again is always safe.
+# At most RETRY_MAX tries after a failure (default 2), RETRY_WAIT_MINUTES apart (default 30).
+# Off switch: repository variable AUTO_RETRY = 0.
+
+on:
+  workflow_run:
+    workflows: ["Silent Stories - Publish Short", "Discovery Mosti TECH - Publish Short"]
+    types: [completed]
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  retry:
+    # only real upload runs on main: never a preview, a test on a branch or a screenplay-bank run
+    if: >-
+      github.event.workflow_run.conclusion == 'failure' &&
+      github.event.workflow_run.head_branch == 'main' &&
+      startsWith(github.event.workflow_run.display_title, 'Automatic') &&
+      (vars.AUTO_RETRY || '1') != '0'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      WORKFLOW_ID: ${{ github.event.workflow_run.workflow_id }}
+      WORKFLOW_NAME: ${{ github.event.workflow_run.name }}
+      FAILED_RUN: ${{ github.event.workflow_run.id }}
+      RETRY_MAX: ${{ vars.RETRY_MAX || '2' }}
+      RETRY_WAIT_MINUTES: ${{ vars.RETRY_WAIT_MINUTES || '30' }}
+    steps:
+      - name: How many times has it failed in this window?
+        id: count
+        run: |
+          since=$(date -u -d '4 hours ago' +%Y-%m-%dT%H:%M:%SZ)
+          failed=$(gh api -X GET "repos/$REPO/actions/workflows/$WORKFLOW_ID/runs" -f branch=main -f status=failure \
+            -f created=">=$since" -f per_page=50 \
+            --jq '[.workflow_runs[] | select(.display_title | startswith("Automatic"))] | length')
+          echo "failed runs of '$WORKFLOW_NAME' in the last 4 hours: $failed (tries allowed after a failure: $RETRY_MAX)"
+          if [ "$failed" -le "$RETRY_MAX" ]; then echo "go=true" >> "$GITHUB_OUTPUT"; else echo "go=false" >> "$GITHUB_OUTPUT"; fi
+          {
+            echo "**$WORKFLOW_NAME** failed (run $FAILED_RUN); failures in the last 4 hours: $failed."
+            if [ "$failed" -le "$RETRY_MAX" ]; then echo "Trying again in $RETRY_WAIT_MINUTES minutes.";
+            else echo "Not trying again: it already failed $failed times. Read the failed run's log."; fi
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Wait
+        if: steps.count.outputs.go == 'true'
+        run: sleep $(( RETRY_WAIT_MINUTES * 60 ))
+      - name: Start the upload check again
+        if: steps.count.outputs.go == 'true'
+        run: |
+          gh api -X POST "repos/$REPO/actions/workflows/$WORKFLOW_ID/dispatches" \
+            -f ref=main -f 'inputs[only_if_due]=true' -f 'inputs[skip_upload]=false' -f 'inputs[format]=short'
+          echo "Started '$WORKFLOW_NAME' again (it makes a video only if one is still due)." | tee -a "$GITHUB_STEP_SUMMARY"

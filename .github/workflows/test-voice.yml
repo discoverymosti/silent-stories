@@ -63,6 +63,7 @@ jobs:
           LANGUAGE: ${{ inputs.language }}
           NARRATOR_VOICE: ${{ inputs.language == 'English' && (vars.TECH_NARRATOR_VOICE || 'own') || 'own' }}
           VOICE_CFG: ${{ vars.VOICE_CFG }}
+          VOICE_MODEL_REV: ${{ vars.VOICE_MODEL_REV }}
           VOICE_EXAGGERATION: ${{ vars.VOICE_EXAGGERATION }}
           VOICE_TEMPERATURE: ${{ vars.VOICE_TEMPERATURE }}
         run: |

@@ -46,6 +46,10 @@ This repository makes and uploads videos for two YouTube channels, fully automat
 - `style-samples.yml` draws sample pictures when a request file under `style-samples/` is pushed (`host-request.txt` draws the channel character).
 - New pipeline steps are "best effort": a failed check or rewrite keeps the first draft and never stops a video.
 - Test a change with stand-in data before pushing, then read the first real run's log.
+- `check.yml` runs `scripts/selfcheck.py` on every push to a work branch (scripts load, workflows valid, every setting reaches the "Make the Short" step). A red cross on the pull request means do not merge.
+- `retry.yml` starts a failed automatic upload again after 30 minutes, at most twice (`AUTO_RETRY`, 0 = off).
+- The voice model is pinned to one version (`VOICE_MODEL_REV`, `main` = newest).
+- A new setting goes in the `env:` of the step "Make the Short", not only "Is a video due?".
 
 ## GitHub access from a session
 

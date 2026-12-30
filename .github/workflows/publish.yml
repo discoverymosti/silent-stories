@@ -147,6 +147,14 @@ jobs:
       - name: Make the Short
         if: steps.due.outputs.go == 'true'
         env:
+          # switches the video maker reads (they are also on the 'Is a video due?' step for due.py)
+          FILM_DAY_SHORTS: ${{ vars.FILM_DAY_SHORTS || '0' }}
+          SHORT_SECONDS: ${{ vars.SHORT_SECONDS || '55' }}
+          HOOK_CHECK: ${{ vars.HOOK_CHECK || '1' }}
+          TITLE_CHECK: ${{ vars.TITLE_CHECK || '1' }}
+          CLAUDE_VISION: ${{ vars.CLAUDE_VISION || '1' }}
+          TEASERS: ${{ vars.TEASERS }}
+          CHANNEL_HOST: ${{ vars.CHANNEL_HOST || '1' }}
           CUSTOM_SCENES: ${{ vars.CUSTOM_SCENES || '3' }}
           DIAGRAM_LOOK: ${{ vars.DIAGRAM_LOOK || 'neon' }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -222,6 +230,7 @@ jobs:
           VOICE_AHEAD: ${{ vars.VOICE_AHEAD || '3' }}
           # how the cloned voice speaks (empty = the owner's chosen 'more expressive' setting); compare by ear with 'Test my cloned voice'
           VOICE_CFG: ${{ vars.VOICE_CFG }}
+          VOICE_MODEL_REV: ${{ vars.VOICE_MODEL_REV }}
           # own = characters speak in the owner's own voice, shifted only slightly; stock = the model's stock
           # voice; off = the narrator tells everything
           CHARACTER_VOICES: ${{ vars.CHARACTER_VOICES || 'own' }}
