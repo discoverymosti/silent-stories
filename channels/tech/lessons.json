@@ -1,18 +1,17 @@
 {
  "v": 3,
- "date": "2026-12-27",
+ "date": "2026-12-30",
  "videos": 45,
  "lessons": [
-  "Do put a concrete, specific detail in the title: a number, a named version, or a clear comparison the viewer can picture.",
-  "Do name the viewer's own device or situation in the first line, so the payoff feels personal and immediate.",
-  "Do state the video's main point plainly in the first spoken line, then spend the rest showing how it works.",
-  "Avoid titles built on an abstract mechanism or a hidden-secret tease; name the concrete outcome the viewer gets instead.",
-  "Avoid vague labels like 'it' or 'the cylinder' in packaging; use the specific term or result the viewer would search for."
+  "Do put an exact name, version or figure in the title, like a model number or measured value, instead of a generic description.",
+  "Avoid vague teaser words like 'secret', 'hidden', 'cylinder' or 'black dots' that hide what the video actually covers.",
+  "Do frame the title as a clear contrast or verdict, such as 'X beats Y' or 'does this, not that'.",
+  "Do open the script by stating the specific claim in plain words within the first sentence, then explain it."
  ],
  "openings": [
-  "A plain claim that something the viewer owns can do more than expected",
-  "A specific number set against another to challenge what the viewer assumes",
-  "A question about whether a named thing works with another named thing",
-  "A statement of what changes in the viewer's own daily experience"
+  "a precise number or version name stated in the very first sentence",
+  "a comparison where the smaller-sounding figure turns out to win",
+  "a yes-or-no question about whether something can do more than expected",
+  "a familiar user choice that was quietly ignored or overridden"
  ]
 }
