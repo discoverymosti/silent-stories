@@ -239,9 +239,10 @@ STYLES = {
                  "turmeric yellow, indigo, leaf green), every surface patterned with fine lines, leaves, flowers and "
                  "fish, flat figures with large expressive eyes, painted on handmade paper",
     # the second look tried on the entertainment channel (STYLE_TEST): a hand-painted Indian film poster
-    "poster": "hand-painted 1970s Indian cinema poster art, bold visible brushstrokes, dramatic lighting, vivid "
-              "saturated colours, larger-than-life expressions on natural Indian faces, thick poster paint, the "
-              "painting fills the whole frame edge to edge",
+    # (not called a "poster" to the picture model: it then paints a pale paper border around the scene)
+    "poster": "full-bleed oil painting in the bold style of 1970s Indian cinema art, visible brushstrokes, thick "
+              "paint, dramatic lighting, vivid saturated colours, larger-than-life expressions on natural Indian "
+              "faces, the scene continues past every edge of the picture",
     # documentary look: everything is cut paper on a desk, people are anonymous cut-outs, never a real face
     "collage": "vintage paper-collage documentary artwork, torn and layered aged paper in cream, tan and kraft "
                "brown, cut-out black-and-white halftone photo pieces with white paper edges, old maps and "
@@ -305,7 +306,7 @@ ONE_LOOKS = {
                 "outlines and patterned fills; nothing looks like a photo, a 3D render or a cartoon.",
         "tags": ["madhubani art", "folk art story", "hindi kahani"]},
     "poster": {
-        "art": "hand-painted Indian film-poster painting", "short": "hand-painted poster art",
+        "art": "hand-painted Indian film-poster painting", "short": "full-bleed oil painting",
         "cast": "the style of a hand-painted Indian film poster",
         "rule": "Painted artwork: every person, animal and object is painted by hand with visible brushstrokes, and "
                 "every face is an invented person; nothing looks like a photo, a 3D render or a cartoon.",
