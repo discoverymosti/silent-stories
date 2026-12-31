@@ -1,18 +1,18 @@
 {
  "v": 3,
- "date": "2026-12-28",
- "videos": 43,
+ "date": "2026-12-31",
+ "videos": 44,
  "lessons": [
-  "Do name a concrete person, object or place in the title instead of a generic or abstract label.",
-  "Do put a ticking clock or a specific number (minutes, count) in the title or first line.",
-  "Do start the title and first spoken line mid-action, at the moment something goes wrong.",
-  "Avoid titles that only state a general topic or ask a textbook question; name the specific situation the viewer will see.",
-  "Do end the description line with a concrete outcome at stake, stated plainly and one the video actually delivers."
+  "Do put a concrete stake in the title or first line: a deadline, a count, or minutes left before something fails.",
+  "Do state the problem and hint at the unlikely way out in the title, so viewers know what is at stake.",
+  "Avoid vague nouns like 'someone', 'that paper', or 'a secret'. Name who, what, and where specifically.",
+  "Avoid opening on a quiet mood or a long-standing situation. Start at the exact moment something goes wrong.",
+  "Avoid packaging the story as 'what would you do?' Show the character facing the choice under pressure instead."
  ],
  "openings": [
-  "The middle of the action, with a problem already underway",
-  "A countdown or small number of minutes before something must happen",
-  "A specific named person facing a sudden obstacle",
-  "A single precise detail that makes the viewer ask what happens next"
+  "the instant something breaks, with a countdown already running",
+  "a precise number of items or minutes that frames the challenge",
+  "an underdog's unlikely win posed as a 'how did they?' question",
+  "a familiar saying turned into a question with a surprising practical answer"
  ]
 }
