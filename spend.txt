@@ -289,3 +289,13 @@
 2027-01-01T14:12Z | claude claude-opus-5-5 | 0.0167
 2027-01-01T14:16Z | claude claude-opus-5-5 | 0.0225
 2027-01-01T14:18Z | claude claude-opus-5-5 | 0.0990
+2027-01-01T21:50Z | claude claude-opus-5-5 | 0.0121
+2027-01-01T21:51Z | claude claude-opus-5-5 | 0.2113
+2027-01-01T21:51Z | claude claude-opus-5-5 | 0.0251
+2027-01-01T21:51Z | claude claude-opus-5-5 | 0.0318
+2027-01-01T21:52Z | claude claude-opus-5-5 | 0.0550
+2027-01-01T21:52Z | claude claude-opus-5-5 | 0.0314
+2027-01-01T22:01Z | claude claude-opus-5-5 | 0.0520
+2027-01-01T22:03Z | claude claude-opus-5-5 | 0.3492
+2027-01-01T22:05Z | claude claude-opus-5-5 | 0.0239
+2027-01-01T22:05Z | claude claude-opus-5-5 | 0.0876
