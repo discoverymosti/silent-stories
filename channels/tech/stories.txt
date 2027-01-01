@@ -1,7 +1,6 @@
 # Discovery Mosti TECH idea queue: one per line, "genre | idea" (hidden, spec, ai, news; FORMAT_MIX=0 brings back explainer, tip, product, list, myths, hacks, versus, repos).
 # The top line is used next. When fewer than 5 are left the AI adds more, and one fresh tech news
 # story (Hacker News front page) is put on top at most once a day.
-spec | Megahertz-free but real: the 'GB of RAM' number on a phone box is decoded as a desk workspace where open apps are spread out; more desk helps when juggling many apps, but past what you use it is only marketing, ending with the rule to match RAM to how many apps you keep open.
 ai | Why a chatbot forgets the start of a very long conversation: an animated sliding window (the context window) shows older messages falling off the edge, ending with the tip to restate key details or start a fresh chat with a short summary.
 hidden | The tiny hole on the back of many Bluetooth earbuds or the small vent hole in the stem: a cutaway shows it lets air pressure equalize behind the speaker driver so the sound is clear and the earbud does not feel suctioned in the ear.
 spec | IP68 on a phone: a cartoon decodes the two digits (first for dust, second for water), shows 6 means dust-tight and 8 means submersion under conditions set by the maker, and ends with the rule that water resistance is tested in fresh water, not soap, hot showers or the sea.
