@@ -2912,11 +2912,11 @@ _gemini_img_ok = True
 PROMPT_MAX = 2040  # Cloudflare reads 2048 characters; whatever comes later is lost
 
 
-def full_prompt(sb: dict, scene: dict | str) -> str:
+def full_prompt(sb: dict, scene: dict | str, room: int = PROMPT_MAX) -> str:
     """The picture prompt, with long character descriptions shortened when it would not fit."""
-    for longest in (None, 300, 220, 150, 100):
+    for longest in (None, 300, 220, 150, 100, 70):
         prompt = _full_prompt(sb, scene, longest)
-        if len(prompt) <= PROMPT_MAX:
+        if len(prompt) <= room:
             break
     return prompt
 
@@ -2950,7 +2950,7 @@ def _full_prompt(sb: dict, scene: dict | str, longest: int | None) -> str:
         look = sb.get("style") or STYLE  # a series or genre may have its own drawn look
         parts.insert(0, look[0].upper() + look[1:])
     # said early as well: some services read only the first 1000 characters
-    parts.insert(1 if ANIMATED else 0, "No writing anywhere" + ("; every person has two arms and two legs" if ids else ""))
+    parts.insert(1 if ANIMATED else 0, "No writing anywhere" + ("; every person has two arms and two legs; each character is there only once" if ids else ""))
     if ids:
         parts.append("Characters: " + "; ".join(f"the {names[i]}: {_shorter(cast[i], longest)}" for i in ids))
     elif sb.get("characters"):
@@ -3013,6 +3013,7 @@ def gen_image_gemini(prompt: str, dest: Path) -> bool:
 
 
 _cf_ok = True
+_cf_used_up = False
 
 
 CF_IMAGE_MODEL = os.getenv("CF_IMAGE_MODEL", "@cf/black-forest-labs/flux-2-klein-4b")
@@ -3037,7 +3038,7 @@ def gen_image_cloudflare(prompt: str, dest: Path, seed: int, best: bool = False,
     """Cloudflare Workers AI (free daily allowance): FLUX.2 [klein] 4B at the true frame shape
     (9B first when best=True), falling back to FLUX.1 [schnell] (square, cropped by the edit)
     if klein refuses a prompt."""
-    global _cf_ok
+    global _cf_ok, _cf_used_up
     acct, token = os.getenv("CF_ACCOUNT_ID"), os.getenv("CF_API_TOKEN")
     if not (_cf_ok and acct and token):
         return False
@@ -3074,9 +3075,41 @@ def gen_image_cloudflare(prompt: str, dest: Path, seed: int, best: bool = False,
                 return True
         print(f"    cloudflare {model.rsplit('/', 1)[-1]} {r.status_code}: {r.text[:200]}")
         if r.status_code in (401, 403, 429):
-            _cf_ok = False  # bad token or daily allowance used up: stop trying this run
+            _cf_ok = False  # bad token, or the allowance is used up for now (see wait_for_cloudflare)
+            _cf_used_up = r.status_code == 429
             return False
     return False
+
+
+# Cloudflare counts its 10,000 neurons over the last 24-25 hours, not from midnight UTC as its page says: on 6, 7
+# and 17 December the first picture of the day was refused, and on 11 and 24 December a refusal was over about two
+# hours later. When yesterday's pictures leave the count it draws again. 0 = do not wait.
+CF_WAIT_MIN = float(os.getenv("CF_WAIT_MIN") or (30 if FILM else 75))
+_cf_waited = 0.0
+
+
+def wait_for_cloudflare(jobs: dict, seed: int) -> set:
+    """jobs = {key: (prompt, dest)}: asks Cloudflare again every 5 minutes before the weaker AI Horde is used.
+    A refused request costs nothing; all waiting of a run together stays under CF_WAIT_MIN."""
+    global _cf_ok, _cf_waited
+    done: set = set()
+    if not jobs or not _cf_used_up:
+        return done
+    while len(done) < len(jobs) and _cf_waited + 5 <= CF_WAIT_MIN:
+        if not done:
+            print(f"    Cloudflare is used up for now: asking again in 5 minutes ({_cf_waited:.0f} waited)")
+        time.sleep(300)
+        _cf_waited += 5
+        _cf_ok = True
+        for k, (prompt, dest) in jobs.items():
+            if k not in done and gen_image_cloudflare(prompt, dest, seed, best=k == "thumb"):
+                done.add(k)
+            elif not _cf_ok:
+                break
+        if _cf_ok:  # it draws again: a picture it refused for another reason is left to AI Horde
+            break
+    print(f"  Cloudflare asked again: {len(done)} of {len(jobs)} pictures drawn after {_cf_waited:.0f} minutes")
+    return done
 
 
 # free image backups (each optional, each stops itself for the run on auth/quota errors)
@@ -3408,9 +3441,10 @@ def kenburns(img: Path, seconds: float, motion: str, dest: Path) -> None:
             xx += bob
         else:
             yy += bob
-    # upscale first so the slow zoom stays sharp and jitter-free
+    # upscale first so the slow zoom stays sharp; full colour resolution, because zoompan moves a yuv420p
+    # picture in steps of two source pixels (a visible tremble). Three times slower: a film keeps the fast way.
     vf = (f"scale={W * 2}:{H * 2}:force_original_aspect_ratio=increase,crop={W * 2}:{H * 2},"
-          f"zoompan=z='{zz}':x='{xx}':y='{yy}':d={n}:s={W}x{H}:fps={FPS},setsar=1,{LOOK}")
+          f"{'' if FILM else 'format=yuv444p,'}zoompan=z='{zz}':x='{xx}':y='{yy}':d={n}:s={W}x{H}:fps={FPS},setsar=1,{LOOK}")
     ff("-i", str(img), "-vf", vf, "-frames:v", str(n), *ENC, str(dest))
 
 
@@ -3476,7 +3510,8 @@ to a viewer:
   style) or someone who does not belong to the scene at all;
 - speech bubbles, signs, screens or papers covered in scribbles or fake writing;
 - the same thing drawn twice on one person where the description has one (two school bags, two hats, two
-  kettles in one hand).
+  kettles in one hand);
+- the same named character twice in one picture (two identical boys, two parrots where the list has one).
 Small differences from the description, an odd background or a slightly different pose are FINE: do not
 report them. When in doubt, the picture is fine.
 
@@ -3485,8 +3520,10 @@ down to its foot and each arm from the shoulder to its hand, and write down how 
 hands you can see ("people" below). Count what is drawn, not what a body should have: a raised or bent leg
 next to two standing legs is a THIRD leg. Limbs hidden behind something or cut off by the frame are simply
 not counted. A person with more than 2 legs, 2 feet, 2 arms or 2 hands is BROKEN and goes into "bad".
+An animal that stands on four legs (calf, goat, dog, cat, camel) has "animal": true and rightly has FOUR
+legs: it is broken only with five or more. Write one line for every body, with its name from the character list.
 
-Return ONLY JSON: {"people": [{"n": int, "who": str, "legs": int, "feet": int, "arms": int, "hands": int}],
+Return ONLY JSON: {"people": [{"n": int, "who": str, "animal": bool, "legs": int, "feet": int, "arms": int, "hands": int}],
   "bad": [{"n": int, "why": str}]}  ("n" = the picture's number; "bad" is [] if all are fine)"""
 LOOK_PX = int(os.getenv("LOOK_PX") or 768)  # the longer side of the copy the checker sees (448 hid a third leg)
 
@@ -3494,13 +3531,19 @@ LOOK_PX = int(os.getenv("LOOK_PX") or 768)  # the longer side of the copy the ch
 def _counted_bad(ans: dict) -> list:
     """The checker's own "bad" list, plus every picture where its limb count shows a person with more
     than two legs, feet, arms or hands (models count such a limb and still call the picture fine)."""
+    if isinstance(ans, list):  # some models answer with the bare list of faults, or wrap the answer in one
+        ans = ans[0] if len(ans) == 1 and isinstance(ans[0], dict) and "bad" in ans[0] else {"bad": ans}
     bad = [b for b in ans.get("bad") or [] if isinstance(b, dict)] if isinstance(ans.get("bad"), list) else None
     if bad is None:
         return None
     seen = {str(b.get("n")) for b in bad}
     for person in ans.get("people") or []:
         try:
-            extra = [k for k in ("legs", "feet", "arms", "hands") if int(person.get(k) or 0) > 2]
+            # a calf has four legs (the model says "animal", or counts exactly four legs and no arms or hands)
+            four = person.get("animal") is True or (int(person.get("legs") or 0) == 4
+                                                    and not int(person.get("arms") or 0) + int(person.get("hands") or 0))
+            extra = [k for k in ("legs", "feet", "arms", "hands")
+                     if int(person.get(k) or 0) > (4 if four and k in ("legs", "feet") else 2)]
         except (TypeError, ValueError, AttributeError):
             continue
         if extra and str(person.get("n")) not in seen:
@@ -3581,7 +3624,8 @@ def _seen_broken(parts: list) -> list | None:
             + [b for b in bad if isinstance(b, dict) and str(b.get("n")) not in seen])
 
 
-def frame_check(sb: dict, imgs: list[Path], sources: dict, seed: int, only: set | None = None) -> set[int]:
+def frame_check(sb: dict, imgs: list[Path], sources: dict, seed: int, only: set | None = None,
+                look: int = 1) -> set[int]:
     """Looks at the finished pictures before the video is cut: a clearly broken one (garbled text, a
     deformed body, the subject missing) is drawn again, at most FRAME_REDRAWS per video. Needs a model
     that can see (the free Gemini models can); without one, or on any doubt, the pictures stay.
@@ -3606,12 +3650,19 @@ def frame_check(sb: dict, imgs: list[Path], sources: dict, seed: int, only: set 
     if not isinstance(bad, list):
         print("  frame check skipped (no model that can see answered)")
         return set()
-    found = [(int(b["n"]) - 1, " ".join(str(b.get("why") or "").split())[:90]) for b in bad
-             if isinstance(b, dict) and str(b.get("n", "")).isdigit() and int(b["n"]) - 1 in idx]
+    why_all: dict[int, list] = {}  # two faults in one picture are still one picture to draw again
+    for b in bad:
+        if isinstance(b, dict) and str(b.get("n", "")).isdigit() and int(b["n"]) - 1 in idx:
+            why_all.setdefault(int(b["n"]) - 1, []).append(" ".join(str(b.get("why") or "").split())[:90])
+    found = [(i, "; ".join(w)) for i, w in why_all.items()]
     # a film has about 50 pictures, a Short 10: the same share of them may be drawn again (a third)
     cap = max(FRAME_REDRAWS, len(sb["scenes"]) // 3) if FILM else FRAME_REDRAWS
     if only is None:  # never give a video up with redraws untried: at least down to what the edit can hide
-        cap = max(cap, min(2 * FRAME_REDRAWS, len(found) - max(1, len(sb["scenes"]) // 4)))
+        cap = max(cap, min(2 * FRAME_REDRAWS, len(found)))
+    if look > 2:  # the last look draws nothing and never stops a video: build_video hides what the edit has room for
+        sb["_hide"] = sorted(i for i, _ in found)
+        print(f"  last look: {len(found)} of {len(idx)} pictures are still broken after two redraws")
+        return set()
     again: set[int] = set()
     redrawn, still = 0, {i for i, _ in found}
     for i, why in found[:cap]:
@@ -3627,17 +3678,18 @@ def frame_check(sb: dict, imgs: list[Path], sources: dict, seed: int, only: set 
     # the fast services are used up: AI Horde (free, slower) draws them again, and the new ones are looked at too
     jobs = {i: (full_prompt(sb, sb["scenes"][i]), imgs[i].with_name(f"horde_{i:02d}.png"))
             for i, _ in found[:cap] if i in still} if only is None else {}
-    done = horde_batch(jobs, minutes=25)
+    asked = wait_for_cloudflare(jobs, seed + 9000)
+    done = asked | set(horde_batch({i: j for i, j in jobs.items() if i not in asked}, minutes=25))
     for i in done:
         if jobs[i][1].exists():
             jobs[i][1].replace(imgs[i])
-            sources[i] = "ai-horde"
+            sources[i] = "cloudflare" if i in asked else "ai-horde"
             redrawn += 1
             still.discard(i)
     print(f"  frame check: {len(idx)} pictures looked at, {len(found)} broken, {redrawn} drawn again")
     again |= set(done)
-    if again and only is None:  # every new picture is looked at once too (a fault there is drawn once more)
-        still |= frame_check(sb, imgs, sources, seed + 500, only=again)
+    if again:  # every new picture is looked at too: a fault there is drawn once more, and that one is looked at last
+        still |= frame_check(sb, imgs, sources, seed + 500, only=again, look=look + 1)
     return still
 
 
@@ -3664,7 +3716,8 @@ def second_poses(sb: dict, imgs: list[Path], sources: dict, seed: int, skip: set
             continue
         prompt = ("The same scene as the reference image, one moment later: the same characters with the same faces, "
                   "bodies, clothes and colours, the same place, the same drawing style and framing. Only the pose "
-                  "and expression change. " + full_prompt(sb, dict(s, image_prompt=s["move"])))
+                  "and expression change. ")
+        prompt += full_prompt(sb, dict(s, image_prompt=s["move"]), PROMPT_MAX - len(prompt))
         if gen_image_cloudflare(prompt, dest, seed + 500 + i, ref=small.read_bytes()):
             out[i] = dest
         elif not _cf_ok:  # today's free allowance is used up: the remaining scenes keep one picture
@@ -3686,7 +3739,7 @@ def pose_check(sb: dict, poses: dict[int, Path]) -> dict[int, Path]:
         for i, path in poses.items():
             small = path.with_name(f"lookpose_{i:02d}.jpg")
             ff("-i", str(path), "-vf", f"scale={LOOK_PX}:{LOOK_PX}:force_original_aspect_ratio=decrease", "-q:v", "4", str(small))
-            s = sb["scenes"][i]
+            s = sb["scenes"][i % 100]  # 100 + i: a later moment of the same clip (clip_check)
             parts += [{"text": f"Picture {i + 1} should show: {str(s.get('move') or s['image_prompt'])[:300]}"},
                       {"inline_data": {"mime_type": "image/jpeg", "data": base64.b64encode(small.read_bytes()).decode()}}]
     except (subprocess.CalledProcessError, OSError):
@@ -3911,6 +3964,28 @@ def magichour_clips(sb: dict, imgs: list[Path], wanted: list[int]) -> dict[int, 
     return out
 
 
+def clip_check(sb: dict, clips: dict[int, Path]) -> dict[int, Path]:
+    """The short AI clips looked at like the second poses, at two moments each: a clip with a deformed body is
+    left out and its scene keeps its picture (or gets a second pose). CLIP_CHECK=0 switches it off."""
+    if not clips or (os.getenv("CLIP_CHECK") or "1").strip() == "0" or not can_see():
+        return clips
+    looks: dict[int, Path] = {}
+    for i, clip in clips.items():
+        for k, at in ((0, "-1.7"), (100, "-0.2")):  # the middle and the end, where faults have grown
+            shot = clip.with_name(f"lookclip_{i + k:03d}.jpg")
+            try:
+                ff("-sseof", at, "-i", str(clip), "-frames:v", "1", "-q:v", "3", str(shot))
+            except subprocess.CalledProcessError:
+                continue
+            if shot.exists():
+                looks[i + k] = shot
+    good = pose_check(sb, looks)
+    bad = {k % 100 for k in looks if k not in good}
+    if bad:
+        print(f"  clips with a fault left out: {', '.join(str(i + 1) for i in sorted(bad))}")
+    return {i: c for i, c in clips.items() if i not in bad}
+
+
 def action_clips(sb: dict, imgs: list[Path], sources: dict) -> dict[int, Path]:
     wanted = [i for i, s in enumerate(sb["scenes"]) if s.get("move") and sources.get(i) and imgs[i].exists()]
     wanted.sort(key=lambda i: -sb["scenes"][i]["seconds"])
@@ -3971,9 +4046,12 @@ def action_scene(clip: Path, seconds: float, dest: Path) -> None:
     except (subprocess.CalledProcessError, ValueError):
         d = 3.5
     stretch = max(1.0, min(1.4, seconds / max(d, 0.5)))
-    vf = (f"setpts={stretch:.3f}*PTS,fps={FPS},scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,"
-          f"crop={W}:{H},tpad=stop_mode=clone:stop_duration={max(0.0, seconds - d * stretch) + 0.2:.2f},"
-          f"{LOOK if ANIMATED else 'null'},format=yuv420p")
+    n = int(round(seconds * FPS))
+    # the camera moves in slowly over the whole scene: when the clip is over the picture never stands still
+    vf = (f"setpts={stretch:.3f}*PTS,fps={FPS},scale={W * 2}:{H * 2}:force_original_aspect_ratio=increase,"
+          f"crop={W * 2}:{H * 2},tpad=stop_mode=clone:stop_duration={max(0.0, seconds - d * stretch) + 0.2:.2f},"
+          f"zoompan=z='1+{0.02 * seconds:.3f}*on/{n}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s={W}x{H}:fps={FPS},"
+          f"setsar=1,{LOOK if ANIMATED else 'null'},format=yuv420p")
     ff("-i", str(clip), "-t", f"{seconds:.2f}", "-an", "-vf", vf, *ENC, str(dest))
 
 
@@ -4760,16 +4838,20 @@ def make_thumbnail(sb: dict, src: Path | None, dest: Path) -> None:
     draws = []
     # capitals are up to 0.75 of the font size wide: a full line at 150 ran off both sides of a vertical video
     size = min(150, int((W - 80) / (0.75 * max(len(x) for x in lines[:3]))))
+    rows, step = len(lines[:3]), int(size * 1.25) + 10
+    # a film's words stand low: faces are in the upper half of a wide picture (the length badge has the last 130 px)
+    top = H - 130 - rows * step if FILM else 220
     for i, line in enumerate(lines[:3]):
-        y = 220 + i * 170
+        y = top + i * step
         draws.append(f"drawtext=fontfile='{ffile}':text='{drawtext_escape(line)}':fontsize={size}:expansion=none:"
                      f"fontcolor=white:borderw=10:bordercolor=black@0.85:x=(w-text_w)/2:y={y}")
-    grad = "drawbox=x=0:y=0:w=iw:h=760:color=black@0.35:t=fill"
-    vf = f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},eq=contrast=1.1:saturation=1.15,{grad},{','.join(draws)}"
-    if src and src.exists():
-        ff("-i", str(src), "-vf", vf, "-frames:v", "1", "-q:v", "3", str(dest))
-    else:
-        ff("-f", "lavfi", "-i", f"color=c=0x1e1b4b:s={W}x{H}", "-vf", vf, "-frames:v", "1", "-q:v", "3", str(dest))
+    # a soft shadow only where the words are, without an edge (a flat box greyed 70% of a film's picture)
+    dark = min(H, (rows * step + 330 if FILM else top + rows * step + 160) // 2 * 2)
+    vf = (f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},eq=contrast=1.1:saturation=1.15[p];"
+          f"color=c=black:s=16x{dark},format=rgba,geq=r=0:g=0:b=0:a='170*{'Y/H' if FILM else '(1-Y/H)'}',scale={W}:{dark}[g];"
+          f"[p][g]overlay=0:{'H-h' if FILM else 0}:format=auto,{','.join(draws)}[v]")
+    pic = ["-i", str(src)] if src and src.exists() else ["-f", "lavfi", "-i", f"color=c=0x1e1b4b:s={W}x{H}"]
+    ff(*pic, "-filter_complex", vf, "-map", "[v]", "-frames:v", "1", "-q:v", "3", str(dest))
     while dest.stat().st_size > 1_900_000:  # YouTube thumbnail limit 2 MB
         ff("-i", str(dest), "-q:v", "6", str(dest.with_suffix(".tmp.jpg")))
         dest.with_suffix(".tmp.jpg").replace(dest)
@@ -5359,18 +5441,27 @@ def build_video(sb: dict, work: Path, recording: Path | None = None,
         thumb_img = work / "thumb_src.jpg"
     pictures = VISUAL_MODE == "ai" and not drawn
     if pictures:  # all images first: fast sources one by one, then AI Horde in one batch
-        for i, s in enumerate(scenes):
-            sources[i] = gen_image(full_prompt(sb, s), imgs[i], base_seed + i)
-        if sb.get("thumbnail_prompt"):
+        # a film is drawn spread out (1, 33, 17, 9, 25 ... the even ones last): when the allowance ends part-way,
+        # every scene left out has a good picture right beside it. In story order the whole rest of the film was
+        # cut from the last picture or had none (20 December: scenes 13-24 all picture 12, 25-48 plain colour)
+        for i in sorted(range(len(scenes)), key=lambda i: -((i & -i) or 1024) if FILM else i):
+            sources[i] = gen_image(full_prompt(sb, scenes[i]), imgs[i], base_seed + i)
+        # a Short is shown with frames of the video itself (feed, channel page and search): its uploaded picture is
+        # made from scene 1, and the 1,364 neurons of a 9B picture stay for redraws and films. 1 = draw it anyway
+        if sb.get("thumbnail_prompt") and (FILM or (os.getenv("SHORT_THUMB_PICTURE") or "0").strip() == "1"):
             sources["thumb"] = gen_image(full_prompt(sb, sb["thumbnail_prompt"]), thumb_img, base_seed + 999,
                                          best=True)
         missing = {k: (full_prompt(sb, scenes[k] if k != "thumb" else sb["thumbnail_prompt"]),
                        imgs[k] if k != "thumb" else thumb_img) for k, v in sources.items() if not v}
+        for k in wait_for_cloudflare(missing, base_seed):
+            sources[k] = "cloudflare"
+            missing.pop(k)
         for k in horde_batch(missing, minutes=150 if LONG_FILM else 80 if FILM else 45):
             sources[k] = "ai-horde"
     broken: set[int] = set()
     if pictures:
         broken = frame_check(sb, imgs, sources, base_seed)
+        hide = sb.pop("_hide", [])  # still broken after the second redraw
         if (len(broken) > max(1, len(scenes) // 4) and DIAGRAMS and not TECH
                 and sb.get("genre") in ("explainer", "fact") and not sb.get("series")):
             # no good pictures today: a fact or explainer can be drawn by code instead (needs no picture service)
@@ -5382,10 +5473,18 @@ def build_video(sb: dict, work: Path, recording: Path | None = None,
             raise SystemExit(f"{len(broken)} of {len(scenes)} pictures are still broken after the redraws "
                              "(too many to hide in the edit); this video is not made. "
                              "The next upload check tries again.")
+        for i in hide:  # as many as the neighbours can cover; the others are shown, as before
+            if pictures and len(broken) < max(1, len(scenes) // 4):
+                broken.add(i)
+        if sources.get("thumb") and thumb_img.exists():  # the picture people click on: looked at like the others
+            one = dict(sb, scenes=[thumb_scene(sb, sb["thumbnail_prompt"])])
+            if frame_check(one, [thumb_img], {0: sources["thumb"]}, base_seed + 999) or one.get("_hide"):
+                print("  thumbnail picture still broken: the first good picture is used instead")
+                sources["thumb"] = None
         for i in broken:  # a broken picture is not shown: its scene is cut from a neighbouring good one
             sources[i] = None
             imgs[i].unlink(missing_ok=True)  # nor may a film's teaser or the thumbnail pick it up later
-    clips = action_clips(sb, imgs, sources) if pictures and voice else {}
+    clips = clip_check(sb, action_clips(sb, imgs, sources)) if pictures and voice else {}
     moves = second_poses(sb, imgs, sources, base_seed, skip=set(clips)) if pictures and voice else {}
     for i, s in enumerate(scenes):
         L = s["seconds"] + XF  # extra overlap for crossfade
@@ -5419,7 +5518,8 @@ def build_video(sb: dict, work: Path, recording: Path | None = None,
             report["stock"] += 1
         elif (near := next((j for d in range(1, len(scenes)) for j in (i - d, i + d)
                             if 0 <= j < len(scenes) and sources.get(j) and imgs[j].exists()), None)) is not None \
-                and report["reused"] < max(1, len(scenes) // 4) + len(broken):  # at most about a quarter of the shots
+                and ((FILM and abs(near - i) == 1)  # a film may always be cut from the picture right beside it
+                     or report["reused"] < max(1, len(scenes) // 4) + len(broken)):  # else about a quarter of the shots
             reframe_scene(imgs[near], L, i, part)
             src = f"reframe {near + 1}"
             report["reused"] += 1
@@ -5439,7 +5539,7 @@ def build_video(sb: dict, work: Path, recording: Path | None = None,
 
     final, total = finish_video(sb, parts, lengths, work, report, intro_len, voice)
     if not ((sources.get("thumb") or drawn) and thumb_img.exists()):
-        thumb_img = imgs[0]
+        thumb_img = next((x for x in imgs if x.exists()), imgs[0])
     try:
         make_thumbnail(sb, thumb_img if thumb_img.exists() else None, work / "thumbnail.jpg")
     except subprocess.CalledProcessError as e:

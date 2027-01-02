@@ -193,6 +193,8 @@ jobs:
           CHANNEL_HASHTAG: ${{ vars.TECH_CHANNEL_HASHTAG || '#DiscoveryMostiTECH' }}
           # the main channel's 9B thumbnails share the free Cloudflare allowance: TECH uses klein 4B
           CF_BEST_MODEL: "@cf/black-forest-labs/flux-2-klein-4b"
+          CF_WAIT_MIN: ${{ vars.CF_WAIT_MIN }}
+          CLIP_CHECK: ${{ vars.CLIP_CHECK }}
           VIDEO_FORMAT: ${{ steps.due.outputs.format }}
           WATERMARK: ${{ vars.TECH_WATERMARK || 'DiscoveryMosti TECH' }}
           AI_TIER: ${{ vars.AI_TIER || 'auto' }}
