@@ -6,7 +6,7 @@ name: Style samples
 on:
   push:
     branches-ignore: [main]   # merging a request file must not draw it again
-    paths: [style-samples/request.txt, style-samples/pose-request.txt, style-samples/check-request.txt, style-samples/vidu-request.txt, style-samples/host-request.txt]
+    paths: [style-samples/request.txt, style-samples/pose-request.txt, style-samples/check-request.txt, style-samples/vidu-request.txt, style-samples/host-request.txt, style-samples/look-request.json]
 
 permissions:
   contents: write
@@ -22,7 +22,7 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - run: pip install -q requests pillow anthropic
+      - run: pip install -q requests pillow anthropic numpy
       - name: Draw
         env:
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
@@ -38,7 +38,9 @@ jobs:
           VIDU_API_KEY: ${{ secrets.VIDU_API_KEY }}
           VISUAL_STYLE: ${{ vars.MAIN_LOOK || 'madhubani' }}
         run: |
-          if git diff --name-only HEAD~1 HEAD | grep -q host-request; then
+          if git diff --name-only HEAD~1 HEAD | grep -q look-request; then
+            python scripts/look_sample.py
+          elif git diff --name-only HEAD~1 HEAD | grep -q host-request; then
             python scripts/host_sample.py
           elif git diff --name-only HEAD~1 HEAD | grep -q vidu-request; then
             python scripts/vidu_check.py

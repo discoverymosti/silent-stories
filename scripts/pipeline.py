@@ -235,9 +235,10 @@ STYLES = {
                  "high-end animated feature concept art look",
     # the entertainment channel's own look since 16 Dec 2026: Indian folk painting, chosen from samples
     # (style-samples/sheet.jpg) as the most unusual look the picture model draws well
-    "madhubani": "Madhubani folk painting, bold black ink outlines filled with bright natural colours (vermilion, "
-                 "turmeric yellow, indigo, leaf green), every surface patterned with fine lines, leaves, flowers and "
-                 "fish, flat figures with large expressive eyes, painted on handmade paper",
+    "madhubani": "Traditional Madhubani (Mithila) folk painting from Bihar, painted by hand with a bamboo pen and "
+                 "natural colours on cream handmade paper: completely flat areas of pure vermilion, turmeric yellow, "
+                 "indigo, leaf green and pink, double black ink outlines filled with fine hatching, large fish-shaped "
+                 "eyes, clothes, animals, walls and ground covered in tiny repeated patterns",
     # the second look tried on the entertainment channel (STYLE_TEST): a hand-painted Indian film poster
     # (not called a "poster" to the picture model: it then paints a pale paper border around the scene)
     "poster": "full-bleed oil painting in the bold style of 1970s Indian cinema art, visible brushstrokes, thick "
@@ -301,9 +302,12 @@ if VISUAL_STYLE.lower() == "collage":
 # name of the look -> what its pictures are called, its rule for every picture, its search tags
 ONE_LOOKS = {
     "madhubani": {
-        "art": "Madhubani folk painting", "short": "folk painting", "cast": "the channel's folk style",
-        "rule": "Folk painting: every person, animal and object is painted in the Madhubani style with black "
-                "outlines and patterned fills; nothing looks like a photo, a 3D render or a cartoon.",
+        "art": "Madhubani folk painting", "short": "Mithila folk painting", "cast": "the channel's folk style",
+        # only what IS there: a picture model draws the very things it is told to avoid ("not a cartoon")
+        "rule": "The whole picture is one flat, densely patterned Mithila painting in black ink line and natural "
+                "colours.",
+        "ground": "flat colour, filled to the edges with rows of painted flowers, leaves, fish and birds",
+        "light": "Time and mood, shown only by flat colours",
         "tags": ["madhubani art", "folk art story", "hindi kahani"]},
     "poster": {
         "art": "hand-painted Indian film-poster painting", "short": "full-bleed oil painting",
@@ -2719,8 +2723,10 @@ def _full_prompt(sb: dict, scene: dict | str, longest: int | None) -> str:
         parts.append(f"Characters: {sb['characters']}")
     if scene.get("location") in places:
         parts.append(f"Location: {_shorter(places[scene['location']], longest)}")
+    if ART_LOOK.get("ground"):  # a folk painting has no empty sky or blurred background
+        parts.append(f"Background: {ART_LOOK['ground']}")
     if scene.get("lighting"):
-        parts.append(f"Lighting: {scene['lighting']}")
+        parts.append(f"{ART_LOOK.get('light') or 'Lighting'}: {scene['lighting']}")
     shape = "widescreen 16:9" if FILM else "vertical 9:16"
     if ONE_LOOK:
         parts += [f"Format: {shape} {ART_LOOK['short']}", TOON_ONLY]
