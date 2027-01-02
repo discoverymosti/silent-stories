@@ -108,7 +108,9 @@ YouTube's *reused content* review looks for original commentary, so videos are n
 - A narrated channel does not get approved automatically: fewer, better videos and removing the most template-like old uploads matter too.
 
 ## Growth features
-- **8 languages:** each upload carries its title and description in Spanish, Portuguese, Hindi, Indonesian, Arabic, French, German and Japanese (YouTube localizations). Viewers see them in their own language; the videos have no speech, so this removes the last language barrier. Change the list with the `YT_LANGUAGES` variable (e.g. `es,pt,hi`), empty = English only.
+- **Titles for people who understand the video:** a silent video carries its title and description in eight languages (YouTube localizations). A narrated video is for people who understand the voice: an English one has no translations, a Hindi one gets the same Hindi title in Latin letters (Hinglish) for phones set to English. `HINGLISH_TITLES=0` = an English translation instead; `YT_LANGUAGES` (TECH: `TECH_YT_LANGUAGES`) sets your own list, e.g. `es,pt,hi`.
+- **Cover of a Short:** YouTube shows it only when it is set after the video has been processed, so a step after the upload waits for that and sets it (`SHORTS_COVER=0` = off). Its words are Hindi on the Hindi channel (`COVER_LANGUAGE=english` = as before).
+- **Length test (TECH):** one of each day's two Shorts is about 35 seconds long, the other about a minute; they swap time slots daily (`TECH_LENGTH_TEST=0` = off). The log line "watch report" compares them. It needs the free YouTube Analytics API switched on once (see "Paid AI later", step 1; `WATCH_REPORT=0` = off).
 - **Loop-friendly Shorts:** the first frame is the hook image (no fade from black) and the Short ends on its last image with the closing line, not a black card, so replays loop smoothly. The final shot echoes the first.
 - **Learns from your stats:** when new ideas are generated, the AI sees your most and least viewed uploads (read-only YouTube access, 1 quota unit) and leans toward what your audience watches.
 - **Right category:** every main-channel video uploads as *Entertainment*, every Discovery Mosti TECH video as *Science & Technology* (override with `YT_CATEGORY`).
@@ -172,7 +174,7 @@ Silent tech Shorts (AI visuals, captions, original music, no voice), 2 a day, fr
 | `CHANNEL_NAME` | `DiscoveryMosti` (shown on end card) |
 | `CHANNEL_HASHTAG` | `#DiscoveryMosti` |
 | `WATERMARK` | `DiscoveryMosti` |
-| `YT_LANGUAGES` | `es,pt,hi,id,ar,fr,de,ja` (translated titles/descriptions) |
+| `YT_LANGUAGES` | silent video: `es,pt,hi,id,ar,fr,de,ja`; Hindi voice: `en` (Hinglish); English voice: none |
 | `MAX_FALLBACK_SCENES` | `2` for Shorts, `4` for films: skip the upload if more scenes than this end up as plain gradient filler |
 
 ## Copyright-safe by design

@@ -234,7 +234,12 @@ jobs:
           CHANNEL_NAME: ${{ vars.CHANNEL_NAME || 'DiscoveryMosti' }}
           CHANNEL_HASHTAG: ${{ vars.CHANNEL_HASHTAG || '#DiscoveryMosti' }}
           VIDEO_FORMAT: ${{ steps.due.outputs.format }}
-          YT_LANGUAGES: ${{ vars.YT_LANGUAGES || 'es,pt,hi,id,ar,fr,de,ja' }}  # translated titles and descriptions; 0 = none
+          SUBTITLES: ${{ vars.SUBTITLES || 'off' }}  # every spoken word on screen, three at a time; off = short captions
+          YT_LANGUAGES: ${{ vars.YT_LANGUAGES }}  # titles in other languages; empty = only what suits the voice, 0 = none
+          HINGLISH_TITLES: ${{ vars.HINGLISH_TITLES || '1' }}
+          COVER_LANGUAGE: ${{ vars.COVER_LANGUAGE }}
+          WATCH_REPORT: ${{ vars.WATCH_REPORT || '1' }}
+          LENGTH_TEST_SECONDS: ${{ vars.LENGTH_TEST_SECONDS || '0' }}
           YT_CATEGORY: ${{ vars.YT_CATEGORY }}  # empty: 24 Entertainment / 28 Science & Technology
           WATERMARK: ${{ vars.WATERMARK || 'DiscoveryMosti' }}
           AI_TIER: ${{ vars.AI_TIER || 'auto' }}
@@ -322,6 +327,18 @@ jobs:
           # how many of a film's teaser Shorts also go to Instagram and Facebook (empty = 1, 0 = none)
           SOCIAL_TEASERS: ${{ vars.SOCIAL_TEASERS }}
         run: python -u scripts/crosspost.py
+
+      - name: Set the cover of the Short
+        # YouTube uses a Short's own cover only when it is set after the video has been processed. The upload is
+        # already recorded, so this step may wait a few minutes and may fail (SHORTS_COVER=0 turns it off)
+        if: (inputs.bank_write || '0') == '0' && success() && steps.due.outputs.go == 'true' && (vars.SHORTS_COVER || '1') != '0'
+        continue-on-error: true
+        timeout-minutes: 15
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: python scripts/cover.py
 
       - name: Keep video as downloadable artifact
         if: (inputs.bank_write || '0') == '0' && (always() && steps.due.outputs.go == 'true')

@@ -205,7 +205,10 @@ jobs:
           CF_WAIT_MIN: ${{ vars.CF_WAIT_MIN }}
           CLIP_CHECK: ${{ vars.CLIP_CHECK }}
           VIDEO_FORMAT: ${{ steps.due.outputs.format }}
-          YT_LANGUAGES: ${{ vars.YT_LANGUAGES || 'es,pt,hi,id,ar,fr,de,ja' }}  # translated titles and descriptions; 0 = none
+          YT_LANGUAGES: ${{ vars.TECH_YT_LANGUAGES }}  # titles in other languages; empty = none for an English voice
+          WATCH_REPORT: ${{ vars.WATCH_REPORT || '1' }}
+          # one of each day's two Shorts about 35 seconds long (TECH_LENGTH_TEST=30), to compare the lengths; 0 = off
+          LENGTH_TEST_SECONDS: ${{ vars.TECH_LENGTH_TEST || '0' }}
           YT_CATEGORY: ${{ vars.YT_CATEGORY }}  # empty: 24 Entertainment / 28 Science & Technology
           WATERMARK: ${{ vars.TECH_WATERMARK || 'DiscoveryMosti TECH' }}
           AI_TIER: ${{ vars.AI_TIER || 'auto' }}
@@ -280,6 +283,18 @@ jobs:
           # 1 = Instagram fetches the video from a short-lived file on this repository's release page; 0 = sent directly
           IG_PUBLIC_COPY: ${{ vars.IG_PUBLIC_COPY }}
         run: python -u scripts/crosspost.py
+
+      - name: Set the cover of the Short
+        # YouTube uses a Short's own cover only when it is set after the video has been processed. The upload is
+        # already recorded, so this step may wait a few minutes and may fail (SHORTS_COVER=0 turns it off)
+        if: (inputs.bank_write || '0') == '0' && success() && steps.due.outputs.go == 'true' && (vars.SHORTS_COVER || '1') != '0'
+        continue-on-error: true
+        timeout-minutes: 15
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          CHANNEL: tech
+        run: python scripts/cover.py
 
       - name: Keep video as downloadable artifact
         if: (inputs.bank_write || '0') == '0' && (always() && steps.due.outputs.go == 'true')

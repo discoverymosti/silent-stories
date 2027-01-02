@@ -90,10 +90,17 @@ SKIP_UPLOAD = os.getenv("SKIP_UPLOAD", "false").lower() == "true"
 CHANNEL_TAG = os.getenv("CHANNEL_HASHTAG", "#DiscoveryMosti")
 CHANNEL_NAME = os.getenv("CHANNEL_NAME", "DiscoveryMosti")
 CAMERA_MOVES = ("zoom_in", "zoom_out", "pan_left", "pan_right", "pan_up")
-# YouTube shows viewers the title/description in their language; the video itself has no speech
-LANGS = [c.strip() for c in os.getenv("YT_LANGUAGES", "es,pt,hi,id,ar,fr,de,ja").split(",") if c.strip() not in ("", "0")]
-# the Hindi channel writes its title, description and social caption in Hindi: English becomes a translation
+# YouTube shows viewers the title/description in their language. That only helps a video without speech: a
+# narrated one is for people who understand the voice. So a silent video gets eight languages, an English one
+# none, and a Hindi one only "en", which is not a translation but the same Hindi in Latin letters (Hinglish):
+# many phones in India are set to English, and without it YouTube shows them an English title of its own making.
+# YT_LANGUAGES overrides the list (0 = none); HINGLISH_TITLES=0 = a real English translation again
 HINDI_META = (os.getenv("NARRATION_LANGUAGE") or "").strip().lower() == "hindi"
+SPOKEN = (os.getenv("NARRATION") or "clone").strip().lower() != "off"
+LANGS = [c.strip() for c in (os.getenv("YT_LANGUAGES") or (("en" if HINDI_META else "") if SPOKEN else
+                             "es,pt,hi,id,ar,fr,de,ja")).split(",") if c.strip() not in ("", "0")]
+HINGLISH = HINDI_META and SPOKEN and (os.getenv("HINGLISH_TITLES") or "1").strip() != "0"
+# the Hindi channel writes its title, description and social caption in Hindi: English becomes a translation
 META_LANG = "hi" if HINDI_META else "en"
 if HINDI_META:
     LANGS = ["en" if c == "hi" else c for c in LANGS]
@@ -102,9 +109,12 @@ HINDI CHANNEL: "title", "description" and "social_caption" are written in Hindi,
 everyday Hindi people really speak (simple words, a little Hinglish is fine where people say it that way).
 The title keeps the same rules (max 60 characters, the main subject first). "hashtags" mix Hindi and
 English (e.g. #हिंदीकहानी #HindiStory); "tags" mix Hindi, Hinglish (Hindi in Latin letters, e.g.
-"hindi kahani") and English, since people search all three ways. "thumbnail_text" stays in English
-capital letters.
+"hindi kahani") and English, since people search all three ways. "thumbnail_text" is written in
+{thumb}.
 """
+# COVER_LANGUAGE: the words on the cover of a video with a Hindi title. hindi (the default) | english, as before
+COVER_WORDS = ("everyday Hindi, in Devanagari" if HINDI_META and (os.getenv("COVER_LANGUAGE") or "hindi").strip().lower()
+               != "english" else "English capital letters")
 # refuse to upload if more than this many scenes ended up as plain gradient filler
 MAX_FALLBACK = int(os.getenv("MAX_FALLBACK_SCENES") or (10 if LONG_FILM else 4 if FILM else 2))
 WATERMARK = os.getenv("WATERMARK", CHANNEL_NAME)
@@ -1086,7 +1096,7 @@ def refill_queue(min_left: int = 2 if FILM else 5) -> None:
              "The videos are CARTOONS: pick ideas that are fun to watch animated. Heroes can be people, animals, "
              "robots or everyday objects that come alive, with big visible emotions and a visual surprise.\n"
         if ANIMATED else "",
-        kind="feature-style short film (about 8-9 minutes)" if LONG_FILM else "three-act short-film (about 3 minutes)" if FILM else "YouTube Shorts (about one minute)",
+        kind="feature-style short film (about 8-9 minutes)" if LONG_FILM else "three-act short-film (about 3 minutes)" if FILM else f"YouTube Shorts (about {SHORT_LENGTH})",
         genres='genre is always "story".' if FILM else
         'Mix genres: about half "story" (emotional micro-drama), a quarter "explainer" (how something '
         'works) and a quarter "fact" (surprising true fact, must be accurate).',
@@ -1304,6 +1314,48 @@ def style_report() -> None:
               f"{sum(1 for _, s in v if s == 'midday')} midday / {sum(1 for _, s in v if s == 'evening')} evening")
 
 
+def watch_report() -> None:
+    """What YouTube itself measured in the last 28 days, in a few log lines: where the views came from (does the Shorts
+    feed show the videos at all?), how many viewers stayed after the first moment and how much of a video they saw,
+    for short and for long Shorts. The channel's connection already has the permission; the YouTube Analytics API must
+    be switched on once in Google Cloud (free, README "Paid AI later", step 1). Best effort. WATCH_REPORT=0 = off"""
+    if (os.getenv("WATCH_REPORT") or "1").strip() == "0" or not os.getenv("YT_CLIENT_ID"):
+        return
+    try:
+        key, end = {"Authorization": f"Bearer {google_token()['access_token']}"}, datetime.now(timezone.utc).date()
+
+        def ask(metrics: str, **more) -> list:
+            r = requests.get("https://youtubeanalytics.googleapis.com/v2/reports", timeout=30, headers=key, params={
+                "ids": "channel==MINE", "startDate": str(end - timedelta(days=28)), "endDate": str(end),
+                "metrics": metrics, "sort": "-views", **more})
+            if r.status_code != 200:
+                raise RuntimeError("switch on the YouTube Analytics API once in Google Cloud, it is free" if r.status_code == 403
+                                   else f"answer {r.status_code}")
+            return r.json().get("rows") or []
+        ways = ask("views", dimensions="insightTrafficSourceType")
+        total = sum(n for _, n in ways)
+        print(f"  watch report, 28 days: {total:g} views" + "".join(
+            f", {n / total:.0%} {w.lower().replace('_', ' ')}" for w, n in ways[:5] if total))
+        seen = {v: (n, stayed, part) for v, n, stayed, part in
+                ask("views,engagedViews,averageViewPercentage", dimensions="video", maxResults=200)}
+        ids = [v for v in uploaded_ids("short")[-50:] if v in seen]
+        items = youtube_client().videos().list(part="contentDetails", id=",".join(ids), maxResults=50).execute().get(
+            "items", []) if ids else []
+        group: dict = {}
+        for i in items:
+            m = re.fullmatch(r"PT(?:(\d+)M)?(?:(\d+)S)?", i.get("contentDetails", {}).get("duration", ""))
+            if m:
+                group.setdefault(int(m[1] or 0) * 60 + int(m[2] or 0) <= 45, []).append(seen[i["id"]])
+        for short, v in sorted(group.items()):
+            views, people = sorted(x[0] for x in v), sum(x[1] for x in v)
+            print(f"  watch report: {len(v)} Shorts {'up to' if short else 'over'} 45 s: middle value "
+                  f"{(views[(len(v) - 1) // 2] + views[len(v) // 2]) / 2:g} views, "
+                  f"{people / max(1, sum(views)):.0%} stayed after the first moment, "
+                  f"{sum(x[1] * x[2] for x in v) / max(1, people):.0f}% of the video seen")
+    except (SystemExit, Exception) as e:  # noqa: BLE001 - a report is never a reason to fail
+        print(f"  watch report: not available ({str(e)[:120]})")
+
+
 def learn_lessons() -> dict:
     """The channel learns from itself: every three days the videos that have had three days to be found are
     compared, best against worst, and the difference is written down as a few lessons and opening
@@ -1342,6 +1394,7 @@ def learn_lessons() -> dict:
 
 def lessons_text() -> str:
     style_report()
+    watch_report()
     got = learn_lessons()
     if got.get("v") != 3 or not (got.get("lessons") or got.get("openings")):
         return ""
@@ -1555,7 +1608,7 @@ SEO / SMO RULES
   same style and cast (refer to them by id, e.g. "A smiling through tears"), strong
   emotion, clean background space at the top.
 - "thumbnail_text": 2-4 words, punchy, uppercase, and NO word from the title: the thumbnail says
-  what the title doesn't, so together they make one hook.
+  what the title doesn't, so together they make one hook. It never gives away the ending or the answer.
 
 Return ONLY valid JSON with exactly these keys ("logline" and "beats" first: they are the plan
 the scenes must follow):
@@ -1757,11 +1810,21 @@ Return ONLY JSON: {{"scenes": [{{"image_prompt": str, "cast": [str], "location":
 
 # what the code checks after the AI answers (same numbers as the rules in the prompts)
 # SHORT_SECONDS: how long a Short's narration runs (55 s: with its closing line the Short ends at about 60 s)
-SHORT_VOICE = max(30.0, min(170.0, float(os.getenv("SHORT_SECONDS") or 55)))
+# LENGTH_TEST_SECONDS: one of each day's two Shorts runs only this long (30: it ends at about 35 s). The two lengths
+# swap time slots every day, like the looks of the look test; watch_report() compares them. 0 (the default) = off
+LENGTH_TEST = float(os.getenv("LENGTH_TEST_SECONDS") or 0)
+
+
+def length_test_turn(now: datetime | None = None) -> bool:
+    now = (now or datetime.now(timezone.utc)).astimezone(timezone(timedelta(hours=-5 if TECH else 5.5)))
+    return LENGTH_TEST > 0 and not FILM and (now.date().toordinal() + (now.hour >= 17)) % 2 == 1
+
+
+SHORT_VOICE = max(30.0, min(170.0, LENGTH_TEST if length_test_turn() else float(os.getenv("SHORT_SECONDS") or 55)))
 SHORT_LENGTH = f"{round(SHORT_VOICE + 5)} seconds"
 SCENES_OK, TOTAL_OK, CAPTION_WORDS = (((40, 58), (470.0, 580.0), 8) if LONG_FILM else
                                       ((16, 26), (150.0, 190.0), 8) if FILM else
-                                      ((8, 13), (SHORT_VOICE - 1, SHORT_VOICE + 9), 7))
+                                      ((6, 10) if SHORT_VOICE < 45 else (8, 13), (SHORT_VOICE - 1, SHORT_VOICE + 9), 7))
 SAYING_WORDS = 10  # the last caption of an idiom story: "दूध का जला छाछ भी फूँक-फूँक कर पीता है" has 9
 # narrated videos: how long the voice track may be, and the words that fit into it at a storytelling pace
 VOICE_SECONDS = 540.0 if LONG_FILM else 172.0 if FILM else SHORT_VOICE
@@ -2655,7 +2718,10 @@ VAGUE_WORDS = {"amazing", "incredible", "insane", "crazy", "huge", "massive", "u
                "powerful", "secret", "revolutionary", "mindblowing", "epic", "perfect", "complete",
                "everything", "shocking", "unbelievable"}
 STOP_WORDS = {"the", "a", "an", "of", "for", "to", "in", "on", "and", "or", "is", "are", "with", "your",
-              "you", "my", "i", "this", "that", "it", "how", "what", "why", "when", "who", "his", "her"}
+              "you", "my", "i", "this", "that", "it", "how", "what", "why", "when", "who", "his", "her",
+              # the small words of Hindi: a title and a cover may both have them
+              "का", "की", "के", "को", "में", "से", "पर", "ने", "है", "हैं", "था", "थी", "थे", "और", "या", "भी", "तो",
+              "ही", "एक", "यह", "ये", "वह", "वो", "क्या", "कैसे", "क्यों", "कौन", "कब", "जब", "तक", "न", "ना", "नहीं"}
 
 PACKAGE_FIX_PROMPT = """Improve this YouTube video's title and thumbnail text. Fix exactly these problems:
 {problems}
@@ -2664,8 +2730,9 @@ Current title: {title}
 Current thumbnail text: {thumb}
 Rules: title max 60 characters, the main subject in the first 4 words, honest curiosity, no hashtags,
 no ALL CAPS; thumbnail text 2-4 words, uppercase, adding what the title does not say and sharing no
-word with it. The title stays in the same language and script as the current title; the thumbnail text
-stays in English capital letters. Return ONLY JSON: {{"title": str, "thumbnail_text": str}}"""
+word with it; it never gives away the ending or the answer to the title. The title stays in the same language
+and script as the current title; the thumbnail text is written in {cover_words}.
+Return ONLY JSON: {{"title": str, "thumbnail_text": str}}"""
 
 
 def _words(text: str) -> list[str]:
@@ -2709,8 +2776,8 @@ TITLES: write 3 different titles and pick the best.
   turn, (3) what is at stake for the person in it.
 - Contains the one keyword a viewer would type to find this video. No hashtags, no ALL CAPS, no emojis,
   no vague hype words (amazing, shocking, secret, ultimate, best).
-- Each title has its own "thumbnail_text": 2-4 words in English capital letters that add what the title
-  does not say and share no word with it. When the title asks a question, the thumbnail text never answers it.
+- Each title has its own "thumbnail_text": 2-4 words in {cover_words} that add what the title
+  does not say, share no word with it and never give away the ending or the answer to the title.
 
 KEYWORDS: what real viewers type into YouTube search for this topic.
 - "tags": 10-14 search phrases of 2-4 words, most specific first: the exact topic, the kind of video, the
@@ -2735,7 +2802,7 @@ def title_pick(sb: dict) -> None:
     hindi = NARRATION_LANGUAGE.lower() == "hindi" and not TECH
     try:
         ans = json.loads(_strip_fences(ask_ai(TITLE_PICK_PROMPT.format(
-            channel=CHANNEL_NAME, title=sb["title"], thumb=sb.get("thumbnail_text") or "",
+            channel=CHANNEL_NAME, title=sb["title"], thumb=sb.get("thumbnail_text") or "", cover_words=COVER_WORDS,
             kind=("technology explained" if TECH else "narrated stories") + (", long video" if FILM else ", Shorts"),
             story=(str(sb.get("description") or "") + " " + " ".join(
                 str(x.get("narration") or x.get("caption") or "") for x in sb.get("scenes") or []))[:1500],
@@ -2785,7 +2852,7 @@ def polish_package(sb: dict) -> None:
             problems="\n".join(f"- {x}" for x in problems), description=sb["description"][:400] + (
                 "\nFacts our fact checker corrected (the new title must respect them): " + "; ".join(sb["fact_flags"])
                 if sb.get("fact_flags") else ""),
-            title=sb["title"], thumb=thumb))))
+            title=sb["title"], thumb=thumb, cover_words=COVER_WORDS))))
         title, new_thumb = " ".join(str(fix["title"]).split()), " ".join(str(fix["thumbnail_text"]).split()).upper()
     except (SystemExit, Exception) as e:  # noqa: BLE001 - polishing must never stop a video
         print(f"  could not polish the title ({str(e)[:100]})")
@@ -2932,7 +2999,7 @@ def short_lengths() -> dict:
     """Scene count and lengths for a Short's prompt, from the length it will really have (SHORT_SECONDS)."""
     lo, hi = TOTAL_OK
     few, many = max(SCENES_OK[0], 9), min(SCENES_OK[1], 11)
-    if FILM or few > many:  # a film's prompt has its own rules
+    if FILM or few > many or SHORT_VOICE < 45:  # a film's prompt has its own rules; a short Short has fewer scenes
         few, many = SCENES_OK
     return {"scene_count": f"{few} to {many}", "total_s": f"{lo:.0f}-{hi:.0f}",
             "scene_s": f"{max(3.0, lo / many - 1):.1f}-{hi / few + 1:.1f}"}
@@ -3043,7 +3110,7 @@ def storyboard(genre: str, idea: str) -> dict:
 - In your own words: never copy a sentence. Nothing that is neither in the article nor well known.
 """
     if HINDI_META and not TECH:
-        prompt += HINDI_META_RULE
+        prompt += HINDI_META_RULE.replace("{thumb}", COVER_WORDS)
     for attempt in range(2):  # an incomplete storyboard gets one fresh try
         try:
             sb = json.loads(_strip_fences(ask_ai(prompt)))
@@ -4679,6 +4746,8 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             fx = ("\\fad(90,180)\\fscx55\\fscy55\\t(0,170,\\fscx114\\fscy114)\\t(170,300,\\fscx100\\fscy100)"
                   if ANIMATED else  # cartoon captions pop in with a bounce
                   "\\fad(280,220)\\t(0,280,\\fscx104\\fscy104)\\t(280,500,\\fscx100\\fscy100)")
+            if s is scenes[0] and not title:  # a Short's hook is on its very first picture, without an entrance
+                a, fx = t, "\\fad(0,180)"
             # a numbered item ("#3 Cap replaces Loom") is a yellow label, like a sticker on the video
             numbered = bool(re.match(r"#\s*\d", cap))
             if subtitled(s) and not numbered:
@@ -6306,12 +6375,18 @@ TRANSLATE_PROMPT = """Translate this YouTube video title and description for vie
 Keep the meaning, emotion and curiosity, and sound natural to native speakers (not word for word).
 Titles under 90 characters. Keep the description's line breaks. Keep names and numbers unchanged.
 Do not add anything.
-Language codes: {langs}
+{extra}Language codes: {langs}
 TITLE: {title}
 DESCRIPTION:
 {description}
 Return ONLY JSON with exactly these codes as keys:
 {{"<code>": {{"title": str, "description": str}}}}"""
+
+
+HINGLISH_RULE = """IMPORTANT, "en": the video is spoken in Hindi, so "en" is NOT an English translation. It is the same Hindi
+title and description, word for word, written in Latin letters the way people in India type Hindi on a phone
+(Hinglish), for example "दूध का जला: मिठाई कौन ले गया?" = "Doodh ka jala: mithai kaun le gaya?".
+"""
 
 
 def localize(title: str, description: str, tail: str) -> dict:
@@ -6321,7 +6396,8 @@ def localize(title: str, description: str, tail: str) -> dict:
         return {}
     try:
         data = json.loads(_strip_fences(ask_ai(TRANSLATE_PROMPT.format(
-            langs=", ".join(LANGS), title=title, description=description), creative=False)))
+            langs=", ".join(LANGS), title=title, description=description, extra=HINGLISH_RULE if HINGLISH else ""),
+            creative=False)))
     except (SystemExit, Exception) as e:  # noqa: BLE001 - translations must never stop an upload
         print(f"  translations skipped: {e}")
         return {}
@@ -6441,6 +6517,12 @@ def upload(video: Path, thumb: Path, meta: dict) -> str:
     except Exception as e:  # noqa: BLE001 - the video is live: nothing after this may stop it being recorded
         print(f"Thumbnail not set ({_http_status(e) or type(e).__name__}). Verify your channel phone number at "
               f"youtube.com/verify to enable custom thumbnails.")
+    if not FILM:  # a Short takes its cover only after YouTube has processed it: scripts/cover.py, later in this run
+        try:
+            with (OUT / "covers.txt").open("a", encoding="utf-8") as f:
+                f.write(f"{vid} {thumb}\n")
+        except OSError as e:
+            print(f"  the cover is not set again later ({e})")
     # what YouTube really did: uploads from a Google Cloud project that hasn't passed YouTube's API
     # audit are locked to private whatever was asked
     meta["privacy"] = resp["status"]["privacyStatus"]
