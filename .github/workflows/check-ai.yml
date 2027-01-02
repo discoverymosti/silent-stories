@@ -44,6 +44,7 @@ jobs:
           PAID_UNTIL: ${{ vars.PAID_UNTIL }}
           PAID_MIN_REVENUE_USD: ${{ vars.PAID_MIN_REVENUE_USD }}
           PAID_BUDGET_USD: ${{ vars.PAID_BUDGET_USD }}
+          PAID_CREDIT_USD: ${{ vars.PAID_CREDIT_USD }}
           CLAUDE_MODEL: ${{ vars.CLAUDE_MODEL }}
           FREE_ONLY: ${{ vars.FREE_ONLY }}
         run: python scripts/check_ai.py

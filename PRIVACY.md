@@ -1,13 +1,15 @@
 # Privacy Policy: Silent Stories Uploader
 
-_Last updated: 27 October 2026 (storage section revised)_
+_Last updated: 2 January 2027 (the figures the tool reads from YouTube are named)_
 
 Silent Stories Uploader is a personal automation tool operated by the owner of the
 DiscoveryMosti YouTube channel. It is used only by its owner to upload videos to their own channel.
 
 **Data accessed.** With the owner's permission (Google OAuth), the tool uses the YouTube Data API
-to upload videos, set thumbnails and read the owner's own channel name. It does not access any
-other user's data.
+to upload videos, set thumbnails and read the owner's own channel name and the view counts of the
+owner's own videos. With the same permission it reads the channel's own figures from the YouTube
+Analytics API (how long videos are watched, and whether the channel earns), to choose better ideas
+and to decide whether paid services may be used. It does not access any other user's data.
 
 **Social platforms.** With the owner's permission, the tool also publishes the same videos to the
 owner's own Facebook Page and linked Instagram professional account (Meta Graph API) and posts a

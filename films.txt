@@ -1,4 +1,4 @@
-# Weekly short film queue (Sundays 16:10 UTC, ~3 min, widescreen): one idea per line as  genre | idea
+# Film queue (Wednesday and Sunday, 14:00-18:00 India time, about 8 minutes, widescreen): one idea per line as  genre | idea
 # Any genre: romance, drama, suspense, comedy, sci-fi, horror, mystery, thriller, adventure, fantasy, moral,
 # motivational, emotional.
 # Give each film a character with a goal, an obstacle, a turning point and a payoff. The top line is made next.

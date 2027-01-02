@@ -40,10 +40,10 @@ import requests
 
 # A typing mistake in a number setting ("55 sec", "$180", "off") must not stop every video of both channels: the number in
 # it is used, "off" is 0 where 0 means off, anything else counts as not set (the default). Plain numbers are left alone.
-_OFF_IS_0 = {"LENGTH_TEST_SECONDS", "CUSTOM_SCENES", "ACTION_CLIPS", "BANK_WRITE", "PAID_BUDGET_USD", "PAID_CREDIT_USD", "VIDU_BUDGET_USD"}
+_OFF_IS_0 = {"CF_WAIT_MIN", "LENGTH_TEST_SECONDS", "CUSTOM_SCENES", "ACTION_CLIPS", "BANK_WRITE", "PAID_BUDGET_USD", "PAID_CREDIT_USD", "VIDU_BUDGET_USD"}
 for _name, _kind in {"CUSTOM_SCENES": int, "MAX_FALLBACK_SCENES": int, "ACTION_CLIPS": int, "CF_FILM_BUDGET": int,
                      "VOICE_AHEAD": int, "BANK_WRITE": int, "SHORT_SECONDS": float, "LENGTH_TEST_SECONDS": float, "PAID_BUDGET_USD": float,
-                     "PAID_CREDIT_USD": float, "PAID_MIN_REVENUE_USD": float, "VIDU_BUDGET_USD": float,
+                     "CF_WAIT_MIN": float, "PAID_CREDIT_USD": float, "PAID_MIN_REVENUE_USD": float, "VIDU_BUDGET_USD": float,
                      "BANK_RESERVE_USD": float, "BANK_SHARE": float}.items():
     _typed = os.getenv(_name) or ""
     try:
@@ -58,13 +58,14 @@ for _name, _kind in {"CUSTOM_SCENES": int, "MAX_FALLBACK_SCENES": int, "ACTION_C
 
 ROOT = Path(__file__).resolve().parent.parent
 # VIDEO_FORMAT=short: daily vertical Short (~60 s, SHORT_SECONDS) from stories.txt
-# VIDEO_FORMAT=film:  weekly widescreen short film (~3 min) from films.txt
+# VIDEO_FORMAT=film:  the long widescreen video from films.txt (Entertainment: a narrated film of ~8 minutes on Wednesday and
+#                     Sunday; TECH: a deep dive of ~3 minutes on Saturday)
 FORMAT = os.getenv("VIDEO_FORMAT", "short").lower()
 FILM = FORMAT == "film"
-# VIDEO_FORMAT=teaser: right after the weekly film is up, a vertical teaser Short cut from the
-# film's own pictures (new hook and captions, links to the film): one more upload, no new images
+# VIDEO_FORMAT=teaser: after a film without narration, one vertical teaser Short cut from its own pictures. Narrated films
+# are cut into 2-3 teasers (TEASERS) in the same run: see CLIP_PROMPT
 TEASER = FORMAT == "teaser"
-# CHANNEL=tech: the second channel, Discovery Mosti TECH (silent tech explainers). It keeps its own
+# CHANNEL=tech: the second channel, Discovery Mosti TECH (tech explainers in English). It keeps its own
 # idea queue, upload log and YouTube connection in channels/tech/; the main channel uses the repo root.
 CHANNEL = (os.getenv("CHANNEL") or "main").strip().lower()
 TECH = CHANNEL == "tech"
@@ -130,6 +131,8 @@ COVER_WORDS = ("everyday Hindi, in Devanagari" if HINDI_META and (os.getenv("COV
 # refuse to upload if more than this many scenes ended up as plain gradient filler
 MAX_FALLBACK = int(os.getenv("MAX_FALLBACK_SCENES") or (10 if LONG_FILM else 4 if FILM else 2))
 WATERMARK = os.getenv("WATERMARK", CHANNEL_NAME)
+if WATERMARK.strip().lower() in ("0", "off", "no", "none"):
+    WATERMARK = ""
 # AI tier: which models may be used.
 #   free  - never call anything that can bill.
 #   paid  - also use the paid models (Claude writes the stories, Gemini draws the pictures)
@@ -382,6 +385,9 @@ def _on(name: str) -> bool:
 # fills with colour), FOLK_FRAME (the painted frame that is coloured while the story is told), RANGI_ON_FRAME (the
 # parrot drawn by code on the frame, his beak moving with the voice, instead of painted into some pictures)
 FOLK = VISUAL_STYLE.lower() == "madhubani"
+if FOLK and VISUAL_MODE != "ai":  # the painting never mixes with stock clips, so nothing would be left to show
+    print("  VISUAL_MODE=stock is not possible with the Madhubani look: AI pictures are used")
+    VISUAL_MODE = "ai"
 FOLK_PAINT = FOLK and _on("FOLK_PAINT")
 FOLK_OPENING = FOLK_PAINT and _on("FOLK_OPENING")
 FOLK_FRAME = FOLK and _on("FOLK_FRAME")
@@ -966,7 +972,7 @@ def add_tech_news() -> None:
         print(f"  tech news unavailable ({str(e)[:150]})")
 
 
-TECH_NEWS_PROMPT = """These are today's most discussed headlines on a tech forum. A silent tech-explainer
+TECH_NEWS_PROMPT = """These are today's most discussed headlines on a tech forum. A tech-explainer
 channel wants ONE of them for a 50-second video that explains a technology.
 Pick the first headline that is clearly about technology itself: software, hardware, AI, the internet,
 security, gadgets, engineering or a technical launch, where a video can show HOW something works or what
@@ -1441,6 +1447,7 @@ def learn_lessons() -> dict:
     try:
         ans = json.loads(_strip_fences(ask_ai(LESSONS_PROMPT.format(
             channel=CHANNEL_NAME, best=show(rows[:k]), worst=show(rows[-k:])))))
+        ans = ans if isinstance(ans, dict) else {"lessons": ans}
     except (SystemExit, Exception) as e:  # noqa: BLE001 - learning is a bonus
         print(f"  lessons not updated ({str(e)[:100]})")
         return saved
@@ -1587,6 +1594,8 @@ def decide_tier() -> None:
         why = f"the paid period ended (PAID_UNTIL={PAID_UNTIL})"
     elif month_spend() >= PAID_BUDGET:
         why = f"this month's paid AI budget (${PAID_BUDGET:g}) is used up"
+    elif month_spend(month="", what="claude") >= PAID_CREDIT:
+        why = f"the API credit (${PAID_CREDIT:g}) is used up"
     elif AI_TIER == "paid":
         PAID, why = True, "AI_TIER=paid" + (f" until {PAID_UNTIL}" if PAID_UNTIL else "")
     elif AI_TIER == "auto":
@@ -2116,6 +2125,11 @@ def _strip_fences(text: str) -> str:
     return re.sub(r"^```(?:json)?\s*|\s*```$", "", text.strip())
 
 
+def _listed(value) -> list:
+    """A list the AI was asked for, also when it gave one text instead, or true or a number (then nothing)."""
+    return value if isinstance(value, list) else [value] if isinstance(value, str) else []
+
+
 def text_providers() -> list[tuple[str, str, str, list[str]]]:
     """(name, url, key, models) of the free text backups usable in this run, in the order tried."""
     out = [(name, url, os.environ[env], ollama_models(os.environ[env], models) if name == "ollama" else
@@ -2182,7 +2196,7 @@ def claude_refused(e: BaseException) -> None:
 def ask_ai(prompt: str, creative: bool = True) -> str:
     """Text from the best provider that answers with valid JSON: the strongest free Gemini model is
     retried patiently for creative text before a weaker one is used. In the paid tier Claude writes
-    the creative text (ideas, stories) first; translations always use the free models."""
+    the creative text (ideas, stories) first, and with PAID_HEAVY every other text too."""
     if (creative or PAID_HEAVY) and os.getenv("ANTHROPIC_API_KEY") and paid_ok():
         try:
             return ask_claude(prompt)
@@ -2623,7 +2637,7 @@ def fact_check(sb: dict, idea: str) -> None:
             changed += 1
     if unused:
         print(f"  fact check: the corrected line of scene {', '.join(unused)} did not fit and was NOT used")
-    flags = [" ".join(str(x).split())[:140] for x in ans.get("flags") or [] if str(x).strip()][:8]
+    flags = [" ".join(str(x).split())[:140] for x in _listed(ans.get("flags")) if str(x).strip()][:8]
     print(f"  fact check: {changed} lines corrected" + ("".join(f"\n    - {x}" for x in flags) if flags else " (script was clean)"))
     sb["fact_flags"] = flags
 
@@ -2695,6 +2709,10 @@ def gender_check(sb: dict) -> None:
 
 FOLK_MATCH_RULES = """- Every picture is a flat folk painting of people and things on plain paper: name who does what with which
   things, and at most three things of the place. No scenery, view, crowd in the distance, shadow, glow or light beam.
+"""
+if RANGI_ON_FRAME:  # the narration may name him, and this editor does not see him in the cast
+    FOLK_MATCH_RULES += """- Rangi (रंगी) is the channel's parrot. He tells the story from the painted frame and is drawn there later: a line
+  that names him shows the story's own people or things, never him and no parrot or person in his place.
 """
 
 
@@ -3269,7 +3287,7 @@ def storyboard(genre: str, idea: str) -> dict:
     sb.setdefault("tags", [])
     if projects:  # only projects that were really on the list, with their links in the description
         real = {p["name"].lower(): p for p in projects}
-        picked = [real[str(x).lower()] for x in sb.get("repos") or [] if str(x).lower() in real]
+        picked = [real[str(x).lower()] for x in _listed(sb.get("repos")) if str(x).lower() in real]
         if len(picked) < 4:
             raise SystemExit(f"The 'repos' storyboard names only {len(picked)} of the real projects.")
         sb["repos"] = [p["name"] for p in picked]
@@ -7433,7 +7451,7 @@ def main() -> int:
     if report["fallback"] > MAX_FALLBACK:
         print(f"WARNING: {report['fallback']} of {len(sb['scenes'])} scenes have no real visuals "
               f"(limit {MAX_FALLBACK}). Usually the free AI image allowance is used up for today "
-              f"(Cloudflare resets 00:00 UTC) or CF_ACCOUNT_ID/CF_API_TOKEN are missing.")
+              f"(Cloudflare counts the last 24-25 hours) or CF_ACCOUNT_ID/CF_API_TOKEN are missing.")
         if not SKIP_UPLOAD:
             print("Not uploading: low-effort videos risk YouTube's reused/repetitive content policy. "
                   "The story stays at the top of the queue.")

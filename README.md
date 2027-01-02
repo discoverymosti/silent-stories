@@ -1,254 +1,406 @@
 # Silent Stories 🎬
 
-Automated YouTube Shorts channel: stories told as **cartoon animation** (no real or photorealistic people), **narrated in the owner's own voice**, with short captions and music.
+This repository makes and uploads the videos of two YouTube channels by itself, with GitHub Actions. Every video is **narrated in the owner's own voice** (cloned from one recording), with music and short texts on the picture. No real or photorealistic people are shown. (The name comes from the first months, when the videos had no voice.)
+
+| Channel | Viewers | What goes out | Its files |
+|---|---|---|---|
+| **DiscoveryMosti** (Entertainment) | India, in Hindi | 2 Shorts a day; on Wednesday and Sunday a film of about 8 minutes and its teasers instead | `stories.txt`, `films.txt`, `done.txt` |
+| **Discovery Mosti TECH** | USA, in English | 2 Shorts a day; on Saturday a deep dive of about 3 minutes instead | the same names in `channels/tech/` |
 
 ```
-stories.txt ─► Gemini: storyboard + SEO/SMO ─► AI cartoon images per scene (Gemini → Cloudflare FLUX → Pollinations,
-                                               stock footage fallback)
-           ─► auto-edit: floating camera moves, snappy transitions, bright cartoon look, pop-in captions, original music
-           ─► AI thumbnail ─► YouTube Short with title/description/hashtags/tags (one per window: 01-07 UTC Mon-Sat and 14-20 UTC daily)
+idea (stories.txt, films.txt) ─► screenplay, written and checked by AI
+  ─► pictures: living Madhubani painting (Entertainment) · drawings made by code (Tech)
+  ─► your cloned voice + music + edit ─► YouTube ─► Instagram and Facebook ─► cover of the Short
 ```
 
 ## One-time setup (≈25 min)
+*Actions* below is the tab of that name on this repository's GitHub page; the programs listed there are *workflows*. *Secrets* (hidden) and *variables* are the repository's settings.
 
 ### 1. API keys → GitHub secrets
-Repo → **Settings → Secrets and variables → Actions → New repository secret**
+Repo → **Settings → Secrets and variables → Actions → New repository secret**. Without an optional key, its step is left out or another service does it. More free services: [Free AI backups](#free-ai-backups-optional-all-free-tiers-no-card).
 
 | Secret | Get it from | Cost |
 |---|---|---|
 | `GEMINI_API_KEY` | aistudio.google.com → Get API key | free tier |
-| `ANTHROPIC_API_KEY` *(optional, paid tier only: see [Paid AI later](#paid-ai-later-switches-on-by-itself-once-the-channel-earns))* | console.anthropic.com → API Keys | ≈ $0.15–0.30 per video |
-| `FREESOUND_API_KEY` *(optional: film sound design)* | freesound.org → sign up → freesound.org/apiv2/apply (free) | free: CC0 sound effects and ambience under the story, no credit needed |
-| `CF_ACCOUNT_ID` / `CF_API_TOKEN` *(recommended: AI images when Gemini's free image quota is 0)* | dash.cloudflare.com → **Workers AI** → *Use REST API*: copy the Account ID, click *Create a Workers AI API Token* | free daily allowance |
-| `POLLINATIONS_TOKEN` *(optional)* | auth.pollinations.ai (anonymous use now returns 402) | free tier |
-| `PIXABAY_API_KEY` *(optional fallback)* | pixabay.com/api/docs (sign in, key is shown on the page) | free |
-| `PEXELS_API_KEY` *(optional extra source)* | pexels.com/api | free |
-| `YT_CLIENT_ID` / `YT_CLIENT_SECRET` / `YT_REFRESH_TOKEN` | step 2 | free |
+| `CF_ACCOUNT_ID` / `CF_API_TOKEN` *(nearly all pictures come from here)* | dash.cloudflare.com → **Workers AI** → *Use REST API*: copy the Account ID, click *Create a Workers AI API Token* | free daily allowance |
+| `YT_CLIENT_ID` / `YT_CLIENT_SECRET` | step 2 | free |
+| `ANTHROPIC_API_KEY` *(optional: Claude, only in the [paid tier](#paid-ai-later-switches-on-by-itself-once-the-channel-earns))* | console.anthropic.com → API Keys | about $0.60-1 per Short, $2 per film screenplay |
+| `AIREITER_CODING_KEY` *(optional: writes ideas and screenplays when Claude is off)* | aireiter.com → Coding Plan | prepaid plan with a weekly and a monthly limit |
+| `VIDU_API_KEY` *(optional: paid moving clips)* | aireiter.com → API key | prepaid credit, at most `VIDU_BUDGET_USD` a month |
+| `I2V_API_KEY` *(optional: moving clips, used only with `I2V_ON=1`)* | magichour.ai | its free plan puts a watermark on the clips |
+| `FREESOUND_API_KEY` *(optional: sound effects, used only with `SOUND_FX=1`)* | freesound.org → sign up → freesound.org/apiv2/apply | free: CC0 sounds, no credit needed |
+| `PIXABAY_API_KEY` *(optional: stock clips, last resort, not used with the Madhubani painting)* | pixabay.com/api/docs (sign in, key is shown on the page) | free |
+| `PEXELS_API_KEY` *(optional: the same, only for the `real` look)* | pexels.com/api | free |
 
 ### 2. Connect your YouTube channel
-**No computer needed:** Actions → **Connect YouTube channel** → Run workflow (leave *code* empty). Open the sign-in link from the log, tap Allow, copy the `http://localhost/?code=...` address you land on, then run the workflow again with it pasted into *code*. The log shows your channel name; the token is saved encrypted as `yt_token.enc`. (Web OAuth clients need `http://localhost` under *Authorized redirect URIs*.) If the log warns that Google will end the connection in a few days, your OAuth consent screen is still in *Testing*: Google Cloud → **OAuth consent screen → Publish app**, then connect again. Every run also checks the connection first and stops early, before using any AI quota, if it has expired.
+**First a Google Cloud project (once for both channels):** console.cloud.google.com → new project → **APIs & Services → Library**: enable **YouTube Data API v3** and **YouTube Analytics API** → **OAuth consent screen**: External, then **Publish app** (in *Testing*, Google ends the connection after 7 days) → **Credentials → Create credentials → OAuth client ID → Desktop app**. Its ID and its secret are the GitHub secrets `YT_CLIENT_ID` and `YT_CLIENT_SECRET`. (A *Web* client also needs `http://localhost` under *Authorized redirect URIs*.)
 
-**Or on your computer:**
+**No computer needed:** Actions → **Connect YouTube channel** → Run workflow (leave *code* empty). Open the sign-in link from the log, choose the account of the channel, go past Google's "unverified app" warning, tap Allow, and copy the `http://localhost/?code=...` address you land on (the page shows an error, that is normal). Run the workflow again within a few minutes with this address in *code*; a code works once. The log shows your channel name; the token is saved encrypted as `yt_token.enc`. An old secret `YT_REFRESH_TOKEN` would be used first: delete it. If the log warns that Google will end the connection in a few days, publish the app (see above) and connect again. Every upload run checks the connection first; if it has expired, the run stops before it uses any AI.
+
+**Or on your computer (Entertainment channel only):**
 ```bash
 git clone https://github.com/discoverymosti/silent-stories && cd silent-stories
 pip install google-auth-oauthlib google-api-python-client
+# save the JSON file of the Desktop client as scripts/client_secret.json, then:
 python scripts/connect_youtube.py
 ```
-The file's header walks you through the Google Cloud console (enable YouTube Data API v3, create a Desktop OAuth client, **publish the consent screen**). The script prints your channel name plus the 3 secrets.
+The script prints your channel name and the three secrets to add: `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`.
 
 ### 3. Preview
-**Actions → Silent Stories - Publish Short → Run workflow** (keep *Preview only* ticked). After about 3 minutes, download `short-N` from the run's Artifacts.
+**Actions → Silent Stories - Publish Short → Run workflow** (keep *Preview only* ticked); for the other channel **Discovery Mosti TECH - Publish Short**. A Short takes 15-45 minutes, a film 1.5-2 hours or more. Then download `short-N` (Tech: `tech-short-N`) from the run's Artifacts; they are kept for 14 days. A preview uploads nothing, but it uses AI credit and pictures like a real video.
 
 ### 4. Go live
-- Run once with *Preview only* unticked. The Short uploads as **public** and from then on it posts on its own in every window.
-- Want to review videos first? Repo → Settings → Variables → add `YT_PRIVACY` = `private`, then publish each one in YouTube Studio.
+- Once the voice sample (see *Narration* below) and the YouTube connection are there, the automatic uploads run in every window; nothing has to be started. To upload one now, run the workflow with *Preview only* unticked: the video goes out as **public**.
+- Want to review videos first? Repo → Settings → Secrets and variables → Actions → Variables → add `YT_PRIVACY` = `private`, then publish each one in YouTube Studio.
 - If the log says *YouTube keeps this video private although public was asked*, your Google Cloud project still needs YouTube's API audit (see *Good to know*).
 
 ## Cross-posting: Instagram, Facebook Page, X
 After each **public** YouTube upload the workflow also posts:
-- **Instagram:** the Short as a Reel (films stay on YouTube/Facebook, Reels are vertical)
-- **Facebook Page:** the Short as a Page Reel, the weekly film as a Page video
-- **X:** title + hashtags + YouTube link
+- **Instagram:** the Short as a Reel, with at most five hashtags. Long videos stay on YouTube and Facebook.
+- **Facebook Page:** the Short as a Page Reel, a long video as a Page video (above 90 MB as a smaller 720p copy).
+- **One teaser of each film** goes to both as a Reel (`SOCIAL_TEASERS`).
+- **X** (Entertainment only): title, three hashtags and the YouTube link.
 
-Nothing is cross-posted while the YouTube video is private (`YT_PRIVACY` = `private`, or YouTube locked it), so review uploads stay private. Each platform is optional and a failure on one never stops the others.
+Nothing is cross-posted while the YouTube video is private (`YT_PRIVACY` = `private`, or YouTube locked it). Each platform is optional and a failure on one never stops the others. If Meta refuses because a permission is missing, the run's page says what to do. A video that was not shared can be shared later: **Actions → Share to Facebook & Instagram** uses the copies of the last 14 days (not for X).
 
 **Facebook Page + Instagram (one-time, ~15 min, free):**
 1. Instagram must be a **Professional** account (Creator or Business) **linked to your Facebook Page** (Instagram → Settings → Accounts Center, or Page settings → Linked accounts).
 2. developers.facebook.com → **My Apps → Create app** → use case *"Manage everything on your Page"* plus *"Manage messaging & content on Instagram"* (or type **Business**).
 3. App settings → Basic: copy **App ID** and **App secret**. Add the privacy policy URL `https://github.com/discoverymosti/silent-stories/blob/main/PRIVACY.md`.
 4. **Tools → Graph API Explorer:** choose your app, *Get User Access Token* with `pages_show_list, pages_read_engagement, pages_manage_posts, instagram_basic, instagram_content_publish, business_management`, then **Generate Access Token** and approve your Page + Instagram.
-5. GitHub secrets: `META_APP_ID`, `META_APP_SECRET`, `META_USER_TOKEN` (the token from step 4). Optional variable `META_PAGE_NAME` if you manage several Pages.
-6. **Actions → Connect Facebook & Instagram → Run workflow**, channel `main` (the Entertainment channel) or `tech` (the Tech channel; its Page is chosen with the variable `TECH_META_PAGE_NAME`). Each channel can have its own Page and Instagram; connect each one once. The log shows the Page and @instagram it connected. It saves a non-expiring Page token encrypted as `meta_token.enc`; you can then delete `META_USER_TOKEN`.
+5. GitHub secrets: `META_APP_ID`, `META_APP_SECRET`, `META_USER_TOKEN` (the token from step 4).
+6. **Actions → Connect Facebook & Instagram → Run workflow**, channel `main` (Entertainment) or `tech`. Each channel has its own Page and Instagram; connect each one once. The Page is found by its name (`META_PAGE_NAME`, `TECH_META_PAGE_NAME`). The log shows the Page and @instagram it connected. It saves a non-expiring Page token encrypted as `meta_token.enc` (Tech: in `channels/tech/`); you can then delete `META_USER_TOKEN`.
 7. Switch the app to **Live** (top bar) so posts are public.
 
-**X (one-time, ~10 min):**
-1. developer.x.com → sign up for the **Free** tier → your Project's App → **User authentication settings**: *Read and write*.
+**X (one-time, ~10 min; not connected now):** X has had no free tier for new developers since February 2026: posts are paid from credits bought in advance. Check the price first.
+1. developer.x.com → sign up → your Project's App → **User authentication settings**: *Read and write*.
 2. **Keys and tokens:** copy *API Key*, *API Key Secret*, then generate *Access Token* and *Secret* (after setting Read and write).
 3. GitHub secrets: `X_API_KEY`, `X_API_SECRET`, `X_ACCESS_TOKEN`, `X_ACCESS_SECRET`.
 
-## Weekly short film
-Every **Sunday between 16:00 and 22:00 UTC** (from 12:00 New York, 17:00 Paris, 21:30 India) the same workflow makes a **~3 minute widescreen (16:9) silent short film**: 18-24 AI scenes in three acts, captions, original score, watermark and thumbnail. It uploads as a normal video (not a Short), from the queue in `films.txt`.
-Run one now: **Actions → Silent Stories - Publish Short → Run workflow → format: film**.
+## The long videos: films and deep dives
+| | Film (Entertainment) | Deep dive (Tech) |
+|---|---|---|
+| When | Wednesday and Sunday, 14:00-18:00 IST | Saturday, 14:00-18:00 US Eastern |
+| Length | about 8 minutes, 44-54 scenes | about 3 minutes, 18-24 scenes |
+| What | one story, narrated in Hindi | one technology: what it is, how it works, where you use it, what people get wrong, what comes next |
+| Look | the living painting (see below) | an open notebook drawn by code: each scene's drawing on the left page, its note written by hand on the right one, and Bit reading along |
+| Queue | `films.txt`, lines like `drama \| idea` | `channels/tech/films.txt`, lines like `deepdive \| topic` |
+
+Both are widescreen (16:9) and go out as normal videos. On such a day the long video is the only upload; the evening Short goes out only if no long video was uploaded (`FILM_DAY_SHORTS=1` = Shorts as well). Run one now: the channel's Publish workflow → Run workflow → format: `film`.
+
+**Teasers:** right after a film is up, the same run cuts 2-3 vertical Shorts of about 50 seconds from it, with its own pictures and narration, never from its last fifth. Their description links to the film; in `done.txt` they are marked `teaser`. The run's page has a YouTube Studio link for each teaser, where you can set the film as *Related video*. `TEASERS=0` = none. Deep dives have no teasers.
 
 ### How films stay consistent (film-crew workflow)
-1. **Blueprint first:** the AI writes the story, then saves **cast** elements (fixed look, clothes) and **location** elements (fixed place, light, time of day).
-2. **Structured shots:** every scene is labelled data: shot type, action, cast, location, lighting and camera move. It becomes a labelled prompt that repeats the exact saved descriptions.
-3. **One colour grade per film** (warm, cool, teal-orange, golden, muted or noir) is applied to every shot so they cut together.
+1. **Blueprint first:** the AI writes the story, then fixes the **cast** (face, clothes) and the **places** (light, time of day).
+2. **Structured shots:** every scene names its shot type, action, cast, place and camera move. The request to the picture AI repeats the fixed descriptions word for word.
+3. **Colour:** the painted paper has its own colour for each place and time of day.
 
 ## The living Madhubani painting (Entertainment)
-Every Entertainment video, Short, film and teaser, is a **Madhubani folk painting that is being painted while the story is told**. This is the channel's own look; no other part of the video is a template from elsewhere.
-- **The picture:** the AI paints only the people and things of the scene on plain coloured paper (`VISUAL_STYLE=madhubani`). `scripts/folk.py` then paints the paper itself: coloured ground that fits the mood and time of day, a striped outline around the figures, and flowers, leaves, birds and fish that grow in and sway (`FOLK_PAINT=0` = the earlier detailed pictures).
+Every Entertainment video is a **Madhubani folk painting that is being painted while the story is told**.
+- **The picture:** the AI paints only the people and things of a scene on plain paper. `scripts/folk.py` adds the rest: coloured paper that fits the mood and time of day, a double line around the figures, and flowers, leaves, birds and fish that open and sway (`FOLK_PAINT=0` = off).
 - **The opening:** a Short starts as an ink drawing and the colour flows in during the first second and a half (`FOLK_OPENING=0` = off).
-- **The frame:** a Madhubani border with the channel's name is painted around the video piece by piece as the story goes on, and is complete at the end (`FOLK_FRAME=0` = off).
-- **Rangi:** the parrot sits on a branch of that frame, turns to the picture, moves the beak with the voice and waves at the end. Rangi moves to the other side when a face is in that corner (`RANGI_ON_FRAME=0` = Rangi is drawn into the pictures as before; `CHANNEL_HOST=0` = no Rangi).
-- All of it is drawn by code, costs nothing, and is best effort: when a step fails the video is made the plain way.
-- `VISUAL_STYLE` (or `MAIN_LOOK`) set to another look from the table below switches all of this off.
+- **The frame:** a border with the channel's name is coloured piece by piece as the story goes on, and is complete at the end (`FOLK_FRAME=0` = off).
+- **Rangi:** the parrot sits on the frame, moves his beak with the voice, flaps a wing now and then and waves at the end. He is there for a whole Short, and in the first and last 14 seconds of a film. He changes sides when a face is in his corner (`RANGI_ON_FRAME=0` = the AI draws him into the pictures; `CHANNEL_HOST=0` = no Rangi).
+- **The boards:** the closing line of a Short, the words on a cover and a film's title stand on painted boards. A board stands where it hides no face; on a cover it gets smaller before it covers one.
+- The Hindi letters are drawn larger than the font's own size (`HINDI_TEXT_SCALE`).
+- All of this is drawn by code and costs nothing. When a step fails, the video is made the plain way. Another look in `MAIN_LOOK` switches all of it off.
 
 ## Cartoon / animation look
-Every video is animation, never real or photorealistic people. One look is used for the whole channel so viewers recognise it. The Entertainment channel uses the folk painting above; TECH Shorts are animated diagrams drawn by code (`scripts/diagram`), and its films use `cartoon`. The other looks can be chosen at any time:
+Nothing looks like a photo of real people. Each channel keeps one look, so viewers recognise it: the folk painting (Entertainment) and drawings made by code (Tech). AI pictures can have other looks: set the variable `MAIN_LOOK` (Entertainment) or `TECH_VISUAL_STYLE` (Tech, used when something can't be drawn by code), or fill in the field *look* of the Run workflow form for one Entertainment video:
 
-| `VISUAL_STYLE` variable | Look |
+| Name | Look |
 |---|---|
-| `madhubani` *(Entertainment channel)* | the living Madhubani painting described above |
-| `poster` | hand-painted Indian film poster |
+| `madhubani` *(Entertainment)* | the living Madhubani painting described above |
+| `cartoon` *(Tech's AI pictures)* | 3D animated family-film cartoon: big expressive eyes, rounded shapes, vivid colours |
 | `2d` | flat 2D hand-drawn cartoon with bold outlines |
-| `cartoon` *(TECH channel)* | 3D animated family-film cartoon: big expressive eyes, rounded shapes, vivid colours |
 | `anime` | anime line art and cel shading |
 | `storybook` | watercolour children's-book illustration |
 | `clay` | stop-motion claymation |
 | `comic` | comic-book ink and halftone |
-| any other text | used as your own style description |
-| `real` | the earlier live-action film look |
+| `semi_real` | painted people with natural faces and proportions |
+| `poster` | hand-painted Indian film poster |
+| `collage` | paper cut-outs and old photo pieces on a desk |
+| `real` | realistic film look with invented people |
+| any other text | used as your own description of a look |
 
-What the cartoon mode changes:
-- **Characters:** the storyboard designs 1-3 cartoon characters (stylized people, animals, robots or objects that come alive) with a fixed design and one signature feature, repeated word for word in every shot.
-- **Built to hold attention:** every shot must show one big, readable emotion or action, something visibly changes in each scene, scene 1 opens mid-action, and there is a surprise in the middle and a bigger one at the end.
-- **Edit:** clean saturated colours (no film grain or vignette), stronger camera moves with a gentle float so stills feel alive, slide and circle transitions on Shorts, captions that pop in with a bounce.
-- **No real people as a fallback either:** if AI images fail, only Pixabay *animation* clips are used (Pexels is skipped, it has no animation filter).
-- The TECH channel has its own variable, `TECH_VISUAL_STYLE` (default `cartoon`).
+`STYLE_TEST` gives one of each day's two Entertainment Shorts a second look, to compare the views (`style_test.txt`; off since 2 January 2027).
+
+What all looks with AI pictures share:
+- **Built to hold attention:** every shot shows one clear emotion or action, scene 1 opens in the middle of the action, and there is a surprise in the middle and a bigger one at the end.
+- **Movement:** the camera moves, strong moments get a second picture of the same scene a moment later, and a few scenes become short moving clips (`ACTION_CLIPS`).
+- **Every picture is checked** for extra arms and legs, doubled people and garbled writing, by Claude (paid tier) and a free Gemini model, and drawn again if it is broken. If more than a quarter stay broken, the video is not made.
+- **A missing picture** is replaced by another part of a neighbouring one. If too many are missing (`MAX_FALLBACK_SCENES`), the video is not uploaded.
+- **No real people as a fallback either:** stock clips are used only without the folk painting, and then only *animation* clips from Pixabay.
 
 ## Narration in your own voice
-YouTube's *reused content* review looks for original commentary, so videos are no longer silent: each one has a narration written as storytelling (not a description of the pictures) and spoken in **your voice**.
-- **Hindi and English:** the main (entertainment) channel is narrated in Hindi, the TECH channel in English (`NARRATION_LANGUAGE`, `TECH_NARRATION_LANGUAGE`). On-screen captions, titles and descriptions stay in English, with the translated titles as before.
-- **About 50 seconds:** a Short's narration is written to fill 46 seconds of speech at the pace your cloned voice really speaks. That pace is measured on every narrated video and kept per channel in `voice/pace.txt` (`channels/tech/voice/pace.txt` for TECH), so the word count settles on the right length by itself; a script that is far too short or too long is sent back to be rewritten. Also: pauses longer than a breath are closed up, and if the lines still run long they are spoken up to 7% brisker (same pitch). The voice itself is not filtered, so it stays as close to your sample as the model makes it; tune it by ear with the `VOICE_CFG`, `VOICE_EXAGGERATION` and `VOICE_TEMPERATURE` variables (the *Test my cloned voice* workflow speaks one sentence in several settings to compare).
-- **One voice, many characters:** every word is your cloned voice; when a character speaks it is still your voice, shifted only slightly for the kind of character. With `CHARACTER_VOICES=stock`, on the main channel two or three short lines per story are spoken by the characters in other AI voices (man, woman, child, elder, creature, giant), human or cartoon-like, while you stay the narrator; see `voice/README.md` to give a character a voice of your choice, or set `CHARACTER_VOICES=off`.
-- **One clip, every video:** upload 15-30 seconds of your voice once as `voice/sample.mp3` (see `voice/README.md`). AI then speaks every narration in that voice, each picture changes exactly when its sentence starts, and the music drops under the voice. Hear it first with the **Test my cloned voice** workflow.
-- **No sample, no upload:** until the sample is there, or if the voice can't be made in a run, nothing is published (the story stays queued). `NARRATION=off` brings back the silent videos.
+YouTube's *reused content* review looks for original commentary. So each video has a narration written as storytelling (not a description of the pictures) and spoken in **your voice**.
+- **One clip, every video:** upload 15-30 seconds of your voice once as `voice/sample.mp3` (see `voice/README.md`). Free software on GitHub's computer then speaks every narration in that voice. Each picture changes when its sentence starts, and the music drops under the voice. Hear it first with the **Test my cloned voice** workflow.
+- **No sample, no upload:** without the sample, or if the voice can't be made, nothing is published (the story stays queued). `NARRATION=off` brings back the silent videos.
+- **Hindi and English:** the Entertainment channel is Hindi in everything: voice, short texts on screen, titles, descriptions and covers. Tech is American English (`NARRATION_LANGUAGE`, `TECH_NARRATION_LANGUAGE`).
+- **About one minute:** a Short's narration is written for 55 seconds of speech (`SHORT_SECONDS`), at the pace your cloned voice really speaks. That pace is measured on every video and kept in `voice/pace.txt` (Tech: `channels/tech/voice/pace.txt`). Long pauses are shortened, and lines that still run long are spoken up to 7% faster at the same pitch. The voice is not filtered.
+- **A bad line is said again:** when it is far too long or short for its words (`VOICE_LENGTH_CHECK`) or far too high or low (`VOICE_PITCH_TAKES`). How lively the voice speaks is set with `VOICE_CFG`, `VOICE_EXAGGERATION` and `VOICE_TEMPERATURE`: change one, then listen with *Test my cloned voice*.
+- **A failed run loses no voice:** lines already spoken are used again by the next try (`KEEP_VOICE`).
+- **One voice, many characters:** on the Entertainment channel, characters speak 2-3 short lines in a Short and 10-14 in a film. It is still your voice, moved only slightly higher or lower. `CHARACTER_VOICES=stock` = other AI voices, `off` = the narrator tells everything.
 - **Or really record it:** `NARRATION=record` writes a script per upcoming video into `voice/<story>/script.md`; you upload your reading into that folder and the video is timed to it. A real recording is the strongest proof of original work for YouTube's reviewers.
-- The weekly film's teaser Short is skipped while narration is on (it reused the film's pictures without a voice).
 - A narrated channel does not get approved automatically: fewer, better videos and removing the most template-like old uploads matter too.
 
 ## Growth features
-- **Titles for people who understand the video:** a silent video carries its title and description in eight languages (YouTube localizations). A narrated video is for people who understand the voice: an English one has no translations, a Hindi one gets the same Hindi title in Latin letters (Hinglish) for phones set to English. `HINGLISH_TITLES=0` = an English translation instead; `YT_LANGUAGES` (TECH: `TECH_YT_LANGUAGES`) sets your own list, e.g. `es,pt,hi`.
-- **Cover of a Short:** YouTube shows it only when it is set after the video has been processed, so a step after the upload waits for that and sets it (`SHORTS_COVER=0` = off). Its words are Hindi on the Hindi channel (`COVER_LANGUAGE=english` = as before).
-- **Length test (TECH, off):** `TECH_LENGTH_TEST=30` makes one of each day's two Shorts about 35 seconds long and the other about a minute; they swap time slots daily. The log line "watch report" compares them. It needs the free YouTube Analytics API switched on once (see "Paid AI later", step 1; `WATCH_REPORT=0` = off).
-- **Loop-friendly Shorts:** the first frame is the hook image (no fade from black) and the Short ends on its last image with the closing line, not a black card, so replays loop smoothly. The final shot echoes the first.
-- **Learns from your stats:** when new ideas are generated, the AI sees your most and least viewed uploads (read-only YouTube access, 1 quota unit) and leans toward what your audience watches.
-- **Right category:** every main-channel video uploads as *Entertainment*, every Discovery Mosti TECH video as *Science & Technology* (override with `YT_CATEGORY`).
-- **No abstract filler when a few images are missing:** a missing shot is rebuilt from the nearest real image as a punch-in on another part of the frame with its own camera move (at most about a quarter of the shots); only beyond that does the quality check count filler.
-- **Self-repairing storyboards:** an incomplete AI answer is repaired or asked for again instead of failing the run.
-- **Screenplay first, then checked:** the AI writes a logline and a beat-by-beat screenplay before the shots, with captions that add to the picture instead of describing it. The result is checked in code (caption length, a caption on the hook, silent beats, repeated captions, shots that all look alike, running time); when rules are broken the AI rewrites the scenes once, and scene lengths are adjusted so the video fits its running time and every caption stays up long enough to read. The Actions log shows it as *screenplay check*.
+- **Titles for people who understand the video:** on the Hindi channel, phones set to English show the same Hindi title in Latin letters (Hinglish). `HINGLISH_TITLES=0` = an English translation instead. Tech titles are not translated.
+- **Title and cover checked together:** three titles with their cover words are written and the best pair is kept (`TITLE_CHECK`): the subject first, at most 60 characters, 2-4 cover words that add something new, no shouting or vague hype. Rules adapted from [youtube-agent-skill](https://github.com/Jakeschincariol/youtube-agent-skill) (MIT).
+- **Cover of a Short:** made from the first scene (Tech: from the best drawing). YouTube takes it only after it has processed the video, so a step after the upload waits up to 10 minutes and then sets it (`SHORTS_COVER=0` = off). Its words are Hindi on the Hindi channel (`COVER_LANGUAGE=english` = English).
+- **The first two seconds** of a Short are judged by the AI and rewritten when they are weak (`HOOK_CHECK`).
+- **Loop-friendly Shorts:** no black picture at the start or the end. The last shot is like the first and carries the closing line, so a replay runs on smoothly.
+- **Learns from your results:** the writer of new ideas sees your most and least viewed videos. Every three days the differences are written down as short lessons for the next scripts (`lessons.json`). The log line "watch report" shows YouTube's own numbers; it needs the free YouTube Analytics API (`WATCH_REPORT=0` = off).
+- **Length test (off):** one of each day's two Shorts can be about 35 seconds long; the watch report then compares both lengths (`LENGTH_TEST_SECONDS`, `TECH_LENGTH_TEST`).
+- **Screenplay first, then checked:** the AI writes the plot before the shots. The code checks captions, look-alike shots and running time; if something is wrong, the AI rewrites the scenes once. Hindi lines are checked for he/she mistakes, Tech videos and explainers for wrong facts.
 
 ## Watermark
-Every video carries a semi-transparent **DiscoveryMosti** watermark (top-left on Shorts, clear of the Shorts buttons; bottom-right on films). Change it with the `WATERMARK` variable (empty = none). For YouTube's clickable *subscribe* watermark, also upload your logo in YouTube Studio → Customisation → Branding → Video watermark.
+Every video carries the channel's name: painted on the frame (Entertainment), half-transparent at the top left (Tech Shorts), or written in the notebook (deep dives). Change it with `WATERMARK` and `TECH_WATERMARK` (`0` = no name; notebook: `TECH_CHANNEL_NAME`). For YouTube's clickable *subscribe* watermark, also upload your logo in YouTube Studio → Customisation → Branding → Video watermark.
 
 ## Daily use
-- **Every kind of story:** the main channel mixes romance (love stories), drama, suspense, comedy, sci-fi, horror (scary, never gory), mystery, thriller, adventure, fantasy, moral, motivational and emotional stories with explainers and facts; the genre at the start of each queue line sets the plot, the tone of the narration and the music. New ideas the AI adds never repeat a genre twice in a row.
-- **A recurring series:** `series.json` holds the channel's own characters with a fixed look and voice (Jasoos Golgappa, a proud village detective, and Chameli, the goat who really solves the case). A queue line such as `comedy | @jasoos The case of ...` makes an episode with exactly those character designs; the AI adds new episodes when it refills the queue. A second series, *Guddu Ke Kisse*, tells relatable school-and-family comedy about a schoolboy whose small problems explode into chaos, in its own bold 2D cartoon look (a series or the `relatable` genre can set its own picture style). Add your own series to the file the same way.
-- **Ideas refill themselves:** when `stories.txt` drops below 5 ideas (or `films.txt` below 2), the AI adds fresh original ones that don't repeat past videos. You can still **add your own** (`genre | idea`), editing on github.com works fine. Each upload removes the top line and logs the link in `done.txt`.
-- **Royalty-free music that suits the story:** by default each video gets a recording from Kevin MacLeod's royalty-free library (incompetech.com), chosen by the story's kind and mood (playful for comedy, eerie for horror, soft for romance, driving for adventure), without singing, long enough not to loop, and never the same piece twice in a row on a channel (`music_used.txt`). It is free under Creative Commons Attribution 4.0, so the credit line is added to the video's description automatically; that credit is also what lets YouTube release a Content ID claim on this music. Its volume follows the scenes' cues. `MUSIC_SOURCE=score` switches to the composed score below.
-- **A composed film score (fallback, or `MUSIC_SOURCE=score`):** the background music is composed for each video and follows its scenes like incidental music: every scene has a cue (calm, build, tension, peak, release), and strings, a plucked arpeggio, bass, a melody and light percussion come in and drop out with it, with a swell and a low hit at the peak. Key, tempo and chords come from the story's mood, and the melody differs from video to video. It stays under the narration. Original and synthesized, so there is no copyright risk.
-- **Or your own tracks (BGM):** drop royalty-free tracks in `music/` (see `music/README.md`); they are used instead of the composed score and their volume follows the same cues. Each video gets one that fits its mood, cut to length, looped if it is short and levelled to the same loudness. A track that can't be read is skipped. Without any, a generated ambient pad is used.
-- **Title + thumbnail checked together:** before upload, the title and the thumbnail text are checked as one pairing (title under 60 characters with the subject up front for phones, no shouting or vague hype words, thumbnail 2-4 words that add to the title instead of repeating it). If something is off, the AI rewrites them once. Rules adapted from [youtube-agent-skill](https://github.com/Jakeschincariol/youtube-agent-skill) (MIT).
-- **Free teaser Short from every weekly film:** right after the film is up, the same run cuts a 25-40 s vertical teaser from the film's own pictures (no new images): a new hook and new captions, the whole picture sharp over a blurred copy, original music, and a link to the full film. It appears in `done.txt` as `teaser` and never uses up a Short window.
-- **Never misses, never doubles:** GitHub can delay or drop scheduled runs when it is busy (this repo has seen 3.5 h delays and skipped slots), so every publishing window gets 5-6 tries an hour apart. Each try first runs `scripts/due.py`, which reads `done.txt` in seconds: the first try that gets through makes the video, the others see it is up and stop. Exactly one video per window:
+### Ideas
+- **The queue:** each line in `stories.txt` is one idea, `genre | idea`. The top line is made next; after the upload the line is removed and the link is written to `done.txt`. **Add your own** on github.com at any time. When fewer than 5 ideas are left (films: 2), the AI adds 10 new ones (films: 4) that don't repeat past videos.
+- **Genres:** the Entertainment Shorts take the channel's own three in turn: `idiom` (a story that turns out to be about a Hindi saying), `choice` ("what would you do?") and `job` (a race against time in an unsung Indian job). Your own lines can also use the others: `comedy`, `romance`, `mystery`, `horror` (never gory), `adventure`, `drama`, `moral`, `explainer`, `fact` and more. The genre sets the plot, the tone and the music.
+- **Series:** `series.json` holds seven series with fixed characters, e.g. *Jasoos Golgappa* (a village detective and his goat) and *Guddu Ke Kisse* (school and family comedy). A line such as `mystery | @jasoos The case of ...` makes an episode (the AI adds such lines itself only with `FORMAT_MIX=0`). Add your own series to the file the same way.
+- **Passed over:** an idea too close to a recent video (`REPEAT_CHECK`), and one that failed three times (`STORY_TRIES`).
+- **Stored screenplays:** `bank/` holds screenplays written ahead with the paid credit (Run workflow → *bank_write*). Those for long videos are used first; those for Shorts are a reserve for a day when no AI answers.
 
-  | Channel | Window (audience's time) | In IST | Video | Tries |
-  |---|---|---|---|---|
-  | Entertainment (India) | 11:00 – 15:00 IST, daily | same | Short | 4, hourly |
-  | Entertainment (India) | 18:00 – 22:00 IST, daily | same | Short | 4, hourly |
-  | Entertainment (India) | Sunday 14:00 – 18:00 IST | same | weekly film | 4, hourly |
-  | TECH (USA) | 11:00 – 15:00 US Eastern, daily | 21:30 – 01:30 (winter) | Short | hourly |
-  | TECH (USA) | 18:00 – 22:00 US Eastern, daily | 04:30 – 08:30 (winter) | Short | hourly |
-  | TECH (USA) | Saturday 14:00 – 18:00 US Eastern | Sunday 00:30 – 04:30 (winter) | weekly deep dive | hourly |
+### Music
+- **Royalty-free music that suits the story:** the AI chooses a recording from Kevin MacLeod's library (incompetech.com): no singing, and none of the channel's last 80 pieces (`music_used.txt`). It is free under Creative Commons Attribution 4.0. The licence asks for the credit line, which is added to the description automatically; that line is also what lets YouTube release a Content ID claim.
+- **Your own tracks** in `music/` go first (see `music/README.md`).
+- **Composed in code:** with `MUSIC_SOURCE=score`, or when the library can't be reached. Nothing to credit, nothing to claim.
 
-  Each window opens about an hour before that audience is most online (lunch break and evening), so the video is up when they start scrolling. US daylight saving is handled automatically; in summer the TECH times are one hour earlier in IST.
+### When the videos go out
+| Channel | Window (viewers' time) | In India | Video |
+|---|---|---|---|
+| Entertainment | daily 11:00-15:00 and 18:00-22:00 IST | same | Shorts |
+| Entertainment | Wednesday and Sunday 14:00-18:00 IST | same | film |
+| Tech | daily 11:00-15:00 US Eastern | 21:30-01:30 | Short |
+| Tech | daily 18:00-22:00 US Eastern | 04:30-08:30 the next morning | Short |
+| Tech | Saturday 14:00-18:00 US Eastern | Sunday 00:30-04:30 | deep dive |
 
-  A try that GitHub starts late still counts for the window it was planned for. In the Actions list these runs are called *"Automatic: uploads only if a video is due"*; most of them finish in seconds with nothing to do, which is normal.
-- **Timer mode:** *Run workflow* with **only_if_due** ticked behaves like a timer tick: it uploads only if the current window's video isn't up yet (format and preview are then ignored), so any timer can press it safely. This repo uses Claude scheduled tasks as that punctual timer, because GitHub dropped every scheduled try on 29 Oct 2026. They send *Timer tick* to a small Claude session (*YouTube upload timer*), which presses the button in timer mode. **Those ticks must fall inside the windows above** (for the main channel: around 11:20 and 13:20 IST, 18:20 and 20:20 IST daily, and 14:30 IST on Sunday for the film); a tick outside a window does nothing. The second tick of each window is a backup that finds the video up and stops. Each tick uses under a cent of Claude usage (Haiku). Pause or delete them under *Scheduled tasks* in claude.ai; GitHub's own tries keep running either way.
-- **Exact timing (optional, free):** if GitHub keeps skipping, let a free cron service trigger the tries instead. Create a fine-grained GitHub token (Settings → Developer settings → Fine-grained tokens → only this repo → *Contents: Read and write*), then on cron-job.org add a job every hour at :40 that sends `POST https://api.github.com/repos/discoverymosti/silent-stories/dispatches` with headers `Authorization: Bearer <token>`, `Accept: application/vnd.github+json` and body `{"event_type": "publish-tick"}`. The due check still guarantees one video per window.
-- **Change windows:** edit `WINDOWS` in `scripts/due.py` (hours in the audience's own time zone, set by `TZ`) and the matching `cron` lines in `.github/workflows/publish.yml` / `publish-tech.yml` (cron times are UTC).
+On a day with a long video the Shorts stay out (see *The long videos*). Each window opens about an hour before these viewers are most online. In American summer time the Tech windows are one hour earlier in India; that happens by itself.
+
+**Never misses, never doubles:** several clocks start runs, and each run first asks `scripts/due.py`: is a window open, and is its video missing in `done.txt`? Only then is a video made, so starting a run is always safe. In the Actions list these runs are called *"Automatic: uploads only if a video is due"*; most of them finish in seconds with nothing to do. The clocks:
+- **Exact timers:** scheduled tasks in claude.ai press *Run workflow* with **only_if_due** ticked. Entertainment: 11:10 and 18:10 IST daily, and 14:25 IST on Wednesday and Sunday. Tech: 11:20 and 18:20 New York time daily, and 14:25 on Saturday. They must belong to a session that has access to this repository; otherwise nothing starts. Pause or delete them under *Scheduled tasks* in claude.ai.
+- **GitHub's own schedule** tries several times per window, but GitHub starts these runs hours late or not at all. A late one still counts for the window it was planned for.
+- **Upload clock** (`clock.yml`), the backup: one line per hour that looks at both channels (`UPLOAD_CLOCK=0` = off).
+- **A free cron service (optional):** create a fine-grained GitHub token (Settings → Developer settings → Fine-grained tokens → only this repo → *Contents: Read and write*), then on cron-job.org add a job every hour at :40 that sends `POST https://api.github.com/repos/discoverymosti/silent-stories/dispatches` with headers `Authorization: Bearer <token>`, `Accept: application/vnd.github+json` and body `{"event_type": "publish-tick"}`. One job serves both channels.
+
+**Change windows:** edit `WINDOWS` in `scripts/due.py` (hours in the viewers' own time) and the `cron` lines in `.github/workflows/publish.yml` and `publish-tech.yml` (UTC), and move the exact timers.
+
+### When something goes wrong
+- **A failed upload** is started again after 30 minutes, at most twice (`retry.yml`, `AUTO_RETRY=0` = off). The next try uses the finished screenplay (`bank/retry/`) and the lines already spoken.
+- **An upload that could not be written to `done.txt`** is read back from that run's log before the next video is made, so it is not made twice (`SAVE_CHECK=0` = off).
+- **You edited a queue during a run:** both changes are kept: your new lines, and the run's used and added ideas (`.gitattributes`, `scripts/merge_queue.py`).
+
+### Changes to the code
+- **Safety check** (`check.yml`, `scripts/selfcheck.py`): runs on every push to a work branch. Do all scripts load for both channels? Are the workflow files valid? Does every setting reach the step that makes the video? Is an upload written down even when the first save is refused? Do the drawing and the painting code work? A red cross on the pull request = do not merge.
+- **A preview on a work branch** keeps only its spending (`spend.txt`). Queues, voice pace and lessons stay as they were, so they don't clash with the live channel.
 
 ## Second channel: Discovery Mosti TECH
-Silent tech Shorts (AI visuals, captions, original music, no voice), 2 a day, from the same repo and the same free AI keys:
-
-**Weekly deep dive:** every Saturday the TECH channel makes one widescreen long video of about three minutes from `channels/tech/films.txt` (`deepdive | topic`): one technology explained properly (what it is, how it works step by step, where you already use it, what people get wrong, what comes next), narrated in your voice with subtitles. The AI adds topics when fewer than two are left.
-
-**Spoken-word subtitles:** on the TECH channel the narration appears on screen two or three words at a time, in step with the voice; numbered items move to a yellow label near the top (`TECH_SUBTITLES=off` returns to short captions). **More formats:** `myths` (tech myths busted), `hacks` (three quick tricks) and `versus` (two technologies compared), next to explainer, tip, product, list and news.
-
-**"repos" list videos:** a queue line `repos | Free open-source projects on GitHub that replace paid apps` makes a countdown of five or six real projects. Their names, descriptions and links are read from GitHub's public search at run time (never invented), a banner on top says what the video is, each item gets a yellow numbered label, the links go into the description, and `channels/tech/repos_used.txt` keeps a project from appearing twice.
-- **What:** how technology works (`explainer`), practical phone/PC/app/AI tips (`tip`), what products do (`product`), and once a day a real tech news story (`news`) taken from the Hacker News front page, with the source linked in the description. Only headlines about technology itself are used (human-interest, politics and company-drama stories are skipped), and every TECH video is written as an explainer, never as an emotional story. Accuracy rules forbid invented numbers or quotes; visuals use generic devices only (no logos or real product photos).
-- **Where:** its own queue `channels/tech/stories.txt`, upload log `channels/tech/done.txt` and YouTube connection `channels/tech/yt_token.enc`; workflow **Discovery Mosti TECH - Publish Short** (`publish-tech.yml`).
-- **When (one Short per window):** 12:30–18:30 IST and 00:30–05:30 IST, daily (07–13 and 19–24 UTC). The Claude upload timer presses its button at 13:20 / 16:20 IST and 01:20 / 03:50 IST.
-- **Safe:** a TECH upload is refused if the connected channel's name doesn't contain "TECH", so it can never land on DiscoveryMosti. Thumbnails use FLUX.2 [klein] 4B so both channels fit in Cloudflare's free daily allowance.
+Narrated videos about technology in American English, from the same repo and with the same AI keys.
+- **The look:** every Short is an animated diagram drawn by code (`scripts/diagram`), not by a picture AI: cream graph paper, ink and marker colours (`TECH_LOOK=neon` = the earlier dark look). For up to 3 scenes the AI writes new animation code; if that code fails its trial, the ready-made diagram stays (`CUSTOM_SCENES`). Bit, a small robot, is in the corner (`TECH_HOST=0` = off; hashtag `#BitExplains`). If drawing is not possible, AI pictures are used.
+- **The deep dive** (Saturday): an open notebook with a page for every chapter; the chapters also stand in the description, so YouTube shows them on the time line (`TECH_FILM_LOOK=pictures` = AI pictures, as before).
+- **Genres:** in turn `hidden` (the secret job of a small detail), `spec` (one number on the box explained) and `ai` (why AI does something odd); and once a day `news`, a widely read story from the Hacker News front page, written from its article and with the source linked in the description. Only stories about technology itself are taken, no politics or company drama. Your own lines can also use `explainer`, `tip`, `product`, `list`, `myths`, `hacks` and `versus`.
+- **Lists of free GitHub projects:** the line `repos | Free open-source projects on GitHub that replace paid apps` lists five or six real projects. Names and links come from GitHub and go into the description; none appears twice (`channels/tech/repos_used.txt`).
+- **Spoken-word subtitles:** in Shorts the narration appears up to three words at a time, in step with the voice (`TECH_SUBTITLES=off` = short captions).
+- **Accuracy:** no invented numbers or quotes, and the facts are checked before the video is made. Devices are generic: no logos, no real product photos.
+- **Where:** queues, upload log and connections are in `channels/tech/`. Workflow: **Discovery Mosti TECH - Publish Short** (`publish-tech.yml`).
+- **Safe:** a Tech upload is refused if the connected channel's name doesn't contain "TECH", so it can never land on DiscoveryMosti.
 - **Connect it once:** Actions → **Connect YouTube channel** → *channel* = `tech` → Run (code empty) → open the link, **pick the Discovery Mosti TECH channel**, Allow → run again with *channel* = `tech` and the `localhost` address in *code*. The log must say `Connected channel: Discovery Mosti TECH`.
 
 ## Optional variables
-| Variable | Default |
-|---|---|
-| `YT_PRIVACY` | `public` (`private` = upload for review, publish in YouTube Studio) |
-| `GEMINI_MODEL` | auto (newest Gemini Flash) |
-| `GEMINI_IMAGE_MODEL` | auto (newest Gemini image model) |
-| `VISUAL_STYLE` | look of the Entertainment channel: `madhubani` (see [The living Madhubani painting](#the-living-madhubani-painting-entertainment)) |
-| `FOLK_PAINT`, `FOLK_OPENING`, `FOLK_FRAME`, `RANGI_ON_FRAME` | `1` each: the parts of the living painting; `0` = off |
-| `STYLE_TEST` | `0`; `poster` (or another look) = one of each day's two Entertainment Shorts uses that look, for comparing |
-| `TECH_VISUAL_STYLE` | look of the TECH channel: `cartoon` |
-| `VISUAL_MODE` | `ai` (original AI images) or `stock` (Pixabay/Pexels) |
-| `CHANNEL_NAME` | `DiscoveryMosti` (shown on end card) |
-| `CHANNEL_HASHTAG` | `#DiscoveryMosti` |
-| `WATERMARK` | `DiscoveryMosti` |
-| `YT_LANGUAGES` | silent video: `es,pt,hi,id,ar,fr,de,ja`; Hindi voice: `en` (Hinglish); English voice: none |
-| `MAX_FALLBACK_SCENES` | `2` for Shorts, `4` for films: skip the upload if more scenes than this end up as plain gradient filler |
+Nothing has to be set: each variable has a working default. Change one in the repo under **Settings → Secrets and variables → Actions → Variables** (name exactly as below); delete it to go back to the default. It counts from the next run on. For a switch, `1` = on and `0` = off. "Empty" means: not set.
+
+### Upload times and safety
+| Variable | Default | What it does |
+|---|---|---|
+| `YT_PRIVACY` | `public` | Who sees a new upload. `private` = only you, until you publish it in YouTube Studio; such a video is not shared elsewhere. |
+| `SHORTS_PER_DAY` | `2` | Shorts a day on each channel. `1` = only the evening Short, and none on days with a long video. |
+| `FILM_DAY_SHORTS` | `0` | `0` = on days with a long video it is the only upload. `1` = the Shorts go out as well. |
+| `SHORT_SECONDS` | `55` | Seconds of speech in a Short, 30 to 170. `55` makes a video of about one minute. |
+| `LENGTH_TEST_SECONDS` | `0` | Entertainment: `30` = one of each day's two Shorts is only about 35 seconds long, to compare. `0` = off. |
+| `TECH_LENGTH_TEST` | `0` | The same test on the Tech channel. |
+| `UPLOAD_CLOCK` | `1` | The backup clock on GitHub that starts what is due. `0` = off. |
+| `AUTO_RETRY` | `1` | A failed automatic upload is started again. `0` = off. |
+| `RETRY_MAX` | `2` | How many times it is started again within four hours. |
+| `RETRY_WAIT_MINUTES` | `30` | Minutes to wait before that. |
+| `SAVE_CHECK` | `1` | Looks for an upload missing in `done.txt` and reads it back from the failed run's log. `0` = off. |
+| `STORY_TRIES` | `3` | An idea that failed this many times lets the next one go first. `0` = off. |
+| `MAX_FALLBACK_SCENES` | Short `2`, deep dive `4`, film `10` | A video with more scenes than this without a real picture is not uploaded. |
+| `WATCH_REPORT` | `1` | Writes YouTube's own numbers of the last 28 days into the log. `0` = off. |
+
+### Entertainment look
+| Variable | Default | What it does |
+|---|---|---|
+| `MAIN_LOOK` | `madhubani` | The channel's look, a name from the [table of looks](#cartoon--animation-look) or your own description. |
+| `FOLK_PAINT` | `1` | The painted ground with moving flowers, leaves, birds and fish. `0` = the plain pictures. |
+| `FOLK_OPENING` | `1` | A Short starts as an ink drawing that fills with colour. `0` = off; also off with `FOLK_PAINT=0`. |
+| `FOLK_FRAME` | `1` | The painted frame with the channel's name. `0` = off. |
+| `RANGI_ON_FRAME` | `1` | Rangi sits on the frame and moves his beak. `0` = the AI draws him into the pictures. |
+| `CHANNEL_HOST` | `1` | Rangi the parrot. `0` = no Rangi at all. |
+| `STYLE_TEST` | `0` | A second look, e.g. `poster`, for one of each day's two Shorts, to compare. `0` = off. |
+| `STYLE_TEST_UNTIL` | `2027-01-16` | Last day of that test, as year-month-day. |
+| `MAIN_TOON` | `0` | `1` = story Shorts are simple cartoons drawn by code instead of AI pictures. |
+| `DIAGRAMS` | `1` | An `explainer` or `fact` Short may be drawn by code as diagrams when its pictures fail. `0` = never. |
+| `FACT_DIAGRAMS` | `0` | `1` = such Shorts are always diagrams (needs `DIAGRAMS=1`). |
+| `DIAGRAM_LOOK` | `neon` | How these diagrams look: `neon` (dark) or `notebook` (graph paper). |
+| `TEASERS` | empty | Teaser Shorts cut from a film. Empty = 3 for a long film, else 2. `0` = none. |
+| `TEASER_SHOTS` | `1` | For teaser scenes that are not painted (another look, or `FOLK_PAINT=0`): pictures are large and change about every 3 seconds. `0` = one small, whole picture per scene. |
+| `HINDI_TEXT_SCALE` | `1.45` | Size of the Hindi letters in the video, 1 to 1.5. `0` = the earlier, smaller size. |
+| `SUBTITLES` | `off` | `on` = every spoken word on screen, three at a time. `off` = short captions. |
+
+### Tech look
+| Variable | Default | What it does |
+|---|---|---|
+| `TECH_DIAGRAMS` | `1` | Shorts are diagrams drawn by code. `0` = AI pictures. |
+| `TECH_LOOK` | `notebook` | The look of these diagrams: `notebook` (cream graph paper) or `neon` (dark). |
+| `TECH_FILM_LOOK` | `notebook` | The deep dive is an open notebook drawn by code. `pictures` = AI pictures, as before. |
+| `TECH_VISUAL_STYLE` | `cartoon` | The look of the AI pictures, when they are used instead of drawings. |
+| `TECH_HOST` | `1` | Bit, the small robot. `0` = off. |
+| `CUSTOM_SCENES` | `3` | Scenes per Short with animation code written new by the AI (up to two more in a deep dive). `0` = only ready-made diagrams. |
+| `FIRST_PICTURE` | `1` | The very first frame already shows the drawing. `0` = it starts empty. |
+| `TECH_SUBTITLES` | `on` | The spoken words on screen, three at a time. `off` = short captions. |
+
+### Pictures and clips
+| Variable | Default | What it does |
+|---|---|---|
+| `VISUAL_MODE` | `ai` | `stock` = free stock clips instead of AI pictures. It has no effect on the Madhubani painting, which always uses AI pictures. |
+| `GEMINI_IMAGE_MODEL` | empty | A fixed Gemini picture model (paid tier only). Empty = the newest. |
+| `CF_WAIT_MIN` | Entertainment Short `75`, else `0` | When Cloudflare's free pictures are used up: minutes a run waits for new ones before it takes AI Horde's. Set to `0` = it never asks again. |
+| `CF_FILM_BUDGET` | `0` | Entertainment: most neurons (Cloudflare's unit, 100-160 a picture) a film may use. `0` = no limit; with `FILM_DAY_SHORTS=1` the default is `2000`. |
+| `CLAUDE_VISION` | `1` | In the paid tier Claude also checks the pictures. `0` = only the free Gemini models do. |
+| `ACTION_CLIPS` | Short `3`, film `4` | Entertainment: scenes per video that become a short moving clip. `0` = none. |
+| `CLIP_CHECK` | `1` | Moving clips are checked, and broken ones left out. `0` = off. |
+| `VIDU_BUDGET_USD` | `25` | Most the paid clips of both channels may cost in a month, in US dollars. `0` = no paid clips. |
+| `VIDU_MODEL` | `seedance2_mini` | The AI model for the paid clips (`VIDU_API_KEY`). |
+| `I2V_ON` | empty | `1` = use the Magic Hour key `I2V_API_KEY` for clips. Empty = not used. |
+| `I2V_MODEL` | `minimax-h3` | The AI model for the Magic Hour clips. |
+| `SHORT_THUMB_PICTURE` | `0` | Entertainment: `1` = a Short's cover gets its own picture. `0` = the cover is made from the first scene. |
+
+### Voice and sound
+| Variable | Default | What it does |
+|---|---|---|
+| `NARRATION` | `clone` | `clone` = your cloned voice. `record` = you record each video. `optional` = the same, but silent without a recording. `off` = silent videos. |
+| `NARRATION_LANGUAGE` | `Hindi` | Language of the Entertainment channel. |
+| `TECH_NARRATION_LANGUAGE` | `English` | Language of the Tech channel. |
+| `TECH_NARRATOR_VOICE` | `own` | `own` = your voice. `stock` = the voice model's own American voice. |
+| `CHARACTER_VOICES` | `own` | Entertainment: characters speak in your voice, slightly shifted. `stock` = other AI voices. `off` = the narrator tells everything. |
+| `VOICE_AHEAD` | `3` | Only with `NARRATION=record` or `optional`: scripts kept ready for you to record. |
+| `VOICE_CFG` | empty = `0.3` | 0 to 1. Higher = closer to the way you speak in the sample. |
+| `VOICE_EXAGGERATION` | empty = `0.75` | 0.25 to 1. Higher = more expressive, but less steady. |
+| `VOICE_TEMPERATURE` | empty = `0.9` | Lower = calmer and more even, higher = livelier. |
+| `VOICE_LENGTH_CHECK` | `1` | A line much shorter or longer than its text needs is spoken again. `0` = only very wrong ones. |
+| `VOICE_PITCH_TAKES` | empty = `2` | How many more times a line that is far too high or low is spoken again. `0` = off. |
+| `KEEP_VOICE` | `1` | Lines already spoken by a failed run are used by the next try. `0` = off. |
+| `VOICE_MODEL_REV` | empty | The version of the voice model. Empty = one fixed version, so the voice never changes by itself. `main` = always the newest. |
+| `MUSIC_SOURCE` | `library` | `library` = royalty-free recordings with credit. `score` = music composed in code. |
+| `SOUND_FX` | `0` | Entertainment: `1` = one sound effect per scene (needs `FREESOUND_API_KEY`). `0` = only voice and music. |
+| `AMBIENCE` | `0` | `1` = also the sound of the place, such as rain or a market (needs `SOUND_FX=1`). |
+
+### Text, titles and covers
+| Variable | Default | What it does |
+|---|---|---|
+| `FORMAT_MIX` | `1` | Each channel's own three genres for new Short ideas. `0` = the earlier mix of many genres and series. |
+| `REPEAT_CHECK` | `1` | Ideas too close to a recent video are passed over. `0` = off. |
+| `NEWS_ARTICLE` | `1` | The Tech news Short is written from the whole article. `0` = from its headline only. |
+| `HOOK_CHECK` | `1` | The first two seconds of a Short are judged and improved. `0` = off. |
+| `TITLE_CHECK` | `1` | Three titles are written and the best one is kept. `0` = the first title stays, unless it breaks a rule. |
+| `COVER_LANGUAGE` | empty = `hindi` | Language of the words on Hindi covers. `english` = English. |
+| `SHORTS_COVER` | `1` | The cover of a Short is set after YouTube has processed the video. `0` = off; YouTube then shows a picture from the middle. |
+| `HINGLISH_TITLES` | `1` | Phones set to English see the Hindi title in Latin letters. `0` = an English translation. |
+| `YT_LANGUAGES` | empty | Entertainment: languages of extra titles, e.g. `en,es`. Empty = what suits the voice. `0` = none. |
+| `TECH_YT_LANGUAGES` | empty | The same for Tech. Empty = none. |
+| `CHANNEL_NAME` | `DiscoveryMosti` | The Entertainment channel's name in texts, tags and on a film's cards. |
+| `TECH_CHANNEL_NAME` | `Discovery Mosti TECH` | The same for Tech; also the name in the notebook of a deep dive. |
+| `CHANNEL_HASHTAG` | `#DiscoveryMosti` | Hashtag in every Entertainment description. |
+| `TECH_CHANNEL_HASHTAG` | `#DiscoveryMostiTECH` | Hashtag in every Tech description. |
+| `WATERMARK` | `DiscoveryMosti` | The name on the painted frame (or on the picture). `0` = no name. |
+| `TECH_WATERMARK` | `DiscoveryMosti TECH` | The name on the Tech Shorts. `0` = no name. |
+| `YT_CATEGORY` | empty | YouTube category number for both channels. Empty = 24 (Entertainment) and 28 (Science & Technology). |
+
+### Writers and money
+| Variable | Default | What it does |
+|---|---|---|
+| `AI_TIER` | `auto` | `free` = never pay. `paid` = paid AI now, within the limits below. `auto` = paid only once the channel earns. |
+| `FREE_ONLY` | empty | `true` = emergency switch: everything free, whatever else is set. |
+| `PAID_UNTIL` | empty | Last day for paid AI, as year-month-day, e.g. `2027-01-16`. Empty = no last day. |
+| `PAID_BUDGET_USD` | `85` | Most the paid AI may cost in a calendar month, in US dollars. |
+| `PAID_CREDIT_USD` | `165` | Most Claude may cost in all months together (the size of your credit). |
+| `PAID_MIN_REVENUE_USD` | `20` | With `AI_TIER=auto`: YouTube earnings of the last 28 days from which paid AI is used. |
+| `PAID_HEAVY` | `1` | Claude does every text step. `0` = only ideas and screenplays. |
+| `CLAUDE_MODEL` | `claude-opus-5-5` | The Claude model of the paid tier. `claude-fable-5-1` is stronger, but costs about 2.5 times as much. |
+| `CODING_MODEL` | `claude-sonnet-5-5` | The model used with the AIReiter Coding Plan. |
+| `GEMINI_MODEL` | empty | A fixed Gemini text model. Empty = the newest free ones. |
+| `BANK_RESERVE_USD` | `8` | Credit kept for the uploads when screenplays are written ahead. |
+
+### Sharing
+| Variable | Default | What it does |
+|---|---|---|
+| `META_PAGE_NAME` | `DiscoveryMosti` | Name of the Facebook Page to connect for Entertainment. |
+| `TECH_META_PAGE_NAME` | `Discovery Mosti TECH` | Name of the Facebook Page to connect for Tech. |
+| `IG_PUBLIC_COPY` | empty = `1` | Instagram fetches the video from a public copy on this repo's release page, deleted again after some minutes. `0` = it is sent directly. |
+| `SOCIAL_TEASERS` | empty = `1` | How many of a film's teasers also go to Instagram and Facebook. `0` = none. |
 
 ## Copyright-safe by design
-- Visuals: original AI images (Gemini / Cloudflare FLUX / Pollinations), no stock or third-party clips unless AI fails.
-- Quality gate: a video with too many filler scenes is not uploaded (protects monetisation from the low-effort/reused content policy).
-- Music: synthesized in the pipeline (original), or your own royalty-free files in `music/`.
-- AI disclosure: uploads set *altered or synthetic content* when AI visuals are used, as YouTube requires.
-- Custom thumbnails need a phone-verified channel: youtube.com/verify
+- **Pictures:** made by AI or drawn by code for each video. Stock clips are only a last resort; Pixabay and Pexels allow commercial use without a credit. The fonts and icons of the drawings are free to use (licence files in `scripts/diagram`).
+- **Music:** free to use with the credit line, composed in code, or your own.
+- **AI disclosure:** a video with AI pictures is uploaded with YouTube's mark *altered or synthetic content*, as YouTube requires.
+- **Quality gate:** a video with too many missing or broken pictures is not uploaded.
+- Your own covers need a phone-verified channel: youtube.com/verify
 
-## Monthly cost: ₹0 / $0 with the current setup
-| Service | Used for | Free allowance | This channel uses | Cost |
+## Monthly cost
+Everything is free except the AI that writes. At the moment (January 2027) Claude writes and checks both channels from an API credit: about $2-3 a day together, until 16 January 2027 (`PAID_UNTIL`). After that day the prepaid Coding Plan (AIReiter) and the free services write, and the credit is not touched any more.
+
+| Service | Used for | Free allowance | These channels use | Cost |
 |---|---|---|---|---|
-| GitHub Actions | rendering + uploading | unlimited minutes on a **public** repo | ~20 min/day + ~40 min/week | free |
-| Gemini API (AI Studio, free tier) | storyboard, SEO title/description/tags | free-tier daily request limits | 1 request/video | free |
-| Cloudflare Workers AI (FLUX) | AI images | 10,000 neurons/day (resets 00:00 UTC) | ~12 images/Short, ~22/film; Sunday has one Short + the film so the day stays inside the allowance | free |
-| YouTube Data API | upload + thumbnail | 10,000 quota units/day | ~1,650 units/video | free |
-| Google Cloud project (OAuth) | sign-in for uploads | free, no billing account needed | n/a | free |
-| Music | original synthesized score | n/a | n/a | free |
-| Meta Graph API | Instagram Reels + Facebook Page | free (rate limits: 50 IG posts/day) | 1-2 posts/day | free |
-| X API (Free tier) | posts with the YouTube link | free write tier (check developer.x.com for the current monthly post cap) | ~2 posts/day | free |
+| GitHub Actions | making and uploading the videos | no limit for a **public** repo | about 5,600 minutes a month | free |
+| Claude | ideas, screenplays, checks, translations | none | about $0.60-1 per Short, $2 per film screenplay | from the credit, within your limits |
+| AIReiter Coding Plan | ideas and screenplays when Claude is off | none | up to its weekly or monthly limit | prepaid |
+| Gemini API (free tier) | checks the pictures, backup writer | a number of requests per day | some requests per video | free |
+| Cloudflare Workers AI (FLUX) | nearly all AI pictures | 10,000 neurons (its unit; a picture takes 100-160) in 24-25 hours | about 15 pictures per Short, 60 per film (almost the whole allowance); none for Tech | free |
+| YouTube Data API, Google sign-in | uploads and covers | about 100 uploads a day; no billing account needed | 3-6 uploads a day | free |
+| Meta Graph API | Instagram and Facebook | 50 Instagram posts in 24 hours | about 2 posts a day per channel | free |
+| Music | library recordings, or composed in code | - | - | free (credit line) |
 
 ### Free AI backups (optional, all free tiers, no card)
-If the main provider is busy or out of free quota, the next one takes over automatically. Add any of these as repository secrets; leave out the ones you don't want.
+If one service is busy or used up, the next one takes over by itself. Add any of these as repository secrets; leave out the ones you don't want.
 
 | Secret | Used for | Where to get it (free) |
 |---|---|---|
-| `GROQ_API_KEY` | story text backup (fast GPT-OSS 120B / Qwen) | console.groq.com → API Keys |
-| `OPENROUTER_API_KEY` | story text (only `:free` models) | openrouter.ai → Keys |
-| `OLLAMA_API_KEY` | story text backup (Ollama's hosted open models: GPT-OSS, Qwen, DeepSeek; the best ones the account offers are picked automatically) | ollama.com → sign in → Settings → Keys |
-| `HF_TOKEN` | images (FLUX, small monthly free credits) | huggingface.co → Settings → Access Tokens (Read) |
-| `TOGETHER_API_KEY` | images (`FLUX.1-schnell-Free`) | api.together.ai → API Keys |
-| `POLLINATIONS_TOKEN` | images and text (daily free allowance; without a token only ~1 image) | pollinations.ai → sign in → API token |
-| `AI_HORDE_KEY` | images: queue priority on AI Horde's free community GPUs (works without a key too) | aihorde.net → Register (free) |
+| `GROQ_API_KEY` | text (fast open models) | console.groq.com → API Keys |
+| `OPENROUTER_API_KEY` | text (only `:free` models) | openrouter.ai → Keys |
+| `OLLAMA_API_KEY` | text (open models hosted by Ollama) | ollama.com → sign in → Settings → Keys |
+| `HF_TOKEN` | pictures (small free monthly credit); more free time for moving clips | huggingface.co → Settings → Access Tokens (Read) |
+| `TOGETHER_API_KEY` | pictures (`FLUX.1-schnell-Free`) | api.together.ai → API Keys |
+| `POLLINATIONS_TOKEN` | pictures and text (without a token only very few pictures) | auth.pollinations.ai → sign in → API token |
+| `AI_HORDE_KEY` | pictures: a better place in AI Horde's queue (works without a key too) | aihorde.net → Register |
 
-Built in, no signup: **Pollinations** text and images, and **Cloudflare text models** (reuse your Cloudflare key, last resort because they share the image allowance). Gemini tries the newest Flash models (the smartest free ones), then Flash-Lite and Gemma 4, each with its own free quota; Gemini 3.1 Pro and Gemini 4 are paid-only, so they are never called.
+- **Order for text:** Claude (paid tier) → AIReiter Coding Plan (ideas and screenplays) → Gemini → Groq → OpenRouter → Ollama → Pollinations → Cloudflare. Of Gemini only the free models are asked: the newest Flash, then Flash-Lite and Gemma, each with its own daily quota.
+- **Order for pictures:** Gemini (only with billing, see below) → Cloudflare **FLUX.2 [klein] 4B** (a film's thumbnail gets the better 9B, about 1,360 neurons) → Hugging Face → Together → Pollinations → **AI Horde** (volunteers' computers; only models whose licence allows commercial use). AI Horde's pictures look a little different, so an Entertainment Short first waits up to 75 minutes for Cloudflare (`CF_WAIT_MIN`).
+- **Order for moving clips:** Magic Hour (`I2V_ON=1`) → AIReiter credit (`VIDU_API_KEY`) → a free Hugging Face service.
 
-Order: text = Gemini → Groq → OpenRouter → Ollama → Pollinations → Cloudflare; images = Cloudflare **FLUX.2 [klein] 4B** (true 9:16 / 16:9 frames; FLUX.1 [schnell] if klein refuses a prompt; the thumbnail, which decides clicks, gets the bigger **FLUX.2 [klein] 9B** - about 1,360 of the 10,000 free daily neurons, versus ~100-160 per 4B scene) → Hugging Face → Together → Pollinations → **AI Horde** (free volunteer GPUs, no signup; every image still missing is sent at once and they run in parallel, Z-Image-Turbo / FLUX.1-schnell / SDXL, commercial-use licences only) → (stock footage if `PIXABAY_API_KEY`/`PEXELS_API_KEY`). Run **Actions → Check free AI providers** to see which ones work.
+Run **Actions → Check free AI providers** to see which keys work.
 
-**Free models only, until the channel earns.** The only paths here that can bill are Claude (writing) and Gemini pictures, and both stay off until the [paid tier](#paid-ai-later-switches-on-by-itself-once-the-channel-earns) switches on, which also needs a paid key or billing that only you can add. Cloudflare's free plan simply stops for the day at its limit (the video waits for tomorrow, nothing is charged), and GitHub, YouTube and Google sign-in are free.
-
-**What would cost money (only if you turn it on):** the paid AI tier below, Cloudflare Workers Paid ($5/month, only if you want more than ~10k neurons/day, e.g. more videos per day), or making the repo **private** (GitHub Free includes 2,000 Actions minutes/month, enough for this; beyond that ~$0.008/min). Never add a payment method you don't intend to use.
+**What can cost money:** only Claude, Gemini pictures and the prepaid services, each within its limit. Cloudflare's free plan stops at its limit and charges nothing (its paid plan costs $5 a month). Making the repo **private** would cost about $20-25 a month: GitHub Free includes 2,000 minutes, then a minute costs about $0.006. Never add a payment method you don't intend to use.
 
 ### Paid AI later: switches on by itself once the channel earns
-`AI_TIER=auto` (the default) keeps every run on the free models. At the start of each run it reads the channel's YouTube earnings for the last 28 days (read-only), and only when they reach `PAID_MIN_REVENUE_USD` (default **20**) does it use the paid models below, the free ones staying as backup. If earnings drop, it goes back to free by itself. Paid use is capped at `PAID_BUDGET_USD` per calendar month (default **85**) and at `PAID_CREDIT_USD` in total over all months (default **165**, the size of a promotional API credit: once it is used, runs are free again for good). While paid, Claude does every text step, not only the stories (`PAID_HEAVY=0` limits it to stories); paid pictures stay under $10 a month: each paid call's estimated cost is written to `spend.txt`, and at the cap the run continues on the free models until the next month. Earnings are never printed or saved, because the Actions logs of a public repository are public.
+`AI_TIER` decides who writes: `free` = never pay. `paid` = paid AI now, within the limits. `auto` (the default) = free until YouTube's earnings of the last 28 days reach `PAID_MIN_REVENUE_USD`, and free again if they drop. The earnings are only read, never printed or saved, because the logs of a public repository are public.
+
+**The limits:** every paid call is written to `spend.txt` with its estimated cost. Paid AI stops for the rest of the month at `PAID_BUDGET_USD`, for good when Claude has cost `PAID_CREDIT_USD` in all, and after the day `PAID_UNTIL`. The next writer in the order above goes on. `FREE_ONLY=true` is the emergency switch.
 
 | Paid model | Does | Needs (only you can add it) | Approx. cost |
 |---|---|---|---|
-| Claude Opus 5.5 | writes the ideas and stories (translations stay free) | `ANTHROPIC_API_KEY` secret with credit | ≈ $0.15–0.30 per video |
-| Gemini image model | draws the scene pictures and the thumbnail | billing on the Google Cloud project of `GEMINI_API_KEY` | ≈ $0.04–0.07 per picture (≈ $0.50–0.80 per Short) |
+| Claude Opus 5.5 | every text step, and checks the pictures | `ANTHROPIC_API_KEY` secret with credit | $0.60-1 per Short, $2 per film screenplay |
+| Gemini image model *(not in use)* | draws the pictures | billing on the Google Cloud project of `GEMINI_API_KEY` | about $0.07 per picture, at most $10 a month |
 
-When the channel is monetized:
 1. Google Cloud console (the project of your YouTube OAuth client) → APIs & Services → Library → enable **YouTube Analytics API**.
-2. Actions → **Connect YouTube channel**, twice as in step 2. The sign-in now also asks to *view monetary YouTube Analytics reports*: allow it.
-3. Add the `ANTHROPIC_API_KEY` secret, and set a monthly spend limit in the Anthropic Console as a second guard. Optional: enable billing for Gemini pictures, with a Google Cloud budget alert.
-4. Run **Actions → Check free AI providers**: the first row shows `AI tier PAID` or why it is still free.
-
-Variables (Settings → Secrets and variables → Actions → **Variables**): `AI_TIER` = `free` (never pay) / `auto` / `paid` (paid models now, within the budget); `PAID_MIN_REVENUE_USD`; `PAID_BUDGET_USD`; `CLAUDE_MODEL` (default `claude-opus-5-5`; `claude-fable-5-1` is Anthropic's most capable model, about 2.5× the price). `FREE_ONLY=true` is an emergency switch that forces free whatever else is set.
+2. Actions → **Connect YouTube channel**, twice as in the setup. The sign-in also asks to *view monetary YouTube Analytics reports*: allow it. (Steps 1 and 2 are needed for `auto`.)
+3. Add the `ANTHROPIC_API_KEY` secret, and set a monthly spend limit in the Anthropic Console as a second guard. Optional: billing for Gemini pictures, with a Google Cloud budget alert.
+4. Run **Actions → Check free AI providers**: the second row shows `AI tier PAID` or `AI tier FREE`, the log above it says why.
 
 ## Good to know
-- **Unverified API project:** YouTube may lock API uploads to *private* until your Google Cloud project passes the [YouTube API audit](https://support.google.com/youtube/contact/yt_api_form). Until then, flip each video to public in YouTube Studio (one click), or submit the audit form.
-- **Quota:** 10,000 units/day; one upload = 1,600, so up to 6/day.
-- **Reused content policy:** YouTube demonetises low-effort mass-produced content. Keep ideas original, check previews, and mix in some hand-made Shorts. Monetisation needs 1,000 subs + 10M Shorts views in 90 days.
-- **Footage credit:** Pixabay and Pexels licences allow commercial use without attribution; the description still says "Footage: Pixabay/Pexels".
-- **Cross-posting:** the same `short.mp4` works on Instagram Reels and TikTok. Download it from Artifacts.
+- **Unverified API project:** YouTube may lock API uploads to *private* until your Google Cloud project passes the [YouTube API audit](https://support.google.com/youtube/contact/yt_api_form). Until then, switch each video to public in YouTube Studio (one click), or send in the audit form. (In January 2027 uploads are public.)
+- **Reused content policy:** YouTube does not pay for low-effort mass-produced videos. Keep ideas original, watch the previews, and mix in some hand-made Shorts. To earn, a channel needs 1,000 subscribers and, in addition, 10 million Shorts views in 90 days or 4,000 hours of watch time on long videos in 12 months.
+- **Other apps:** the same `short.mp4` (in the run's Artifacts) also works on TikTok.

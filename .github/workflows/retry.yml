@@ -37,6 +37,10 @@ jobs:
       - name: How many times has it failed in this window?
         id: count
         run: |
+          # a typing mistake in one of the two settings must not stop the retry: the number in it is used
+          RETRY_MAX=$(grep -oE '[0-9]+' <<< "$RETRY_MAX" | head -1 || true); RETRY_MAX=${RETRY_MAX:-2}
+          RETRY_WAIT_MINUTES=$(grep -oE '[0-9]+' <<< "$RETRY_WAIT_MINUTES" | head -1 || true); RETRY_WAIT_MINUTES=${RETRY_WAIT_MINUTES:-30}
+          echo "minutes=$(( 10#$RETRY_WAIT_MINUTES > 75 ? 75 : 10#$RETRY_WAIT_MINUTES ))" >> "$GITHUB_OUTPUT"
           since=$(date -u -d '4 hours ago' +%Y-%m-%dT%H:%M:%SZ)
           failed=$(gh api -X GET "repos/$REPO/actions/workflows/$WORKFLOW_ID/runs" -f branch=main -f status=failure \
             -f created=">=$since" -f per_page=50 \
@@ -50,7 +54,7 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
       - name: Wait
         if: steps.count.outputs.go == 'true'
-        run: sleep $(( RETRY_WAIT_MINUTES * 60 ))
+        run: sleep $(( ${{ steps.count.outputs.minutes }} * 60 ))
       - name: Start the upload check again
         if: steps.count.outputs.go == 'true'
         run: |

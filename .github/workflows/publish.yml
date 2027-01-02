@@ -8,10 +8,10 @@ on:
     # several tries an hour apart. scripts/due.py lets the first one that runs make the video and
     # the rest stop within seconds: one video per window. The windows are in INDIA time (the
     # audience of this channel); cron itself is always UTC (IST = UTC+5:30):
-    #   Shorts, daily: 11:00-15:00 IST and 18:00-22:00 IST. Weekly film: Sunday 14:00-18:00 IST.
+    #   Shorts, daily: 11:00-15:00 IST and 18:00-22:00 IST. Films: Wednesday and Sunday 14:00-18:00 IST.
     - cron: "40 5-8 * * *"     # 11:10, 12:10, 13:10, 14:10 IST
     - cron: "40 12-15 * * *"   # 18:10, 19:10, 20:10, 21:10 IST
-    - cron: "50 8-11 * * 0"    # Sunday 14:20, 15:20, 16:20, 17:20 IST (film)
+    - cron: "50 8-11 * * 0,3"  # Wednesday and Sunday 14:20, 15:20, 16:20, 17:20 IST (film)
   # optional exact timer: any free cron service can POST a "publish-tick" repository_dispatch
   # (see README); it is treated like a scheduled try
   repository_dispatch:
@@ -23,7 +23,7 @@ on:
         type: boolean
         default: true
       format:
-        description: "short = daily vertical Short, film = weekly ~3 min short film"
+        description: "short = daily vertical Short, film = narrated film of about 8 minutes"
         type: choice
         options: [short, film]
         default: short
@@ -165,7 +165,7 @@ jobs:
         if: steps.due.outputs.go == 'true'
         # a run that hangs ends as "failed" after this time, so it is tried again (retry.yml) while the window is open
         # (a bank run only writes screenplays and may use the whole time of the job)
-        timeout-minutes: ${{ (inputs.bank_write || '0') != '0' && 330 || steps.due.outputs.format == 'film' && 280 || 200 }}
+        timeout-minutes: ${{ (inputs.bank_write || '0') != '0' && 330 || steps.due.outputs.format == 'film' && 280 || 190 }}
         env:
           PYTHONUNBUFFERED: "1"   # every line gets its own time, and a run stopped from outside keeps its log
           VOICE_PITCH_TAKES: ${{ vars.VOICE_PITCH_TAKES }}  # a line spoken far too high or low is said again; 0 = off
