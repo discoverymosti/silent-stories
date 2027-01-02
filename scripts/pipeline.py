@@ -4840,6 +4840,22 @@ def ass_escape(text: str) -> str:
     return text.replace("\\", "").replace("{", "(").replace("}", ")").replace("\n", " ")
 
 
+LATIN = "Noto Sans"  # the font of English words inside a Hindi line
+
+
+def even_letters(text: str, size: int, whole: str = "") -> str:
+    """English words in a Hindi line in the size of the Hindi letters. The Hindi font has no A-Z; the subtitle engine
+    takes them from another font, and as its "size" is the height of a whole line, they would be half as large again.
+    whole: the text that this line is a part of (an English text keeps its size)."""
+    if "devanagari" not in FONT.lower() or (whole or text).isascii() or not re.search("[A-Za-z]", text):
+        return text
+    try:
+        small = round(size * line_height(_font_file(LATIN, True)) / line_height(_font_file(FONT, True)))
+    except (OSError, KeyError, ZeroDivisionError):
+        return text
+    return re.sub("[A-Za-z]+", lambda m: f"{{\\fn{LATIN}\\fs{small}}}{m[0]}{{\\fn{FONT}\\fs{size}}}", text)
+
+
 CAP_MARGIN = 520  # how far above the bottom edge the captions of a Short sit (cartoon stories: lower, under the characters)
 
 
@@ -4852,6 +4868,8 @@ def write_captions(scenes: list[dict], starts: list[float], ending: str,
     board_y: where that board hides no face (its upper edge, as a share of the height)."""
     dark = ["{\\1c&H0E1218&\\bord0\\shad0}" if b else "" for b in boards]
     side = ["280,280" if b else "0,0" for b in boards]  # margins: the words stay inside the lines of a painted board
+    size = {"Cap": round((72 if FILM else 86) * TEXT_SCALE), "End": round(92 * TEXT_SCALE), "Title": round(96 * TEXT_SCALE),
+            "Pill": round((58 if FILM else 68) * TEXT_SCALE), "PillTop": 54 if FILM else 62, "Sub": 76 if FILM else 98}
     header = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {W}
@@ -4860,12 +4878,12 @@ WrapStyle: 0
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Cap,{FONT},{round((72 if FILM else 86) * TEXT_SCALE)},&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,{SP1},0,1,5,3,2,90,90,{90 if FILM else CAP_MARGIN},1
-Style: End,{FONT},{round(92 * TEXT_SCALE)},&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,{SP1},0,1,6,2,5,110,110,0,1
-Style: Title,{FONT},{round(96 * TEXT_SCALE)},&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,-1,0,0,0,100,100,{SP2},0,1,0,0,5,160,160,0,1
-Style: Pill,{FONT},{round((58 if FILM else 68) * TEXT_SCALE)},&H00141414,&H00141414,&H0033D6FF,&H0033D6FF,-1,0,0,0,100,100,{SP1},0,3,14,0,2,90,90,{90 if FILM else CAP_MARGIN},1
-Style: Sub,{FONT},{76 if FILM else 98},&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,-1,0,0,0,100,100,0,0,1,9,3,2,80,80,{90 if FILM else CAP_MARGIN - 90},1
-Style: PillTop,{FONT},{54 if FILM else 62},&H00141414,&H00141414,&H0033D6FF,&H0033D6FF,-1,0,0,0,100,100,{SP1},0,3,12,0,8,90,90,{190 if FILM else 400},1
+Style: Cap,{FONT},{size["Cap"]},&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,{SP1},0,1,5,3,2,90,90,{90 if FILM else CAP_MARGIN},1
+Style: End,{FONT},{size["End"]},&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,{SP1},0,1,6,2,5,110,110,0,1
+Style: Title,{FONT},{size["Title"]},&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,-1,0,0,0,100,100,{SP2},0,1,0,0,5,160,160,0,1
+Style: Pill,{FONT},{size["Pill"]},&H00141414,&H00141414,&H0033D6FF,&H0033D6FF,-1,0,0,0,100,100,{SP1},0,3,14,0,2,90,90,{90 if FILM else CAP_MARGIN},1
+Style: Sub,{FONT},{size["Sub"]},&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,-1,0,0,0,100,100,0,0,1,9,3,2,80,80,{90 if FILM else CAP_MARGIN - 90},1
+Style: PillTop,{FONT},{size["PillTop"]},&H00141414,&H00141414,&H0033D6FF,&H0033D6FF,-1,0,0,0,100,100,{SP1},0,3,12,0,8,90,90,{190 if FILM else 400},1
 Style: Head,{FONT},{60 if FILM else 74},&H00FFFFFF,&H00FFFFFF,&H1E101010,&H1E101010,-1,0,0,0,100,100,{SP1},0,3,18,0,8,80,80,{60 if FILM else 190},1
 Style: Tag,{FONT},44,&H00B4B4B4,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,4,0,1,3,0,2,90,90,{220 if FILM else 300},1
 
@@ -4874,7 +4892,8 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
     lines = []
     if title:  # film opening card: title, then the channel credit
-        shown = ass_escape(title).replace(": ", ":\\N") if boards[0] else ass_escape(title)  # "A: B" stands in two rows
+        shown = even_letters(ass_escape(title), size["Title"])
+        shown = shown.replace(": ", ":\\N") if boards[0] else shown  # "A: B" stands in two rows
         lines.append(f"Dialogue: 0,{ass_time(0.4)},{ass_time(title_len - 0.2)},Title,,{side[0]},0,,"
                      f"{{\\fad(700,500)}}{dark[0]}{shown}")
         lines.append(f"Dialogue: 0,{ass_time(1.1)},{ass_time(title_len - 0.2)},Tag,,0,0,0,,"
@@ -4895,7 +4914,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                 cap = ""  # the spoken words are on screen instead
             style = ("PillTop" if subtitled(s) else "Pill") if numbered else "Cap"
             if cap:
-                lines.append(f"Dialogue: 0,{ass_time(a)},{ass_time(b)},{style},,0,0,0,,{{{fx}}}{cap}")
+                lines.append(f"Dialogue: 0,{ass_time(a)},{ass_time(b)},{style},,0,0,0,,{{{fx}}}{even_letters(cap, size[style])}")
         if subtitled(s):  # the narration, three words at a time, in step with the voice
             at = t + 0.05 + (VOICE_LEAD if s is scenes[0] else 0.0)
             words, chunks, cur = s["narration"].split(), [], []
@@ -4909,7 +4928,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             for c, w in zip(chunks, weight):
                 dur = s["spoken"] * w / sum(weight)
                 lines.append(f"Dialogue: 0,{ass_time(at)},{ass_time(at + dur)},Sub,,0,0,0,,"
-                             f"{{\\fscx86\\fscy86\\t(0,90,\\fscx100\\fscy100)}}{ass_escape(c)}")
+                             f"{{\\fscx86\\fscy86\\t(0,90,\\fscx100\\fscy100)}}{even_letters(ass_escape(c), size['Sub'], s['narration'])}")
                 at += dur
     lines += progress_dots(scenes, starts, end_start)
     if headline:  # list videos: what the video is, on top from the first frame to the closing line
@@ -4920,7 +4939,9 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         lines += board_lines(ending, end_start + 0.25, end_start + end_len, top=board_y)
         dest.write_text(header + "\n".join(lines) + "\n", encoding="utf-8")
         return
-    lines.append(f"Dialogue: 0,{ass_time(a)},{ass_time(b)},End,,{side[1]},0,,{{\\fad(600,400)}}{dark[1]}{ass_escape(ending)}")
+    shown = even_letters(ass_escape(ending), size["End"])
+    shown = shown.replace(": ", ":\\N") if boards[1] else shown
+    lines.append(f"Dialogue: 0,{ass_time(a)},{ass_time(b)},End,,{side[1]},0,,{{\\fad(600,400)}}{dark[1]}{shown}")
     lines.append(f"Dialogue: 0,{ass_time(a + 0.8)},{ass_time(b)},Tag,,0,0,0,,{{\\fad(600,400)}}{dark[1]}"
                  f"{ass_escape(CHANNEL_NAME.upper())}")
     dest.write_text(header + "\n".join(lines) + "\n", encoding="utf-8")
@@ -4945,10 +4966,12 @@ def board_size(text: str, size: int, smallest: int, most: float) -> tuple[list[s
     board's width and height."""
     try:  # how wide a text is, for each unit of the size (the subtitle engine's size is the height of a whole line)
         from PIL import ImageFont
-        fonts = [(ImageFont.truetype(f, 100), 100 * line_height(f)) for f in (font_file(True, text), font_file(True, "A"))]
-        # the Hindi font has no A-Z: the subtitle engine takes those letters from the other font, where they are wider
-        wide = lambda t: sum(fonts[x[0].isascii() and x[0].isalpha()][0].getlength(x)  # noqa: E731
-                             / fonts[x[0].isascii() and x[0].isalpha()][1] for x in re.findall("[A-Za-z]+|[^A-Za-z]+", t))
+        file = font_file(True, text)
+        mixed = "devanagari" in file.lower()  # the Hindi font has no A-Z: those letters come from LATIN (see even_letters)
+        fonts = [ImageFont.truetype(f, 100) for f in (file, _font_file(LATIN, True) if mixed else file)]
+        per = 100 * line_height(file)
+        wide = lambda t: sum(fonts[x[0].isascii() and x[0].isalpha()].getlength(x)  # noqa: E731
+                             for x in re.findall("[A-Za-z]+|[^A-Za-z]+", t)) / per
     except (ImportError, OSError, KeyError, ZeroDivisionError):
         wide = lambda t: 0.40 * sum(unicodedata.category(c) != "Mn" for c in t)  # noqa: E731
     words = text.split() or [""]
@@ -4961,7 +4984,7 @@ def board_size(text: str, size: int, smallest: int, most: float) -> tuple[list[s
         ways = [[" ".join(words[a:b]) for a, b in zip((0, *cuts), (*cuts, len(words)))]
                 for cuts in combinations(range(1, len(words)), n - 1)]
         long = [max(wide(r) for r in rows) for rows in ways]
-        room = max(1.08 * min(long), most / size)
+        room = max(1.08 * min(long), most / size if smallest < 90 else 0)  # a cover's board stays narrow: it hides less
         return min((breaks(rows), x, rows) for rows, x in zip(ways, long) if x <= room)[2]
     for n in range(1, min(3, len(words)) + 1):
         rows = split(words, n)
@@ -4995,7 +5018,7 @@ def board_lines(text: str, start: float, end: float, size: int = round(84 * TEXT
     return [f"Dialogue: 2,{when}{{{tags}\\1c&HD4EBF7&\\3c&H18120E&\\bord5\\shad0\\p1}}{box(0, 44)}",
             f"Dialogue: 3,{when}{{{tags}\\1a&HFF&\\3c&H2A30B8&\\bord3\\shad0\\p1}}{box(14, 32)}"] + [
             f"Dialogue: 4,{when}{{\\an5\\pos({x:.0f},{y + high / 2 + (n - (len(rows) - 1) / 2) * BOARD_ROW * size:.0f})\\fs{size}"
-            f"\\fad(220,0)\\1c&H18120E&\\bord0\\shad0}}{row}" for n, row in enumerate(rows)]
+            f"\\fad(220,0)\\1c&H18120E&\\bord0\\shad0}}{even_letters(row, size, text)}" for n, row in enumerate(rows)]
 
 
 def progress_dots(scenes: list[dict], starts: list[float], end_start: float) -> list[str]:

@@ -372,6 +372,8 @@ def main() -> int:
                     print(f"  {name}: {(wav.numel() - keep) / model.sr:.1f} s of sound after the last word removed")
                 wav = fade_out(wav[:keep], model.sr)
                 seconds = wav.numel() / model.sr
+                if not (abs(wav.numpy()) > 0.01).any():  # silent from end to end: it counts as 0 seconds, so the line is
+                    seconds = 0.0  # said again; such a take stops the video, and is never kept for the next try
                 shortest, longest = ((0.3 * expected, 1.2 * expected + 0.3) if character else
                                      (0.75 * normal, 1.4 * slow + 0.8) if normal else (0.45 * expected, 1.6 * expected + 0.8))
                 # a narration take that ran on for more than 2.5 s after its last word had lost its way
