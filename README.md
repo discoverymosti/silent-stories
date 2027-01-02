@@ -346,7 +346,7 @@ Nothing has to be set: each variable has a working default. Change one in the re
 | `SOCIAL_TEASERS` | empty = `1` | How many of a film's teasers also go to Instagram and Facebook. `0` = none. |
 
 ## Copyright-safe by design
-- **Pictures:** made by AI or drawn by code for each video. Stock clips are only a last resort; Pixabay and Pexels allow commercial use without a credit. The fonts and icons of the drawings are free to use (licence files in `scripts/diagram`).
+- **Pictures:** made by AI or drawn by code for each video. Stock clips are only a last resort; Pixabay and Pexels allow commercial use without a credit. The fonts and icons of the drawings and the Hindi font are free to use (licence files in `scripts/diagram` and `scripts/fonts`).
 - **Music:** free to use with the credit line, composed in code, or your own.
 - **AI disclosure:** a video with AI pictures is uploaded with YouTube's mark *altered or synthetic content*, as YouTube requires.
 - **Quality gate:** a video with too many missing or broken pictures is not uploaded.

@@ -94,6 +94,7 @@ jobs:
         timeout-minutes: 8
         env:
           DEBIAN_FRONTEND: noninteractive
+          NARRATION_LANGUAGE: ${{ vars.NARRATION_LANGUAGE || 'Hindi' }}
         run: |
           # apt on hosted runners sometimes hangs for 10+ min, so prefer a static build
           FONTS="$HOME/fonts"; mkdir -p "$FONTS" "$HOME/ffmpeg"
@@ -112,14 +113,10 @@ jobs:
               "https://raw.githubusercontent.com/notofonts/notofonts.github.io/main/fonts/NotoSans/hinted/ttf/NotoSans-$f.ttf" \
               || rm -f "$FONTS/NotoSans-$f.ttf"
           done
-          # Hindi captions: Noto Sans Devanagari (it has Latin letters too)
-          for f in Regular Bold; do
-            curl -fsSL --retry 3 --max-time 60 -o "$FONTS/NotoSansDevanagari-$f.ttf" \
-              "https://raw.githubusercontent.com/notofonts/notofonts.github.io/main/fonts/NotoSansDevanagari/hinted/ttf/NotoSansDevanagari-$f.ttf" \
-              || rm -f "$FONTS/NotoSansDevanagari-$f.ttf"
-          done
+          # Hindi captions: this font is kept in the repository. Without it every Hindi word would be an empty box
+          cp scripts/fonts/NotoSansDevanagari-*.ttf "$FONTS/"
           cp /usr/share/fonts/truetype/dejavu/DejaVuSans*.ttf "$FONTS/" 2>/dev/null || true
-          if [ ! -s "$FONTS/NotoSans-Bold.ttf" ]; then
+          if [ ! -s "$FONTS/NotoSans-Bold.ttf" ] && [ "${NARRATION_LANGUAGE,,}" != "hindi" ]; then
             echo "Noto Sans unavailable, captions use DejaVu Sans"; echo "CAPTION_FONT=DejaVu Sans" >> "$GITHUB_ENV"
           fi
           echo "FONTS_DIR=$FONTS" >> "$GITHUB_ENV"

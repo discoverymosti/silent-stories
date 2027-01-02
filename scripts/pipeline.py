@@ -931,7 +931,14 @@ def add_tech_news() -> None:
                     return
             except ValueError:
                 pass
+    # a story that failed as often as STORY_TRIES allows leaves the queue, where it would keep out all news after it
+    failed = {idea for idea, n in failed_tries().items() if n >= STORY_TRIES > 0 and idea.startswith("Tech news:")}
+    log += "\n".join(failed)  # (and is not picked again)
     queue = STORIES.read_text(encoding="utf-8")
+    kept = [x for x in queue.splitlines(keepends=True) if "|" not in x or x.split("|", 1)[1].strip() not in failed]
+    if len(kept) < len(queue.splitlines()):
+        queue = "".join(kept)
+        STORIES.write_text(queue, encoding="utf-8")
     if "| Tech news:" in queue:
         return
     try:
@@ -6944,6 +6951,7 @@ def _http_status(e: Exception) -> int | None:
 
 
 def upload(video: Path, thumb: Path, meta: dict) -> str:
+    from http.client import HTTPException  # an answer that is cut off half-way: the video itself has arrived
     from google.auth.exceptions import RefreshError, TransportError
     from googleapiclient.errors import HttpError
     from googleapiclient.http import MediaFileUpload
@@ -6955,7 +6963,7 @@ def upload(video: Path, thumb: Path, meta: dict) -> str:
         for n in range(1, 10):
             try:
                 return call()
-            except (HttpError, OSError, HttpLib2Error, TransportError, RefreshError) as e:
+            except (HttpError, OSError, HTTPException, HttpLib2Error, TransportError, RefreshError) as e:
                 status = _http_status(e)
                 if n == 9 or (status is not None and status < 500) or (isinstance(e, RefreshError) and not e.retryable):
                     raise

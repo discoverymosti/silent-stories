@@ -112,6 +112,8 @@ def main() -> int:
         if not ok:
             check(False, f"{f.relative_to(ROOT)} compiles")
     check(not problems, "every script compiles")
+    fonts = [ROOT / f"scripts/fonts/NotoSansDevanagari-{x}.ttf" for x in ("Regular", "Bold")]
+    check(all(f.is_file() and f.stat().st_size > 99_000 for f in fonts), "the Hindi font is in place")
     for env in ({}, {"TECH": "1", "CHANNEL": "tech", "DIAGRAMS": "1"}, {"VIDEO_FORMAT": "film"}):
         r = subprocess.run([sys.executable, "-c", "import sys; sys.argv=['pipeline.py']; import pipeline"],
                            cwd=ROOT / "scripts", env={**os.environ, **env}, capture_output=True, text=True, timeout=120)
