@@ -1,17 +1,18 @@
 {
  "v": 3,
- "date": "2026-12-30",
+ "date": "2027-01-02",
  "videos": 45,
  "lessons": [
-  "Do put an exact name, version or figure in the title, like a model number or measured value, instead of a generic description.",
-  "Avoid vague teaser words like 'secret', 'hidden', 'cylinder' or 'black dots' that hide what the video actually covers.",
-  "Do frame the title as a clear contrast or verdict, such as 'X beats Y' or 'does this, not that'.",
-  "Do open the script by stating the specific claim in plain words within the first sentence, then explain it."
+  "Do put the exact, searchable name of the subject (term, version, model, spec) in the title's first words.",
+  "Do name real numbers in the title and first line when the video compares values, such as two specs or a range.",
+  "Avoid teaser words like secret, hidden or clever in place of saying plainly what the video explains.",
+  "Avoid describing the subject by its looks when it has a proper name viewers would search for.",
+  "Do make the first spoken line state the practical result for the viewer: what it lets them do or prevents."
  ],
  "openings": [
-  "a precise number or version name stated in the very first sentence",
-  "a comparison where the smaller-sounding figure turns out to win",
-  "a yes-or-no question about whether something can do more than expected",
-  "a familiar user choice that was quietly ignored or overridden"
+  "a precise name, version or spec stated in the very first words",
+  "a direct yes-or-no question viewers already type into search",
+  "two numbers compared where the surprising one wins",
+  "a concrete consequence for something the viewer already owns"
  ]
 }
