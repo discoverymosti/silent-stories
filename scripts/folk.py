@@ -364,16 +364,21 @@ def _flesh(img: Image.Image) -> np.ndarray:
     return (cb > 77) & (cb < 122) & (cr > 138) & (cr < 180) & (np.hypot(cb - 128, cr - 128) > 24)
 
 
-def _faces(img: Image.Image) -> list[tuple]:
-    """Where the faces are, as shares of the picture (x0, y0, x1, y1): what the face finder is sure of (faces.py), else
-    (it found nobody: a head from behind, a mask) patches that look like one."""
+def _seen_faces(img: Image.Image) -> list[tuple]:
+    """Everything that may be a face, the surest first: (x0, y0, x1, y1, how sure), as shares of the picture (faces.py)."""
     try:
-        found = find_faces(img, 0.45)
+        return find_faces(img, 0.33)
     except Exception as e:  # noqa: BLE001 - never stops a painting
         print(f"  face finder: {' '.join(str(e).split())[:100]}")
-        found = []
-    sure = [f[:4] for f in found if f[4] >= 0.6]
-    return sure or [f[:4] for f in found[:1]] or _skin_patches(img)
+        return []
+
+
+def _faces(img: Image.Image, seen: list | None = None) -> list[tuple]:
+    """Where the faces are, as shares of the picture (x0, y0, x1, y1): what the face finder is sure of, else (it found
+    nobody: a head from behind, a mask) patches that look like one."""
+    seen = _seen_faces(img) if seen is None else seen
+    sure = [f[:4] for f in seen if f[4] >= 0.6]
+    return sure or [f[:4] for f in seen[:1] if f[4] >= 0.45] or _skin_patches(img)
 
 
 def _skin_patches(img: Image.Image) -> list[tuple]:
@@ -469,9 +474,11 @@ class Painting:
         self.plain, self.map = plain is not None, plain
         self.colour, self.front, self.motifs, self.onto = CREAM, None, [], []
         rest, wet = _calm(img, near[idx] >= SKIN_FROM) if motifs and not like else (None, None)
-        self.faces = []
+        self.faces, self.heads = [], []
         if rest is not None:
-            self.faces = _faces(img)
+            seen = _seen_faces(img)
+            self.faces = _faces(img, seen)
+            self.heads = [f for f in seen if f[4] >= 0.6 or f[3] - f[1] > 0.1]  # (a large doubtful one: a wide open mouth)
             rest = _no_clothes(rest, self.faces + _skin_patches(img))  # in doubt no flower: it could be a shirt
         if plain is None:
             self.busy = ~rest if rest is not None else np.zeros((img.height // 4, img.width // 4), bool)
@@ -527,6 +534,27 @@ class Painting:
         heads = figure[top:top + max(6, int((low - top) * 0.40))].sum(0).cumsum()
         x = np.searchsorted(heads, heads[-1] * (0.50, 0.25, 0.75)[n % 3]) / figure.shape[1]
         return [float(x), float((top + 0.34 * (low - top)) / figure.shape[0]), 1.35]
+
+    def whole_faces(self, move: str, crop: list) -> list:
+        """The same closer shot, moved a little where the edge of the picture would cut a head in two on the way."""
+        heads = [(max(0.0, a - 0.2 * (c - a)), max(0.0, b - 0.4 * (d - b)), min(1.0, c + 0.2 * (c - a)), min(1.0, d + 0.1 * (d - b)),
+                  min(1.0, (d - b) / 0.05) * (1.0 if sure >= 0.6 else 0.5)) for a, b, c, d, sure in self.heads]
+        if not heads:
+            return crop
+
+        def cost(way: tuple) -> float:
+            (dx, dy, closer), cut, none = way, 0.0, 0.0
+            for k in (0.0, 0.5, 1.0):
+                x, y, z = _camera(move, k, [crop[0] + dx, crop[1] + dy, closer])
+                x0, y0, x1, y1 = x - 0.5 / z, y - 0.5 / z, x + 0.5 / z, y + 0.5 / z
+                parts = [(max(0.0, min(x1, c) - max(x0, a)) * max(0.0, min(y1, d) - max(y0, b)) / ((c - a) * (d - b)), large)
+                         for a, b, c, d, large in heads]
+                cut += sum(large * min(part, 1 - part) for part, large in parts)
+                none += 1 - max(part * large for part, large in parts)  # a shot without any whole face is worse than a cut one
+            return 2 * cut + 1.5 * none + 0.8 * (abs(dx) + abs(dy)) + 0.5 * (crop[2] - closer)
+        ways = [(dx * 0.03, dy * 0.05, closer) for closer in (crop[2], 1 + (crop[2] - 1) * 0.6) for dx in range(-9, 10) for dy in range(-3, 4)]
+        dx, dy, closer = min(ways, key=cost)
+        return [crop[0] + dx, crop[1] + dy, closer]
 
     def hides(self, box: tuple) -> float:
         """What something laid over this part of the painting (x0, y0, x1, y1 as shares of it) would hide: 0 = only
@@ -729,7 +757,7 @@ def scene_video(job: dict) -> None:
         for shot in job["shots"]:
             p, sprites, layers = paintings[shot["picture"]]
             n, crop = max(1, round(shot["seconds"] * fps)), shot.get("crop")
-            crop = p.focus(crop) if isinstance(crop, int) else crop
+            crop = p.whole_faces(shot.get("move") or "zoom_in", p.focus(crop)) if isinstance(crop, int) else crop
             for side in (0, 1):
                 taken[side] = max(taken[side], p.corner(_camera(shot.get("move") or "zoom_in", 0.5, crop), bool(side)))
             moving = clips.get(shot.get("clip")) or []
