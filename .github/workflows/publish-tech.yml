@@ -153,11 +153,14 @@ jobs:
           HOOK_CHECK: ${{ vars.HOOK_CHECK || '1' }}
           TITLE_CHECK: ${{ vars.TITLE_CHECK || '1' }}
           REPEAT_CHECK: ${{ vars.REPEAT_CHECK || '1' }}
+          NEWS_ARTICLE: ${{ vars.NEWS_ARTICLE || '1' }}  # a tech-news Short is written from its article; 0 = headline only
           NEWS_ARTICLE: ${{ vars.NEWS_ARTICLE || '1' }}
           CLAUDE_VISION: ${{ vars.CLAUDE_VISION || '1' }}
           CUSTOM_SCENES: ${{ vars.CUSTOM_SCENES || '3' }}
+          FORMAT_MIX: ${{ vars.FORMAT_MIX || '1' }}  # the channel's own formats (hidden, spec, ai); 0 = the old mix, on both channels
           DIAGRAM_LOOK: ${{ vars.TECH_LOOK || 'notebook' }}
           DIAGRAM_HOST: ${{ vars.TECH_HOST || '1' }}
+          FIRST_PICTURE: ${{ vars.FIRST_PICTURE || '1' }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
@@ -268,11 +271,15 @@ jobs:
       - name: Cross-post to Instagram and Facebook
         if: (inputs.bank_write || '0') == '0' && (success() && steps.due.outputs.go == 'true' && !(github.event_name == 'workflow_dispatch' && inputs.skip_upload && !inputs.only_if_due))
         continue-on-error: true
+        timeout-minutes: 50
         env:
           CHANNEL: tech
           YT_PRIVACY: ${{ vars.YT_PRIVACY || 'public' }}
           META_APP_SECRET: ${{ secrets.META_APP_SECRET }}
-        run: python scripts/crosspost.py
+          GITHUB_TOKEN: ${{ github.token }}
+          # 1 = Instagram fetches the video from a short-lived file on this repository's release page; 0 = sent directly
+          IG_PUBLIC_COPY: ${{ vars.IG_PUBLIC_COPY }}
+        run: python -u scripts/crosspost.py
 
       - name: Keep video as downloadable artifact
         if: (inputs.bank_write || '0') == '0' && (always() && steps.due.outputs.go == 'true')

@@ -165,7 +165,14 @@ jobs:
           REPEAT_CHECK: ${{ vars.REPEAT_CHECK || '1' }}
           CLAUDE_VISION: ${{ vars.CLAUDE_VISION || '1' }}
           TEASERS: ${{ vars.TEASERS }}
+          TEASER_SHOTS: ${{ vars.TEASER_SHOTS || '1' }}
           CHANNEL_HOST: ${{ vars.CHANNEL_HOST || '1' }}
+          # the living Madhubani painting (scripts/folk.py): painted ground and moving flowers, the first picture as an ink
+          # drawing that fills with colour, the painted frame, Rangi sitting on it and speaking. 0 switches one of them off
+          FOLK_PAINT: ${{ vars.FOLK_PAINT || '1' }}
+          FOLK_OPENING: ${{ vars.FOLK_OPENING || '1' }}
+          FOLK_FRAME: ${{ vars.FOLK_FRAME || '1' }}
+          RANGI_ON_FRAME: ${{ vars.RANGI_ON_FRAME || '1' }}
           CUSTOM_SCENES: ${{ vars.CUSTOM_SCENES || '3' }}
           DIAGRAM_LOOK: ${{ vars.DIAGRAM_LOOK || 'neon' }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -198,9 +205,9 @@ jobs:
           # Shorts as detailed AI Madhubani paintings that move (painted key poses, camera moves). MAIN_TOON=1 =
           # simple cartoons drawn by code instead (scripts/diagram/toon.html, painted with a Madhubani skin)
           TOON: ${{ vars.MAIN_TOON || '0' }}
-          # look test: one of each day's two Shorts in this second look until this date (the last day), the looks
-          # swapping time slots daily, to compare views (style_test.txt). STYLE_TEST=0 = off
-          STYLE_TEST: ${{ inputs.look && '0' || vars.STYLE_TEST || 'poster' }}
+          # look test, off since 2 January 2027 (the owner chose Madhubani for every video). STYLE_TEST=poster or real: one of
+          # each day's two Shorts in this second look until STYLE_TEST_UNTIL (the last day), swapping time slots daily
+          STYLE_TEST: ${{ inputs.look && '0' || vars.STYLE_TEST || '0' }}
           STYLE_TEST_UNTIL: ${{ vars.STYLE_TEST_UNTIL || '2027-01-16' }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           AIREITER_CODING_KEY: ${{ secrets.AIREITER_CODING_KEY }}  # empty: stories use ANTHROPIC_API_KEY; VIDU_API_KEY is for video only
@@ -301,6 +308,7 @@ jobs:
       - name: Cross-post to Instagram, Facebook and X
         if: (inputs.bank_write || '0') == '0' && (success() && steps.due.outputs.go == 'true' && !(github.event_name == 'workflow_dispatch' && inputs.skip_upload && !inputs.only_if_due))
         continue-on-error: true
+        timeout-minutes: 50
         env:
           YT_PRIVACY: ${{ vars.YT_PRIVACY || 'public' }}
           META_APP_SECRET: ${{ secrets.META_APP_SECRET }}
@@ -308,7 +316,12 @@ jobs:
           X_API_SECRET: ${{ secrets.X_API_SECRET }}
           X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
           X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}
-        run: python scripts/crosspost.py
+          GITHUB_TOKEN: ${{ github.token }}
+          # 1 = Instagram fetches the video from a short-lived file on this repository's release page; 0 = sent directly
+          IG_PUBLIC_COPY: ${{ vars.IG_PUBLIC_COPY }}
+          # how many of a film's teaser Shorts also go to Instagram and Facebook (empty = 1, 0 = none)
+          SOCIAL_TEASERS: ${{ vars.SOCIAL_TEASERS }}
+        run: python -u scripts/crosspost.py
 
       - name: Keep video as downloadable artifact
         if: (inputs.bank_write || '0') == '0' && (always() && steps.due.outputs.go == 'true')

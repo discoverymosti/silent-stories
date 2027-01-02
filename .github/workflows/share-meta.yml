@@ -27,7 +27,7 @@ on:
         default: false
 
 permissions:
-  contents: read
+  contents: write   # the short-lived copy that Instagram fetches
   actions: read
 
 jobs:
@@ -44,6 +44,9 @@ jobs:
       - name: Share
         env:
           GH_TOKEN: ${{ github.token }}
+          GITHUB_TOKEN: ${{ github.token }}
+          # 1 = Instagram fetches the video from a short-lived file on this repository's release page; 0 = sent directly
+          IG_PUBLIC_COPY: ${{ vars.IG_PUBLIC_COPY }}
           META_APP_SECRET: ${{ secrets.META_APP_SECRET }}
           CHANNEL: ${{ inputs.channel }}
           COUNT: ${{ inputs.videos }}

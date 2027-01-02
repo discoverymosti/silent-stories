@@ -699,17 +699,27 @@ def board(w: int, h: int, dest: Path) -> None:
     im.save(dest)
 
 
-def tall(src: Path, dest: Path, w: int = 768, h: int = 1344) -> None:
-    """A widescreen picture on a tall sheet of its own paper: as a painting it is one vertical picture, with
-    flowers above and below."""
+def tall(src: Path, dest: Path, w: int = 768, h: int = 1344) -> bool:
+    """A widescreen picture on a tall sheet of its own paper, as large as its figures allow: as a painting it is one
+    vertical picture, with flowers above and below. False when the picture has a drawn background (no plain paper)."""
     img = Image.open(src).convert("RGB")
-    plain = _plain_ground(img)
-    paper = np.asarray(img.resize((img.width // 4, img.height // 4), Image.Resampling.BOX), float)[plain[1]].mean(0) if plain else GROUNDS["sun"]
-    k = w * 1.22 / img.width  # a little of both sides is cut off: the figures stand in the middle
+    plain = _plain_ground(img, gaps=False)
+    if plain is None:
+        return False
+    paper = np.asarray(img.resize((img.width // 4, img.height // 4), Image.Resampling.BOX), float)[plain[0]].mean(0)
+    figure = ~plain[0]
+    cols, rows = np.nonzero(figure.mean(0) > 0.03)[0] * 4, np.nonzero(figure.mean(1) > 0.03)[0] * 4
+    if not len(cols) or not len(rows):
+        return False
+    wide, high = cols[-1] + 4 - cols[0], rows[-1] + 4 - rows[0]
+    k = max(w * 1.15 / img.width, min(1.7, w * 1.05 / wide, h * 0.74 / high))  # the figures fill the width, or the height
+    x, y = (cols[0] + wide / 2) * k, (rows[0] + high / 2) * k
     img = img.resize((round(img.width * k), round(img.height * k)), Image.Resampling.LANCZOS)
     sheet = Image.new("RGB", (w, h), tuple(int(v) for v in paper))
-    sheet.paste(img, ((w - img.width) // 2, int((h - img.height) * 0.44)))
+    left = min(0, max(w - img.width, round(w / 2 - x)))  # never a seam of paper beside the picture
+    sheet.paste(img, (left, round(h * 0.47 - y)))
     sheet.save(dest)
+    return True
 
 
 # ---------------------------------------------------------------- the channel's painted frame

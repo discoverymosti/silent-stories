@@ -4,3 +4,9 @@ video_spend.txt merge=union
 done.txt merge=union
 channels/tech/done.txt merge=union
 style_test.txt merge=union
+# the idea queues too: an idea added on github.com while a video was being made stopped the run from recording its
+# upload. A used idea that comes back this way leaves the queue by itself (REPEAT_CHECK)
+stories.txt merge=union
+films.txt merge=union
+channels/tech/stories.txt merge=union
+channels/tech/films.txt merge=union

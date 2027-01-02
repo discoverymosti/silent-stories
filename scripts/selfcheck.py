@@ -6,7 +6,8 @@ reached the channels before. It makes no video, calls no AI and needs no secret.
 2. every workflow file is valid YAML;
 3. every setting (repository variable) the video maker reads is passed to the step that makes the video,
    not only to another step (December 2026: the Tech look was set on the wrong step, so it never arrived);
-4. the code of the drawing engine is valid JavaScript.
+4. the code of the drawing engine is valid JavaScript;
+5. the painting code (scripts/folk.py) finds the plain paper of a picture and paints on it.
 """
 from __future__ import annotations
 
@@ -22,7 +23,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 MAKER = "Make the Short"                                   # the step that runs scripts/pipeline.py
-READERS = ["scripts/pipeline.py", "scripts/clone_voice.py", "scripts/diagram/render.py"]  # what that step runs
+READERS = ["scripts/pipeline.py", "scripts/clone_voice.py", "scripts/diagram/render.py", "scripts/folk.py"]  # what that step runs
 PUBLISH = ["publish.yml", "publish-tech.yml"]
 problems: list[str] = []
 
@@ -38,7 +39,7 @@ def read_names() -> set[str]:
     names: set[str] = set()
     for f in READERS:
         text = (ROOT / f).read_text(encoding="utf-8")
-        names |= set(re.findall(r"""os\.(?:getenv|environ\.get)\(\s*["']([A-Z][A-Z0-9_]+)["']""", text))
+        names |= set(re.findall(r"""(?:os\.(?:getenv|environ\.get)|\b_on)\(\s*["']([A-Z][A-Z0-9_]+)["']""", text))
         names |= set(re.findall(r"""os\.environ\[\s*["']([A-Z][A-Z0-9_]+)["']\s*\]""", text))
     return names
 
@@ -121,6 +122,29 @@ def main() -> int:
         check(r.returncode == 0, f"{f.name} is valid JavaScript")
         if r.returncode:
             print("       " + r.stderr.strip()[:400].replace("\n", "\n       "))
+
+    print("5. living painting")
+    test = """
+import sys
+sys.path.insert(0, 'scripts')
+from PIL import Image, ImageDraw
+import folk
+im = Image.new('RGB', (384, 672), (244, 200, 90)); d = ImageDraw.Draw(im)
+d.rectangle([120, 260, 264, 640], fill=(190, 40, 40), outline=(10, 10, 10), width=5)
+d.ellipse([130, 130, 254, 270], fill=(150, 95, 60), outline=(10, 10, 10), width=5)
+p = folk.Painting(im, 'night', 3)
+assert p.plain and len(p.motifs) > 5, (p.plain, len(p.motifs))
+done = p.still()
+assert done.size == (576, 1008) and done.getpixel((20, 500))[2] > 90, (done.size, done.getpixel((20, 500)))
+busy = Image.effect_noise((8, 14), 120).resize((384, 672), Image.Resampling.NEAREST).convert('RGB')
+assert not folk.Painting(busy, 'night', 3).plain
+assert folk.border(540, 960).getpixel((270, 480))[3] == 0 and folk.parrot(0.6).getbbox()
+print('painted')
+"""
+    r = subprocess.run([sys.executable, "-c", test], cwd=ROOT, capture_output=True, text=True, timeout=180)
+    check("painted" in r.stdout, "the painting code paints")
+    if "painted" not in r.stdout:
+        print("       " + r.stderr.strip()[-400:].replace("\n", "\n       "))
 
     print(f"\n{'PROBLEMS: ' + str(len(problems)) if problems else 'All checks passed.'}")
     for p in problems:

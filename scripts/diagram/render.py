@@ -57,7 +57,8 @@ TEMPLATES = {
     "timeline": '{"type":"timeline","points":[{"when":"1973","label":"max 4 words"}]}'
                 "  - 3 or 4 moments in order",
     "words": '{"type":"words","lines":["MAX 3 WORDS","PER LINE"],"accent":1,"icon":ICON}'
-             "  - 1 to 3 short lines of big type (a hook, a question, a punchline); accent = index of the line in colour",
+             "  - 1 to 3 short lines of big type (a hook, a question, a punchline), at most 16 letters and spaces per line; "
+             "accent = index of the line in colour",
     "meter": '{"type":"meter","value":80,"label":"max 5 words","icon":ICON}'
              "  - a percentage filling a ring",
     "inside": '{"type":"inside","outer":{"icon":ICON,"label":"max 2 words"},"inner":[{"icon":ICON,"label":"max 2 words"}]}'
@@ -65,7 +66,8 @@ TEMPLATES = {
     "grid": '{"type":"grid","icon":ICON,"label":"max 4 words","highlight":true}'
             "  - very many of the same thing (pixels, transistors, users); highlight = one stands out",
 }
-_LIMITS = {"label": 30, "text": 34, "title": 26, "value": 14, "display": 14, "when": 12, "prefix": 4, "suffix": 8, "op": 2}
+# far above what the AI is asked for: the engine makes long text smaller, and a phrase cut in the middle is nonsense
+_LIMITS = {"label": 40, "text": 44, "lines": 40, "layers": 40, "title": 26, "value": 24, "display": 20, "when": 18, "prefix": 10, "suffix": 22, "op": 2}
 
 
 def _icon(name) -> str:
@@ -84,7 +86,8 @@ def _icon(name) -> str:
 
 def _text(v, limit: int) -> str:
     s = " ".join(str(v if v is not None else "").split())
-    return s if len(s) <= limit else s[:limit].rsplit(" ", 1)[0]
+    head = s[:limit + 1].rsplit(" ", 1)  # (+ 1: a word that just fits stays)
+    return s if len(s) <= limit or len(head) < 2 else head[0]  # one long word or number is never cut in the middle
 
 
 def _tidy(o, key: str = ""):
@@ -105,6 +108,20 @@ def clean_spec(spec) -> dict | None:
         return None
     s = _tidy(spec)
     t = s["type"]
+
+    if t in ("stat", "meter"):  # "4.8 GB", "~20%", "$240 a year": the number, and what stands around it
+        v = s.get("value", "")
+        v = str(int(v)) if isinstance(v, float) and v.is_integer() else str(v).strip()
+        m = re.fullmatch(r"([^\d-]{0,10})(-?\d[\d,]*(?:\.\d+)?)\s*([^\d]{0,22})", v)
+        if m:
+            pre, post = str(s.get("prefix") or "").strip(), str(s.get("suffix") or "").strip()
+            s["value"] = m[2]
+            s["prefix"] = pre if m[1].strip().lower() in pre.lower() else f"{pre} {m[1].strip()}".strip()
+            s["suffix"] = post if m[3].strip().lower() in post.lower() else f"{m[3].strip()} {post}".strip()
+            percent = s["suffix"].lower() in ("", "%", "percent") and not re.search(r"[$€£¥₹#]", s["prefix"])
+            if t == "meter" and (s["prefix"] or not percent or not 0 <= float(m[2].replace(",", "")) <= 100):
+                t = s["type"] = "stat"  # the ring can only show 0 to 100 %: anything else is a number as it was written
+                s["suffix"] = "%" if percent else s["suffix"]
 
     def items(key: str, lo: int, hi: int, need: str) -> bool:
         s[key] = [x for x in s.get(key) or [] if isinstance(x, dict) and str(x.get(need, "")).strip()][:hi]
@@ -143,11 +160,9 @@ def clean_spec(spec) -> dict | None:
     if not ok:
         return None
     if t == "words":
-        s["lines"] = [_text(x, 16) for x in s["lines"] if str(x).strip()]
+        s["lines"] = [x for x in s["lines"] if str(x).strip()]
     if t == "layers":
-        s["layers"] = [_text(x, 20) for x in s["layers"] if str(x).strip()]
-    if t in ("hero", "signal", "orbit", "grid") and "label" in s:
-        s["label"] = _text(s["label"], 26)
+        s["layers"] = [x for x in s["layers"] if str(x).strip()]
     s.pop("title", None)  # the pipeline's own captions name the scene
     return s
 
@@ -163,6 +178,9 @@ _BANNED = re.compile(
     r"setTimeout|setInterval|requestAnimationFrame|localStorage|sessionStorage|indexedDB|cookie|Date|performance|"
     r"while|do|async|await|yield|new|this|arguments|debugger|canvas|toDataURL|getImageData|putImageData|"
     r"drawImage|createPattern|console)\b|Math\s*\.\s*random|https?:|\\u|\\x|`")
+_QUOTED = re.compile(r"'(?:[^'\\\n]|\\.)*'|\"(?:[^\"\\\n]|\\.)*\"")
+# in quotes too: names that open a way out when the code looks something up by text, and g['...'] itself
+_BANNED_TEXT = re.compile(r"constructor|prototype|__proto__|canvas|defaultView|ownerDocument|\\u|\\x|https?:|[\w$\])]\[\s*['\"]")
 CUSTOM_MAX = 6000
 
 
@@ -173,7 +191,7 @@ def clean_custom(raw, title: str = "") -> tuple[dict | None, str]:
     code = raw["code"].strip()
     if len(code) > CUSTOM_MAX:
         return None, f"code too long ({len(code)} characters, at most {CUSTOM_MAX})"
-    m = _BANNED.search(code)
+    m = _BANNED.search(_QUOTED.sub("''", code)) or _BANNED_TEXT.search(code)  # a label "Context window" is no code
     if m:
         return None, f"not allowed in the code: {m.group(0)!r}"
     if code.count("g.save()") != code.count("g.restore()"):
@@ -189,7 +207,7 @@ def code_words(code: str) -> list[str]:
     """The texts the code writes on screen: its quoted strings, without colours and fonts."""
     found = re.findall(r"'((?:[^'\\\n]|\\.)*)'|\"((?:[^\"\\\n]|\\.)*)\"", code)
     return [s for s in (a or b for a, b in found)
-            if s.strip() and not re.match(r"^(#[0-9a-fA-F]{3,8}|rgba?\(.*|hsla?\(.*|\d+(px)? .*|center|left|right|round|butt|"
+            if s.strip() and s not in ICONS and not re.match(r"^(#[0-9a-fA-F]{3,8}|rgba?\(.*|hsla?\(.*|(?:\w+ )*\d+px\b.*|center|left|right|round|butt|"
                                           r"middle|top|bottom|alphabetic|lighter|source-over|screen|use strict)$", s.strip())]
 
 
@@ -252,6 +270,7 @@ class Studio:
             self.page.on("pageerror", lambda e: self.errors.append(str(e)))
             self.page.route(re.compile(r"^(https?|wss?|ftp):"), lambda r: r.abort())  # the page never needs the network
             self.page.goto((HERE / "engine.html").as_uri())
+            self.cdp = self.page.context.new_cdp_session(self.page)
             self.page.evaluate("o => setup(o)", {"palette": self.seed % 4, "bg": (self.seed // 4) % 3, "icons": ICONS, "look": self.look, "host": self.host,
                                                  "fonts": _font_urls(self.fonts_dir, self.devanagari)})
         except Exception:
@@ -265,15 +284,27 @@ class Studio:
         finally:
             self._pw.stop()
 
-    def still(self, spec: dict, u: float, d: float, dest: Path, t0: float = 0.0, top: int = 330) -> None:
+    def _frame(self, spec: str, u: float, d: float, t0: float, top: int, q: float = 0.95, fade_at: float = 0.0,
+               bottom: int = 0) -> bytes:
+        """One picture (JPEG) of a scene; spec: its JSON, or the name of a variable of the page that holds it.
+        Drawing code that never returns is stopped after 10 seconds, and the page can draw the next scene."""
+        try:
+            r = self.cdp.send("Runtime.evaluate", {"returnByValue": True, "timeout": 10000, "expression":
+                              f"frame({spec},{u!r},{d!r},{t0!r},{top},{q},{fade_at!r},{bottom})"})
+        except Exception as e:  # noqa: BLE001 - playwright's own error class
+            raise RuntimeError("the code did not finish drawing (a loop that never ends?)" if "terminated" in str(e)
+                               else f"the browser did not draw: {str(e)[:160]}") from e
+        if "value" not in r.get("result", {}):
+            raise RuntimeError(f"no picture: {str(r.get('exceptionDetails'))[:200]}")
+        return base64.b64decode(r["result"]["value"])
+
+    def still(self, spec: dict, u: float, d: float, dest: Path, t0: float = 0.0, top: int = 330, bottom: int = 0) -> None:
         self.page.evaluate("s => prepare(s)", spec)
-        b64 = self.page.evaluate("([s,u,d,t,top]) => frame(s,u,d,t,top,0.95)", [spec, u, d, t0, top])
-        dest.write_bytes(base64.b64decode(b64))
+        dest.write_bytes(self._frame(json.dumps(spec), u, d, t0, top, 0.95, 0.0, bottom))
 
     def _gray(self, spec: dict, u: float, d: float, t0: float, top: int):
         from PIL import Image
-        b64 = self.page.evaluate("([s,u,d,t,top]) => frame(s,u,d,t,top,0.95)", [spec, u, d, t0, top])
-        return Image.open(io.BytesIO(base64.b64decode(b64))).convert("L").resize((270, 480))
+        return Image.open(io.BytesIO(self._frame(json.dumps(spec), u, d, t0, top))).convert("L").resize((270, 480))
 
     def probe(self, spec: dict, seconds: float, t0: float = 0.0, top: int = 330) -> str:
         """Tries a custom scene on a few frames: "" when it draws cleanly, something visible, moving, inside
@@ -323,18 +354,21 @@ class Studio:
         self.errors.clear()
         self.page.evaluate("s => { window.SPEC = s; return prepare(s); }", spec)
         frames = int(round(seconds * fps))
+        span = min(seconds, fade_at + 0.7) if fade_at else seconds  # the last scene plays out before the closing line covers it
         ff = subprocess.Popen(
             ["ffmpeg", "-nostdin", "-hide_banner", "-loglevel", "error", "-y", "-f", "image2pipe", "-c:v", "mjpeg",
              "-framerate", str(fps), "-i", "-", *(enc or ["-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p"]),
              "-frames:v", str(frames), str(dest)], stdin=subprocess.PIPE)
         try:
             for f in range(frames):
-                b64 = self.page.evaluate("([u,d,t,top,fa]) => frame(window.SPEC,u,d,t,top,0.93,fa)", [f / fps, seconds, t0, top, fade_at])
-                ff.stdin.write(base64.b64decode(b64))
-            ff.stdin.close()
+                ff.stdin.write(self._frame("window.SPEC", f / fps, span, t0, top, 0.93, fade_at))
         except BrokenPipeError as e:
             raise RuntimeError("ffmpeg stopped while the scene was being drawn") from e
         finally:
+            try:
+                ff.stdin.close()  # also after an error: otherwise ffmpeg waits 5 minutes for the next picture
+            except OSError:
+                pass
             if ff.wait(timeout=300) != 0:
                 raise RuntimeError(f"ffmpeg could not encode {dest.name}")
         if self.errors:
