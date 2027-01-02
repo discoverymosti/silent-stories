@@ -2722,10 +2722,10 @@ def _full_prompt(sb: dict, scene: dict | str, longest: int | None) -> str:
     elif sb.get("characters"):
         parts.append(f"Characters: {sb['characters']}")
     if scene.get("location") in places:
-        parts.append(f"Location: {_shorter(places[scene['location']], longest)}")
+        parts.append(f"{ART_LOOK.get('place') or 'Location'}: {_shorter(places[scene['location']], longest)}")
     if ART_LOOK.get("ground"):  # a folk painting has no empty sky or blurred background
         parts.append(f"Background: {ART_LOOK['ground']}")
-    if scene.get("lighting"):
+    if scene.get("lighting") and ART_LOOK.get("light") != "":
         parts.append(f"{ART_LOOK.get('light') or 'Lighting'}: {scene['lighting']}")
     shape = "widescreen 16:9" if FILM else "vertical 9:16"
     if ONE_LOOK:

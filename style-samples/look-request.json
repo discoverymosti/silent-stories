@@ -1,19 +1,30 @@
 {
-  "asked": "2027-01-02 a truer Madhubani look",
-  "scenes": [["bank/short/79aa9095cefa.json", 0], ["bank/short/5ebc0297363d.json", 2], ["bank/short/33812d16e9b3.json", 0]],
-  "variants": {
-    "now": {
-      "style": "Madhubani folk painting, bold black ink outlines filled with bright natural colours (vermilion, turmeric yellow, indigo, leaf green), every surface patterned with fine lines, leaves, flowers and fish, flat figures with large expressive eyes, painted on handmade paper",
-      "rule": "Folk painting: every person, animal and object is painted in the Madhubani style with black outlines and patterned fills; nothing looks like a photo, a 3D render or a cartoon.",
-      "ground": "", "light": "Lighting", "scenes": [1]
-    },
-    "rich": {},
-    "profile": {
-      "style": "Traditional Madhubani (Mithila) folk painting from Bihar, painted by hand with a bamboo pen and natural colours on cream handmade paper: completely flat areas of pure vermilion, turmeric yellow, indigo, leaf green and pink, double black ink outlines filled with fine hatching, faces in profile with one huge fish-shaped eye and a long pointed nose, clothes, animals, walls and ground covered in tiny repeated patterns"
-    },
-    "swatch": {
-      "rule": "The whole picture is one flat, densely patterned Mithila painting in exactly the folk style, line work, colours and motifs of the reference image.",
-      "swatch": true, "scenes": [0, 1]
-    }
+ "asked": "2027-01-02 people on plain paper, the background is painted by code",
+ "scenes": [
+  [
+   "bank/short/79aa9095cefa.json",
+   0
+  ],
+  [
+   "bank/short/5ebc0297363d.json",
+   2
+  ],
+  [
+   "bank/short/33812d16e9b3.json",
+   0
+  ]
+ ],
+ "variants": {
+  "plain": {
+   "style": "Traditional Madhubani (Mithila) folk painting from Bihar in black ink and natural colours: figures with bold double black ink outlines, completely flat colours, large fish-shaped eyes, clothes covered in tiny repeated patterns of flowers, dots and stripes",
+   "place": "Beside them, painted flat on the same plain paper, only the few things this place needs",
+   "ground": [
+    "plain flat turmeric yellow paper, completely empty around the figures",
+    "plain flat cream paper, completely empty around the figures",
+    "plain flat deep indigo paper, completely empty around the figures"
+   ],
+   "light": "",
+   "rule": "The whole picture is one flat Mithila painting in black ink line on plain coloured paper"
   }
+ }
 }

@@ -22,7 +22,7 @@ from PIL import Image, ImageDraw  # noqa: E402
 
 OUT = Path("style-samples")
 request = json.loads((OUT / "look-request.json").read_text(encoding="utf-8"))
-live = {"style": p.STYLE, "rule": p.TOON_ONLY, **{k: p.ART_LOOK.get(k) for k in ("ground", "light")}}
+live = {"style": p.STYLE, "rule": p.TOON_ONLY, **{k: p.ART_LOOK.get(k) for k in ("ground", "light", "place")}}
 
 
 def swatch() -> bytes:
@@ -43,9 +43,9 @@ def swatch() -> bytes:
 jobs = []
 for name, texts in request["variants"].items():
     look = {**live, **texts}
-    p.ART_LOOK.update({k: look[k] for k in ("ground", "light")})
     p.TOON_ONLY = look["rule"]
     for n in texts.get("scenes", range(len(request["scenes"]))):
+        p.ART_LOOK.update({k: look[k][n] if isinstance(look[k], list) else look[k] for k in ("ground", "light", "place")})
         file, scene = request["scenes"][n]
         sb = p.realify(json.loads(Path(file).read_text(encoding="utf-8"))["storyboard"])
         sb["style"] = look["style"]
