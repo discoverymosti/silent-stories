@@ -230,10 +230,12 @@ assert done.size == (576, 1008) and done.getpixel((20, 500))[2] > 90, (done.size
 busy = Image.effect_noise((8, 14), 120).resize((384, 672), Image.Resampling.NEAREST).convert('RGB')
 assert not folk.Painting(busy, 'night', 3).plain
 assert folk.border(540, 960).getpixel((270, 480))[3] == 0 and folk.parrot(0.6).getbbox()
+found = sorted(folk._faces(Image.open('style-samples/look-plain-2.jpg')))  # a man and a woman
+assert len(found) == 2 and found[0][1] < 0.25 < 0.3 < found[1][1], found
 print('painted')
 """
     r = subprocess.run([sys.executable, "-c", test], cwd=ROOT, capture_output=True, text=True, timeout=180)
-    check("painted" in r.stdout, "the painting code paints")
+    check("painted" in r.stdout, "the painting code paints and finds the faces")
     if "painted" not in r.stdout:
         print("       " + r.stderr.strip()[-400:].replace("\n", "\n       "))
     test = """

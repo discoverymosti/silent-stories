@@ -30,6 +30,8 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
+from faces import faces as find_faces
+
 INK, CREAM, WHITE = (24, 18, 14), (246, 232, 204), (252, 247, 236)
 RED, MAROON, YELLOW, ORANGE = (200, 52, 32), (142, 30, 34), (236, 170, 40), (228, 112, 38)
 INDIGO, BLUE, GREEN, LEAF, PINK = (36, 54, 118), (62, 108, 166), (58, 118, 56), (138, 170, 82), (222, 106, 136)
@@ -363,8 +365,20 @@ def _flesh(img: Image.Image) -> np.ndarray:
 
 
 def _faces(img: Image.Image) -> list[tuple]:
-    """Where the faces are, as shares of the picture (x0, y0, x1, y1): patches of skin between the ink lines, of a
-    face's size and shape, with the white and the black of eyes in them. A hand now and then counts too."""
+    """Where the faces are, as shares of the picture (x0, y0, x1, y1): what the face finder is sure of (faces.py), else
+    (it found nobody: a head from behind, a mask) patches that look like one."""
+    try:
+        found = find_faces(img, 0.45)
+    except Exception as e:  # noqa: BLE001 - never stops a painting
+        print(f"  face finder: {' '.join(str(e).split())[:100]}")
+        found = []
+    sure = [f[:4] for f in found if f[4] >= 0.6]
+    return sure or [f[:4] for f in found[:1]] or _skin_patches(img)
+
+
+def _skin_patches(img: Image.Image) -> list[tuple]:
+    """Patches of skin between the ink lines, of a face's size and shape, with the white and the black of eyes in them:
+    most faces, but a hand, a fish or a wall now and then too."""
     k = max(2, round(min(img.size) / 256))
     rgb = np.asarray(img, np.float32)
     h, w = rgb.shape[0] // k, rgb.shape[1] // k
@@ -458,7 +472,7 @@ class Painting:
         self.faces = []
         if rest is not None:
             self.faces = _faces(img)
-            rest = _no_clothes(rest, self.faces)
+            rest = _no_clothes(rest, self.faces + _skin_patches(img))  # in doubt no flower: it could be a shirt
         if plain is None:
             self.busy = ~rest if rest is not None else np.zeros((img.height // 4, img.width // 4), bool)
             self.base = _grey(big + grain)
