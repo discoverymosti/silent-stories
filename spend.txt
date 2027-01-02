@@ -331,3 +331,6 @@
 2027-01-02T13:03Z | claude claude-opus-5-5 | 0.0182
 2027-01-02T13:10Z | claude claude-opus-5-5 | 0.0228
 2027-01-02T13:11Z | claude claude-opus-5-5 | 0.0643
+2027-01-02T15:30Z | claude claude-opus-5-5 | 0.1053
+2027-01-02T15:34Z | claude claude-opus-5-5 | 0.5958
+2027-01-02T15:39Z | claude claude-opus-5-5 | 0.0196
