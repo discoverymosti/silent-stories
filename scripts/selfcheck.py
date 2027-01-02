@@ -6,8 +6,10 @@ reached the channels before. It makes no video, calls no AI and needs no secret.
 2. every workflow file is valid YAML;
 3. every setting (repository variable) the video maker reads is passed to the step that makes the video,
    not only to another step (December 2026: the Tech look was set on the wrong step, so it never arrived);
-4. the code of the drawing engine is valid JavaScript;
+4. the code of the drawing engine is valid JavaScript, and it really draws: one Short's diagram, some pages and the
+   cover of a small notebook film (only where the playwright package and a Chrome are installed, as on GitHub);
 5. the painting code (scripts/folk.py) finds the plain paper of a picture and paints on it.
+4 and 5 also print how long a whole film would take on this computer, so a change that makes it slow is seen here first.
 """
 from __future__ import annotations
 
@@ -164,6 +166,52 @@ def main() -> int:
         if r.returncode:
             print("       " + r.stderr.strip()[:400].replace("\n", "\n       "))
 
+    test = """
+import base64, io, sys, tempfile, time
+from pathlib import Path
+sys.path.insert(0, 'scripts/diagram')
+try:
+    import playwright
+except ImportError:
+    raise SystemExit('skip')
+from PIL import Image
+import render as dg
+hero = dg.clean_spec({'type': 'hero', 'icon': 'satellite', 'label': 'flat dish', 'effect': 'pulse', 'mark': 'check'})
+flow = dg.clean_spec({'type': 'flow', 'nodes': [{'icon': 'satellite', 'label': 'sky'}, {'icon': 'wifi', 'label': 'dish'}, {'icon': 'house', 'label': 'home'}]})
+def colours(jpg):
+    return len(Image.open(io.BytesIO(jpg)).convert('RGB').resize((96, 54)).getcolors(6000) or [0] * 6001)
+with tempfile.TemporaryDirectory() as tmp:
+    with dg.Studio(1, look='notebook') as s:
+        s.still(flow, 3.0, 6.0, Path(tmp) / 'a.jpg')
+        assert colours((Path(tmp) / 'a.jpg').read_bytes()) > 40, 'the diagram is empty'
+film = {'title': 'A Test', 'kicker': 'Notebook', 'channel': 'Test', 'ending': 'One line to keep.', 'outro': 'Every week', 'start': 2.0, 'end': 14.0, 'total': 19.0,
+        'pages': [{'heading': 'First', 'scenes': [0]}, {'heading': 'Second', 'scenes': [1]}],
+        'scenes': [{'spec': hero, 'at': 2.0, 'sec': 6.0, 'note': 'Old way: 22,000 miles up', 'icon': 'satellite'},
+                   {'spec': flow, 'at': 8.0, 'sec': 6.0, 'note': 'Three steps to your home', 'icon': 'house'}]}
+with dg.BookStudio(film, 1) as b:
+    spent = []
+    for n, times in ((-1, (0.5, 1.6)), (0, (2.4, 5.0, 7.0)), (1, (8.1, 11.0, 13.0)), (2, (14.6, 18.0))):
+        b._call(f'bookPrepare({n})', 30)
+        for t in times:
+            began = time.time()
+            shot = base64.b64decode(b._call(f'bookShot({t})'))
+            spent.append(time.time() - began)
+            assert colours(shot) > 40, f'the page at {t} s is empty'
+    b.cover('TWO WORDS', 0, Path(tempfile.gettempdir()) / 'selfcheck-cover.jpg')
+    assert not b.errors, b.errors[0]
+print(f'drawn {sorted(spent)[len(spent) // 2] * 1000:.0f}')
+"""
+    r = subprocess.run([sys.executable, "-c", test], cwd=ROOT, capture_output=True, text=True, timeout=180)
+    drawn = re.search(r"drawn (\d+)", r.stdout)
+    if "skip" in r.stderr and not drawn:
+        print("  skip the drawing itself (playwright is not installed here)")
+    else:
+        check(bool(drawn), "the drawing code draws a diagram, the notebook and its cover")
+        if drawn:
+            print(f"       {drawn[1]} ms a picture: a 3 minute deep dive takes about {5000 * int(drawn[1]) / 60000:.0f} min to draw here")
+        else:
+            print("       " + r.stderr.strip()[-400:].replace("\n", "\n       "))
+
     print("5. living painting")
     test = """
 import sys
@@ -186,6 +234,38 @@ print('painted')
     check("painted" in r.stdout, "the painting code paints")
     if "painted" not in r.stdout:
         print("       " + r.stderr.strip()[-400:].replace("\n", "\n       "))
+    test = """
+import sys, time
+sys.path.insert(0, 'scripts')
+from PIL import Image, ImageDraw
+import folk
+class Nowhere:  # instead of ffmpeg, which is not installed here
+    def __init__(self, *a, **k): self.stdin = self
+    def write(self, b): pass
+    def close(self): pass
+    def wait(self): return 0
+folk.subprocess.Popen = Nowhere
+im = Image.new('RGB', (1344, 768), (244, 200, 90)); d = ImageDraw.Draw(im)
+for x in (250, 800):
+    d.rectangle([x, 330, x + 260, 740], fill=(190, 40, 40), outline=(10, 10, 10), width=6)
+    d.ellipse([x + 20, 110, x + 240, 340], fill=(150, 95, 60), outline=(10, 10, 10), width=6)
+import tempfile, os
+with tempfile.TemporaryDirectory() as tmp:
+    im.save(os.path.join(tmp, 'a.png'))
+    job = lambda s: {'dest': os.path.join(tmp, 'a.mp4'), 'w': 1920, 'h': 1080, 'fps': 30, 'enc': [], 'seed': 3,
+                     'shots': [{'picture': os.path.join(tmp, 'a.png'), 'seconds': s, 'move': 'zoom_in', 'crop': None}]}
+    a = time.time(); folk.scene_video(job(0.1)); b = time.time(); folk.scene_video(job(1.1)); c = time.time()
+each = (c - b - (b - a)) / 30
+print(f'speed {b - a - 3 * each:.2f} {each * 1000:.0f}')
+"""
+    r = subprocess.run([sys.executable, "-c", test], cwd=ROOT, capture_output=True, text=True, timeout=180, env={**os.environ, "OMP_NUM_THREADS": "1"})
+    speed = re.search(r"speed (-?[\d.]+) (\d+)", r.stdout)
+    if speed:
+        side_by_side = max(1, min(4, os.cpu_count() or 1))
+        minutes = (60 * float(speed[1]) + 465 * 30 * int(speed[2]) / 1000) / 60 / side_by_side
+        print(f"       {speed[1]} s a picture + {speed[2]} ms a frame: an 8 minute film takes about {minutes:.0f} min to paint here, {side_by_side} scenes at a time")
+    else:
+        print("       speed not measured: " + r.stderr.strip()[-200:])
 
     print(f"\n{'PROBLEMS: ' + str(len(problems)) if problems else 'All checks passed.'}")
     for p in problems:

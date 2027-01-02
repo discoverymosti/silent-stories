@@ -27,6 +27,6 @@ jobs:
           python-version: "3.12"
           cache: pip
       - name: Install what the checks need
-        run: pip install -q -r requirements.txt pyyaml
+        run: pip install -q -r requirements.txt pyyaml "playwright>=1.48"
       - name: Safety check
         run: python scripts/selfcheck.py
