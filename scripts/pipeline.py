@@ -2985,9 +2985,11 @@ def unseat_host(sb: dict, host: dict) -> None:
         s["cast"] = [i for i in ids if i != host["id"]]
         for k in ("image_prompt", "move"):
             parts = re.split(r"(?<=[.;])\s+", str(s.get(k) or ""))
-            left = [x for x in parts if not own.search(x)]
-            if left:  # a picture that is only about him keeps its words
-                s[k] = " ".join(left).rstrip("; ")
+            # a picture that is only about him keeps its words, without the letter of his name in the cast
+            left = [x for x in parts if not own.search(x)] or [
+                own.sub("the small green parrot", x) for x in parts if "perch at the edge" not in x
+                and (k == "image_prompt" or "small green parrot" in s["image_prompt"])]  # no pose of a bird that is not there
+            s[k] = re.sub(r"(?i)\b(?:(?:the|a) )?(?:parrot )?the small green parrot\b", "the small green parrot", " ".join(left)).rstrip("; ")
 
 
 def seat_host(sb: dict, host: dict | None) -> None:
@@ -5604,19 +5606,23 @@ def cover_board(text: str, src: Path, dest: Path, frame: Path) -> bool:
     """The cover in the channel's own style: the words on a painted board, like the boards in the video, where they
     hide the least of the faces. False when it could not be made (the plain way is used then)."""
     try:
-        size, most = round(190 * TEXT_SCALE), W - 2 * (200 if FILM else 130)
-        _, _, wide, high = board_size(" ".join(ass_escape(text).split()), size, 90, most)
-        # low in a film (faces are in the upper half of a wide picture), high on a Short; else wherever a face is free.
-        # The lowest part of a film's cover has YouTube's length label, that of a Short its number of views
-        tops = (H - 96 - high, 96) if FILM else (170, 330, H - 420 - high)
-        sides = (W / 2, edge := wide / 2 + 76, W - edge)
-        painting = _covers.get(str(src))
-
-        def cost(at: tuple) -> float:
-            own = 0.12 * tops.index(at[1]) + (0.06 if at[0] != sides[0] else 0.0)
-            return own + (painting.hides(((at[0] - wide / 2) / W, at[1] / H, (at[0] + wide / 2) / W, (at[1] + high) / H))
-                          if painting else 0.0)
-        at = min(((x, y) for y in tops for x in sides), key=cost)
+        full, line = round(190 * TEXT_SCALE), " ".join(ass_escape(text).split())
+        painting, best = _covers.get(str(src)), None
+        # as large as possible, but a smaller or narrower board comes before a hidden face. Low in a film (faces are in
+        # the upper half of a wide picture), high on a Short; else wherever a face is free. The lowest part of a film's
+        # cover has YouTube's length label, that of a Short its number of views
+        for part, narrow in ((1, 1), (0.85, 1), (0.7, 1), (0.56, 1), (1, 0.55), (0.85, 0.55), (0.7, 0.55), (0.56, 0.55)):
+            size, most = round(full * part), narrow * (W - 2 * (200 if FILM else 130))
+            _, real, wide, high = board_size(line, size, 90, most)
+            tops = (H - 96 - high, 96, (H - high) / 2) if FILM else (170, 330, H - 420 - high, (H - high) / 2)
+            for n, y in enumerate(tops):
+                for x in (W / 2, wide / 2 + 76, W - wide / 2 - 76):
+                    cost = 0.9 * (1 - real / full) + 0.1 * min(n, 2) + (0.06 if x != W / 2 else 0.0)
+                    if painting:
+                        cost += painting.hides(((x - wide / 2) / W, y / H, (x + wide / 2) / W, (y + high) / H))
+                    if best is None or cost < best[0]:
+                        best = (cost, size, most, (x, y))
+        _, size, most, at = best
         words = dest.with_suffix(".ass")
         style = f"Style: End,{FONT},92,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,{SP1},0,1,6,2,5,0,0,0,1"
         words.write_text(f"[Script Info]\nScriptType: v4.00+\nPlayResX: {W}\nPlayResY: {H}\nWrapStyle: 2\n\n[V4+ Styles]\n"
