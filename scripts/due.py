@@ -12,7 +12,10 @@ Writes go=true|false and format=short|film to $GITHUB_OUTPUT.
 """
 from __future__ import annotations
 
+import json
 import os
+import re
+import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -46,7 +49,8 @@ if CHANNEL == "tech":  # Discovery Mosti TECH (English): viewers in the USA, Eas
 # SHORTS_PER_DAY=2 (what the workflows set): a lunchtime and an evening Short every day, also on the
 # channel's film day. SHORTS_PER_DAY=1 keeps only the evening Short, and none on the film day (for when
 # the free picture services have to be spared: they cover about two picture videos a day in all).
-SHORTS_PER_DAY = int(os.getenv("SHORTS_PER_DAY") or 1)
+_per_day = (os.getenv("SHORTS_PER_DAY") or "1").strip()
+SHORTS_PER_DAY = int(_per_day) if _per_day.isdecimal() else 2  # a typing mistake must not stop the uploads
 if SHORTS_PER_DAY < 2:
     film_days = set().union(*(days for _, _, days in WINDOWS["film"]))
     WINDOWS["short"] = [(start, end, days - film_days) for start, end, days in WINDOWS["short"][-1:]]
@@ -97,21 +101,21 @@ def _cron_values(field: str, lo: int, hi: int) -> set[int]:
     return out
 
 
-def planned_time(cron: str, now: datetime) -> datetime | None:
-    """When a scheduled run was meant to start. GitHub has been starting scheduled runs 4-5+ hours
-    late (Oct 2026), so a late try must count for the window it was planned for, not the one it
-    lands in. Supports the 'M H * * DOW' crons used in publish.yml."""
+def planned_times(cron: str, now: datetime) -> list[datetime]:
+    """When a scheduled run was meant to start, newest first. GitHub has been starting scheduled runs 4-5+
+    hours late (Oct 2026), so a late try must count for the window it was planned for, not the one it lands
+    in. A line has several tries a day and GitHub starts only one of them, so every try of the newest day
+    counts: in American summer time the line's last try lies after the window has closed.
+    Supports the 'M H * * DOW' crons used in publish.yml."""
     try:
         minute, hours, _, _, dows = cron.split()
         hour_set, dow_set = _cron_values(hours, 0, 23), _cron_values(dows, 0, 6)
         t = now.replace(minute=int(minute), second=0, microsecond=0)
     except (ValueError, AttributeError):
-        return None
-    for back in range(0, 30):  # the latest matching time in the last 30 hours
-        c = t - timedelta(hours=back)
-        if c <= now and c.hour in hour_set and (c.weekday() + 1) % 7 in dow_set:
-            return c
-    return None
+        return []
+    tries = [t - timedelta(hours=back) for back in range(0, 30)]  # the matching times in the last 30 hours
+    tries = [c for c in tries if c <= now and c.hour in hour_set and (c.weekday() + 1) % 7 in dow_set]
+    return [c for c in tries if c.astimezone(TZ).date() == tries[0].astimezone(TZ).date()]
 
 
 def decide(now: datetime, event: str, manual_format: str, schedule: str = "",
@@ -119,16 +123,15 @@ def decide(now: datetime, event: str, manual_format: str, schedule: str = "",
     if event not in ("schedule", "repository_dispatch") and not only_if_due:
         return True, manual_format or "short", "manual run"
     current = due_at(now, now)
-    planned = planned_time(schedule, now) if event == "schedule" else None
-    if planned is None or now - planned <= timedelta(minutes=30):
+    planned = planned_times(schedule, now) if event == "schedule" else []
+    if not planned or now - planned[0] <= timedelta(minutes=30):
         return current
     # a run that GitHub started hours late: a long video it was planned for still comes first; then the
     # window that is open NOW (January 2027: late runs counted as the lunchtime Short, went up in the
     # evening and so filled the evening's place too: one Short a day instead of two); then its own window
-    late = due_at(planned, now)
-    if late[0] and late[1] == "film":
-        return late
-    return current if current[0] else late
+    late = [due_at(p, now) for p in planned]
+    film = next((x for x in late if x[0] and x[1] == "film"), None)
+    return film or (current if current[0] else next((x for x in late if x[0]), late[0]))
 
 
 def due_at(when: datetime, now: datetime) -> tuple[bool, str, str]:
@@ -149,12 +152,62 @@ def due_at(when: datetime, now: datetime) -> tuple[bool, str, str]:
     return False, "short", f"nothing due (outside a window, or this window's video is already up{late})"
 
 
+def recover(now: datetime) -> str:
+    """A video that is up but could not be saved in done.txt (its run's step "Update story queue" failed) would be made
+    and uploaded again. Its line is read back from that run's log and its idea leaves the queue; the next video's own
+    save step keeps both. Returns the run's address if its log can't be read yet: then nothing is made for now (at
+    most 6 hours). Any other trouble changes nothing. SAVE_CHECK=0 = off."""
+    repo, token = os.getenv("GITHUB_REPOSITORY"), os.getenv("GH_TOKEN")
+    if not (repo and token) or (os.getenv("SAVE_CHECK") or "1").strip() == "0":
+        return ""
+
+    def get(path: str) -> str:
+        req = urllib.request.Request(f"https://api.github.com/repos/{repo}/actions/{path}",
+                                     headers={"Accept": "application/vnd.github+json"})
+        req.add_unredirected_header("Authorization", f"Bearer {token}")  # never sent on to the log's storage address
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return r.read().decode("utf-8", "replace")
+
+    try:
+        workflow = "publish.yml" if CHANNEL == "main" else f"publish-{CHANNEL}.yml"
+        since, fresh = ((now - timedelta(hours=h)).strftime("%Y-%m-%dT%H:%M:%SZ") for h in (30, 6))
+        runs = json.loads(get(f"workflows/{workflow}/runs?branch=main&status=failure&per_page=20&created=%3E%3D{since}"))
+        for run in runs["workflow_runs"]:
+            job = json.loads(get(f"runs/{run['id']}/jobs"))["jobs"][0]
+            steps = {s["name"]: s["conclusion"] for s in job["steps"]}
+            if steps.get("Update story queue") != "failure" or run["display_title"].startswith("Preview only"):
+                continue
+            try:
+                log = get(f"jobs/{job['id']}/logs")
+            except OSError:
+                if steps.get("Make the Short") == "success" and run["created_at"] >= fresh:
+                    return run["html_url"]
+                continue
+            up = re.search(r"^(\S{16})\S* Uploaded as \w+: (https://(youtu\.be|youtube\.com/shorts)/\S{11})\s*$", log, re.M)
+            ideas = re.findall(r"^\S+Z \[(?!notice\])[a-z-]+\] (.+?)\s*$", log[:up.start()], re.M) if up else []
+            done = DONE.read_text(encoding="utf-8")
+            if not ideas or up[2] in done:
+                continue
+            fmt = "film" if up[3] == "youtu.be" else "short"
+            queue = CH_DIR / ("films.txt" if fmt == "film" else "stories.txt")
+            kept = [line for line in queue.read_text(encoding="utf-8").splitlines() if ideas[-1] not in line]
+            queue.write_text("\n".join(kept).rstrip() + "\n", encoding="utf-8")
+            DONE.write_text(done.rstrip("\n") + f"\n{ideas[-1]} | {up[2]} | {up[1]}Z | {fmt}\n", encoding="utf-8")
+            print(f"::warning title=Upload not recorded::{up[2]} was missing in done.txt, read back from {run['html_url']}")
+    except Exception as e:  # noqa: BLE001 - this check must never stop an upload
+        print(f"could not check whether the last upload was saved ({type(e).__name__}); going on")
+    return ""
+
+
 def main() -> None:
     if not (CH_DIR / "yt_token.enc").exists() and not os.getenv("YT_REFRESH_TOKEN"):
         go, fmt, why = False, "short", f"the {CHANNEL} YouTube channel is not connected yet (Connect YouTube channel)"
     else:
+        lost = recover(datetime.now(timezone.utc))
         go, fmt, why = decide(datetime.now(timezone.utc), os.getenv("EVENT", ""), os.getenv("MANUAL_FORMAT", ""),
                               os.getenv("SCHEDULE", ""), os.getenv("ONLY_IF_DUE", "").lower() == "true")
+        if lost and go and why != "manual run":
+            go, why = False, f"the last video is not saved in done.txt and its log can't be read yet: {lost}"
     print(f"{'GO' if go else 'SKIP'}: {why}")
     if os.getenv("GITHUB_OUTPUT"):
         with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:

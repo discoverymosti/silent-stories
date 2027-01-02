@@ -43,10 +43,11 @@ on:
 
 permissions:
   contents: write
+  actions: read  # due.py reads back an upload that could not be saved
 
 concurrency:
-  # a bank run (screenplays written ahead, no video) never holds up the uploads
-  group: ${{ (inputs.bank_write || '0') != '0' && format('bank-{0}-{1}', github.workflow, inputs.format) || 'publish-tech' }}
+  # a bank run (screenplays written ahead, no video) and a preview never hold up, or cancel, an upload
+  group: ${{ (inputs.bank_write || '0') != '0' && format('bank-{0}-{1}', github.workflow, inputs.format) || inputs.skip_upload && !inputs.only_if_due && format('preview-{0}-{1}', github.workflow, github.ref_name) || 'publish-tech' }}
   cancel-in-progress: false
 
 jobs:
@@ -68,6 +69,8 @@ jobs:
           SCHEDULE: ${{ github.event.schedule }}
           MANUAL_FORMAT: ${{ inputs.format }}
           ONLY_IF_DUE: ${{ inputs.only_if_due }}
+          GH_TOKEN: ${{ github.token }}
+          SAVE_CHECK: ${{ vars.SAVE_CHECK || '1' }}  # 0 = never read an unsaved upload back from the log
           SHORTS_PER_DAY: ${{ vars.SHORTS_PER_DAY || '2' }}
           FILM_DAY_SHORTS: ${{ vars.FILM_DAY_SHORTS || '0' }}
           SHORT_SECONDS: ${{ vars.SHORT_SECONDS || '55' }}
@@ -140,6 +143,9 @@ jobs:
 
       - name: Make the Short
         if: steps.due.outputs.go == 'true'
+        # a run that hangs ends as "failed" after this time, so it is tried again (retry.yml) while the window is open
+        # (a bank run only writes screenplays and may use the whole time of the job)
+        timeout-minutes: ${{ (inputs.bank_write || '0') != '0' && 150 || steps.due.outputs.format == 'film' && 120 || 90 }}
         env:
           # switches the video maker reads (they are also on the 'Is a video due?' step for due.py)
           FILM_DAY_SHORTS: ${{ vars.FILM_DAY_SHORTS || '0' }}
@@ -196,6 +202,8 @@ jobs:
           CF_WAIT_MIN: ${{ vars.CF_WAIT_MIN }}
           CLIP_CHECK: ${{ vars.CLIP_CHECK }}
           VIDEO_FORMAT: ${{ steps.due.outputs.format }}
+          YT_LANGUAGES: ${{ vars.YT_LANGUAGES || 'es,pt,hi,id,ar,fr,de,ja' }}  # translated titles and descriptions; 0 = none
+          YT_CATEGORY: ${{ vars.YT_CATEGORY }}  # empty: 24 Entertainment / 28 Science & Technology
           WATERMARK: ${{ vars.TECH_WATERMARK || 'DiscoveryMosti TECH' }}
           AI_TIER: ${{ vars.AI_TIER || 'auto' }}
           PAID_UNTIL: ${{ vars.PAID_UNTIL }}
@@ -243,8 +251,19 @@ jobs:
           # screenplays written ahead: the one just used is removed from bank/
           for d in bank channels/tech/bank; do if [ -e "$d" ] || git ls-files --error-unmatch "$d" >/dev/null 2>&1; then git add -A -- "$d"; fi; done
           git diff --cached --quiet || git commit -m "chore: TECH published next story [skip ci]"
-          # someone may have edited the queue on github.com during the run
-          for i in 1 2 3 4 5; do git pull --rebase --autostash -q && git push && exit 0; git rebase --abort 2>/dev/null; sleep $((i * 5)); done; exit 1
+          # someone may have edited the queue on github.com, or merged a pull request, during the run. Where both
+          # changed the same lines, this run's version wins (-X theirs): an upload must always be recorded, or it
+          # is made and uploaded again. About 15 minutes of tries, for the times GitHub itself has trouble
+          save() {
+            git pull --rebase --autostash -q -X theirs || {
+              # a file changed on one side and deleted on the other: take it as it is now
+              git diff --name-only --diff-filter=U -z | xargs -0r git add -A -- && git -c core.editor=true rebase --continue \
+                || { git rebase --abort 2>/dev/null; return 1; }
+            }
+            git push -q
+          }
+          for i in 1 2 3 4 5 6 7 8 9; do if save; then exit 0; fi; sleep $((i * 20)); done
+          echo "::error title=Not recorded::the video may be up, but could not be written to done.txt"; exit 1
 
       - name: Cross-post to Instagram and Facebook
         if: (inputs.bank_write || '0') == '0' && (success() && steps.due.outputs.go == 'true' && !(github.event_name == 'workflow_dispatch' && inputs.skip_upload && !inputs.only_if_due))

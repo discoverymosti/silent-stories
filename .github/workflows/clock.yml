@@ -57,6 +57,7 @@ jobs:
           REPO: ${{ github.repository }}
           EVENT: clock
           ONLY_IF_DUE: "true"
+          SAVE_CHECK: ${{ vars.SAVE_CHECK || '1' }}
           SHORTS_PER_DAY: ${{ vars.SHORTS_PER_DAY || '2' }}
           FILM_DAY_SHORTS: ${{ vars.FILM_DAY_SHORTS || '0' }}
         run: |
@@ -66,7 +67,7 @@ jobs:
             grep -q '^go=true' "$out" || return 0
             format=$(sed -n 's/^format=//p' "$out")
             runs="repos/$REPO/actions/workflows/$2/runs"
-            busy=$(gh api -X GET "$runs" -f branch=main -f per_page=20 --jq '[.workflow_runs[] | select(.status != "completed")] | length')
+            busy=$(gh api -X GET "$runs" -f branch=main -f per_page=20 --jq '[.workflow_runs[] | select(.status != "completed" and (.display_title | startswith("Preview only") | not))] | length')
             if [ "$busy" -gt 0 ]; then echo "$1: a run is already going"; return 0; fi
             since=$(date -u -d '4 hours ago' +%Y-%m-%dT%H:%M:%SZ)
             failed=$(gh api -X GET "$runs" -f branch=main -f status=failure -f created=">=$since" --jq '.total_count')

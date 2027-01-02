@@ -80,21 +80,20 @@ def _paper(w: int, h: int, seed: int) -> np.ndarray:
     return ((_noise(w, h, 3, seed + 1) - 0.5) * 9 + (_noise(w, h, 50, seed + 2) - 0.5) * 8)[..., None]
 
 
-def _spread(seeds: list, free: np.ndarray, seen: np.ndarray) -> int:
-    """Marks in `seen` everything free that is connected with the seeds; returns how much."""
+def _spread(seeds: list, free: np.ndarray, seen: np.ndarray) -> list[tuple]:
+    """Marks in `seen` everything free that is connected with the seeds; returns those cells."""
     h, w = free.shape
-    n = 0
     for y, x in seeds:
         seen[y, x] = True
-    stack = list(seeds)
+    stack, cells = list(seeds), []
     while stack:
         y, x = stack.pop()
-        n += 1
+        cells.append((y, x))
         for a, b in ((y + 1, x), (y - 1, x), (y, x + 1), (y, x - 1)):
             if 0 <= a < h and 0 <= b < w and free[a, b] and not seen[a, b]:
                 seen[a, b] = True
                 stack.append((a, b))
-    return n
+    return cells
 
 
 def _hangs_on_edge(free: np.ndarray) -> np.ndarray:
@@ -316,9 +315,10 @@ def _fill(free: np.ndarray, seen: tuple, seed: int, calm_only: bool, night: bool
 
 # ---------------------------------------------------------------- one picture as a painting
 
-def _plain_ground(img: Image.Image) -> tuple[np.ndarray, np.ndarray] | None:
+def _plain_ground(img: Image.Image, gaps: bool = True) -> tuple[np.ndarray, np.ndarray, np.ndarray | None] | None:
     """The plain paper behind the figures, as two yes/no maps (one value per 4 x 4 pixels): all of it, and the
-    part that has room for motifs. None when the picture has a drawn background instead."""
+    part that has room for motifs; then (0-1, full size) where coloured paper shows through small gaps.
+    None when the picture has a drawn background instead."""
     small = img.resize((img.width // 4, img.height // 4), Image.Resampling.BOX)
     lab = _lab(np.asarray(small, float)) * np.array([0.6, 1, 1])
     ring = np.concatenate([lab[2:5].reshape(-1, 3), lab[-5:-2].reshape(-1, 3), lab[:, 2:5].reshape(-1, 3), lab[:, -5:-2].reshape(-1, 3)])
@@ -339,16 +339,19 @@ def _plain_ground(img: Image.Image) -> tuple[np.ndarray, np.ndarray] | None:
     open_ = paper_map & (~margin | _wide(_thin(paper_map, 5), 6))  # a narrow strip along the edge is only a margin
     if open_.mean() < 0.14:
         return None
-    # between an arm and a body the same paper shows through: it gets the ground's colour too. Only where the
-    # paper has a colour of its own: white and cream are also the colours of eyes, teeth, beards and aprons
-    if math.hypot(paper[1], paper[2]) > 38:
-        rest, seen = same & ~paper_map & (away < 5), np.zeros_like(open_)
-        for y, x in zip(*np.nonzero(rest)):
-            if not seen[y, x]:
-                before = seen.copy()
-                if 3 < _spread([(y, x)], rest, seen) < 0.02 * open_.size:
-                    paper_map |= seen & ~before
-    return paper_map, open_
+    # between leaves, or an arm and a body, the same paper shows through: it gets the ground's colour too. Only where
+    # the paper has a colour of its own: white and cream are also the colours of eyes, teeth, beards and aprons
+    if not gaps or math.hypot(paper[1], paper[2]) <= 30:
+        return paper_map, open_, None
+    rest, seen, small = (away < 10) & ~paper_map, np.zeros_like(open_), paper_map.copy()
+    for y, x in zip(*np.nonzero(rest & (away < 7))):
+        if not seen[y, x]:
+            cells = _spread([(y, x)], rest, seen)
+            if len(cells) < 0.02 * open_.size:
+                small[tuple(zip(*cells))] = True
+    zone = np.asarray(_grey(_wide(small, 2) * 255.0).resize(img.size, Image.Resampling.BILINEAR), np.float32) / 255
+    far = np.linalg.norm(_lab(np.asarray(img, float)) * np.array([0.6, 1, 1]) - paper, axis=-1)
+    return paper_map, open_, (np.clip((17 - far) / 7, 0, 1) * np.clip(zone * 2, 0, 1)).astype(np.float32)
 
 
 def _calm(img: Image.Image, skin: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
@@ -369,14 +372,16 @@ class Painting:
     with their double line in front of it. `scale`: the painting is this much larger than the picture."""
 
     def __init__(self, src: Path | Image.Image, ground: str = "cream", seed: int = 1, scale: float = 1.5,
-                 pull: float = 0.5, flat: float = 0.6, motifs: bool = True):
+                 pull: float = 0.5, flat: float = 0.6, motifs: bool = True, like: Painting | None = None):
+        """like: the painting of another moment of the same scene; its colours are used again (much faster)."""
         img = (Image.open(src) if not isinstance(src, Image.Image) else src).convert("RGB")
         self.seed, self.up = seed, scale
         w, h = self.size = int(img.width * scale) // 2 * 2, int(img.height * scale) // 2 * 2
         rgb = np.asarray(img, np.float32)
         # 1. few, flat colours, each moved towards the nearest natural pigment (its own lightness mostly stays)
-        few = img.filter(ImageFilter.MedianFilter(5)).quantize(COLOURS, method=Image.Quantize.MEDIANCUT, kmeans=2)
-        idx = np.asarray(few)
+        few = (img.quantize(palette=like.few, dither=Image.Dither.NONE) if like else
+               img.filter(ImageFilter.MedianFilter(5)).quantize(COLOURS, method=Image.Quantize.MEDIANCUT, kmeans=2))
+        self.few, idx = few, np.asarray(few)
         table = np.array(few.getpalette()[:COLOURS * 3], float)
         table = np.concatenate([table, np.zeros(COLOURS * 3 - len(table))]).reshape(-1, 3)
         near = ((((_lab(table)[:, None] - _lab(PIGMENTS)[None]) * np.array([0.6, 1, 1])) ** 2).sum(-1)).argmin(1)
@@ -391,21 +396,27 @@ class Painting:
         big = big * (1 - self.ink[..., None]) + np.array(INK, np.float32) * self.ink[..., None]
         grain = _paper(w, h, seed)
         # 3. the ground: painted paper when the figures stand on plain paper, else the drawn place stays
-        plain = _plain_ground(img) if motifs else None
-        self.plain = plain is not None
+        plain = _plain_ground(img, gaps=like is None) if motifs else None
+        self.plain, self.map = plain is not None, plain
         self.colour, self.front, self.motifs, self.onto = CREAM, None, [], []
-        rest, wet = _calm(img, near[idx] >= SKIN_FROM) if motifs else (None, None)
+        rest, wet = _calm(img, near[idx] >= SKIN_FROM) if motifs and not like else (None, None)
         if plain is None:
+            self.busy = ~rest if rest is not None else np.zeros((img.height // 4, img.width // 4), bool)
             self.base = _grey(big + grain)
-            self.motifs = _fill(rest, img.size, seed, True, wet=wet) if motifs else []
+            self.motifs = _fill(rest, img.size, seed, True, wet=wet) if motifs and not like else []
             return
         self.colour = GROUNDS.get(ground, CREAM)
-        mask, room = (np.asarray(_grey(m * 255.0).resize((w, h), Image.Resampling.BICUBIC), np.float32) / 255 for m in plain)
+        mask, room = (np.asarray(_grey(m * 255.0).resize((w, h), Image.Resampling.BICUBIC), np.float32) / 255 for m in plain[:2])
         big, band = self._double_line(big, mask, room)
         self.base = _grey(np.array(self.colour, np.float32) + grain)
-        alpha = np.maximum(1 - np.clip(mask * 1.7 - 0.5, 0, 1), band)
+        alpha = 1 - np.clip(mask * 1.7 - 0.5, 0, 1)
+        if plain[2] is not None:  # not the ink lines between the gaps
+            alpha *= 1 - np.asarray(_grey(plain[2] * 255).resize((w, h), Image.Resampling.BILINEAR), np.float32) / 255 * (1 - self.ink)
+        alpha = np.maximum(alpha, band)
         self.ink = np.maximum(self.ink * alpha, self.pen)
-        self.front = Image.fromarray(np.dstack([np.clip(big + grain, 0, 255), alpha * 255]).astype(np.uint8), "RGBA")
+        self.front = Image.fromarray(np.dstack([np.clip(big + grain, 0, 255), alpha * 255]).astype(np.uint8))
+        if like:
+            return
         free = plain[1] & (np.asarray(_grey(band * 255).resize(plain[1].shape[::-1], Image.Resampling.BOX)) < 40)
         self.motifs = _fill(free, img.size, seed, False, _is_dark(self.colour))
         # water, a wall or a field inside the picture gets a few motifs of its own, painted onto the figures' layer
@@ -429,6 +440,31 @@ class Painting:
         big = np.where(band[..., None], np.array(WHITE, np.float32), big)
         self.pen = np.maximum(_soft(strokes * 255.0, 0.7) * 0.8, _soft(edge * 255.0, 0.7))
         return big * (1 - self.pen[..., None]) + np.array(INK, np.float32) * self.pen[..., None], _soft(band * 255.0, 0.6)
+
+    def focus(self, n: int) -> list[float]:
+        """Where a closer shot looks: the upper part of the figures (their faces), n = 0 the middle of them, 1 and 2
+        more to one side. [x, y, closer]"""
+        if not self.plain:
+            return [*((0.50, 0.45), (0.39, 0.57), (0.61, 0.41))[n % 3], 1.35]
+        figure = ~self.map[0]
+        rows = np.nonzero(figure.mean(1) > 0.04)[0]
+        if not len(rows):
+            return [0.5, 0.45, 1.35]
+        top, low = rows[0], rows[-1]
+        heads = figure[top:top + max(6, int((low - top) * 0.40))].sum(0).cumsum()
+        x = np.searchsorted(heads, heads[-1] * (0.50, 0.25, 0.75)[n % 3]) / figure.shape[1]
+        return [float(x), float((top + 0.34 * (low - top)) / figure.shape[0]), 1.35]
+
+    def corner(self, cam: tuple, right: bool) -> float:
+        """How much of Rangi's place (0-1, in the upper left or right of what the camera sees) the figures take."""
+        x, y, z = cam
+        figure = ~self.map[0] if self.plain else self.busy
+        h, w = figure.shape
+        u, v = ((0.72, 0.97) if right else (0.03, 0.28)), (0.09, 0.27)
+        left, top = x - 0.5 / z, y - 0.5 / z
+        part = figure[max(0, int((top + v[0] / z) * h)):int((top + v[1] / z) * h) + 1,
+                      max(0, int((left + u[0] / z) * w)):int((left + u[1] / z) * w) + 1]
+        return float(part.mean()) if part.size else 0.0
 
     # -------------------------------------------------------- drawing
 
@@ -554,44 +590,79 @@ def _view(im: Image.Image, cam: tuple, out: tuple, depth: float = 1.0) -> Image.
                                                           min(im.width, (x + half) * im.width), min(im.height, (y + half) * im.height)))
 
 
+def _clip_layers(clip: Path, p: Painting, fps: int = 20) -> list[tuple]:
+    """The figures of a short AI clip of this picture, cut out of their plain paper frame by frame: a list of
+    (colours, where they are). Raises when the clip lost the plain paper."""
+    w, h = round(p.size[0] / p.up) // 2 * 2, round(p.size[1] / p.up) // 2 * 2
+    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(clip), "-vf",
+                          f"fps={fps},scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h}",
+                          "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True, check=True).stdout
+    usual, out, bad = p.map[1].mean() if p.plain else 0, [], 0
+    for n in range(len(raw) // (w * h * 3)):
+        frame = Image.frombuffer("RGB", (w, h), raw[n * w * h * 3:(n + 1) * w * h * 3])
+        q = Painting(frame, seed=p.seed, scale=1.0, like=p, motifs=p.plain)
+        if not p.plain:
+            out.append((q.base, None))
+        elif q.front is None or not 0.55 * usual < q.map[1].mean() < 1.6 * usual:
+            bad += 1  # this moment lost the plain paper (a flash, a shadow): the one before stays a little longer
+            if out:
+                out.append(out[-1])
+        else:
+            out.append((q.front.convert("RGB"), q.front.getchannel("A")))
+    if len(out) < fps or bad > 0.2 * len(out):
+        raise RuntimeError(f"the clip lost its plain paper in {bad} of {bad + len(out)} moments")
+    return out
+
+
 def scene_video(job: dict) -> None:
     """One scene as a living painting. job: {"dest", "w", "h", "fps", "enc": [ffmpeg encoding options], "ground",
-    "seed", "opening": bool, "shots": [{"picture", "seconds", "move", "crop": [x, y, closer] or null}],
-    "stills": {picture: where its finished still is saved}}. Shots follow each other as cuts; two shots of
-    the same picture, or its next pose, share their flowers."""
+    "seed", "opening": bool, "shots": [{"picture", "seconds", "move", "crop": [x, y, closer], a number (a closer
+    shot on the figures' faces) or null, "clip": a short AI clip of the picture or null}]}. Shots follow each other
+    as cuts; two shots of the same picture, or its next pose, share their flowers."""
     w, h, fps, opening = job["w"], job["h"], job["fps"], bool(job.get("opening"))
     paintings: dict[str, tuple] = {}
     for shot in job["shots"]:
         if shot["picture"] not in paintings:
             p = Painting(Path(shot["picture"]), job.get("ground", "cream"), job.get("seed", 1))
             p.dress()
-            if (still := (job.get("stills") or {}).get(shot["picture"])):
-                p.still().save(still)
             layers = (p.front.convert("RGB"), p.front.getchannel("A")) if p.front is not None else None
             paintings[shot["picture"]] = (p, _Sprites(p), layers)
     first = paintings[job["shots"][0]["picture"]][0]
     ink, order = (first.drawing(), paint_order(*first.size)) if opening else (None, None)
+    clips = {shot["clip"]: _clip_layers(Path(shot["clip"]), paintings[shot["picture"]][0])
+             for shot in job["shots"] if shot.get("clip")}
     proc = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{w}x{h}",
                              "-r", str(fps), "-i", "-", *job["enc"], job["dest"]], stdin=subprocess.PIPE)
-    at = 0
+    at, taken = 0, [0.0, 0.0]
     try:
         for shot in job["shots"]:
             p, sprites, layers = paintings[shot["picture"]]
-            n = max(1, round(shot["seconds"] * fps))
+            n, crop = max(1, round(shot["seconds"] * fps)), shot.get("crop")
+            crop = p.focus(crop) if isinstance(crop, int) else crop
+            for side in (0, 1):
+                taken[side] = max(taken[side], p.corner(_camera(shot.get("move") or "zoom_in", 0.5, crop), bool(side)))
+            moving = clips.get(shot.get("clip")) or []
+            slower = max(1.0, min(1.4, shot["seconds"] * 20 / len(moving))) if moving else 1.0
             for i in range(n):
                 t = (at + i) / fps
                 canvas = p.base.copy()
-                sprites.put(canvas, t, t - 0.35 if opening else t)
-                cam = _camera(shot.get("move") or "zoom_in", i / n, shot.get("crop"))
-                if layers is None or opening:  # one layer: a drawn place, or the scene that fills with colour
+                sprites.put(canvas, t, t + 0.5 if opening else t)
+                cam = _camera(shot.get("move") or "zoom_in", i / n, crop)
+                if moving:  # the clip, slowed a little when the scene is longer, then its last moment
+                    layers = moving[min(len(moving) - 1, int(i / fps * 20 / slower))]
+                if moving and layers[1] is None:  # a drawn place: the clip is the whole picture
+                    canvas = layers[0] if t >= OPENING or not opening else layers[0].resize(canvas.size)
+                    layers = None
+                if layers is None or (opening and t < OPENING):
                     if layers:
-                        canvas.paste(layers[0], (0, 0), layers[1])
-                    if opening and t < 1.45:
-                        wet = np.clip((order - 1.05 + _ease((t - 0.10) / 1.25) * 1.18) * 8, 0, 1)
+                        canvas.paste(layers[0].resize(canvas.size) if layers[0].size != canvas.size else layers[0], (0, 0),
+                                     layers[1].resize(canvas.size) if layers[1].size != canvas.size else layers[1])
+                    if opening and t < OPENING:  # the first scene: an ink drawing that fills with colour
+                        wet = np.clip((order - 1.05 + 0.34 + _ease(t / (OPENING - 0.15)) * 0.84) * 8, 0, 1)
                         canvas = Image.composite(canvas, ink, _grey(wet * 255))
                     frame = _view(canvas, cam, (w, h))
                 else:
-                    frame = _view(canvas, cam, (w, h), 0.72)
+                    frame = _view(canvas, cam, (w, h), 1.0 if opening else 0.72)
                     frame.paste(_view(layers[0], cam, (w, h)), (0, 0), _view(layers[1], cam, (w, h)))
                 proc.stdin.write(frame.tobytes())
             at += n
@@ -600,6 +671,10 @@ def scene_video(job: dict) -> None:
         code = proc.wait()
     if code:
         raise RuntimeError(f"ffmpeg stopped with {code}")
+    Path(job["dest"]).with_suffix(".json").write_text(json.dumps({"left": round(taken[0], 2), "right": round(taken[1], 2)}))
+
+
+OPENING = 1.5  # seconds until the first picture has all its colours
 
 
 def paint_order(w: int, h: int, seed: int = 5) -> np.ndarray:
@@ -609,6 +684,32 @@ def paint_order(w: int, h: int, seed: int = 5) -> np.ndarray:
     far = np.hypot((xx - w * 0.5) / (w * 0.62), (yy - h * 0.45) / (h * 0.62))
     late = far * 0.72 + _noise(w, h, max(w, h) // 9, seed) * 0.34 + _noise(w, h, max(w, h) // 40, seed + 1) * 0.10
     return 1 - (late - late.min()) / (late.max() - late.min())
+
+
+# ---------------------------------------------------------------- pictures that are made, not drawn by the AI
+
+def board(w: int, h: int, dest: Path) -> None:
+    """A cream board on plain paper, for titles: as a painting it gets its double line and the flowers around it."""
+    im = Image.new("RGB", (w, h), GROUNDS["sun"])
+    d, t = ImageDraw.Draw(im), min(w, h)
+    x, y = (0.13, 0.20) if w > h else (0.09, 0.34)
+    for inset, fill, line, width in ((0, CREAM, INK, 5), (t * 0.022, None, RED, 3)):
+        d.rounded_rectangle([w * x + inset, h * y + inset, w * (1 - x) - inset, h * (1 - y) - inset], radius=t * 0.09 - inset,
+                            fill=fill, outline=line, width=width)
+    im.save(dest)
+
+
+def tall(src: Path, dest: Path, w: int = 768, h: int = 1344) -> None:
+    """A widescreen picture on a tall sheet of its own paper: as a painting it is one vertical picture, with
+    flowers above and below."""
+    img = Image.open(src).convert("RGB")
+    plain = _plain_ground(img)
+    paper = np.asarray(img.resize((img.width // 4, img.height // 4), Image.Resampling.BOX), float)[plain[1]].mean(0) if plain else GROUNDS["sun"]
+    k = w * 1.22 / img.width  # a little of both sides is cut off: the figures stand in the middle
+    img = img.resize((round(img.width * k), round(img.height * k)), Image.Resampling.LANCZOS)
+    sheet = Image.new("RGB", (w, h), tuple(int(v) for v in paper))
+    sheet.paste(img, ((w - img.width) // 2, int((h - img.height) * 0.44)))
+    sheet.save(dest)
 
 
 # ---------------------------------------------------------------- the channel's painted frame
@@ -873,10 +974,10 @@ def _loudness(voice: Path, voice_at: float, n: int, fps: int) -> np.ndarray:
 
 
 def parrot_video(voice: Path | None, voice_at: float, seconds: float, cuts: list[float], wide: list[tuple], dest: Path,
-                 size: float = 0.8, fps: int = 15) -> tuple[int, int]:
-    """Rangi for a whole video (a .mov with transparency): the beak follows the loudness of the voice, he blinks,
-    turns his head, flaps a wing at the scene changes in `cuts` and at the end, and his eyes open wide during
-    `wide`. Returns his width and height."""
+                 size: float = 0.8, fps: int = 15, quiet: list[tuple] = ()) -> tuple[int, int]:
+    """Rangi for a whole video (a .mov with transparency): the beak follows the loudness of the voice (not during
+    `quiet`, when a character of the story speaks), he blinks, turns his head, flaps a wing at the scene changes in
+    `cuts` and at the end, and his eyes open wide during `wide`. Returns his width and height."""
     n = math.ceil(seconds * fps) + 2
     loud = _loudness(voice, voice_at, n, fps) if voice else np.zeros(n)
     w, h = round(BIRD_W * size) // 2 * 2, round(BIRD_H * size) // 2 * 2
@@ -890,7 +991,8 @@ def parrot_video(voice: Path | None, voice_at: float, seconds: float, cuts: list
             flap = math.sin(math.pi * since / 0.55) if since < 0.55 else 0.0
             if t > seconds - 1.4:
                 flap = abs(math.sin((t - seconds + 1.4) * 5.5))
-            pose = (round(loud[i] * 3) / 3 if loud[i] > 0.14 else 0.0, (t % 3.7) > 3.56, round(flap * 4) / 4,
+            talks = loud[i] > 0.14 and not any(a <= t < b for a, b in quiet)
+            pose = (round(loud[i] * 3) / 3 if talks else 0.0, (t % 3.7) > 3.56, round(flap * 4) / 4,
                     round((5 * math.sin(t * 0.8) + 3 * math.sin(t * 2.3)) / 2) * 2, any(a <= t < b for a, b in wide))
             if pose not in kept:
                 kept[pose] = parrot(*pose).resize((w, h), Image.Resampling.LANCZOS).tobytes()

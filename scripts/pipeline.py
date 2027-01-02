@@ -37,6 +37,19 @@ from urllib.parse import quote, unquote
 
 import requests
 
+# A typing mistake in a number setting ("55 sec", "$180", "off", "2.5" for a count) must not stop every video of both
+# channels: the number in it counts, "off" is 0, and anything else counts as not set (the default)
+WHOLE = ("CUSTOM_SCENES", "MAX_FALLBACK_SCENES", "ACTION_CLIPS", "CF_FILM_BUDGET", "VOICE_AHEAD", "BANK_WRITE")
+for _name in WHOLE + ("SHORT_SECONDS", "PAID_BUDGET_USD", "PAID_CREDIT_USD", "PAID_MIN_REVENUE_USD",
+                      "VIDU_BUDGET_USD", "BANK_RESERVE_USD", "BANK_SHARE"):
+    _typed = (os.getenv(_name) or "").strip()
+    _number = re.fullmatch(r"[$₹]?\s*(\d+(?:\.\d+)?)\s*[a-z%$₹]*", _typed, re.I)
+    _used = _number[1] if _number else "0" if _typed.lower() in ("off", "no", "none", "false") else ""
+    _used = _used.split(".")[0] if _name in WHOLE else _used
+    if _used != _typed:
+        print(f"::warning title=Setting::{_name} should be a plain number; using {_used or 'the default'}")
+        os.environ[_name] = _used
+
 ROOT = Path(__file__).resolve().parent.parent
 # VIDEO_FORMAT=short: daily vertical Short (~60 s, SHORT_SECONDS) from stories.txt
 # VIDEO_FORMAT=film:  weekly widescreen short film (~3 min) from films.txt
@@ -77,7 +90,7 @@ CHANNEL_TAG = os.getenv("CHANNEL_HASHTAG", "#DiscoveryMosti")
 CHANNEL_NAME = os.getenv("CHANNEL_NAME", "DiscoveryMosti")
 CAMERA_MOVES = ("zoom_in", "zoom_out", "pan_left", "pan_right", "pan_up")
 # YouTube shows viewers the title/description in their language; the video itself has no speech
-LANGS = [c.strip() for c in os.getenv("YT_LANGUAGES", "es,pt,hi,id,ar,fr,de,ja").split(",") if c.strip()]
+LANGS = [c.strip() for c in os.getenv("YT_LANGUAGES", "es,pt,hi,id,ar,fr,de,ja").split(",") if c.strip() not in ("", "0")]
 # the Hindi channel writes its title, description and social caption in Hindi: English becomes a translation
 HINDI_META = (os.getenv("NARRATION_LANGUAGE") or "").strip().lower() == "hindi"
 META_LANG = "hi" if HINDI_META else "en"
@@ -312,7 +325,17 @@ ONE_LOOKS = {
                 "colours.",
         "ground": "flat colour, filled to the edges with rows of painted flowers, leaves, fish and birds",
         "light": "Time and mood, shown only by flat colours",
-        "tags": ["madhubani art", "folk art story", "hindi kahani"]},
+        "tags": ["madhubani art", "folk art story", "hindi kahani"],
+        # with the living painting (scripts/folk.py) the picture model draws only the people and things, on plain
+        # paper: the painted ground, its flowers and the double line around the figures are added by code
+        "painted": {
+            "style": "Traditional Madhubani (Mithila) folk painting from Bihar in black ink and natural colours: figures "
+                     "with bold double black ink outlines, completely flat colours, large fish-shaped eyes, clothes "
+                     "covered in tiny repeated patterns of flowers, dots and stripes",
+            "rule": "The whole picture is one flat Mithila painting in black ink line on plain coloured paper",
+            "ground": "plain flat {paper} paper, completely empty around the figures",
+            "place": "Beside them, painted flat on the same plain paper, only the few things this place needs",
+            "light": ""}},
     "poster": {
         "art": "hand-painted Indian film-poster painting", "short": "full-bleed oil painting",
         "cast": "the style of a hand-painted Indian film poster",
@@ -322,6 +345,25 @@ ONE_LOOKS = {
 }
 ART_LOOK = ONE_LOOKS.get(VISUAL_STYLE.lower(), {})
 ONE_LOOK = bool(ART_LOOK)
+
+
+def _on(name: str) -> bool:
+    """A feature that is on unless its variable says 0."""
+    return (os.getenv(name) or "1").strip() != "0"
+
+
+# The living Madhubani painting (scripts/folk.py), only for the channel's folk look. Each part has its own off
+# switch: FOLK_PAINT (painted ground, moving flowers), FOLK_OPENING (the first picture starts as an ink drawing and
+# fills with colour), FOLK_FRAME (the painted frame that is coloured while the story is told), RANGI_ON_FRAME (the
+# parrot drawn by code on the frame, his beak moving with the voice, instead of painted into some pictures)
+FOLK = VISUAL_STYLE.lower() == "madhubani"
+FOLK_PAINT = FOLK and _on("FOLK_PAINT")
+FOLK_OPENING = FOLK_PAINT and _on("FOLK_OPENING")
+FOLK_FRAME = FOLK and _on("FOLK_FRAME")
+RANGI_ON_FRAME = FOLK_FRAME and _on("RANGI_ON_FRAME") and _on("CHANNEL_HOST")
+if FOLK_PAINT:
+    ART_LOOK = {**ART_LOOK, **ART_LOOK["painted"]}
+    STYLE = ART_LOOK["style"]
 if ONE_LOOK:
     TOON_ONLY = ART_LOOK["rule"]
 if STYLE_TEST_ON and VISUAL_STYLE == "semi_real":
@@ -1434,6 +1476,31 @@ ANIMATION + ENGAGEMENT RULES (viewers decide in the first second whether to keep
 """
 
 
+ENGAGE_RULES_FOLK = """
+FOLK PAINTING + ENGAGEMENT RULES (viewers decide in the first second whether to keep watching)
+- Every picture is a flat Madhubani painting: the people and animals of the scene, large and close together, on
+  plain coloured paper. The channel's painter then fills the paper around them with flowers, leaves, birds and
+  fish. So "image_prompt" names only who does what, and with which things; of the place at most three things that
+  matter to the story (a boat, a doorway, a tree). Never scenery, a view, a skyline, a crowd in the distance,
+  shadows, glow or light beams.
+- "ground": the colour of the paper in this scene, exactly one of: cream (calm, indoors), sun (day, joy),
+  sky (water, rain, a journey), leaf (fields, forest, garden), rose (dawn, dusk, home, love), night (after
+  dark), fire (anger, danger, the turn). The same place at the same time keeps its colour; over the whole video
+  use at least three different ones.
+- "lighting": only the time of day in one to three words ("early morning", "late night").
+- Acting carries the story: every shot shows one clear, exaggerated emotion or action that reads with
+  the sound off (wide eyes, raised arms, slumped shoulders, a leap of joy). Never a neutral standing pose.
+- Scene 1 opens in the middle of the action with the main character in a big, readable pose.
+- Something visibly changes in every scene: a new shot size, place, emotion or a reveal. No two
+  scenes in a row may share both shot size and location.
+- Use the freedom of folk painting: a fish as big as a boat, a tree that leans in to listen, a river that
+  runs through the kitchen, the worry that grows into a snake. Put one surprise near the middle and the
+  biggest one in the last two scenes.
+- Every character wears clothes of one strong colour with a simple pattern, different from everyone else's,
+  and one thing nobody else has, so that each is known at a glance.
+"""
+
+
 ENGAGE_RULES_TECH = """
 ANIMATION + ENGAGEMENT RULES (viewers decide in the first second whether to keep watching)
 - The technology carries the video: every shot shows one clear step, part or effect of it that reads with
@@ -1981,7 +2048,7 @@ def tidy_answer(sb: dict) -> None:
             continue
         s["cast"] = texts(s.get("cast"))
         s["location"] = next(iter(texts(s.get("location"))), "")
-        for k in ("shot", "image_prompt", "lighting", "camera", "music", "query", "caption", "narration", "dialogue",
+        for k in ("shot", "image_prompt", "lighting", "ground", "camera", "music", "query", "caption", "narration", "dialogue",
                   "dialogue_voice"):
             if k in s:
                 s[k] = text(s[k])
@@ -2101,7 +2168,7 @@ def fix_screenplay(sb: dict, idea: str) -> None:
     print(f"  screenplay check: {'; '.join(x[:160] for x in problems)}")
     keys = ("shot", "image_prompt", "cast", "location", "lighting", "camera", "music", "query", "caption", "seconds") \
         + (("narration",) if VOICED else ()) + (("dialogue", "dialogue_voice") if CHARACTERS else ()) \
-        + (("sfx", "ambience", "hush") if SOUND_FX else ("hush",) if not TECH else ())
+        + (("sfx", "ambience", "hush") if SOUND_FX else ("hush",) if not TECH else ()) + (("ground",) if FOLK_PAINT else ())
     try:
         fix = json.loads(_strip_fences(ask_ai(SCREENPLAY_FIX_PROMPT.format(
             channel=CHANNEL_NAME, idea=idea, problems="\n".join(f"- {x}" for x in problems),
@@ -2358,6 +2425,11 @@ def gender_check(sb: dict) -> None:
     print(f"  Hindi gender check: {changed} lines corrected" + "".join(f"\n    - {x}" for x in notes if changed))
 
 
+FOLK_MATCH_RULES = """- Every picture is a flat folk painting of people and things on plain paper: name who does what with which
+  things, and at most three things of the place. No scenery, view, crowd in the distance, shadow, glow or light beam.
+"""
+
+
 def match_pictures(sb: dict, idea: str) -> None:
     """Narrated videos: every picture shows what its line says. The storyboard is asked for that, but
     the free models drift (the voice talks about one thing, the picture shows another), so one more
@@ -2374,7 +2446,8 @@ def match_pictures(sb: dict, idea: str) -> None:
             locations=json.dumps([{k: l.get(k) for k in ("id", "look")} for l in sb.get("locations") or []
                                   if isinstance(l, dict)], ensure_ascii=False),
             scenes=json.dumps([{k: s.get(k) for k in keys if s.get(k)} for s in scenes],
-                              ensure_ascii=False, indent=1)))))
+                              ensure_ascii=False, indent=1)).replace("\nSCENES\n", FOLK_MATCH_RULES + "\nSCENES\n" if FOLK_PAINT
+                                                                     else "\nSCENES\n", 1))))
         fix = fix.get("scenes") if isinstance(fix, dict) else fix  # some models answer with the bare list
         if not isinstance(fix, list) or len(fix) != len(scenes):
             raise ValueError(f"{len(fix) if isinstance(fix, list) else 'no'} scenes came back for {len(scenes)}")
@@ -2633,10 +2706,40 @@ def channel_host() -> dict | None:
         return None
 
 
+FRAME_HOST_RULES = """
+CHANNEL CHARACTER (viewers recognise the channel by him)
+- {name} tells every story of this channel. He sits on the painted frame around the picture and is drawn there
+  later, not by you: never put a parrot or him in "cast" or in an "image_prompt" (unless the story itself is
+  about a parrot). The narration may mention him by his name, Rangi, at most once.
+"""
+
+
+def unseat_host(sb: dict, host: dict) -> None:
+    """Rangi is drawn on the frame: he is taken out of the pictures of a screenplay written before that."""
+    own = re.compile(rf"\b(?i:{re.escape(host['name'].split()[-1])})\b|\b{re.escape(host['id'])}\b")
+    sb["cast"] = [c for c in sb.get("cast") or [] if isinstance(c, dict) and c.get("id") != host["id"]]
+    for s in sb["scenes"]:
+        ids = [s["cast"]] if isinstance(s.get("cast"), str) else list(s.get("cast") or [])
+        if host["id"] not in ids:
+            continue
+        s["cast"] = [i for i in ids if i != host["id"]]
+        for k in ("image_prompt", "move"):
+            parts = re.split(r"(?<=[.;])\s+", str(s.get(k) or ""))
+            left = [x for x in parts if not own.search(x)]
+            if left:  # a picture that is only about him keeps its words
+                s[k] = " ".join(left).rstrip("; ")
+
+
 def seat_host(sb: dict, host: dict | None) -> None:
     """The channel character with his saved look, word for word, and in the first and last picture
     whatever the AI answered."""
     if not host or not sb.get("scenes"):
+        return
+    if RANGI_ON_FRAME:
+        unseat_host(sb, host)
+        sb["host"] = host["name"]
+        if host.get("hashtag") and host["hashtag"] not in (sb.get("hashtags") or []):
+            sb["hashtags"] = [host["hashtag"]] + [h for h in sb.get("hashtags") or [] if isinstance(h, str)]
         return
     saved = {k: host[k] for k in ("id", "name", "look")}
     sb["cast"] = [c for c in sb.get("cast") or [] if isinstance(c, dict) and c.get("id") != host["id"]] + [saved]
@@ -2709,7 +2812,11 @@ def storyboard(genre: str, idea: str) -> dict:
             f"characters painted in {ART_LOOK.get('cast')} (people and animals of India)").replace(
             "fixed character design", "fixed character design (no words like cartoon, 3D or animated)") if ONE_LOOK
         else (CAST_RULE_TOON if ANIMATED else CAST_RULE_REAL).format(),
-        engage_rules=(ENGAGE_RULES_TECH if TECH else ENGAGE_RULES_TOON) if ANIMATED else "")
+        engage_rules=(ENGAGE_RULES_TECH if TECH else ENGAGE_RULES_FOLK if FOLK_PAINT else ENGAGE_RULES_TOON) if ANIMATED else "")
+    if FOLK_PAINT:
+        prompt = prompt.replace('"lighting": e.g. "warm window light from the left, soft shadows",',
+                                '"lighting": see the folk painting rules, "ground": see the folk painting rules,').replace(
+            '"lighting": str, "camera"', '"lighting": str, "ground": str, "camera"')
     if FILM:
         start, end = prompt.index("STORY RULES"), prompt.index("VISUAL RULES")
         prompt = (prompt[:start] + (TECH_FILM_RULES if TECH else FILM_RULES) + "\n" + prompt[end:]).replace(
@@ -2755,7 +2862,8 @@ def storyboard(genre: str, idea: str) -> dict:
                 f'{c["name"]} = {c.get("voice", "man")}' for c in series["cast"]) + ".\n") if CHARACTERS else "")
     host = None if series else channel_host()
     if host:
-        prompt += HOST_RULES.format(**{k: host.get(k, "") for k in ("id", "name", "look", "role")})
+        prompt += (FRAME_HOST_RULES if RANGI_ON_FRAME else HOST_RULES).format(
+            **{k: host.get(k, "") for k in ("id", "name", "look", "role")})
     projects = github_alternatives() if TECH and genre == "repos" else []
     if TECH and genre == "repos":
         if len(projects) < 6:
@@ -2839,7 +2947,9 @@ def storyboard(genre: str, idea: str) -> dict:
     if VOICED:
         match_pictures(sb, plot)
     seat_host(sb, host)  # the checks above may have rewritten the scenes
-    if host:
+    if host and RANGI_ON_FRAME:
+        print(f"  channel character: {host['name']} tells the story from the painted frame, hashtag {host.get('hashtag') or 'none'}")
+    elif host:
         seen = [i for i, s in enumerate(sb["scenes"], 1)
                 if host["id"] in ([s["cast"]] if isinstance(s.get("cast"), str) else list(s.get("cast") or []))]
         print(f"  channel character: {host['name']} is in {len(seen)} of {len(sb['scenes'])} scenes "
@@ -2913,16 +3023,91 @@ PROMPT_MAX = 2040  # Cloudflare reads 2048 characters; whatever comes later is l
 
 
 def full_prompt(sb: dict, scene: dict | str, room: int = PROMPT_MAX) -> str:
-    """The picture prompt, with long character descriptions shortened when it would not fit."""
-    for longest in (None, 300, 220, 150, 100, 70):
+    """The picture prompt. When it would not fit, what is said twice goes first, then the small details of the
+    descriptions; the clothes stay, so a character looks the same in every picture."""
+    for longest in (None, 999, 300, 240, 190, 150, 120, 100, 70):
         prompt = _full_prompt(sb, scene, longest)
         if len(prompt) <= room:
             break
     return prompt
 
 
-def _shorter(text: str, longest: int | None) -> str:
-    return text if not longest or len(text) <= longest else text[:longest].rsplit(" ", 1)[0].rstrip(" ,;")
+_CLOTHES = re.compile(
+    r"\b(wear\w*|cloth\w*|outfit|uniform|\w*shirts?|tee|kurt[ai]\w*|sar(?:i|ee)s?|\w*dress|gown|frock|tunic|blouse|dupatta|"
+    r"shawl|\w*scarf|veil|turban|pagdi|topi|cap|hat|helmet|bandana|dhoti|lungi|salwar|kameez|p[ya]jamas?|trousers|pants|"
+    r"jeans|shorts|skirt|dungarees|overalls|apron|vest|\w*coat|jacket|hoodie|sweater|cardigan|suit|robe|sash)\b", re.I)
+_SIGNS = re.compile(r"\b(signature|hair|braid|bun|\w*tails?|moustache|beard|bald|skin|\w*glasses|sandals|shoes|boots|"
+                    r"slippers|sneakers|barefoot)\b", re.I)
+_SMALL = re.compile(r"\b(eye\w*|brows?|lashes|nose|chin|cheeks?|smil\w*|grin|teeth|freckles|wrinkles|lines|build|height|"
+                    r"slim|thin|skinny|lanky|stocky|sturdy|plump)\b", re.I)
+_NEVER = re.compile(r"(?!)")
+_TIME = re.compile(r"\b(\w*night|evening|morning|\w*noon|midday|dawn|dusk|sun\w*|day\w*|moon\w*|rain\w*|storm\w*|"
+                   r"snow\w*|fog\w*)\b", re.I)
+
+
+def _shorter(text: str, longest: int | None, first: re.Pattern = _CLOTHES) -> str:
+    """A description cut to this length, phrase by phrase. Kept in this order: who or what it is, the clothes
+    (for a place: the time of day), signature features, the rest, and last the small details of face and build."""
+    if not longest or len(text) <= longest:
+        return text
+    bits = [b.strip(" .") for b in re.split(r"[,;]\s+", re.sub(r"\s*\([^)]*\)", "", text)) if b.strip(" .")]
+    rank = [0 if n == 0 else 1 if first.search(b) else 2 if _SIGNS.search(b) else 4 if _SMALL.search(b) else 3
+            for n, b in enumerate(bits)]
+    kept, room = {}, longest
+    for n in sorted(range(len(bits)), key=lambda n: (rank[n], n)):
+        b = bits[n]
+        if len(b) > room and rank[n] < 2 and room >= 25:  # the clothes: as much of the phrase as there is room for
+            b = b[:room + 1].rsplit(" ", 1)[0]
+        if len(b) <= room:
+            kept[n] = b
+            room -= len(b) + 2
+    return ", ".join(kept[n] for n in sorted(kept))
+
+
+def thumb_scene(sb: dict, text: str) -> dict:
+    """The thumbnail as a scene: only the characters its text names (a described extra one gets painted in)."""
+    cast = [c for c in sb.get("cast") or [] if c.get("id")]
+    named = [c["id"] for c in cast if re.search(rf"\b(?:{re.escape(c['id'])}|{re.escape(str(c.get('name') or c['id']))})\b", text)]
+    return {"image_prompt": text, "cast": named or [c["id"] for c in cast]}
+
+
+# the plain paper of the pictures that scripts/folk.py paints on gets the colour that the video's characters wear least
+PAPERS = (("turmeric yellow", r"yellow|gold\w*|mustard|turmeric|saffron|marigold\w*|ochre|amber|honey|lemon\w*"),
+          ("light pink", r"pink|rose\w*|magenta|peach\w*|coral"),
+          ("light sky blue", r"blue|sky|water|river|sea|rain\w*|indigo|turquoise|teal"),
+          ("light leaf green", r"green|leaf|leaves|trees?|grass|parrot|jungle|forest|fields?"))
+
+
+def folk_paper(sb: dict) -> str:
+    """One paper for the whole video, so a second pose is drawn on the paper of the first."""
+    if not sb.get("paper"):
+        def taken(words: str) -> int:
+            return (3 * sum(bool(re.search(rf"\b(?:{words})\b", str(c.get("look")), re.I)) for c in sb.get("cast") or [])
+                    + sum(bool(re.search(rf"\b(?:{words})\b", str(s.get("image_prompt")), re.I)) for s in sb.get("scenes") or []))
+        sb["paper"] = min(PAPERS, key=lambda x: taken(x[1]))[0]
+    return sb["paper"]
+
+
+# the painted ground of a scene whose screenplay does not say it (written before the living painting)
+GROUND_WORDS = (("night", r"night|midnight|moon\w*|starlight|stars|dark|lantern|lamp|torchlight"),
+                ("fire", r"fire|flames?|burning|angry|anger|furious|rage|danger|explo\w+|blood"),
+                ("rose", r"dawn|dusk|sunset|sunrise|evening|twilight|golden hour|pink sky"),
+                ("sky", r"rain\w*|storm\w*|river|sea|ocean|lake|pond|boat|water|flood\w*|fog\w*|mist\w*|snow\w*|cold|cool"),
+                ("leaf", r"field|farm|forest|jungle|garden|meadow|orchard|trees?|grass|green shade|village path"),
+                ("sun", r"sun\w*|noon|midday|morning|bright|daylight|golden"))
+
+
+def scene_ground(sb: dict, s: dict) -> str:
+    """The colour of the painted ground: what the writer chose, else from the light, then the place, then the action."""
+    said = str(s.get("ground") or "").strip().lower()
+    if said in ("cream", *(g for g, _ in GROUND_WORDS)):
+        return said
+    place = next((str(l.get("look")) for l in sb.get("locations") or [] if l.get("id") == s.get("location")), "")
+    for text in (str(s.get("lighting") or ""), str(s.get("image_prompt") or ""), place):
+        for ground, words in GROUND_WORDS:
+            if re.search(rf"\b(?:{words})\b", text, re.I):
+                return ground
+    return "cream"
 
 
 # "A" is a character's id and also the English article: "A giant white bolt splits the sky" is not character A.
@@ -2936,14 +3121,16 @@ def _full_prompt(sb: dict, scene: dict | str, longest: int | None) -> str:
     """Labelled, structured prompt built from the saved cast/location elements, so every
     shot repeats the exact same character and place descriptions."""
     if isinstance(scene, str):
-        scene = {"image_prompt": scene, "cast": [c["id"] for c in sb.get("cast", [])]}
+        scene = thumb_scene(sb, scene)
     cast = {c["id"]: c["look"] for c in sb.get("cast", [])}
+    if FOLK:  # stored descriptions say "cartoon man in his thirties": the word alone pulls the picture away from the look
+        cast = {i: re.sub(r"\b(?:stylized |animated |friendly )*cartoon[- ]?(?:style )?", "", look, flags=re.I) for i, look in cast.items()}
     names = {c["id"]: c.get("name") or "person" for c in sb.get("cast", [])}
     places = {l["id"]: l["look"] for l in sb.get("locations", [])}
     ids = [i for i in scene.get("cast") or [] if i in cast]
     action = _ARTICLE.sub("\x01 ", scene.get("image_prompt", ""))
     for i in ids:  # "A smiles" -> "the old kite maker smiles": no letters for the model to draw
-        action = re.sub(rf"\b{re.escape(i)}\b", f"the {names[i]}", action)
+        action = re.sub(rf"(?i:(?:\b(?:the|an?) )?\b{re.escape(names[i])} )\(?\b{re.escape(i)}\b\)?|\b{re.escape(i)}\b", f"the {names[i]}", action)
     action = action.replace("\x01", "A")
     parts = [f"Shot: {scene.get('shot') or 'medium shot'}", f"Action: {action}"]
     if ANIMATED:  # the look comes first: image models weigh the start of a prompt most
@@ -2955,10 +3142,12 @@ def _full_prompt(sb: dict, scene: dict | str, longest: int | None) -> str:
         parts.append("Characters: " + "; ".join(f"the {names[i]}: {_shorter(cast[i], longest)}" for i in ids))
     elif sb.get("characters"):
         parts.append(f"Characters: {sb['characters']}")
-    if scene.get("location") in places:
-        parts.append(f"{ART_LOOK.get('place') or 'Location'}: {_shorter(places[scene['location']], longest)}")
+    place = places.get(scene.get("location")) or ""
+    if place:  # the living painting needs only what the place is: a full description fills the paper with scenery
+        place = _shorter(place, min(longest or 90, 90), _NEVER) if FOLK_PAINT else _shorter(place, longest, _TIME)
+        parts.append(f"{ART_LOOK.get('place') or 'Location'}: {place}")
     if ART_LOOK.get("ground"):  # a folk painting has no empty sky or blurred background
-        parts.append(f"Background: {ART_LOOK['ground']}")
+        parts.append("Background: " + ART_LOOK["ground"].format(paper=folk_paper(sb)))
     if scene.get("lighting") and ART_LOOK.get("light") != "":
         parts.append(f"{ART_LOOK.get('light') or 'Lighting'}: {scene['lighting']}")
     shape = "widescreen 16:9" if FILM else "vertical 9:16"
@@ -2970,6 +3159,8 @@ def _full_prompt(sb: dict, scene: dict | str, longest: int | None) -> str:
     else:
         parts += [f"Style: {sb['style']}", f"Colour grade: {sb.get('grade', 'teal_orange').replace('_', '-')}",
                   f"Format: {shape} cinematic photo"]
+    if longest:  # too long: both rules already stand at the start of the prompt, so the long versions can go
+        return ". ".join(x.rstrip(".") for x in parts) + ". No text, letters, logos or watermark; no real people."
     if ids or sb.get("characters"):  # image models often add a third leg or lose a hand
         parts.append("Correct anatomy: every person has exactly two arms, two hands with five fingers and two legs")
     return ". ".join(x.rstrip(".") for x in parts) + f". {NO_TEXT}"
@@ -3492,6 +3683,204 @@ def two_looks(img: Path, seconds: float, motion: str, idx: int, dest: Path, move
         segs.append(seg)
     ff(*[x for seg in segs for x in ("-i", str(seg))], "-filter_complex",
        "".join(f"[{k}:v]" for k in range(n)) + f"concat=n={n}:v=1:a=0[v]", "-map", "[v]", *ENC, str(dest))
+
+
+# ================================================================ the living Madhubani painting
+
+def folk_run(jobs: dict[int, dict], work: Path, minutes: float = 20) -> set[int]:
+    """Runs the painting jobs of scripts/folk.py side by side, each in its own process; returns the scenes that
+    came out well. What fails is made the plain way by the caller."""
+    done, waiting, running = set(), list(jobs), {}
+    started = time.time()
+    while waiting or running:
+        while waiting and len(running) < max(1, min(4, os.cpu_count() or 1)):
+            i = waiting.pop(0)
+            f = work / f"folk_{i:02d}.json"
+            f.write_text(json.dumps(jobs[i]), encoding="utf-8")
+            running[i] = (subprocess.Popen([sys.executable, str(Path(__file__).with_name("folk.py")), "scene", str(f)],
+                                           stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True,
+                                           env={**os.environ, "OMP_NUM_THREADS": "1"}), time.time())
+        for i, (proc, since) in list(running.items()):
+            if proc.poll() is None:
+                if time.time() - since > minutes * 60:
+                    proc.kill()
+                continue
+            why = (proc.stderr.read() or "").strip().splitlines()
+            running.pop(i)
+            want, dest = sum(x["seconds"] for x in jobs[i]["shots"]), Path(jobs[i]["dest"])
+            if proc.returncode == 0 and dest.exists() and audio_seconds(dest) > want - 0.3:
+                done.add(i)
+            else:
+                print(f"    painting of scene {i + 1} failed ({why[-1][:140] if why else 'no reason given'}); made the plain way")
+        time.sleep(0.2)
+    if jobs:
+        print(f"  living painting: {len(done)} of {len(jobs)} scenes painted ({time.time() - started:.0f} s)")
+    return done
+
+
+def folk_shots(pic: Path, seconds: float, motion: str, idx: int, moved: Path | None = None) -> list[dict]:
+    """The shots of one scene, as in two_looks(): the whole picture, its next pose, closer on the faces."""
+    n = max(2, min(3, round(seconds / BEAT))) if moved or seconds >= SECOND_LOOK else 1
+    each = round(seconds / n * FPS) / FPS
+    back = "zoom_out" if motion == "zoom_in" else "zoom_in"
+    shots = []
+    for k in range(n):
+        shots.append({"picture": str(moved if moved and k >= 1 else pic), "seconds": each if k < n - 1 else seconds - each * (n - 1),
+                      "move": motion if k == 0 else back if k == 1 else CAMERA_MOVES[(idx + k) % len(CAMERA_MOVES)],
+                      "crop": None if k == 0 or (moved and k == 1) else (idx + k) % 3})
+    return shots
+
+
+def folk_scenes(sb: dict, imgs: list[Path], moves: dict, clips: dict, sources: dict, spans: list[float], work: Path) -> dict[int, str]:
+    """Every scene with a picture as a living painting, into scene_XX.mp4; {scene: what it shows}. A scene whose
+    picture is missing gets its neighbour's, closer and with another camera move."""
+    scenes, jobs, label = sb["scenes"], {}, {}
+    grounds, turns = [], {"sun": "rose", "rose": "sun", "cream": "leaf", "leaf": "cream", "sky": "cream"}
+    for i, s in enumerate(scenes):
+        g = scene_ground(sb, s)
+        if (i and g == grounds[-1] and not str(s.get("ground") or "").strip()
+                and s.get("location") != scenes[i - 1].get("location")):
+            g = turns.get(g, g)  # another place in the same light: another colour, so the cut is seen
+        grounds.append(g)
+    have = [j for j in range(len(scenes)) if sources.get(j) and imgs[j].exists()]
+    for i, s in enumerate(scenes):
+        own = i in have
+        j = i if own else min(have, key=lambda j: (abs(j - i), j), default=None)
+        if j is None:
+            continue
+        pic, moved = imgs[j], moves.get(i) if own else None
+        shots = folk_shots(pic, spans[i], s["camera"], i, moved)
+        if not own:
+            for k, shot in enumerate(shots):
+                shot.update(crop=(i + k) % 3, move=CAMERA_MOVES[(i + k + 2) % len(CAMERA_MOVES)])
+        label[i] = " painted" + (" +pose" if moved else " x2" if len(shots) > 1 else "")
+        if own and i in clips:
+            shots = [{"picture": str(pic), "seconds": spans[i], "move": s["camera"], "crop": None, "clip": str(clips[i])}]
+            label[i] = " painted +video"
+        jobs[i] = {"dest": str(work / f"scene_{i:02d}.mp4"), "w": W, "h": H, "fps": FPS, "enc": ENC, "shots": shots,
+                   "ground": grounds[i if own else j], "seed": 1 + sum(map(ord, sb.get("title", ""))) % 9000 + 7 * j,
+                   "opening": bool(FOLK_OPENING and i == 0 and not FILM)}
+    done = folk_run(jobs, work)
+    again = {i: dict(jobs[i], shots=folk_shots(imgs[i], spans[i], scenes[i]["camera"], i, moves.get(i)))
+             for i in jobs if i not in done and i in clips}  # a clip that lost the plain paper: the picture itself
+    for i in folk_run(again, work) if again else ():
+        done.add(i)
+        label[i] = " painted"
+    return {i: label[i] for i in done}
+
+
+def folk_teaser(film: dict, pics: list[tuple[int, Path]], spans: list[float], work: Path) -> set[int]:
+    """The film's widescreen pictures as tall paintings for a teaser, into scene_XX.mp4; the ones that came out well."""
+    if not FOLK_PAINT:
+        return set()
+    try:
+        import folk
+        jobs = {}
+        for k, ((i, src), seconds) in enumerate(zip(pics, spans)):
+            tall = work / f"tall_{k:02d}.png"
+            folk.tall(src, tall)
+            s = film["scenes"][i]
+            jobs[k] = {"dest": str(work / f"scene_{k:02d}.mp4"), "w": W, "h": H, "fps": FPS, "enc": ENC,
+                       "ground": scene_ground(film, s), "seed": 900 + 7 * i, "opening": bool(FOLK_OPENING and k == 0),
+                       "shots": folk_shots(tall, seconds, CAMERA_MOVES[k % 2], k)}
+        return folk_run(jobs, work)
+    except Exception as e:  # noqa: BLE001 - the plain way is always possible
+        print(f"  painted teaser scenes skipped ({str(e)[:100]})")
+        return set()
+
+
+def folk_thumb(pic: Path, ground: str, dest: Path, tall: bool = False) -> Path:
+    """The picture for a thumbnail as a finished painting (or as it is, when that fails)."""
+    if not FOLK:
+        return pic
+    try:
+        import folk
+        if tall:
+            folk.tall(pic, dest)
+            pic = dest
+        if FOLK_PAINT:
+            folk.finish(pic, ground=ground).resize((W, H)).save(dest)
+            return dest
+        return pic
+    except Exception as e:  # noqa: BLE001
+        print(f"  painted thumbnail skipped ({str(e)[:100]})")
+        return pic
+
+
+def folk_border(work: Path) -> Path | None:
+    """The channel's painted frame for a thumbnail, all its colours in place."""
+    if not FOLK_FRAME:
+        return None
+    try:
+        import folk
+        folk.border(W, H, work / "thumb_frame.png")
+        return work / "thumb_frame.png"
+    except Exception as e:  # noqa: BLE001
+        print(f"  frame of the thumbnail skipped ({str(e)[:100]})")
+        return None
+
+
+def folk_card(seconds: float, dest: Path, work: Path, seed: int) -> bool:
+    """A film's title or closing card: a cream board among moving flowers (the words come with the captions)."""
+    try:
+        import folk
+        pic = work / "board.png"
+        folk.board(1344 if W > H else 768, 768 if W > H else 1344, pic)
+        job = {"dest": str(dest), "w": W, "h": H, "fps": FPS, "enc": ENC, "ground": "sun", "seed": seed,
+               "shots": [{"picture": str(pic), "seconds": seconds, "move": "zoom_in", "crop": None}]}
+        return bool(folk_run({seed: job}, work))
+    except Exception as e:  # noqa: BLE001 - the plain card is always possible
+        print(f"  painted card skipped ({str(e)[:100]})")
+        return False
+
+
+def folk_overlays(sb: dict, starts: list[float], total: float, voice: Path | None, work: Path) -> tuple[list[str], str]:
+    """The channel's painted frame, coloured piece by piece while the story is told, and Rangi sitting on it with
+    his beak moving with the voice: (the extra ffmpeg inputs, the filter that lays them over [0:v] as [framed])."""
+    if not FOLK_FRAME:
+        return [], ""
+    try:
+        import folk
+        inputs, chain = [], ""
+        steps = folk.frame_steps(W, H, work / "frame", name=WATERMARK, font=font_file(True, WATERMARK) if WATERMARK else "")
+        inputs += ["-framerate", f"{steps / max(1.0, total - 0.6):.6f}", "-i", str(work / "frame" / "frame_%03d.png")]
+        chain = "[0:v][2:v]overlay=0:0:eof_action=repeat[framed]"
+        if RANGI_ON_FRAME:
+            quiet = [(t + 0.05 + (VOICE_LEAD if s is sb["scenes"][0] else 0.0) + float(s["spoken"]), t + s["seconds"])
+                     for s, t in zip(sb["scenes"], starts) if s.get("spoken") and s.get("dialogue")]  # a character speaks
+            big = [(t, t + min(2.5, s["seconds"])) for s, t in zip(sb["scenes"], starts) if s.get("music") in ("peak", "tension")]
+            flaps = [t for n, (s, t) in enumerate(zip(sb["scenes"], starts)) if n and (s.get("music") in ("peak", "release") or n % 4 == 0)]
+            bird = work / "rangi.mov"
+            w, h = folk.parrot_video(voice, starts[0] + VOICE_LEAD, total, flaps, big, bird, size=0.72 if FILM else 0.8, quiet=quiet)
+            edge = round(min(W, H) * 0.048)
+            inputs += ["-i", str(bird)]
+            left, side = [], "right"  # the scenes during which he sits on the left
+            for n, t in enumerate(starts):
+                try:
+                    taken = json.loads((work / f"scene_{n:02d}.json").read_text(encoding="utf-8"))
+                except (OSError, ValueError):
+                    taken = {}
+                other = "left" if side == "right" else "right"
+                if taken and taken[side] > 0.12 and taken[other] < taken[side] - 0.10:
+                    side = other
+                if side == "left" and not FILM:
+                    left.append((t + XF / 2 if n else 0.0, starts[n + 1] + XF / 2 if n + 1 < len(starts) else total + 1))
+            x, y = W - edge - w + 8, edge + 24 if FILM else 200
+            if FILM:  # he opens the story and closes it
+                chain = (f"[0:v][2:v]overlay=0:0:eof_action=repeat[f1];[f1][3:v]overlay={x}:{y}:eof_action=repeat:"
+                         f"enable='between(t,{starts[0]:.2f},{starts[0] + 14:.2f})+gt(t,{total - 14:.2f})'[framed]")
+            elif left:
+                when = "+".join(f"between(t,{a:.2f},{b:.2f})" for a, b in left)
+                chain = (f"[0:v][2:v]overlay=0:0:eof_action=repeat[f1];[3:v]split[r][l0];[l0]hflip[l];"
+                         f"[f1][r]overlay={x}:{y}:eof_action=repeat:enable='not({when})'[f2];"
+                         f"[f2][l]overlay={edge - 8}:{y}:eof_action=repeat:enable='{when}'[framed]")
+            else:
+                chain = f"[0:v][2:v]overlay=0:0:eof_action=repeat[f1];[f1][3:v]overlay={x}:{y}:eof_action=repeat[framed]"
+        print("  painted frame" + (" and Rangi" if RANGI_ON_FRAME else "") + " drawn")
+        return inputs, chain
+    except Exception as e:  # noqa: BLE001 - the video is complete without the frame
+        print(f"  painted frame skipped ({type(e).__name__}: {str(e)[:120]})")
+        return [], ""
 
 
 FRAME_CHECK_PROMPT = """You are the quality checker of an animated video. Each picture below was drawn by an AI from the
@@ -4078,8 +4467,9 @@ def crossfade_all(parts: list[Path], lengths: list[float], dest: Path, fade_ends
     inputs = sum((["-i", str(p)] for p in parts), [])
     chain, prev = [], "[0:v]"
     for i in range(1, len(parts)):
-        trans = "fadeblack" if fade_ends and i == len(parts) - 1 else random.choice(
-            ["fade", "slideleft", "slideup", "smoothleft", "circleopen"] if ANIMATED and not FILM
+        trans = "fadeblack" if fade_ends and i == len(parts) - 1 and not FOLK_PAINT else random.choice(
+            (["fade", "fade", "slideleft", "dissolve"] if FILM else ["slideup", "slideup", "slideleft", "fade"]) if FOLK_FRAME
+            else ["fade", "slideleft", "slideup", "smoothleft", "circleopen"] if ANIMATED and not FILM
             else ["fade", "fade", "dissolve", "smoothleft"])
         out = f"[v{i}]"
         chain.append(f"{prev}[{i}:v]xfade=transition={trans}:duration={XF}:offset={starts[i]:.3f}{out}")
@@ -4109,7 +4499,11 @@ CAP_MARGIN = 520  # how far above the bottom edge the captions of a Short sit (c
 
 def write_captions(scenes: list[dict], starts: list[float], ending: str,
                    end_start: float, end_len: float, dest: Path, title: str = "",
-                   title_len: float = 0.0, headline: str = "", subline: str = "") -> None:
+                   title_len: float = 0.0, headline: str = "", subline: str = "", boards: tuple = (False, False),
+                   framed: bool = False) -> None:
+    """boards: whether a film's title card and its closing card are painted boards (dark words) or black (white words).
+    framed: the video has the channel's painted frame, so a Short's closing line gets a board in the same style."""
+    dark = ["{\\1c&H0E1218&\\bord0\\shad0}" if b else "" for b in boards]
     header = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {W}
@@ -4133,9 +4527,9 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     lines = []
     if title:  # film opening card: title, then the channel credit
         lines.append(f"Dialogue: 0,{ass_time(0.4)},{ass_time(title_len - 0.2)},Title,,0,0,0,,"
-                     f"{{\\fad(700,500)}}{ass_escape(title)}")
+                     f"{{\\fad(700,500)}}{dark[0]}{ass_escape(title)}")
         lines.append(f"Dialogue: 0,{ass_time(1.1)},{ass_time(title_len - 0.2)},Tag,,0,0,0,,"
-                     f"{{\\fad(700,500)}}{ass_escape(((CHANNEL_NAME + ' deep dive') if TECH else
+                     f"{{\\fad(700,500)}}{dark[0]}{ass_escape(((CHANNEL_NAME + ' deep dive') if TECH else
                                                     ('a ' + CHANNEL_NAME + (' film' if VOICED else ' silent film'))).upper())}")
     for s, t in zip(scenes, starts):
         cap = ass_escape(s.get("caption", "").strip())
@@ -4171,10 +4565,53 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         text = ass_escape(headline) + (f"\\N{{\\fs{38 if FILM else 46}\\1c&H5A5AFF&}}{ass_escape(subline)}" if subline else "")
         lines.append(f"Dialogue: 1,{ass_time(starts[0])},{ass_time(end_start)},Head,,0,0,0,,{{\\fad(0,250)}}{text}")
     a, b = end_start + 0.5, end_start + end_len - 0.3
-    lines.append(f"Dialogue: 0,{ass_time(a)},{ass_time(b)},End,,0,0,0,,{{\\fad(600,400)}}{ass_escape(ending)}")
-    lines.append(f"Dialogue: 0,{ass_time(a + 0.8)},{ass_time(b)},Tag,,0,0,0,,{{\\fad(600,400)}}"
+    if framed and not FILM and ending.strip():
+        lines += board_lines(ending, end_start + 0.25, end_start + end_len)
+        dest.write_text(header + "\n".join(lines) + "\n", encoding="utf-8")
+        return
+    lines.append(f"Dialogue: 0,{ass_time(a)},{ass_time(b)},End,,0,0,0,,{{\\fad(600,400)}}{dark[1]}{ass_escape(ending)}")
+    lines.append(f"Dialogue: 0,{ass_time(a + 0.8)},{ass_time(b)},Tag,,0,0,0,,{{\\fad(600,400)}}{dark[1]}"
                  f"{ass_escape(CHANNEL_NAME.upper())}")
     dest.write_text(header + "\n".join(lines) + "\n", encoding="utf-8")
+
+
+def board_lines(text: str, start: float, end: float) -> list[str]:
+    """A line of text on a cream board with a double line, like the name board on the painted frame."""
+    size, most = 84, W - 2 * 150
+    text = " ".join(ass_escape(text).split())
+    try:
+        from PIL import ImageFont
+        wide = ImageFont.truetype(font_file(True, text), size).getlength
+    except (ImportError, OSError):
+        wide = lambda t: 0.56 * size * sum(unicodedata.category(c) != "Mn" for c in t)  # noqa: E731
+    while True:
+        rows, cur = [], ""
+        for w in text.split():
+            if cur and wide(f"{cur} {w}") * size / 84 > most:
+                rows.append(cur)
+                cur = w
+            else:
+                cur = f"{cur} {w}".strip()
+        rows.append(cur)
+        if len(rows) <= 3 or size <= 56:
+            break
+        size -= 7
+    half = min(W / 2 - 80, max(wide(r) for r in rows) * size / 84 / 2 + 64)
+    high = len(rows) * size * 1.42 + 56
+    low = H - 470
+    tags = "\\an7\\pos(0,0)\\fad(220,0)"
+
+    def box(inset: float, r: float) -> str:
+        x0, x1, y0, y1 = W / 2 - half + inset, W / 2 + half - inset, low - high + inset, low - inset
+        return (f"m {x0 + r:.0f} {y0:.0f} l {x1 - r:.0f} {y0:.0f} b {x1:.0f} {y0:.0f} {x1:.0f} {y0:.0f} {x1:.0f} {y0 + r:.0f} "
+                f"l {x1:.0f} {y1 - r:.0f} b {x1:.0f} {y1:.0f} {x1:.0f} {y1:.0f} {x1 - r:.0f} {y1:.0f} "
+                f"l {x0 + r:.0f} {y1:.0f} b {x0:.0f} {y1:.0f} {x0:.0f} {y1:.0f} {x0:.0f} {y1 - r:.0f} "
+                f"l {x0:.0f} {y0 + r:.0f} b {x0:.0f} {y0:.0f} {x0:.0f} {y0:.0f} {x0 + r:.0f} {y0:.0f}")
+    when = f"{ass_time(start)},{ass_time(end)},End,,0,0,0,,"
+    return [f"Dialogue: 2,{when}{{{tags}\\1c&HD4EBF7&\\3c&H18120E&\\bord5\\shad0\\p1}}{box(0, 44)}",
+            f"Dialogue: 3,{when}{{{tags}\\1a&HFF&\\3c&H2A30B8&\\bord3\\shad0\\p1}}{box(16, 32)}",
+            f"Dialogue: 4,{when}{{\\an5\\pos({W / 2:.0f},{low - high / 2:.0f})\\fs{size}\\fad(220,0)\\1c&H18120E&\\bord0\\shad0}}"
+            + "\\N".join(rows)]
 
 
 def progress_dots(scenes: list[dict], starts: list[float], end_start: float) -> list[str]:
@@ -4823,7 +5260,7 @@ def drawtext_escape(s: str) -> str:
     return s.replace("\\", "\\\\").replace(":", "\\:").replace("'", "’").replace("%", "\\%")
 
 
-def make_thumbnail(sb: dict, src: Path | None, dest: Path) -> None:
+def make_thumbnail(sb: dict, src: Path | None, dest: Path, frame: Path | None = None) -> None:
     """Frame-sized JPEG (1080x1920 Short / 1920x1080 film): AI image + big punchy text with dark gradient for readability."""
     text = (sb.get("thumbnail_text") or sb["title"]).upper()
     words, lines, cur = text.split(), [], ""
@@ -4849,8 +5286,9 @@ def make_thumbnail(sb: dict, src: Path | None, dest: Path) -> None:
     dark = min(H, (rows * step + 330 if FILM else top + rows * step + 160) // 2 * 2)
     vf = (f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},eq=contrast=1.1:saturation=1.15[p];"
           f"color=c=black:s=16x{dark},format=rgba,geq=r=0:g=0:b=0:a='170*{'Y/H' if FILM else '(1-Y/H)'}',scale={W}:{dark}[g];"
-          f"[p][g]overlay=0:{'H-h' if FILM else 0}:format=auto,{','.join(draws)}[v]")
+          f"[p][g]overlay=0:{'H-h' if FILM else 0}:format=auto,{','.join(draws)}{'[t];[t][1:v]overlay=0:0' if frame else ''}[v]")
     pic = ["-i", str(src)] if src and src.exists() else ["-f", "lavfi", "-i", f"color=c=0x1e1b4b:s={W}x{H}"]
+    pic += ["-i", str(frame)] if frame else []
     ff(*pic, "-filter_complex", vf, "-map", "[v]", "-frames:v", "1", "-q:v", "3", str(dest))
     while dest.stat().st_size > 1_900_000:  # YouTube thumbnail limit 2 MB
         ff("-i", str(dest), "-q:v", "6", str(dest.with_suffix(".tmp.jpg")))
@@ -5351,7 +5789,8 @@ def finish_video(sb: dict, parts: list[Path], lengths: list[float], work: Path, 
     end_start = starts[-1] if FILM else starts[-1] + sb["scenes"][-1]["seconds"] - 0.2
     write_captions(sb["scenes"], scene_starts, sb["ending"], end_start, total - end_start, subs,
                    title=sb["title"] if FILM else "", title_len=intro_len,
-                   headline=sb.get("headline", ""), subline=sb.get("subline", ""))
+                   headline=sb.get("headline", ""), subline=sb.get("subline", ""),
+                   boards=(bool(report.get("board_intro")), bool(report.get("board_end"))), framed=FOLK_FRAME and not report.get("drawn"))
     music = work / "music.m4a"
     cues = [(t, s.get("music", "")) for s, t in zip(sb["scenes"], scene_starts)]  # the score follows the scenes
     report["music"] = make_music(sb.get("music_mood", "warm"), total, music, cues,
@@ -5375,9 +5814,19 @@ def finish_video(sb: dict, parts: list[Path], lengths: list[float], work: Path, 
             print(f"  hush: the music falls away in {len(hush)} scene(s)")
 
     final = work / "short.mp4"
-    ff("-i", str(joined), "-i", str(music), "-map", "0:v:0", "-map", "1:a:0",
-       "-vf", f"ass={subs.as_posix()}" + (f":fontsdir={FONTS_DIR}" if FONTS_DIR else "") + watermark_filter(), *ENC,
-       "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", str(final))
+    words = f"ass={subs.as_posix()}" + (f":fontsdir={FONTS_DIR}" if FONTS_DIR else "")
+    sound = ["-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", str(final)]
+    extra, chain = folk_overlays(sb, scene_starts, total, voice, work) if FOLK and not report.get("drawn") else ([], "")
+    try:
+        if not chain:
+            raise LookupError
+        ff("-i", str(joined), "-i", str(music), *extra, "-filter_complex", f"{chain};[framed]{words}[v]",  # the name is on the frame
+           "-map", "[v]", "-map", "1:a:0", *ENC, *sound)
+        report["frame"] = True
+    except (LookupError, subprocess.CalledProcessError) as e:
+        if chain:
+            print(f"  painted frame left out ({str(e)[:100]})")
+        ff("-i", str(joined), "-i", str(music), "-map", "0:v:0", "-map", "1:a:0", "-vf", words + watermark_filter(), *ENC, *sound)
     # measured on the finished file: a video that stops early is never uploaded (the run fails and the next
     # timer makes the video again)
     got = audio_seconds(final)
@@ -5415,9 +5864,12 @@ def build_video(sb: dict, work: Path, recording: Path | None = None,
     base_seed = random.randint(1, 10_000_000)
     set_grade(sb.get("grade", "teal_orange"))
     intro_len = 3.5 + XF if FILM else 0.0
+    board_seed = 300 + sum(map(ord, sb.get("title", ""))) % 600
     if FILM:
         intro = work / "intro.mp4"
-        end_card(intro_len, intro)
+        report["board_intro"] = FOLK_PAINT and folk_card(intro_len, intro, work, board_seed)
+        if not report["board_intro"]:
+            end_card(intro_len, intro)
         parts.append(intro)
         lengths.append(intro_len)
     scenes = sb["scenes"]
@@ -5486,6 +5938,8 @@ def build_video(sb: dict, work: Path, recording: Path | None = None,
             imgs[i].unlink(missing_ok=True)  # nor may a film's teaser or the thumbnail pick it up later
     clips = clip_check(sb, action_clips(sb, imgs, sources)) if pictures and voice else {}
     moves = second_poses(sb, imgs, sources, base_seed, skip=set(clips)) if pictures and voice else {}
+    painted = folk_scenes(sb, imgs, moves, clips, sources, spans, work) if pictures and FOLK_PAINT else {}
+    report["painted"] = len(painted)
     for i, s in enumerate(scenes):
         L = s["seconds"] + XF  # extra overlap for crossfade
         if i == len(scenes) - 1:
@@ -5497,7 +5951,9 @@ def build_video(sb: dict, work: Path, recording: Path | None = None,
             src = "drawn " + s.get("diagram", "")
             report["drawn"] += 1
         elif src:
-            if i in clips:
+            if i in painted:
+                src += painted[i]
+            elif i in clips:
                 try:
                     action_scene(clips[i], L, part)
                     src += " +video"
@@ -5512,7 +5968,7 @@ def build_video(sb: dict, work: Path, recording: Path | None = None,
             else:
                 kenburns(imgs[i], L, s["camera"], part)
             report["ai"] += 1
-        elif i not in broken and fetch_clip(s.get("query") or s["image_prompt"][:40], raw, used):
+        elif not FOLK_PAINT and i not in broken and fetch_clip(s.get("query") or s["image_prompt"][:40], raw, used):
             clip_scene(raw, L, part)
             src = "stock"
             report["stock"] += 1
@@ -5520,7 +5976,8 @@ def build_video(sb: dict, work: Path, recording: Path | None = None,
                             if 0 <= j < len(scenes) and sources.get(j) and imgs[j].exists()), None)) is not None \
                 and ((FILM and abs(near - i) == 1)  # a film may always be cut from the picture right beside it
                      or report["reused"] < max(1, len(scenes) // 4) + len(broken)):  # else about a quarter of the shots
-            reframe_scene(imgs[near], L, i, part)
+            if i not in painted:
+                reframe_scene(imgs[near], L, i, part)
             src = f"reframe {near + 1}"
             report["reused"] += 1
         else:
@@ -5533,15 +5990,19 @@ def build_video(sb: dict, work: Path, recording: Path | None = None,
 
     if FILM:  # films close on a dark end card; Shorts end on the image so a replay loops
         end = work / "end.mp4"
-        end_card(4.0 + XF, end)
+        report["board_end"] = FOLK_PAINT and folk_card(4.0 + XF, end, work, board_seed + 1)
+        if not report["board_end"]:
+            end_card(4.0 + XF, end)
         parts.append(end)
         lengths.append(4.0 + XF)
 
     final, total = finish_video(sb, parts, lengths, work, report, intro_len, voice)
     if not ((sources.get("thumb") or drawn) and thumb_img.exists()):
         thumb_img = next((x for x in imgs if x.exists()), imgs[0])
+    if not drawn and thumb_img.exists():
+        thumb_img = folk_thumb(thumb_img, scene_ground(sb, {"image_prompt": sb.get("thumbnail_prompt")}), work / "thumb_painted.png")
     try:
-        make_thumbnail(sb, thumb_img if thumb_img.exists() else None, work / "thumbnail.jpg")
+        make_thumbnail(sb, thumb_img if thumb_img.exists() else None, work / "thumbnail.jpg", None if drawn else folk_border(work))
     except subprocess.CalledProcessError as e:
         print(f"  thumbnail text failed ({e}); using plain first frame")
         ff("-ss", "1", "-i", str(final), "-frames:v", "1", "-q:v", "3", str(work / "thumbnail.jpg"))
@@ -5655,12 +6116,27 @@ def _http_status(e: Exception) -> int | None:
 
 
 def upload(video: Path, thumb: Path, meta: dict) -> str:
+    from google.auth.exceptions import TransportError
     from googleapiclient.errors import HttpError
     from googleapiclient.http import MediaFileUpload
+    from httplib2 import HttpLib2Error
+
+    def steady(call):
+        """A finished video is not thrown away because YouTube or the network does not answer for a moment: up to
+        8 more tries over about 10 minutes."""
+        for n in range(1, 10):
+            try:
+                return call()
+            except (HttpError, OSError, HttpLib2Error, TransportError) as e:
+                status = _http_status(e)
+                if n == 9 or (status is not None and status < 500):
+                    raise
+                print(f"  upload hiccup ({e}); retry {n}/8")
+                time.sleep(min(120, 5 * 2 ** n))
 
     yt = youtube_client()
     if TECH:  # never post a TECH video on the main channel (wrong account picked when connecting)
-        mine = yt.channels().list(part="snippet", mine=True).execute().get("items") or [{}]
+        mine = steady(yt.channels().list(part="snippet", mine=True).execute).get("items") or [{}]
         name = mine[0].get("snippet", {}).get("title", "?")
         if "tech" not in name.lower():
             sys.exit(f"The connected channel is '{name}', not Discovery Mosti TECH: run 'Connect YouTube "
@@ -5686,17 +6162,9 @@ def upload(video: Path, thumb: Path, meta: dict) -> str:
         req = yt.videos().insert(
             part=parts, body=body,
             media_body=MediaFileUpload(str(video), mimetype="video/mp4", chunksize=-1, resumable=True))
-        resp, retries = None, 0
+        resp = None
         while resp is None:
-            try:
-                _, resp = req.next_chunk()
-            except (HttpError, OSError) as e:
-                status = _http_status(e)
-                if retries >= 5 or (status is not None and status < 500):
-                    raise
-                retries += 1
-                print(f"  upload hiccup ({e}); retry {retries}/5")
-                time.sleep(2 ** retries)
+            _, resp = steady(req.next_chunk)
         return resp
 
     if meta.get("localizations"):
@@ -5886,10 +6354,12 @@ def clip_teaser(n: int, plan: dict, run: list[int], film: dict, film_work: Path,
        "loudnorm=I=-16:TP=-1.5:LRA=11", "-ar", "44100", "-ac", "2", str(voice))
     set_grade(film.get("grade", "teal_orange"))
     parts, lengths, report = [], [], {"ai": 0, "stock": 0, "reused": 0, "fallback": 0, "from_film": True}
-    for k, (i, s) in enumerate(zip(run, sb["scenes"])):
-        L = s["seconds"] + XF + (2.8 if k == len(run) - 1 else 0.0)
+    spans = [s["seconds"] + XF + (2.8 if k == len(run) - 1 else 0.0) for k, s in enumerate(sb["scenes"])]
+    painted = folk_teaser(film, [(i, film_work / f"img_{i:02d}.png") for i in run], spans, work)
+    for k, (i, L) in enumerate(zip(run, spans)):
         part = work / f"scene_{k:02d}.mp4"
-        portrait_scene(film_work / f"img_{i:02d}.png", L, part)
+        if k not in painted:
+            portrait_scene(film_work / f"img_{i:02d}.png", L, part)
         report["ai"] += 1
         parts.append(part)
         lengths.append(L)
@@ -5897,7 +6367,8 @@ def clip_teaser(n: int, plan: dict, run: list[int], film: dict, film_work: Path,
     report["duration"] = round(total, 1)
     print(f"  teaser {n}: film scenes {run[0] + 1}-{run[-1] + 1}, {total:.0f} s | {sb['title']}")
     thumb = out / "thumbnail.jpg"
-    make_thumbnail(sb, film_work / f"img_{run[0]:02d}.png", thumb)
+    make_thumbnail(sb, folk_thumb(film_work / f"img_{run[0]:02d}.png", scene_ground(film, film["scenes"][run[0]]),
+                                  work / "thumb_painted.png", tall=True), thumb, folk_border(work))
     meta = build_metadata(sb, report, "story")
     (out / "metadata.json").write_text(json.dumps({**meta, "report": report}, indent=2, ensure_ascii=False),
                                        encoding="utf-8")
@@ -5963,10 +6434,12 @@ def teaser_main() -> int:
     work.mkdir(parents=True, exist_ok=True)
     set_grade(film.get("grade", "teal_orange"))
     parts, lengths, report = [], [], {"ai": 0, "stock": 0, "reused": 0, "fallback": 0, "from_film": True}
-    for k, s in enumerate(sb["scenes"]):
-        L = s["seconds"] + XF + (2.8 if k == len(sb["scenes"]) - 1 else 0.0)
+    spans = [s["seconds"] + XF + (2.8 if k == len(sb["scenes"]) - 1 else 0.0) for k, s in enumerate(sb["scenes"])]
+    painted = folk_teaser(film, [(s["index"], film_work / f"img_{s['index']:02d}.png") for s in sb["scenes"]], spans, work)
+    for k, (s, L) in enumerate(zip(sb["scenes"], spans)):
         part = work / f"scene_{k:02d}.mp4"
-        portrait_scene(film_work / f"img_{s['index']:02d}.png", L, part)
+        if k not in painted:
+            portrait_scene(film_work / f"img_{s['index']:02d}.png", L, part)
         report["ai"] += 1
         print(f"  teaser scene {k + 1} <- film scene {s['index'] + 1} | {s['caption']}")
         parts.append(part)
@@ -5974,7 +6447,9 @@ def teaser_main() -> int:
     final, total = finish_video(sb, parts, lengths, work, report)
     report["duration"] = round(total, 1)
     thumb = out / "thumbnail.jpg"
-    make_thumbnail(sb, film_work / f"img_{sb['scenes'][0]['index']:02d}.png", thumb)
+    first = sb["scenes"][0]["index"]
+    make_thumbnail(sb, folk_thumb(film_work / f"img_{first:02d}.png", scene_ground(film, film["scenes"][first]),
+                                  work / "thumb_painted.png", tall=True), thumb, folk_border(work))
     meta = build_metadata(sb, report, "story")
     main_text = sb["description"].strip()
     if meta["description"].startswith(main_text):
@@ -6226,4 +6701,5 @@ def main() -> int:
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(line_buffering=True)  # each line in the log at once (else all at the end, or never)
     sys.exit(main())
