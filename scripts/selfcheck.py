@@ -148,8 +148,11 @@ def main() -> int:
 
     print("4. drawing engine")
     node = shutil.which("node")
-    for f in sorted((ROOT / "scripts/diagram").glob("*.html")):
-        code = "\n".join(re.findall(r"<script(?![^>]*\bsrc=)[^>]*>(.*?)</script>", f.read_text(encoding="utf-8"), re.S))
+    script = lambda f: "\n".join(re.findall(r"<script(?![^>]*\bsrc=)[^>]*>(.*?)</script>", f.read_text(encoding="utf-8"), re.S))  # noqa: E731
+    folder = ROOT / "scripts/diagram"
+    for f in sorted(folder.glob("*.html")) + [folder / "book.js"]:
+        # the open notebook is loaded into the page of engine.html: a name used twice would stop both
+        code = script(f) if f.suffix == ".html" else script(folder / "engine.html") + "\n" + f.read_text(encoding="utf-8")
         if not node:
             print(f"  skip {f.name} (node is not installed here)")
             continue

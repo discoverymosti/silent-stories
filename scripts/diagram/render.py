@@ -7,6 +7,9 @@ Used by pipeline.py (render_scenes); needs the "playwright" package and a Chrome
 (the GitHub runner already has Chrome). The icons are a subset of Lucide (ISC licence, ICONS-LICENSE.txt).
 
   python scripts/diagram/render.py SPECS.json OUT_DIR     # test: one still per scene, at 60% of 4 seconds
+
+The TECH channel's weekly deep dive is an open notebook made of the same drawings (BookStudio below, book.js).
+Its two handwriting fonts are in fonts/ (Open Font License, see LICENSE.txt there).
 """
 from __future__ import annotations
 
@@ -298,6 +301,18 @@ class Studio:
             raise RuntimeError(f"no picture: {str(r.get('exceptionDetails'))[:200]}")
         return base64.b64decode(r["result"]["value"])
 
+    def _call(self, expression: str, seconds: int = 20):
+        """The value of an expression in the page, also of a promise. Stopped after that many seconds."""
+        try:
+            r = self.cdp.send("Runtime.evaluate", {"returnByValue": True, "awaitPromise": True, "timeout": seconds * 1000,
+                                                   "expression": expression})
+        except Exception as e:  # noqa: BLE001 - playwright's own error class
+            raise RuntimeError("the code did not finish drawing (a loop that never ends?)" if "terminated" in str(e)
+                               else f"the browser did not draw: {str(e)[:160]}") from e
+        if r.get("exceptionDetails"):
+            raise RuntimeError(f"the page failed: {str((r['exceptionDetails'].get('exception') or {}).get('description') or r['exceptionDetails'])[:200]}")
+        return r.get("result", {}).get("value")
+
     def still(self, spec: dict, u: float, d: float, dest: Path, t0: float = 0.0, top: int = 330, bottom: int = 0) -> None:
         self.page.evaluate("s => prepare(s)", spec)
         dest.write_bytes(self._frame(json.dumps(spec), u, d, t0, top, 0.95, 0.0, bottom))
@@ -373,6 +388,69 @@ class Studio:
                 raise RuntimeError(f"ffmpeg could not encode {dest.name}")
         if self.errors:
             raise RuntimeError(f"the scene did not draw cleanly: {self.errors[0][:200]}")
+
+
+class BookStudio(Studio):
+    """The TECH channel's weekly deep dive as an open notebook (book.js), 1920 x 1080. Every moment of the film can be
+    drawn on its own: `with BookStudio(film, seed, fonts_dir) as s: s.part(n, first, last, dest)`; film: see book.js."""
+
+    def __init__(self, film: dict, seed: int = 0, fonts_dir: str = ""):
+        super().__init__(seed, fonts_dir, look="notebook")
+        self.film = film
+
+    def __enter__(self):
+        super().__enter__()
+        try:
+            self.page.set_viewport_size({"width": 1920, "height": 1080})
+            self.page.add_script_tag(path=str(HERE / "book.js"))
+            font = lambda n: "data:font/woff2;base64," + base64.b64encode((HERE / "fonts" / n).read_bytes()).decode()  # noqa: E731
+            self.page.evaluate("o => bookSetup(o)", {"hand": font("hand.woff2"), "marker": font("marker.woff2")})
+            self.page.evaluate("f => bookOpen(f)", self.film)
+            if self.errors:
+                raise RuntimeError(f"the notebook does not open: {self.errors[0][:200]}")
+        except Exception:
+            self.__exit__()
+            raise
+        return self
+
+    def swap(self, n: int, spec: dict) -> None:
+        """Another drawing for scene n."""
+        self.film["scenes"][n]["spec"] = spec
+        self.page.evaluate("([n, s]) => bookSpec(n, s)", [n, spec])
+
+    def part(self, n: int, first: int, last: int, dest: Path, fps: int = 30, enc: list[str] | None = None) -> None:
+        """The pictures first..last-1 of the film as a silent clip; they belong to scene n (-1 = before the first scene,
+        the number of scenes = after the last one)."""
+        self.errors.clear()
+        self._call(f"bookPrepare({n})", 30)
+        ff = subprocess.Popen(
+            ["ffmpeg", "-nostdin", "-hide_banner", "-loglevel", "error", "-y", "-f", "image2pipe", "-c:v", "mjpeg",
+             "-framerate", str(fps), "-i", "-", "-vf", "scale=in_range=pc:out_range=tv:in_color_matrix=bt601:out_color_matrix=bt709,format=yuv420p",
+             *(enc or ["-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p"]), "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
+             "-color_range", "tv", "-frames:v", str(last - first), str(dest)], stdin=subprocess.PIPE)
+        try:
+            for f in range(first, last):
+                ff.stdin.write(base64.b64decode(self._call(f"bookShot({f / fps!r})", 10)))
+                if self.errors:
+                    break
+        except BrokenPipeError as e:
+            raise RuntimeError("ffmpeg stopped while the page was being drawn") from e
+        finally:
+            try:
+                ff.stdin.close()
+            except OSError:
+                pass
+            if ff.wait(timeout=300) != 0 and not self.errors:
+                raise RuntimeError(f"ffmpeg could not encode {dest.name}")
+        if self.errors:
+            raise RuntimeError(f"the page did not draw cleanly: {self.errors[0][:200]}")
+
+    def cover(self, words: str, n: int, dest: Path) -> None:
+        """The picture people click on: the words, the drawing of scene n, the robot."""
+        self.errors.clear()
+        dest.write_bytes(base64.b64decode(self._call(f"bookCover({json.dumps({'words': words, 'scene': n})})", 20)))
+        if self.errors:
+            raise RuntimeError(f"the cover did not draw cleanly: {self.errors[0][:200]}")
 
 
 # ================================================================ cartoon stories (toon.html)

@@ -172,6 +172,7 @@ jobs:
           FORMAT_MIX: ${{ vars.FORMAT_MIX || '1' }}  # the channel's own formats (hidden, spec, ai); 0 = the old mix, on both channels
           DIAGRAM_LOOK: ${{ vars.TECH_LOOK || 'notebook' }}
           DIAGRAM_HOST: ${{ vars.TECH_HOST || '1' }}
+          FILM_LOOK: ${{ vars.TECH_FILM_LOOK || 'notebook' }}  # the weekly deep dive: an open notebook drawn by code; pictures = AI pictures
           FIRST_PICTURE: ${{ vars.FIRST_PICTURE || '1' }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}

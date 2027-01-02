@@ -3557,8 +3557,9 @@ def gen_image_cloudflare(prompt: str, dest: Path, seed: int, best: bool = False,
 # Cloudflare counts its 10,000 neurons over the last 24-25 hours, not from midnight UTC as its page says: on 6, 7
 # and 17 December the first picture of the day was refused, and on 11 and 24 December a refusal was over about two
 # hours later. When yesterday's pictures leave the count it draws again. So a Short waits for it (a picture of AI Horde
-# looks different from the others), a film asks again only while AI Horde works. CF_WAIT_MIN=0: neither of the two.
-CF_WAIT_MIN = float(os.getenv("CF_WAIT_MIN") or (0 if FILM else 75))
+# looks different from the others), a film and a Tech Short (its step has only 90 minutes) ask again only while AI Horde
+# works. CF_WAIT_MIN=0: neither of the two.
+CF_WAIT_MIN = float(os.getenv("CF_WAIT_MIN") or (0 if FILM or TECH else 75))
 CF_AGAIN = (os.getenv("CF_WAIT_MIN") or "").strip() != "0"
 _cf_waited = 0.0
 
@@ -3740,7 +3741,7 @@ def horde_batch(jobs: dict, minutes: float) -> dict:
     ask_again = time.time() + 300 if _cf_used_up and CF_AGAIN else deadline
     while (pending or active) and time.time() < deadline:
         if time.time() >= ask_again:
-            ask_again, _cf_ok = time.time() + 300, True
+            _cf_ok = True
             for key in pending + list(active):
                 began = time.time()
                 if gen_image_cloudflare(jobs[key][2], jobs[key][1], 7):
@@ -3749,6 +3750,7 @@ def horde_batch(jobs: dict, minutes: float) -> dict:
                     _cf_ok = False  # it hangs: the other pictures must not wait for it one by one
                 if not _cf_ok:
                     break
+            ask_again = time.time() + 300  # from the end of the asking: when it hangs, AI Horde's pictures are fetched in between
             pending = [k for k in pending if k not in done]
             for key in [k for k in active if k in done]:  # the volunteers need not draw it any more
                 try:
@@ -5721,7 +5723,7 @@ DIAGRAM_STORY_RULES = """- This is a STORY, told with icons like a picture book:
 """
 
 DIAGRAM_PROMPT = """You are the motion designer of "{channel}", {kind}. Below is the narration of a
-{n}-scene vertical Short. For every scene choose ONE diagram template and fill it in, so the screen SHOWS what
+{n}-scene {video}. For every scene choose ONE diagram template and fill it in, so the screen SHOWS what
 the voice is saying at that moment. A code engine draws and animates the diagrams: there are no photos and
 no characters, only icons, labels, numbers and motion.
 
@@ -5736,7 +5738,7 @@ RULES
 - Keep to the word limits: labels are a few words, never a sentence. {language}, no emojis, no hashtags.
 - Variety: never the same template two scenes in a row, at least {kinds} different templates in the video,
   "words" at most twice (it suits the opening hook and the closing line).
-- Scene 1 must stop the scroll: hero, stat or words.
+- Scene 1 must {opening}.
 - Choose the template by what the line does: a process = flow; something sent or received = signal; a
   number = stat or meter; two options = compare; several amounts = bars; parts of a thing = inside or layers;
   many connected things = network; a history = timeline; tips or reasons = list.
@@ -5747,41 +5749,94 @@ ICONS: {icons}
 
 SCENES
 {scenes}
+{again}
+Return ONLY JSON: {answer}"""
 
-Return ONLY JSON: {{"scenes": [spec, spec, ...]}}"""
+# The weekly deep dive: what the plan needs besides the drawings
+BOOK_RULES = """
+THIS FILM IS AN OPEN NOTEBOOK. Each diagram is drawn on a sheet of paper on the left page; on the right page the
+scene's short note (shown below as "note") is written by hand while the voice speaks. So do not simply repeat the note
+in the diagram: show HOW or WHY. Besides "scenes", return:
+- "icons": exactly {n} icon names, one per scene: the small doodle next to that scene's note.
+- "chapters": the film as 5 to 7 chapters in order, each one page of the notebook with 2 to 4 scenes:
+  {{"title": TITLE, "first": NUMBER OF ITS FIRST SCENE}}. The first chapter begins with scene 1. TITLE: at most 3 words
+  and 18 letters, in plain words, saying what this page is about ("The big problem", "Inside the dish"); never "Hook", "Intro",
+  "Part 2", "Conclusion" or "Takeaway".
+- "cover": the number of the scene whose drawing makes the best cover picture: one big, clear thing that makes people
+  curious (a hero, orbit, signal, network, inside or compare; never words or a list).
+"""
 
 
-def plan_diagrams(sb: dict) -> list[dict] | None:
-    """One diagram spec per scene, chosen by the AI and checked; None when no usable plan comes back."""
+def shown_numbers(spec) -> list[str]:
+    """Every number that a ready-made diagram shows, except its own counting ("phone 2")."""
+    if isinstance(spec, list):
+        return [n for x in spec for n in shown_numbers(x)]
+    if not isinstance(spec, dict):
+        return []
+    found = []
+    for k, v in spec.items():
+        if isinstance(v, (dict, list)) and k != "lines":
+            found += shown_numbers(v)
+        elif k in ("value", "display", "when", "label", "text", "lines", "prefix", "suffix") and not (k == "value" and spec.get("display")):
+            for part in v if isinstance(v, list) else [v]:
+                nums = re.findall(r"\d+(?:\.\d+)?", str(part).replace(",", ""))
+                found += [n for n in nums if k not in ("label", "text", "lines") or len(n) > 1]
+    return found
+
+
+def plan_diagrams(sb: dict, book: dict | None = None) -> list[dict] | None:
+    """One diagram spec per scene, chosen by the AI and checked; None when no usable plan comes back.
+    book: the deep dive as an open notebook; it is filled with the plan's "icons", "chapters" and "cover"."""
     from diagram import render as dg
     scenes = sb["scenes"]
-    prompt = DIAGRAM_PROMPT.format(
-        channel=CHANNEL_NAME, n=len(scenes), kinds=min(5, max(3, len(scenes) // 2)),
+    said = " ".join(f"{s.get('narration') or ''} {s.get('caption') or ''}" for s in scenes) + f" {sb.get('title', '')}"
+    heard = set(re.findall(r"\d+(?:\.\d+)?", said.replace(",", ""))) | _spoken_numbers(said)
+    ask = lambda again="": DIAGRAM_PROMPT.format(  # noqa: E731
+        channel=CHANNEL_NAME, n=len(scenes), kinds=8 if book is not None else min(5, max(3, len(scenes) // 2)), again=again,
+        video="widescreen film" if book is not None else "vertical Short",
+        opening="make people curious: hero, signal, compare or stat" if book is not None else "stop the scroll: hero, stat or words",
+        answer='{"scenes": [spec, spec, ...], "icons": [ICON, ...], "chapters": [{"title": ..., "first": ...}, ...], "cover": NUMBER}'
+        if book is not None else '{"scenes": [spec, spec, ...]}',
         kind="a tech explainer channel" if TECH else "a channel of short narrated stories and facts",
-        story_rules="" if TECH or sb.get("genre") in ("explainer", "fact") else DIAGRAM_STORY_RULES,
+        story_rules=BOOK_RULES.format(n=len(scenes)) if book is not None else
+        "" if TECH or sb.get("genre") in ("explainer", "fact") else DIAGRAM_STORY_RULES,
         language="English only" if NARRATION_LANGUAGE.lower() == "english" else
         f"Every word on screen is in {NARRATION_LANGUAGE}, in its own script, exactly as the narration spells it",
         templates="\n".join(f"- {t}" for t in dg.TEMPLATES.values()), icons=" ".join(dg.ICONS),
-        scenes="\n".join(f"{i}. says: {s.get('narration') or s.get('caption') or ''}  |  was to show: "
-                         f"{s['image_prompt'][:140]}" for i, s in enumerate(scenes, 1)))
+        scenes="\n".join(f"{i}. says: {s.get('narration') or s.get('caption') or ''}"
+                         + (f"  |  note: {s.get('caption') or '(none)'}" if book is not None else "")
+                         + f"  |  was to show: {s['image_prompt'][:140]}" for i, s in enumerate(scenes, 1)))
+    again = ""
     for attempt in range(2):
         try:
-            got = json.loads(_strip_fences(ask_ai(prompt)))
+            got = json.loads(_strip_fences(ask_ai(ask(again))))
             specs = got.get("scenes") if isinstance(got, dict) else got
             if not isinstance(specs, list) or len(specs) != len(scenes):
                 raise ValueError(f"{len(specs) if isinstance(specs, list) else 'no'} specs for {len(scenes)} scenes")
         except (ValueError, RuntimeError, SystemExit) as e:
             print(f"  diagrams: plan not usable ({str(e)[:120]})" + ("; asking again" if attempt == 0 else ""))
             continue
-        plan, plain = [], 0
+        plan, plain, unsaid = [], 0, []
         for s, raw in zip(scenes, specs):
             spec = dg.clean_spec(raw)
+            if book is not None and spec:  # the notebook is a fact sheet: no number that the voice does not say
+                wrong = next((n for n in shown_numbers(spec) if n not in heard), "")
+                if wrong:
+                    unsaid.append(f"scene {len(plan) + 1} shows the number {wrong}")
+                    spec = None
             if not spec:  # this scene's key words in big type instead
                 spec, plain = dg.words_spec(s.get("caption") or s.get("narration") or sb["title"]), plain + 1
             plan.append(spec)
+        if unsaid and attempt == 0:
+            print(f"  diagrams: {'; '.join(unsaid)[:200]}, which nobody says: asking again")
+            again = ("\nYour last plan was refused: " + "; ".join(unsaid) + ", which the narration does not say. Every number on "
+                     "screen must be said in the narration.\n")
+            continue
         if plain > len(scenes) // 3:
             print(f"  diagrams: {plain} of {len(scenes)} specs were unusable" + ("; asking again" if attempt == 0 else ""))
             continue
+        if book is not None and isinstance(got, dict):
+            book.update({k: got.get(k) for k in ("icons", "chapters", "cover")})
         return plan
     return None
 
@@ -5936,11 +5991,11 @@ def _custom_said(code: str, said: str) -> str:
     return ""
 
 
-def custom_scenes(sb: dict, plan: list[dict], lengths: list[float], top: int, seed: int, work: Path) -> int:
+def custom_scenes(sb: dict, plan: list[dict], lengths: list[float], top: int, seed: int, work: Path, most: int = 0) -> int:
     """Swaps up to CUSTOM_SCENES ready-made diagrams of the plan for animation code written for this video
     (each keeps its ready-made diagram as "fallback"). Returns how many were swapped; never raises."""
     scenes = sb["scenes"]
-    k = min(CUSTOM_SCENES, max(0, (len(scenes) - 1) // 3))
+    k = min(most or CUSTOM_SCENES, max(0, (len(scenes) - 1) // 3))
     if k <= 0:
         return 0
     writers = ([ask_claude] if os.getenv("ANTHROPIC_API_KEY") and paid_ok(1.0) else []) + (
@@ -5961,7 +6016,7 @@ def custom_scenes(sb: dict, plan: list[dict], lengths: list[float], top: int, se
     try:
         from diagram import render as dg
         said = " ".join(str(s.get("narration") or s.get("caption") or "") for s in scenes) + " " + sb.get("title", "")
-        brief = CUSTOM_PROMPT.format(
+        brief = CUSTOM_PROMPT.replace("a vertical Short", "a widescreen film, an open notebook with every drawing on a sheet of paper" if FILM else "a vertical Short").format(
             channel=CHANNEL_NAME, n=len(scenes), k=k, enter="0.8", max=dg.CUSTOM_MAX, icons=" ".join(dg.ICONS),
             paper=("The page is light cream graph paper (a notebook): draw in A, B, INK and DIM only, never in white or "
                    "pale colours, and no neon glows." if DIAGRAM_LOOK == "notebook" else
@@ -6084,6 +6139,122 @@ def diagram_scenes(sb: dict, work: Path, lengths: list[float]) -> dict[int, Path
     except Exception as e:  # noqa: BLE001 - whatever goes wrong here, the video is made with pictures instead
         print(f"  diagrams: not possible this time ({type(e).__name__}: {str(e)[:160]}); using pictures")
         return {}
+
+
+# FILM_LOOK (TECH_FILM_LOOK in the repository's variables): how the TECH channel's weekly deep dive looks.
+# "notebook" = an open notebook, drawn by code from the first picture to the last (scripts/diagram/book.js): each scene's
+# diagram on a taped sheet on the left page, its note written by hand on the right one, a page for every chapter, and Bit
+# reading along. It needs no picture service, so the free pictures stay for the other channel's film. "pictures" = AI
+# pictures, as until January 2027; the same when the notebook can't be planned or drawn.
+BOOK = FILM and TECH and (os.getenv("FILM_LOOK") or "notebook").strip().lower() == "notebook"
+BOOK_OPENING, BOOK_CLOSING = 2.6, 5.5  # seconds: the closed notebook with the title; everything on one page
+
+
+def book_pages(chapters, scenes: list[dict], most: int = 4) -> list[dict]:
+    """The pages of the notebook: [{"heading", "scenes": [0, 1, ...]}], each with at most `most` scenes."""
+    n, marks = len(scenes), {}
+    for c in chapters if isinstance(chapters, list) else []:
+        try:
+            first, title = int(c.get("first")) - 1, " ".join(str(c.get("title") or "").split()).strip(" .:-")
+        except (AttributeError, TypeError, ValueError):
+            continue
+        if 0 <= first < n and title and len(title) <= 30:
+            marks.setdefault(first, title)
+    if len(marks) < 3:  # no usable chapters: pages of the same size
+        marks = {i: f"Page {i // most + 1}" for i in range(0, n, most)}
+    firsts = sorted(marks)
+    if firsts[0] > 0:
+        marks[0] = marks.pop(firsts[0])
+        firsts[0] = 0
+    pages = []
+    for a, b in zip(firsts, firsts[1:] + [n]):
+        sheets = math.ceil((b - a) / most)
+        size = math.ceil((b - a) / sheets)
+        for k in range(sheets):
+            pages.append({"heading": marks[a] + (f" ({k + 1})" if sheets > 1 and k else ""), "scenes": list(range(a + k * size, min(b, a + (k + 1) * size)))})
+    while len(pages) > 8:  # too many to read the tabs: the two shortest neighbours share a page
+        k = min(range(len(pages) - 1), key=lambda i: len(pages[i]["scenes"]) + len(pages[i + 1]["scenes"]))
+        if len(pages[k]["scenes"]) + len(pages[k + 1]["scenes"]) > most + 1:
+            break
+        pages[k]["scenes"] += pages.pop(k + 1)["scenes"]
+    return pages
+
+
+def first_icon(spec) -> str:
+    """The icon of a diagram, for the note beside it."""
+    if isinstance(spec, dict):
+        if isinstance(spec.get("icon"), str):
+            return spec["icon"]
+        if spec.get("type") == "custom":
+            return next(iter(spec.get("icons") or []), "") or first_icon(spec.get("fallback"))
+        spec = list(spec.values())
+    return next((x for x in map(first_icon, spec) if x != "circle-dot"), "circle-dot") if isinstance(spec, list) else "circle-dot"
+
+
+def book_film(sb: dict, work: Path, lengths: list[float], report: dict) -> Path | None:
+    """The whole deep dive as an open notebook, without sound (work/book.mp4), and its cover (work/thumbnail.jpg); None when
+    that isn't possible. lengths: title, scenes, closing page, each with the overlap XF of the crossfades that other films have."""
+    try:
+        from diagram import render as dg
+        scenes, asked = sb["scenes"], {}
+        plan = plan_diagrams(sb, asked)
+        if not plan:
+            return None
+        seed = sum(map(ord, sb.get("title", ""))) or 1
+        if CUSTOM_SCENES > 0:  # a film has room for more of them than a Short
+            custom_scenes(sb, plan, lengths[1:-1], 330, seed, work, most=CUSTOM_SCENES + 2)
+        starts = [sum(lengths[:i]) - XF * i for i in range(len(lengths) + 1)]
+        icons = asked.get("icons") if isinstance(asked.get("icons"), list) else []
+        pages = book_pages(asked.get("chapters"), scenes)
+        film = {"title": sb["title"], "kicker": f"{DIAGRAM_HOST_NAME}'s Notebook" if DIAGRAM_HOST else "Open notebook", "channel": CHANNEL_NAME, "ending": sb["ending"], "outro": "A new notebook every week",
+                "start": starts[1], "end": starts[-2], "total": starts[-1] + XF, "pages": pages,
+                "scenes": [{"spec": p, "at": t, "sec": s["seconds"], "note": str(s.get("caption") or "").strip(),
+                            "icon": dg._icon(icons[i]) if i < len(icons) else first_icon(p)}
+                           for i, (s, p, t) in enumerate(zip(scenes, plan, starts[1:]))]}
+        (work / "book.json").write_text(json.dumps(film, indent=1, ensure_ascii=False), encoding="utf-8")
+        cuts = [0] + [round(s["at"] * FPS) for s in film["scenes"]] + [round(film["end"] * FPS), round(film["total"] * FPS)]
+        parts, began = [], time.time()
+        with dg.BookStudio(film, seed, FONTS_DIR) as studio:
+            for n in range(-1, len(scenes) + 1):
+                part = work / f"book_{n + 1:02d}.mp4"
+                inside = 0 <= n < len(scenes)
+                tries = ([plan[n]] + ([plan[n]["fallback"]] if plan[n].get("fallback") else [])
+                         + [dg.words_spec(scenes[n].get("caption") or scenes[n].get("narration") or sb["title"])]) if inside else [None]
+                for k, spec in enumerate(tries):
+                    try:
+                        if k:
+                            studio.swap(n, spec)
+                        studio.part(n, cuts[n + 1], cuts[n + 2], part, FPS, ENC)
+                        break
+                    except RuntimeError as e:
+                        if k == len(tries) - 1:
+                            raise
+                        print(f"  notebook: scene {n + 1} ({spec['type']}) failed ({str(e)[:100]}); a plainer drawing instead")
+                if inside:
+                    scenes[n]["diagram"] = spec["type"]
+                    print(f"  scene {n + 1:2d} [drawn {spec['type']:8}] {scenes[n].get('caption', '')}")
+                parts.append(part)
+            try:
+                chosen = int(asked.get("cover")) - 1
+            except (TypeError, ValueError):
+                chosen = -1
+            good = [i for i, s in enumerate(film["scenes"]) if (s["spec"].get("fallback") or s["spec"])["type"] in ("hero", "orbit", "network", "inside", "signal", "compare")]
+            if not 0 <= chosen < len(scenes):
+                chosen = good[0] if good else 0
+            studio.cover(str(sb.get("thumbnail_text") or "").strip() or sb["title"], chosen, work / "thumbnail.jpg")
+        listing, whole = work / "book.txt", work / "book.mp4"
+        listing.write_text("".join(f"file '{p.resolve().as_posix()}'\n" for p in parts), encoding="utf-8")
+        ff("-f", "concat", "-safe", "0", "-i", str(listing), "-c", "copy", str(whole))
+        report.update(drawn=len(scenes), look="notebook", chapters=[[0 if k == 0 else film["scenes"][p["scenes"][0]]["at"], p["heading"]]
+                                                                    for k, p in enumerate(pages)])
+        sb["host"] = DIAGRAM_HOST_NAME if DIAGRAM_HOST else sb.get("host")
+        if DIAGRAM_HOST:
+            sb["hashtags"] = ([DIAGRAM_HOST_TAG] + [h for h in sb.get("hashtags") or [] if isinstance(h, str) and h != DIAGRAM_HOST_TAG])[:4]
+        print(f"  notebook: {len(pages)} pages, {cuts[-1]} pictures drawn in {time.time() - began:.0f} s; no picture service was needed")
+        return whole
+    except Exception as e:  # noqa: BLE001 - whatever goes wrong here, the film is made with pictures instead
+        print(f"  notebook: not possible this time ({type(e).__name__}: {str(e)[:160]}); using pictures")
+        return None
 
 
 # ================================================================ cartoon stories
@@ -6238,23 +6409,25 @@ def toon_scenes(sb: dict, work: Path, lengths: list[float]) -> dict[int, Path]:
 
 
 def finish_video(sb: dict, parts: list[Path], lengths: list[float], work: Path, report: dict,
-                 intro_len: float = 0.0, voice: Path | None = None) -> tuple[Path, float]:
-    """Crossfade the scene clips, then add captions, original music and the watermark."""
+                 intro_len: float = 0.0, voice: Path | None = None, whole: Path | None = None) -> tuple[Path, float]:
+    """Crossfade the scene clips, then add captions, original music and the watermark.
+    whole: the finished film without sound (the open notebook): it only gets its voice and music."""
     joined = work / "joined.mp4"
-    starts = crossfade_all(parts, lengths, joined, fade_ends=FILM)
+    starts = [sum(lengths[:i]) - XF * i for i in range(len(lengths))] if whole else crossfade_all(parts, lengths, joined, fade_ends=FILM)
     total = starts[-1] + lengths[-1]
     subs = work / "captions.ass"
     scene_starts = starts[1:] if FILM else starts
     end_start = starts[-1] if FILM else starts[-1] + sb["scenes"][-1]["seconds"] - 0.2
     try:  # where the board of the closing line hides no face (written by scripts/folk.py)
         board_y = float(json.loads(parts[-1].with_suffix(".json").read_text(encoding="utf-8"))["board"])
-    except (OSError, ValueError, KeyError, TypeError):
+    except (OSError, ValueError, KeyError, TypeError, IndexError):
         board_y = None
-    write_captions(sb["scenes"], scene_starts, sb["ending"], end_start, total - end_start, subs,
-                   title=sb["title"] if FILM else "", title_len=intro_len,
-                   headline=sb.get("headline", ""), subline=sb.get("subline", ""),
-                   boards=(bool(report.get("board_intro")), bool(report.get("board_end"))), framed=FOLK_FRAME and not report.get("drawn"),
-                   board_y=board_y)
+    if not whole:  # (the notebook's words are written on its pages)
+        write_captions(sb["scenes"], scene_starts, sb["ending"], end_start, total - end_start, subs,
+                       title=sb["title"] if FILM else "", title_len=intro_len,
+                       headline=sb.get("headline", ""), subline=sb.get("subline", ""),
+                       boards=(bool(report.get("board_intro")), bool(report.get("board_end"))), framed=FOLK_FRAME and not report.get("drawn"),
+                       board_y=board_y)
     music = work / "music.m4a"
     cues = [(t, s.get("music", "")) for s, t in zip(sb["scenes"], scene_starts)]  # the score follows the scenes
     report["music"] = make_music(sb.get("music_mood", "warm"), total, music, cues,
@@ -6282,12 +6455,17 @@ def finish_video(sb: dict, parts: list[Path], lengths: list[float], work: Path, 
     sound = ["-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", str(final)]
     extra, chain = folk_overlays(sb, scene_starts, total, voice, work) if FOLK and not report.get("drawn") else ([], "")
     try:
-        if not chain:
+        if whole:
+            ff("-i", str(whole), "-i", str(music), "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy", *sound)
+        elif not chain:
             raise LookupError
-        ff("-i", str(joined), "-i", str(music), *extra, "-filter_complex", f"{chain};[framed]{words}[v]",  # the name is on the frame
-           "-map", "[v]", "-map", "1:a:0", *ENC, *sound)
-        report["frame"] = True
+        else:
+            ff("-i", str(joined), "-i", str(music), *extra, "-filter_complex", f"{chain};[framed]{words}[v]",  # the name is on the frame
+               "-map", "[v]", "-map", "1:a:0", *ENC, *sound)
+            report["frame"] = True
     except (LookupError, subprocess.CalledProcessError) as e:
+        if whole:
+            raise
         if chain:
             print(f"  painted frame left out ({str(e)[:100]})")
         ff("-i", str(joined), "-i", str(music), "-map", "0:v:0", "-map", "1:a:0", "-vf", words + watermark_filter(), *ENC, *sound)
@@ -6375,6 +6553,14 @@ def build_video(sb: dict, work: Path, recording: Path | None = None,
     parts, lengths, report = [], [], {"ai": 0, "stock": 0, "reused": 0, "fallback": 0, "drawn": 0}
     base_seed = random.randint(1, 10_000_000)
     set_grade(sb.get("grade", "teal_orange"))
+    if BOOK and voice:  # the deep dive as an open notebook; with pictures, as below, when that is not possible
+        spans = [BOOK_OPENING + XF] + [s["seconds"] + XF for s in sb["scenes"]] + [BOOK_CLOSING + XF]
+        whole = book_film(sb, work, spans, report)
+        if whole:
+            final, total = finish_video(sb, [], spans, work, report, spans[0], voice, whole)
+            report["duration"] = round(total, 1)
+            return final, report
+        report["drawn"] = 0
     intro_len = 3.5 + XF if FILM else 0.0
     board_seed = 300 + sum(map(ord, sb.get("title", ""))) % 600
     if FILM:
@@ -6497,7 +6683,8 @@ def build_video(sb: dict, work: Path, recording: Path | None = None,
             src = f"reframe {near + 1}"
             report["reused"] += 1
         else:
-            gradient_scene(L, part, i)
+            if i not in painted:  # painted from a neighbour's picture: better than a plain colour, counted all the same
+                gradient_scene(L, part, i)
             src = "fallback"
             report["fallback"] += 1
         print(f"  scene {i + 1:2d} [{src:12}] {s['camera']:9} {str(s.get('shot', ''))[:11]:11} | {s.get('caption', '')}")
@@ -6545,6 +6732,19 @@ def plain(text: str) -> str:
     return text.replace("<", "‹").replace(">", "›")
 
 
+def chapter_lines(report: dict) -> str:
+    """The notebook's pages as chapters for the description. YouTube shows them on the time line when there are three or
+    more, the first at 0:00 and each at least 10 seconds long: a shorter one is left out."""
+    marks = [(int(t), plain(str(name))) for t, name in report.get("chapters") or []]
+    kept, end = [], float(report.get("duration") or 0)
+    for t, name in marks:
+        if not kept or t - kept[-1][0] >= 10:
+            kept.append((t, name))
+    while kept and end and end - kept[-1][0] < 10:
+        kept.pop()
+    return "\n\nChapters\n" + "\n".join(f"{t // 60}:{t % 60:02d} {name}" for t, name in kept) if len(kept) >= 3 else ""
+
+
 def build_metadata(sb: dict, report: dict, genre: str = "story") -> dict:
     sb["title"], sb["description"] = plain(sb["title"]), plain(sb["description"])
     hashtags = [t for t in (clean_hashtag(h) for h in sb.get("hashtags") or []) if len(t) > 1]
@@ -6560,7 +6760,7 @@ def build_metadata(sb: dict, report: dict, genre: str = "story") -> dict:
             tags.append(t)
             total += len(t) + 3
     credit = f"\n\n{report['music_credit']}" if report.get("music_credit") else ""  # required by the music's licence
-    description = f"{sb['description'].strip()}{credit}\n\n{' '.join(hashtags)}"
+    description = f"{sb['description'].strip()}{chapter_lines(report)}{credit}\n\n{' '.join(hashtags)}"
     title = sb["title"].strip()[:90]
     return {
         "title": title,

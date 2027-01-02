@@ -7,7 +7,8 @@
 // templates in SCENES) and the time inside the scene, so the same spec always gives the same video.
 // render.py drives this page: setup() once, then for each scene prepare(spec) and draw(spec, u, d, t0, top).
 // Captions, watermark and music are added by the pipeline afterwards; the bottom third stays clear for them.
-const W = 1080, H = 1920, c = document.getElementById('c'), g = c.getContext('2d');
+const W = 1080, H = 1920, c = document.getElementById('c');
+let g = c.getContext('2d');   // (book.js also draws into pictures of its own)
 const PALETTES = [
   { A: '#3fd0ff', B: '#ffb53f', bg: ['#0d1634', '#060a18'], panel: '#131c3b', line: '#2b3d80', node: '#16224a' },
   { A: '#a78bfa', B: '#52e08a', bg: ['#150f33', '#080616'], panel: '#1b1540', line: '#3b2f80', node: '#1f1850' },
@@ -73,7 +74,8 @@ async function prepare(spec) {
 // A scene whose drawing code was written for this one video (spec.code: the body of a function that paints
 // one frame). It gets the canvas and the helpers of this page and nothing else: the page's own objects are
 // hidden from it, and render.py refuses code that names them before it ever arrives here.
-const HIDDEN = ['window', 'document', 'globalThis', 'self', 'fetch', 'XMLHttpRequest', 'WebSocket', 'navigator', 'location', 'Function', 'Image', 'Worker', 'setTimeout', 'setInterval', 'requestAnimationFrame', 'localStorage', 'c', 'IMG', 'ICONS', 'SCENES', 'CUSTOM', 'setup', 'prepare', 'draw', 'frame'];
+const HIDDEN = ['window', 'document', 'globalThis', 'self', 'fetch', 'XMLHttpRequest', 'WebSocket', 'navigator', 'location', 'Function', 'Image', 'Worker', 'setTimeout', 'setInterval', 'requestAnimationFrame', 'localStorage', 'c', 'IMG', 'ICONS', 'SCENES', 'CUSTOM', 'setup', 'prepare', 'draw', 'frame',
+  'BK', 'LAYER', 'FLIPS', 'layer', 'bookSetup', 'bookOpen', 'bookPrepare', 'bookFrame', 'bookShot', 'bookSpec', 'bookCover'];
 const GIVEN = () => ({ text, pill, icon, node, dot, line, rings, mark, glow, rrect, clamp, lerp, ease, out, back, seg, rnd, when, INK, DIM, RED, GREEN, W, H });
 let CUSTOM = { code: null, fn: null }, DIRTY = false;
 function compileCustom(spec) {
@@ -137,11 +139,14 @@ function moodOf(s) {
   return 'look';
 }
 function bit(s, u, d, T, top) {
-  const mood = moodOf(s), big = s.hi ? 1 - ease(seg(u, 0.9, 1.5)) : 0, enter = s.hi ? back(seg(u, 0.05, 0.5)) : 1;
+  const big = s.hi ? 1 - ease(seg(u, 0.9, 1.5)) : 0, enter = s.hi ? back(seg(u, 0.05, 0.5)) : 1;
   const size = top > H ? 1.2 : top > 400 ? 0.9 : 1.45;          // smaller when a banner sits above the diagram, and out of the way of its "#1 ..." label
-  const x = lerp(size < 1 ? 982 : 928, 860, big), y = lerp(top - 30 - 88 * size, top + 20 - 88 * size, big) + Math.sin(T * 1.8) * 5, k = (size + 0.45 * big) * enter;
+  bitAt(lerp(size < 1 ? 982 : 928, 860, big), lerp(top - 30 - 88 * size, top + 20 - 88 * size, big) + Math.sin(T * 1.8) * 5, (size + 0.45 * big) * enter, moodOf(s),
+    (s.hi && u < 2.2) || (s.bye && u > Math.max(0.4, d - 2.6)), T);
+}
+function bitAt(x, y, k, mood, wave, T, book = false) {     // book: he stands on the right page of the open notebook (book.js) and points at the left one
   if (k <= 0.02) return;
-  const ink = NOTE ? INK : A, fill = NOTE ? P.node : P.panel, wave = (s.hi && u < 2.2) || (s.bye && u > Math.max(0.4, d - 2.6));
+  const ink = NOTE ? INK : A, fill = NOTE ? P.node : P.panel;
   const blink = (T % 3.7) > 3.55 ? 0.12 : 1, tilt = Math.sin(T * 0.9) * 0.05 + (mood === 'wow' ? -0.08 : 0);
   g.save(); g.translate(x, y); g.scale(k, k); g.rotate(tilt); g.lineCap = 'round'; g.lineJoin = 'round'; g.lineWidth = 6; g.strokeStyle = ink;
   // legs and body
@@ -149,15 +154,15 @@ function bit(s, u, d, T, top) {
   g.beginPath(); g.roundRect(-30, 26, 60, 40, 12); g.fillStyle = fill; g.fill(); g.stroke();
   g.fillStyle = B; g.beginPath(); g.arc(0, 46, 7 + 1.5 * Math.sin(T * 4), 0, 7); g.fill();          // the light on his chest
   // arms: the left one hangs, the right one waves or points at the page
-  g.beginPath(); roughLine(-30, 38, -48, 58 + 3 * Math.sin(T * 2)); g.stroke();
-  const a = wave ? -0.95 + Math.sin(T * 9) * 0.45 : (mood === 'wow' ? -0.8 : mood === 'look' ? 2.6 + Math.sin(T * 1.3) * 0.08 : 0.9);
+  const show = book && mood !== 'happy' && !wave; g.beginPath(); roughLine(-30, 38, show ? -64 : -48, show ? 20 + 4 * Math.sin(T * 1.3) : 58 + 3 * Math.sin(T * 2)); g.stroke();
+  const a = wave ? -0.95 + Math.sin(T * 9) * 0.45 : (mood === 'wow' ? -0.8 : mood === 'look' && !book ? 2.6 + Math.sin(T * 1.3) * 0.08 : 0.9);
   g.beginPath(); roughLine(30, 38, 30 + Math.cos(a) * 34, 38 + Math.sin(a) * 34); g.stroke();
   // antenna
   const sway = Math.sin(T * 2.6) * 7 + (mood === 'wow' ? 6 : 0);
   g.beginPath(); roughLine(0, -44, sway, -74); g.stroke(); g.save(); glow(B, mood === 'wow' ? 30 : 12); g.fillStyle = B; g.beginPath(); g.arc(sway, -80, 9, 0, 7); g.fill(); g.restore();
   // head
   g.beginPath(); g.roundRect(-52, -44, 104, 74, 22); g.fillStyle = fill; g.fill(); g.stroke();
-  g.fillStyle = ink; const ex = mood === 'look' ? -5 : 0, ey = mood === 'look' ? 4 : 0;
+  g.fillStyle = ink; const ex = mood === 'look' ? -5 : 0, ey = mood === 'look' ? (book ? -3 : 4) : 0;
   for (const sx of [-21, 21]) {
     if (mood === 'happy') { g.beginPath(); g.arc(sx, -8, 10, Math.PI * 1.1, Math.PI * 1.9); g.stroke(); }
     else { g.beginPath(); g.ellipse(sx + ex, -10 + ey, mood === 'wow' ? 11 : 8, (mood === 'wow' ? 12 : 9) * blink, 0, 0, 7); g.fill(); }
@@ -307,7 +312,7 @@ const SCENES = {
   },
   // small things circling a big one
   orbit(s, u, d, T, z) {
-    const C = s.center || {}, n = clamp(parseInt(s.count) || 6, 2, 12), cy = z.cy - 50, orbits = [{ a: 420, b: 150, r: -0.45 }, { a: 430, b: 170, r: 0.5 }];
+    const C = s.center || {}, n = clamp(parseInt(s.count) || 6, 1, 12), cy = z.cy - 50, orbits = [{ a: 420, b: 150, r: -0.45 }, { a: 430, b: 170, r: 0.5 }];
     const items = []; for (let i = 0; i < n; i++) { const o = orbits[i % 2], th = i * 2 * Math.PI / n + T * 0.45 + (i % 2) * 0.6, x = Math.cos(th) * o.a, y = Math.sin(th) * o.b; items.push({ x: 540 + x * Math.cos(o.r) - y * Math.sin(o.r), y: cy + x * Math.sin(o.r) + y * Math.cos(o.r), front: Math.sin(th) > 0, k: seg(u, 0.5 + i * 0.12, 0.9 + i * 0.12) }); }
     g.save(); g.globalAlpha *= ease(seg(u, 0.2, 0.8)); g.strokeStyle = P.line; g.lineWidth = 3; for (const o of orbits) { g.beginPath(); g.ellipse(540, cy, o.a, o.b, o.r, 0, 7); g.stroke(); } g.restore();
     for (const it of items) if (!it.front) node(s.icon, it.x, it.y, 40, DIM, it.k);
