@@ -214,17 +214,27 @@ def code_words(code: str) -> list[str]:
                                           r"middle|top|bottom|alphabetic|lighter|source-over|screen|use strict)$", s.strip())]
 
 
+_SMALL_WORDS = set("a an the and or but of in on at to for from with by per is are was were it its as than that this into your our their".split())
+
+
 def words_spec(text: str) -> dict:
-    """The plain stand-in for a scene the AI gave no usable spec for: its key words in big type."""
-    words = [w.strip(".,;:!?\"'") for w in str(text).split()][:6] or ["..."]
-    lines, cur = [], []
-    for w in words:
-        if cur and len(" ".join(cur + [w])) > 14:
-            lines.append(" ".join(cur))
-            cur = []
-        cur.append(w)
-    lines.append(" ".join(cur))
-    return {"type": "words", "lines": lines[:3], "accent": min(2, len(lines) - 1)}
+    """The plain stand-in for a scene the AI gave no usable spec for: its words in big type. A note is shown whole; of a
+    long sentence the beginning, up to the end of a clause and never cut in the middle of one ("miles per")."""
+    said = str(text).split() or ["..."]
+    stop = ".,;:!?\u0964"  # (the last one: the Hindi full stop)
+    if len(said) > 10:
+        said = said[:next((n for n in range(10, 2, -1) if said[n - 1][-1] in stop), 6)]
+        while len(said) > 2 and said[-1].lower() in _SMALL_WORDS:
+            said.pop()
+
+    def cost(rows) -> float:  # large letters (no long row), even rows, a new row after a comma and none that ends in "the"
+        wide = [len(" ".join(r)) for r in rows]
+        return (max(12, *wide) + 0.3 * (max(wide) - min(wide)) + len(rows) / 2 + 4 * sum(w[-1] in stop for r in rows for w in r[:-1])
+                + 3 * sum(r[-1].lower() in _SMALL_WORDS for r in rows[:-1]))
+
+    ways = [[r for r in (said[:i], said[i:j], said[j:]) if r] for i in range(1, len(said) + 1) for j in range(i, len(said) + 1)]
+    lines = [" ".join(r).strip(".,;:\"'\u0964") or "..." for r in min(ways, key=cost)]
+    return {"type": "words", "lines": lines, "accent": len(lines) - 1}
 
 
 def _launch(p):

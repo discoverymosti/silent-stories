@@ -236,7 +236,7 @@ Nothing has to be set: each variable has a working default. Change one in the re
 |---|---|---|
 | `MAIN_LOOK` | `madhubani` | The channel's look, a name from the [table of looks](#cartoon--animation-look) or your own description. |
 | `FOLK_PAINT` | `1` | The painted ground with moving flowers, leaves, birds and fish. `0` = the plain pictures. |
-| `ART_CREDIT` | `1` | A line in the description that names the art: inspired by the Madhubani (Mithila) painting of Bihar, made with AI and code. `0` = off. |
+| `ART_CREDIT` | `0` | `1` = a line in the description that names the art: inspired by the Madhubani (Mithila) painting of Bihar, made with AI and code. |
 | `FOLK_OPENING` | `1` | A Short starts as an ink drawing that fills with colour. `0` = off; also off with `FOLK_PAINT=0`. |
 | `FOLK_FRAME` | `1` | The painted frame with the channel's name. `0` = off. |
 | `RANGI_ON_FRAME` | `1` | Rangi sits on the frame and moves his beak. `0` = the AI draws him into the pictures. |

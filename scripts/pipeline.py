@@ -6049,6 +6049,10 @@ def _spoken_numbers(text: str) -> set[str]:
             if dec is None and not total and 10 <= part < 100:
                 below100[i, j] = part
     found |= {f"{a}{b}" for (_, e), a in below100.items() for (st, _), b in below100.items() if e == st}  # "nineteen seventy-three"
+    for said_so, same in ((r"half", "50 0.5"), (r"(?:a|one) third", "33"), (r"two[ -]thirds", "66 67"), (r"(?:a|one) quarter", "25"),
+                          (r"three[ -]quarters", "75"), (r"twice|doubles?|doubled", "2"), (r"tripled?|triples", "3")):
+        if re.search(rf"\b(?:{said_so})\b", text.lower()):  # "half the pixels" may be drawn as a ring of 50 %
+            found |= set(same.split())
     return found
 
 
@@ -6219,7 +6223,7 @@ def diagram_scenes(sb: dict, work: Path, lengths: list[float]) -> dict[int, Path
 # reading along. It needs no picture service, so the free pictures stay for the other channel's film. "pictures" = AI
 # pictures, as until January 2027; the same when the notebook can't be planned or drawn.
 BOOK = FILM and TECH and (os.getenv("FILM_LOOK") or "notebook").strip().lower() == "notebook"
-BOOK_OPENING, BOOK_CLOSING = 2.6, 5.5  # seconds: the closed notebook with the title; everything on one page
+BOOK_OPENING, BOOK_CLOSING = 1.8, 5.5  # seconds: the closed notebook with the title; everything on one page
 
 
 def book_pages(chapters, scenes: list[dict], most: int = 4) -> list[dict]:
@@ -6837,7 +6841,7 @@ def build_metadata(sb: dict, report: dict, genre: str = "story") -> dict:
         hashtags = [t for t in hashtags if not re.search(NOT_PAINTED, t, re.I)]
         hashtags = hashtags[:3] + [x for x in [ART_LOOK.get("hashtag")] if x] + hashtags[3:]
         sb["tags"] = [t for t in sb.get("tags") or [] if not re.search(NOT_PAINTED, str(t), re.I)]
-    hashtags = list(dict.fromkeys(hashtags[:4] + [CHANNEL_TAG, "#ShortFilm" if FILM else "#Shorts"]))[:6]
+    hashtags = list(dict.fromkeys(hashtags[:4] + [CHANNEL_TAG, "#Shorts" if not FILM else "#TechExplained" if TECH else "#ShortFilm"]))[:6]
     tags, total = [], 0
     extra = ["tech explained", "technology", "tech shorts"] if TECH else (["narrated story", "storytelling", "short film"] if VOICED else ["silent stories", "no words story", "short film"])
     if ONE_LOOK:
@@ -6848,8 +6852,8 @@ def build_metadata(sb: dict, report: dict, genre: str = "story") -> dict:
         if t and t.lower() not in (x.lower() for x in tags) and total + len(t) + 3 < 480:
             tags.append(t)
             total += len(t) + 3
-    # the folk art that the pictures come from (ART_CREDIT=0: not), and the music, whose licence asks for it
-    art = ART_LOOK.get("credit") if (os.getenv("ART_CREDIT") or "1").strip() != "0" else ""
+    # the folk art that the pictures come from (only with ART_CREDIT=1), and the music, whose licence asks for it
+    art = ART_LOOK.get("credit") if (os.getenv("ART_CREDIT") or "0").strip() != "0" else ""
     credit = "".join(f"\n\n{x}" for x in (art, report.get("music_credit")) if x)
     description = f"{sb['description'].strip()}{chapter_lines(report)}{credit}\n\n{' '.join(hashtags)}"
     title = sb["title"].strip()[:90]
