@@ -193,7 +193,9 @@ film = {'title': 'A Test', 'kicker': 'Notebook', 'channel': 'Test', 'ending': 'O
 with dg.BookStudio(film, 1) as b:
     spent = []
     for n, times in ((-1, (0.5, 1.6)), (0, (2.4, 5.0, 7.0)), (1, (8.1, 11.0, 13.0)), (2, (14.6, 18.0))):
-        b._call(f'bookPrepare({n})', 30)
+        for i in b._call(f'bookPrepare({n},30)', 30):
+            b._call(f'bookSheet({i})', 30)
+        b._call('bookUnder()', 30)
         for t in times:
             began = time.time()
             shot = base64.b64decode(b._call(f'bookShot({t})'))

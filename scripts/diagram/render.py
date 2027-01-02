@@ -14,13 +14,17 @@ Its two handwriting fonts are in fonts/ (Open Font License, see LICENSE.txt ther
 from __future__ import annotations
 
 import base64
+import contextlib
 import io
 import difflib
 import json
+import math
 import re
 import os
+import signal
 import subprocess
 import sys
+import threading
 import time
 from pathlib import Path
 
@@ -94,12 +98,19 @@ def _text(v, limit: int) -> str:
 
 
 def _tidy(o, key: str = ""):
+    if key == "icon":
+        return _icon(o)
+    if key in _LIMITS and not (isinstance(o, list) and key in ("lines", "layers")):  # a text wrapped in something else: {"text": "Screen"}
+        if isinstance(o, dict):
+            o = next((o[k] for k in ("label", "text", "title", "name", "line", "value") if isinstance(o.get(k), (str, int, float))), "")
+        elif isinstance(o, list):
+            o = " ".join(str(x) for x in o if isinstance(x, (str, int, float)))
+        if isinstance(o, bool) or (isinstance(o, float) and not math.isfinite(o)):
+            o = ""
     if isinstance(o, dict):
         return {k: _tidy(v, k) for k, v in o.items()}
     if isinstance(o, list):
         return [_tidy(v, key) for v in o]
-    if key == "icon":
-        return _icon(o)
     if isinstance(o, str):
         return _text(o, _LIMITS.get(key, 30))
     return o
@@ -107,6 +118,13 @@ def _tidy(o, key: str = ""):
 
 def clean_spec(spec) -> dict | None:
     """A spec the engine can draw as it stands, or None when the AI's answer can't be used."""
+    try:
+        return _clean_spec(spec)
+    except (TypeError, ValueError, AttributeError, OverflowError):  # a number where a list belongs, a list for the type ...
+        return None
+
+
+def _clean_spec(spec) -> dict | None:
     if not isinstance(spec, dict) or spec.get("type") not in TEMPLATES:
         return None
     s = _tidy(spec)
@@ -130,6 +148,10 @@ def clean_spec(spec) -> dict | None:
         s[key] = [x for x in s.get(key) or [] if isinstance(x, dict) and str(x.get(need, "")).strip()][:hi]
         return len(s[key]) >= lo
 
+    def texts(key: str, lo: int, hi: int) -> bool:
+        s[key] = [x for x in ([s[key]] if isinstance(s.get(key), str) else s.get(key) or []) if x is not None and str(x).strip()]
+        return lo <= len(s[key]) <= hi
+
     def pair(key: str) -> bool:
         if isinstance(s.get(key), dict) and s[key].get("icon"):
             return True
@@ -137,8 +159,7 @@ def clean_spec(spec) -> dict | None:
 
     def number(v) -> bool:
         try:
-            float(str(v).replace(",", ""))
-            return True
+            return math.isfinite(float(str(v).replace(",", "")))
         except ValueError:
             return False
 
@@ -151,21 +172,17 @@ def clean_spec(spec) -> dict | None:
         "equation": lambda: all(isinstance(s.get(k), dict) and str(s[k].get("value", "")).strip() for k in ("a", "b", "result")),
         "list": lambda: items("items", 2, 4, "text"),
         "bars": lambda: items("bars", 2, 4, "label") and all(number(b.get("value")) for b in s["bars"]),
-        "layers": lambda: 3 <= len([x for x in s.get("layers") or [] if str(x).strip()]) <= 4,
+        "layers": lambda: texts("layers", 3, 4),
         "network": lambda: pair("center") and items("nodes", 3, 6, "icon"),
         "orbit": lambda: pair("center") and bool(s.get("icon")),
         "timeline": lambda: items("points", 3, 4, "when"),
-        "words": lambda: 1 <= len([x for x in s.get("lines") or [] if str(x).strip()]) <= 3,
+        "words": lambda: texts("lines", 1, 3),
         "meter": lambda: number(s.get("value")),
         "inside": lambda: pair("outer") and items("inner", 2, 4, "icon"),
         "grid": lambda: bool(s.get("icon")),
     }[t]()
     if not ok:
         return None
-    if t == "words":
-        s["lines"] = [x for x in s["lines"] if str(x).strip()]
-    if t == "layers":
-        s["layers"] = [x for x in s["layers"] if str(x).strip()]
     s.pop("title", None)  # the pipeline's own captions name the scene
     return s
 
@@ -180,7 +197,7 @@ _BANNED = re.compile(
     r"location|Function|eval|import|require|constructor|prototype|__proto__|Worker|Image|Blob|URL|postMessage|"
     r"setTimeout|setInterval|requestAnimationFrame|localStorage|sessionStorage|indexedDB|cookie|Date|performance|"
     r"while|do|async|await|yield|new|this|arguments|debugger|canvas|toDataURL|getImageData|putImageData|"
-    r"drawImage|createPattern|console)\b|Math\s*\.\s*random|https?:|\\u|\\x|`")
+    r"drawImage|createPattern|console|setTransform|resetTransform|clearRect)\b|\.\s*reset\s*\(|Math\s*\.\s*random|https?:|\\u|\\x|`")
 _QUOTED = re.compile(r"'(?:[^'\\\n]|\\.)*'|\"(?:[^\"\\\n]|\\.)*\"")
 # in quotes too: names that open a way out when the code looks something up by text, and g['...'] itself
 _BANNED_TEXT = re.compile(r"constructor|prototype|__proto__|canvas|defaultView|ownerDocument|\\u|\\x|https?:|[\w$\])]\[\s*['\"]")
@@ -266,8 +283,13 @@ def _font_urls(fonts_dir: str, devanagari: bool = False) -> dict:
     return out
 
 
+class Lost(RuntimeError):
+    """The browser or ffmpeg failed, not the drawing."""
+
+
 class Studio:
     """One browser page that draws scenes: `with Studio(seed, fonts_dir) as s: s.clip(...)`."""
+    _pids: list[int] = []  # the browser, and the program through which playwright talks to it
 
     def __init__(self, seed: int = 0, fonts_dir: str = "", devanagari: bool = False, look: str = ""):
         self.seed, self.fonts_dir, self.devanagari = seed, fonts_dir, devanagari
@@ -279,6 +301,7 @@ class Studio:
         self._pw = sync_playwright().start()
         try:
             self.browser = _launch(self._pw)
+            self._pids = self._processes()
             self.page = self.browser.new_page(viewport={"width": 1080, "height": 1920})
             self.errors: list[str] = []
             self.page.on("console", lambda m: self.errors.append(m.text) if "error" in m.text.lower() else None)
@@ -286,10 +309,12 @@ class Studio:
             self.page.route(re.compile(r"^(https?|wss?|ftp):"), lambda r: r.abort())  # the page never needs the network
             self.page.goto((HERE / "engine.html").as_uri())
             self.cdp = self.page.context.new_cdp_session(self.page)
-            self.page.evaluate("o => setup(o)", {"palette": self.seed % 4, "bg": (self.seed // 4) % 3, "icons": ICONS, "look": self.look, "host": self.host,
-                                                 "fonts": self._letters()})
+            with self._within(60):
+                self.page.evaluate("o => setup(o)", {"palette": self.seed % 4, "bg": (self.seed // 4) % 3, "icons": ICONS, "look": self.look,
+                                                     "host": self.host, "fonts": self._letters()})
         except Exception:
-            self._pw.stop()
+            with contextlib.suppress(Exception), self._within(20):
+                self._pw.stop()
             raise
         return self
 
@@ -303,18 +328,45 @@ class Studio:
         return plain
 
     def __exit__(self, *exc):
+        for end in (self.browser.close, self._pw.stop):
+            with contextlib.suppress(Exception), self._within(20):  # a browser that is gone already is no reason to lose what it drew
+                end()
+
+    def _processes(self) -> list[int]:
         try:
-            self.browser.close()
+            info = self.browser.new_browser_cdp_session().send("SystemInfo.getProcessInfo")["processInfo"]
+            pid = next(int(p["id"]) for p in info if p["type"] == "browser")
+            parent = int(Path(f"/proc/{pid}/stat").read_text().rsplit(")", 1)[1].split()[1])
+            return [pid] + [parent] * ("playwright" in Path(f"/proc/{parent}/cmdline").read_text())
+        except Exception:  # noqa: BLE001 - another system or browser: without this safety net, as before
+            return []
+
+    @contextlib.contextmanager
+    def _within(self, seconds: float):
+        """Playwright waits for ever for a page that crashed or hangs. After that many seconds the browser is ended (and when
+        that changes nothing, the program that talks to it): the call that waits then fails at once."""
+        done = threading.Event()
+
+        def guard():
+            for i, pid in enumerate(self._pids):
+                if done.wait(5 if i else seconds):
+                    return
+                with contextlib.suppress(OSError):
+                    os.kill(pid, signal.SIGKILL)
+        threading.Thread(target=guard, daemon=True).start()
+        try:
+            yield
         finally:
-            self._pw.stop()
+            done.set()
 
     def _frame(self, spec: str, u: float, d: float, t0: float, top: int, q: float = 0.95, fade_at: float = 0.0,
                bottom: int = 0) -> bytes:
         """One picture (JPEG) of a scene; spec: its JSON, or the name of a variable of the page that holds it.
         Drawing code that never returns is stopped after 10 seconds, and the page can draw the next scene."""
         try:
-            r = self.cdp.send("Runtime.evaluate", {"returnByValue": True, "timeout": 10000, "expression":
-                              f"frame({spec},{u!r},{d!r},{t0!r},{top},{q},{fade_at!r},{bottom})"})
+            with self._within(30):
+                r = self.cdp.send("Runtime.evaluate", {"returnByValue": True, "timeout": 10000, "expression":
+                                  f"frame({spec},{u!r},{d!r},{t0!r},{top},{q},{fade_at!r},{bottom})"})
         except Exception as e:  # noqa: BLE001 - playwright's own error class
             raise RuntimeError("the code did not finish drawing (a loop that never ends?)" if "terminated" in str(e)
                                else f"the browser did not draw: {str(e)[:160]}") from e
@@ -325,17 +377,24 @@ class Studio:
     def _call(self, expression: str, seconds: int = 20):
         """The value of an expression in the page, also of a promise. Stopped after that many seconds."""
         try:
-            r = self.cdp.send("Runtime.evaluate", {"returnByValue": True, "awaitPromise": True, "timeout": seconds * 1000,
-                                                   "expression": expression})
+            with self._within(seconds + 20):
+                r = self.cdp.send("Runtime.evaluate", {"returnByValue": True, "awaitPromise": True, "timeout": seconds * 1000,
+                                                       "expression": expression})
         except Exception as e:  # noqa: BLE001 - playwright's own error class
-            raise RuntimeError("the code did not finish drawing (a loop that never ends?)" if "terminated" in str(e)
-                               else f"the browser did not draw: {str(e)[:160]}") from e
+            if "terminated" in str(e) or "Internal error" in str(e):  # (the second is what it says for a promise)
+                raise RuntimeError("the code did not finish drawing (a loop that never ends?)") from e
+            raise Lost(f"the browser did not draw: {(str(e).splitlines() or [''])[0][:160]}") from e
         if r.get("exceptionDetails"):
             raise RuntimeError(f"the page failed: {str((r['exceptionDetails'].get('exception') or {}).get('description') or r['exceptionDetails'])[:200]}")
         return r.get("result", {}).get("value")
 
+    def _ready(self, spec: dict) -> None:
+        """The page gets ready to draw a scene (its icons, its own code), and keeps it as window.SPEC."""
+        with self._within(30):
+            self.page.evaluate("s => { window.SPEC = s; return prepare(s); }", spec)
+
     def still(self, spec: dict, u: float, d: float, dest: Path, t0: float = 0.0, top: int = 330, bottom: int = 0) -> None:
-        self.page.evaluate("s => prepare(s)", spec)
+        self._ready(spec)
         dest.write_bytes(self._frame(json.dumps(spec), u, d, t0, top, 0.95, 0.0, bottom))
 
     def _gray(self, spec: dict, u: float, d: float, t0: float, top: int):
@@ -349,14 +408,14 @@ class Studio:
         from PIL import ImageChops
         empty = {"type": "custom", "code": "", "icons": [], **({"title": spec["title"]} if spec.get("title") else {})}
         self.errors.clear()
-        self.page.evaluate("s => prepare(s)", spec)
+        self._ready(spec)
         times = [seconds * f for f in (0.0, 0.12, 0.3, 0.5, 0.7, 0.88, 0.99)]
         began = time.time()
         shots = [self._gray(spec, u, seconds, t0, top) for u in times]
         took = (time.time() - began) / len(times)
         if self.errors:
             return f"the code failed: {self.errors[0][:240]}"
-        self.page.evaluate("s => prepare(s)", empty)
+        self._ready(empty)
         blanks = [self._gray(empty, u, seconds, t0, top) for u in times]
 
         def share(a, b, box) -> float:  # the part of the box where two frames really differ
@@ -388,7 +447,7 @@ class Studio:
         """The scene as a silent clip of exactly round(seconds * fps) frames; from fade_at seconds on the
         diagram dims, for text the pipeline writes over it."""
         self.errors.clear()
-        self.page.evaluate("s => { window.SPEC = s; return prepare(s); }", spec)
+        self._ready(spec)
         frames = int(round(seconds * fps))
         span = min(seconds, fade_at + 0.7) if fade_at else seconds  # the last scene plays out before the closing line covers it
         ff = subprocess.Popen(
@@ -417,7 +476,7 @@ class BookStudio(Studio):
 
     def __init__(self, film: dict, seed: int = 0, fonts_dir: str = ""):
         super().__init__(seed, fonts_dir, look="notebook")
-        self.film = film
+        self.film, self.lives = film, 3
 
     def __enter__(self):
         super().__enter__()
@@ -425,8 +484,9 @@ class BookStudio(Studio):
             self.page.set_viewport_size({"width": 1920, "height": 1080})
             self.page.add_script_tag(path=str(HERE / "book.js"))
             font = lambda n: "data:font/woff2;base64," + base64.b64encode((HERE / "fonts" / n).read_bytes()).decode()  # noqa: E731
-            self.page.evaluate("o => bookSetup(o)", {"hand": font("hand.woff2"), "marker": font("marker.woff2")})
-            self.page.evaluate("f => bookOpen(f)", self.film)
+            with self._within(90):
+                self.page.evaluate("o => bookSetup(o)", {"hand": font("hand.woff2"), "marker": font("marker.woff2")})
+                self.page.evaluate("f => bookOpen(f)", self.film)
             if self.errors:
                 raise RuntimeError(f"the notebook does not open: {self.errors[0][:200]}")
         except Exception:
@@ -434,44 +494,77 @@ class BookStudio(Studio):
             raise
         return self
 
+    def reopen(self) -> None:
+        """A fresh browser with the same notebook, at most three times in one film: the old one crashed, hangs or was ended."""
+        self.lives -= 1
+        if self.lives < 0:
+            raise Lost("the browser failed again and again")
+        self.__exit__()
+        try:
+            self.__enter__()
+        except Exception as e:  # noqa: BLE001 - playwright's own error class
+            self.lives = 0
+            raise Lost(f"no new browser ({str(e)[:120]})") from e
+
     def swap(self, n: int, spec: dict) -> None:
         """Another drawing for scene n."""
         self.film["scenes"][n]["spec"] = spec
-        self.page.evaluate("([n, s]) => bookSpec(n, s)", [n, spec])
+        try:
+            self._call(f"bookSpec({n},{json.dumps(spec)})")
+        except Lost:
+            self.reopen()
 
     def part(self, n: int, first: int, last: int, dest: Path, fps: int = 30, enc: list[str] | None = None) -> None:
         """The pictures first..last-1 of the film as a silent clip; they belong to scene n (-1 = before the first scene,
-        the number of scenes = after the last one)."""
+        the number of scenes = after the last one). Once more with a fresh browser when the browser or ffmpeg fails."""
+        try:
+            self._part(n, first, last, dest, fps, enc)
+        except Lost as e:
+            print(f"  notebook: part {n + 1}: {str(e)[:130]}; once more with a fresh browser")
+            self.reopen()
+            self._part(n, first, last, dest, fps, enc)
+
+    def _part(self, n: int, first: int, last: int, dest: Path, fps: int, enc: list[str] | None) -> None:
         self.errors.clear()
-        for i in self._call(f"bookPrepare({n})", 30):
+        for i in self._call(f"bookPrepare({n},{fps})", 30):
             self._call(f"bookSheet({i})", 30)  # (a call of its own: behind an "await" no time limit stops code that never ends)
+        self._call("bookUnder()", 30)
         ff = subprocess.Popen(
             ["ffmpeg", "-nostdin", "-hide_banner", "-loglevel", "error", "-y", "-f", "image2pipe", "-c:v", "mjpeg",
-             "-framerate", str(fps), "-i", "-", "-vf", "scale=in_range=pc:out_range=tv:in_color_matrix=bt601:out_color_matrix=bt709,format=yuv420p",
-             *(enc or ["-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p"]), "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
-             "-color_range", "tv", "-frames:v", str(last - first), str(dest)], stdin=subprocess.PIPE)
+             "-framerate", str(fps), "-i", "-", "-vf", "scale=in_range=pc:out_range=tv:in_color_matrix=bt601:out_color_matrix=bt709,format=yuv420p,"
+             "setparams=range=tv:colorspace=bt709:color_primaries=bt709:color_trc=bt709",  # (ffmpeg 8 ignores the encoder's own options for these)
+             *(enc or ["-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p"]), "-frames:v", str(last - first), str(dest)], stdin=subprocess.PIPE)
         try:
             for f in range(first, last):
                 ff.stdin.write(base64.b64decode(self._call(f"bookShot({f / fps!r})", 10)))
                 if self.errors:
                     break
-        except BrokenPipeError as e:
-            raise RuntimeError("ffmpeg stopped while the page was being drawn") from e
-        finally:
-            try:
-                ff.stdin.close()
-            except OSError:
-                pass
+            ff.stdin.close()
             if ff.wait(timeout=300) != 0 and not self.errors:
-                raise RuntimeError(f"ffmpeg could not encode {dest.name}")
+                raise Lost(f"ffmpeg could not encode {dest.name}")
+        except (BrokenPipeError, subprocess.TimeoutExpired) as e:
+            raise Lost("ffmpeg stopped while the page was being drawn") from e
+        finally:  # after an error: otherwise it waits for the next picture
+            ff.kill()
+            with contextlib.suppress(OSError):
+                ff.stdin.close()
+            ff.wait()
         if self.errors:
             raise RuntimeError(f"the page did not draw cleanly: {self.errors[0][:200]}")
 
     def cover(self, words: str, n: int, dest: Path) -> None:
         """The picture people click on: the words, the drawing of scene n, the robot."""
         self.errors.clear()
-        self._call(f"prepare(BK.scenes[{n}].spec)", 20)
-        dest.write_bytes(base64.b64decode(self._call(f"bookCover({json.dumps({'words': words, 'scene': n})})", 20)))
+        for again in (True, False):
+            try:
+                self._call(f"prepare(BK.scenes[{n}].spec)", 20)
+                shot = self._call(f"bookCover({json.dumps({'words': words, 'scene': n})})", 20)
+                break
+            except Lost:
+                if not again:
+                    raise
+                self.reopen()
+        dest.write_bytes(base64.b64decode(shot))
         if self.errors:
             raise RuntimeError(f"the cover did not draw cleanly: {self.errors[0][:200]}")
 

@@ -81,7 +81,7 @@ async function prepare(spec) {
 // one frame). It gets the canvas and the helpers of this page and nothing else: the page's own objects are
 // hidden from it, and render.py refuses code that names them before it ever arrives here.
 const HIDDEN = ['window', 'document', 'globalThis', 'self', 'fetch', 'XMLHttpRequest', 'WebSocket', 'navigator', 'location', 'Function', 'Image', 'Worker', 'setTimeout', 'setInterval', 'requestAnimationFrame', 'localStorage', 'c', 'IMG', 'ICONS', 'TINTS', 'SCENES', 'CUSTOM', 'setup', 'prepare', 'draw', 'frame',
-  'BK', 'LAYER', 'FLIPS', 'layer', 'fresh', 'bookSetup', 'bookOpen', 'bookPrepare', 'bookSheet', 'bookFrame', 'bookShot', 'bookSpec', 'bookCover'];
+  'BK', 'LAYER', 'FLIPS', 'layer', 'fresh', 'bookSetup', 'bookOpen', 'bookPrepare', 'bookSheet', 'bookUnder', 'bookFrame', 'bookShot', 'bookSpec', 'bookCover'];
 const GIVEN = () => ({ text, pill, icon, node, dot, line, rings, mark, glow, rrect, clamp, lerp, ease, out, back, seg, rnd, when, INK, DIM, RED, GREEN, W, H });
 let CUSTOM = { code: null, fn: null }, DIRTY = false;
 function fresh() { g = c.getContext('2d'); if (DIRTY) { delete g.save; delete g.restore; g.reset(); DIRTY = false; } }   // before every picture: whatever custom code left behind (a clip, a dash, also when it was stopped from outside) is gone

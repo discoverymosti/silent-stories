@@ -5971,7 +5971,7 @@ RULES FOR THE CODE
   about 0.57 x its size wide, a capital 0.7 x (a word of 5 letters at size 80: 230 px).
 - Every number, year, unit and name on screen must be said in the narration of the video. English only.
 - Not allowed (the code is refused): while / do loops, new, this, window, document, Math.random, Date, timers,
-  network, template strings (backticks), images, reading pixels. Use for loops with a fixed count (under 400
+  network, template strings (backticks), images, reading pixels, setTransform, resetTransform, clearRect, reset. Use for loops with a fixed count (under 400
   steps a frame). Pair every g.save() with a g.restore(). At most {max} characters of code per scene.
 - No comments in the code. Declare every variable with const or let.
 - These names are already given to you: g u d T z A B P INK DIM RED GREEN W H text pill icon node dot line rings mark
@@ -6244,8 +6244,8 @@ def book_pages(chapters, scenes: list[dict], most: int = 4) -> list[dict]:
     n, marks = len(scenes), {}
     for c in chapters if isinstance(chapters, list) else []:
         try:
-            first, title = int(c.get("first")) - 1, " ".join(str(c.get("title") or "").split()).strip(" .:-")
-        except (AttributeError, TypeError, ValueError):
+            first, title = int(c.get("first")) - 1, " ".join(plain(str(c.get("title") or "")).split()).strip(" .:-")
+        except (AttributeError, TypeError, ValueError, OverflowError):
             continue
         if 0 <= first < n and title and len(title) <= 30:
             marks.setdefault(first, title)
@@ -6317,7 +6317,7 @@ def book_film(sb: dict, work: Path, lengths: list[float], report: dict) -> Path 
                         studio.part(n, cuts[n + 1], cuts[n + 2], part, FPS, ENC)
                         break
                     except RuntimeError as e:
-                        if k == len(tries) - 1:
+                        if k == len(tries) - 1 or (isinstance(e, dg.Lost) and studio.lives < 1):
                             raise
                         print(f"  notebook: scene {n + 1} ({spec['type']}) failed ({str(e)[:100]}); a plainer drawing instead")
                 if inside:
@@ -6326,7 +6326,7 @@ def book_film(sb: dict, work: Path, lengths: list[float], report: dict) -> Path 
                 parts.append(part)
             try:
                 chosen = int(asked.get("cover")) - 1
-            except (TypeError, ValueError):
+            except (TypeError, ValueError, OverflowError):
                 chosen = -1
             good = [i for i, s in enumerate(film["scenes"]) if (s["spec"].get("fallback") or s["spec"])["type"] in ("hero", "orbit", "network", "inside", "signal", "compare")]
             if not 0 <= chosen < len(scenes):

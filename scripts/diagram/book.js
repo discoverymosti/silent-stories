@@ -96,7 +96,7 @@ function evenRows(s, font, size, maxW, most, maxH) {   // the same with rows of 
 // ---------------------------------------------------------------- the film
 const kindOf = s => /^\s*myth\b/i.test(s) ? 'myth' : /^\s*(truth|fact|really|in fact|reality)\b/i.test(s) ? 'truth' : /\?\s*$/.test(s) ? 'ask' : '';
 async function bookOpen(film) {
-  BK = film; BK.sheets = {}; const n = BK.scenes.length;
+  BK = film; BK.done = {}; const n = BK.scenes.length;
   BK.scenes.forEach((s, i) => { s.page = BK.pages.findIndex(p => p.scenes.includes(i)); s.nth = BK.pages[s.page].scenes.indexOf(i); s.next = i + 1 < n ? BK.scenes[i + 1].at : BK.end; s.turn = (rnd(i * 3.3 + 2) - 0.5) * 0.030; s.kind = kindOf(s.note); s.close = s.nth % 2 === 1; });
   BK.pages.forEach((p, i) => { p.at = BK.scenes[p.scenes[0]].at; p.colour = TABS[i % TABS.length]; });
   BK.pages.push({ heading: BK.recap || 'All on one page', scenes: [], at: BK.end, colour: TABS[BK.pages.length % TABS.length], last: true });
@@ -111,7 +111,7 @@ const NUMBER = /^(one-(third|quarter|half)|(half|twice|two|three|four|five|six|s
 function words(s) {                              // a note as words with their look: a label ("Myth:") in colour, numbers marked
   const t = S(s).trim(), m = t.match(/^([^:]{2,22}):\s+(.+)$/), k = kindOf(t), col = k === 'myth' ? RED : k === 'truth' ? GREEN : tint(m && m[1], A), out = [];
   if (m) m[1].split(/\s+/).forEach((w, i, a) => out.push({ t: w + (i === a.length - 1 ? ':' : ''), font: MARKER, col, big: 0.86 }));
-  const W = (m ? m[2] : t).split(/\s+/), said = w => NUMBER.test(w), some = W.some(said);   // (numbers written as words too: "half", "two of three"; "a third of", but not "the third layer")
+  const W = (m ? m[2] : t).split(/\s+/).flatMap(w => w.match(/.{1,26}/gu) || []), said = w => NUMBER.test(w), some = W.some(said);   // (numbers written as words too: "half", "two of three"; "a third of", but not "the third layer")
   const num = W.map((w, i) => /\d/.test(w) || said(w) || (/^(third|quarter)$/i.test(w) && /^of$/i.test(S(W[i + 1]))) || (some && /^one[.,;:!?]*$/i.test(w)));
   W.forEach((w, i) => out.push({ t: w, font: HAND, col: INK, big: 1, mark: num[i] || (num[i - 1] && (UNIT.test(w) || (/^of$/i.test(w) && !!num[i + 1]))) }));
   return out;
@@ -143,20 +143,23 @@ function diagram(s, t) {
   g.scale(zoom, zoom); g.translate(-540, own ? -831 : -820);
   try { (SCENES[type] || SCENES.words)(s.spec, u, beat, t, z); } catch (e) { console.log('scene error: ' + e); } g.restore();
 }
-async function bookPrepare(n) {                  // which finished sheets this part needs: what lies below its own sheet, and (last) its own
-  const need = new Set(), s = BK.scenes[n]; if (s && s.nth) need.add(BK.pages[s.page].scenes[s.nth - 1]); if (s && !s.nth && n > 0) need.add(n - 1);
-  if (s) need.add(n); else if (n >= BK.scenes.length) need.add(BK.scenes.length - 1);
-  BK.sheets = {}; for (const i of need) await prepare(BK.scenes[i].spec); return [...need];
+async function bookPrepare(n, fps) {             // which finished sheets lie below this part's own one: all the older ones of that page
+  const q = BK.scenes[n - 1], older = q ? BK.pages[q.page].scenes.filter(i => i < n) : []; BK.part = n; BK.fps = fps || 30; BK.under = null; BK.done = {};
+  for (const i of [...older, n]) if (BK.scenes[i]) await prepare(BK.scenes[i].spec); return older;
 }
-function bookSheet(i) {                          // one of them, as it looks at its end
-  const q = BK.scenes[i]; fresh(); if (q.spec.type === 'custom') compileCustom(q.spec); NOW = q.next; BK.sheets[i] = layer(1080, 980, SHARP * SHEET.k, () => { g.translate(0, -330); diagram(q, q.next); }); return true;
+function bookSheet(i) {                          // one of them, as in its last picture (not at its very end: that moment was never tried)
+  const q = BK.scenes[i], t = Math.max(q.at, (Math.ceil(q.next * BK.fps - 0.5) - 1) / BK.fps); fresh(); if (q.spec.type === 'custom') compileCustom(q.spec); NOW = t;
+  BK.done[i] = layer(1080, 980, SHARP * SHEET.k, () => { g.translate(0, -330); diagram(q, t); }); return true;
+}
+function bookUnder() {                           // all of them as one picture: a page looks the same before and after a new sheet
+  const older = Object.keys(BK.done).map(Number).sort((a, b) => a - b); fresh(); if (!older.length) return true;
+  BK.under = layer(PAGE.w + 100, PAGE.h, SHARP, () => { g.translate(50 - LX, -PAGE.y); older.forEach(i => sheet(i, BK.end)); }); BK.under.page = BK.scenes[older[0]].page; return true;
 }
 function sheet(i, t) {                           // a taped sheet with its diagram; the newest one slides in
   const s = BK.scenes[i], from = s.at + (s.nth ? -0.05 : POST - 0.04), p = out(seg(t, from, from + 0.5)); if (p <= 0) return;
   g.save(); g.translate(lerp(SHEET.x - 260, SHEET.x, p), lerp(SHEET.y + 980, SHEET.y, p)); g.rotate(s.turn + (1 - p) * -0.24); const k = 1 + 0.05 * (1 - p); g.scale(k, k);
   put(LAYER.sheet, -SHEET.w / 2 - PAD, -SHEET.h / 2 - PAD, SHEET.w + 2 * PAD, SHEET.h + 2 * PAD); g.translate(-SHEET.w / 2, -SHEET.h / 2);
-  if (t >= s.next && BK.sheets[i]) put(BK.sheets[i], 0, 0, SHEET.w, SHEET.h);
-  else if (t < s.next) { g.save(); g.scale(SHEET.k, SHEET.k); g.translate(0, -330); diagram(s, t); g.restore(); }
+  if (BK.done[i]) put(BK.done[i], 0, 0, SHEET.w, SHEET.h); else { g.save(); g.scale(SHEET.k, SHEET.k); g.translate(0, -330); diagram(s, t); g.restore(); }
   g.save(); g.globalAlpha = 0.80; g.translate(SHEET.w / 2 + 205 + 70 * (rnd(i + 40) - 0.5), -4); g.rotate((rnd(i + 8) - 0.5) * 0.12); g.fillStyle = BK.pages[s.page].colour; g.fillRect(-88, -23, 176, 46); g.globalAlpha = 0.35; g.fillStyle = '#ffffff'; for (let x = -80; x < 80; x += 26) { g.beginPath(); g.moveTo(x, 23); g.lineTo(x + 18, -23); g.lineTo(x + 27, -23); g.lineTo(x + 9, 23); g.fill(); } g.restore();
   g.restore();
 }
@@ -169,7 +172,8 @@ function leftPage(p, t) {
   if (q.last) { recap(t, q); return; }
   let now = -1; for (const i of q.scenes) if (t >= BK.scenes[i].at + (BK.scenes[i].nth ? 0.15 : 0.5)) now = i;   // (below the sheets: a new one slides over it)
   if (now >= 0) { hand(34); g.fillStyle = DIM; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText('Fig. ' + (now + 1), LX + 34, PAGE.y + PAGE.h - 26); }
-  for (const i of q.scenes) if (t >= BK.scenes[i].at - 0.05 && (BK.scenes[i].next > t || t < BK.scenes[i].next + 0.55 || i === q.scenes[q.scenes.length - 1] || BK.sheets[i])) sheet(i, t);
+  if (BK.under && BK.under.page === p) put(BK.under, LX - 50, PAGE.y, PAGE.w + 100, PAGE.h);
+  for (const i of q.scenes) if (i >= BK.part && t >= BK.scenes[i].at - 0.05) sheet(i, t);
 }
 const widthOf = (f, font) => { hand(f.size, font); return Math.max(...f.rows.map(r => g.measureText(r).width)); };
 function rightPage(p, t) {
