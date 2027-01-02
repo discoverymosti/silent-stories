@@ -98,6 +98,12 @@ def main() -> int:
     for name in PUBLISH:
         if isinstance(flows.get(name), dict):
             settings_reach_maker(flows[name], name, reads)
+            steps = [s for j in flows[name]["jobs"].values() for s in j.get("steps") or []]
+            names = [s.get("name") for s in steps]
+            save = next((s for s in steps if s.get("name") == "Update story queue"), {})
+            check("always()" in str(save.get("if")) and MAKER in names
+                  and names.index("Update story queue") == names.index(MAKER) + 1,
+                  f"{name}: the upload is recorded right after the video, also when a step fails")
         else:
             check(False, f"{name} exists")
 

@@ -31,7 +31,7 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: ~/.cache/huggingface
-          key: voice-model-chatterbox-0.1.7
+          key: voice-chatterbox-0.1.7-${{ inputs.language }}-${{ vars.VOICE_MODEL_REV || '5bb1f6ee' }}
       - name: Install
         run: |
           # the same static ffmpeg build the publish workflows use (apt's package list on the runner goes stale)
@@ -51,6 +51,10 @@ jobs:
         env:
           LANGUAGE: ${{ inputs.language }}
           NARRATOR_VOICE: ${{ inputs.language == 'English' && (vars.TECH_NARRATOR_VOICE || 'own') || 'own' }}
+          VOICE_CFG: ${{ vars.VOICE_CFG }}
+          VOICE_MODEL_REV: ${{ vars.VOICE_MODEL_REV }}
+          VOICE_EXAGGERATION: ${{ vars.VOICE_EXAGGERATION }}
+          VOICE_TEMPERATURE: ${{ vars.VOICE_TEMPERATURE }}
         run: |
           SAMPLE=$(ls voice/sample.* 2>/dev/null | head -1)
           if [ -z "$SAMPLE" ]; then echo "::error::No voice sample yet: upload a 15-30 s clip of your voice as voice/sample.mp3"; exit 1; fi

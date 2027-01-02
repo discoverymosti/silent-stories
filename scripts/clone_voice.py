@@ -302,7 +302,9 @@ def main() -> int:
                 seconds = wav.numel() / model.sr
                 longest = (1.2 * expected + 0.3) if character else (1.6 * expected + 0.8)
                 static = noise_burst(wav.numpy(), model.sr)  # a burst of hiss inside the line: take it again
-                if 0.3 * expected <= seconds <= longest and not static:
+                # the real pace is nearer 3.5 words a second than WORDS_PER_SECOND: under 0.45 of the time,
+                # about a third of the words are missing
+                if (0.3 if character else 0.45) * expected <= seconds <= longest and not static:
                     break
                 rank = (static, wav.numel())  # if no take is right, the one with the least noise, then the shortest
                 if seconds >= 0.3 * expected and (best is None or rank < best_rank):

@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -45,7 +46,17 @@ def meta_credentials() -> dict | None:
     out = subprocess.run(["openssl", "enc", "-d", "-aes-256-cbc", "-pbkdf2", "-a",
                           "-pass", "env:META_APP_SECRET"], input=enc.read_bytes(),
                          capture_output=True, check=True).stdout
-    return json.loads(out)
+    cred = json.loads(out)
+    if os.getenv("GITHUB_ACTIONS"):  # the log is public: GitHub hides the Page key wherever it would be printed
+        for k, v in cred.items():
+            if "token" in k and v:
+                print(f"::add-mask::{v}")
+    return cred
+
+
+def no_key(e: object) -> str:
+    """An error's text without any key in it (a dropped connection quotes the whole address)."""
+    return re.sub(r"((?:access_token|input_token|client_secret|appsecret_proof)=)[^&\s'\")]+", r"\1***", str(e))
 
 
 def _ok(r: requests.Response, what: str) -> dict:
@@ -197,7 +208,7 @@ def main() -> int:
             except RuntimeError as e:
                 # Instagram's upload server refuses some files that Facebook takes: let Instagram
                 # fetch the copy already on the Facebook Page instead
-                print(f"Instagram Reel: direct upload failed ({str(e)[:160]}); using the Facebook copy")
+                print(f"Instagram Reel: direct upload failed ({no_key(e)[:160]}); using the Facebook copy")
                 src = facebook_source(cred, meta["title"], posted.get("fb"))
                 if not src:
                     raise
@@ -211,7 +222,7 @@ def main() -> int:
         try:
             print(f"{name}: posted ({job()})")
         except Exception as e:  # noqa: BLE001 - one platform failing must not stop the others
-            print(f"{name}: FAILED - {e}")
+            print(f"{name}: FAILED - {no_key(e)}")
     return 0
 
 

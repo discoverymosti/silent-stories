@@ -88,7 +88,7 @@ English (e.g. #हिंदीकहानी #HindiStory); "tags" mix Hindi, Hi
 capital letters.
 """
 # refuse to upload if more than this many scenes ended up as plain gradient filler
-MAX_FALLBACK = int(os.getenv("MAX_FALLBACK_SCENES", "10" if LONG_FILM else "4" if FILM else "2"))
+MAX_FALLBACK = int(os.getenv("MAX_FALLBACK_SCENES") or (10 if LONG_FILM else 4 if FILM else 2))
 WATERMARK = os.getenv("WATERMARK", CHANNEL_NAME)
 # AI tier: which models may be used.
 #   free  - never call anything that can bill.
@@ -275,7 +275,7 @@ def style_test_running(now: datetime | None = None) -> bool:
 
 def style_test_slot(when: datetime) -> str:
     """The lunchtime or the evening Short (they go out from 11:00 and from 18:00 India time)."""
-    return "midday" if when.astimezone(STYLE_TEST_ZONE).hour < 17 else "evening"
+    return "midday" if when.astimezone(STYLE_TEST_ZONE).hour < 18 else "evening"
 
 
 def _style_test_turn(now: datetime | None = None) -> bool:
@@ -389,6 +389,25 @@ def banked() -> list[dict]:
     return sorted(out, key=lambda d: d.get("seq", 0))
 
 
+# The screenplay of a video that was not finished (broken pictures, a failed voice): the next try uses it once
+# instead of paying Claude for the same story again. Committed by the workflow's "Update story queue" step.
+RETRY_FILE = CH_DIR / "bank" / "retry" / f"{FORMAT}.json"
+
+
+def unfinished(idea: str) -> dict | None:
+    """The saved screenplay of this idea from a failed try in the last 20 hours; used once, then removed."""
+    try:
+        d = json.loads(RETRY_FILE.read_text(encoding="utf-8"))
+        RETRY_FILE.unlink()
+        age = datetime.now(timezone.utc) - datetime.fromisoformat(d["written"])
+        if d["idea"] == idea and age < timedelta(hours=20) and d["storyboard"]["scenes"]:
+            seat_host(d["storyboard"], channel_host() if d["storyboard"].get("host") else None)  # in this video's look
+            return d["storyboard"]
+    except (OSError, ValueError, KeyError, TypeError):
+        pass
+    return None
+
+
 def bank_main() -> int:
     """Write up to BANK_WRITE screenplays ahead with the paid Claude credit (queue order, then fresh ideas),
     within this run's share (BANK_SHARE) of the credit left above BANK_RESERVE_USD."""
@@ -396,6 +415,9 @@ def bank_main() -> int:
     decide_tier()
     if not PAID:
         print("Bank: the paid tier is off: nothing written ahead.")
+        return 0
+    if FORMAT == "short" and FORMAT_MIX:  # every Short is written on the day: asking for ideas would only cost credit
+        print("Bank: Shorts are written on the day (FORMAT_MIX): nothing written ahead.")
         return 0
     OUT.mkdir(exist_ok=True)  # fresh ideas go into the bank only: the real queue file is never touched
     shutil.copy(STORIES, OUT / "bank_queue.txt")
@@ -479,6 +501,8 @@ def mark_done(idea: str, video_id: str | None) -> None:
         base = "https://youtu.be/" if FILM else "https://youtube.com/shorts/"
         stamp = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
         f.write(f"{idea} | {(base + video_id) if video_id else 'not uploaded'} | {stamp} | {FORMAT}\n")
+    if video_id:
+        RETRY_FILE.unlink(missing_ok=True)
     if video_id and bank_file(idea).exists():
         bank_file(idea).unlink()
     if video_id and style_test_running() and FORMAT == "short":
@@ -578,9 +602,8 @@ GENRE_ALIASES = {"love story": "romance", "love": "romance", "romantic": "romanc
                  "triumph": "motivational", "underdog": "motivational", "tragic": "tragedy", "history": "historical",
                  "period": "historical", "family drama": "family", "moral tale": "moral", "payback": "revenge"}
 
-REFILL_PROMPT = """You plan content for "{channel}", a worldwide YouTube channel of SILENT stories:
-no voiceover, no dialogue, only {images}, short captions and music.
-{learn}Write {n} NEW, original {kind} ideas for a global audience (any country; universal emotions).
+REFILL_PROMPT = """You plan content for "{channel}", {channel_kind}
+{learn}Write {n} NEW, original {kind} ideas for {who}.
 Each idea: one sentence with a clear character, situation and emotional or surprising payoff.
 {toon}{genres}
 Do not repeat or closely resemble any of these existing ideas:
@@ -776,7 +799,16 @@ def refill_queue(min_left: int = 2 if FILM else 5) -> None:
                  + "\nWhat worked least (avoid repeating these angles):\n"
                  + "\n".join(f"- {t} ({v} views)" for t, v in perf[-min(3, half):]) + "\n\n")
     prompt = REFILL_PROMPT.format(
-        channel=CHANNEL_NAME, n=n, learn=learn, images=f"{ART_LOOK['art']}s" if ONE_LOOK else "cartoon animation" if ANIMATED else "cinematic images",
+        channel=CHANNEL_NAME, n=n, learn=learn,
+        channel_kind=(("a YouTube channel for viewers in India" if HINDI_AUDIENCE else "a YouTube channel for viewers in the USA"
+                       if TECH else "a worldwide YouTube channel") + (" of NARRATED " if VOICED else " of SILENT ")
+                      + ("tech explainers" if TECH else "stories")
+                      + (":\nthe owner's voice over {images}, short captions and music." if VOICED else
+                         ":\nno voiceover, no dialogue, only {images}, short captions and music.")).format(
+            images=f"{ART_LOOK['art']}s" if ONE_LOOK else "cartoon animation" if ANIMATED else "cinematic images"),
+        who="viewers in India (Indian people, places and everyday life)" if HINDI_AUDIENCE else
+        "viewers in the USA (things people use every day)" if TECH else "a global audience (any country; universal emotions)",
+        images=f"{ART_LOOK['art']}s" if ONE_LOOK else "cartoon animation" if ANIMATED else "cinematic images",
         toon=f"The videos are PAINTINGS ({ART_LOOK['art']}s): pick ideas that look striking painted, with people "
              "and animals of India, big visible emotions and a visual surprise.\n" if ONE_LOOK else
              "The videos are CARTOONS: pick ideas that are fun to watch animated. Heroes can be people, animals, "
@@ -788,12 +820,10 @@ def refill_queue(min_left: int = 2 if FILM else 5) -> None:
         'works) and a quarter "fact" (surprising true fact, must be accurate).',
         existing="\n".join(f"- {e}" for e in existing[-60:]) or "- (none)")
     if TECH:
-        prompt = prompt.replace("a worldwide YouTube channel of SILENT stories", "a worldwide YouTube channel of "
-                                "SILENT tech explainers").replace(
+        prompt = prompt.replace(
             "Each idea: one sentence with a clear character, situation and emotional or surprising payoff.",
             "Each idea: one sentence naming the technology and the surprising insight the viewer will get.").replace(
             "Mix genres: about half", "IGNORE: about half").replace(
-            "(any country; universal emotions)", "(any country; things people use every day)").replace(
             "Heroes can be people, animals, "
              "robots or everyday objects that come alive, with big visible emotions and a visual surprise.",
             "The technology is the star (cutaway views, the invisible made visible); never a drama or "
@@ -878,12 +908,22 @@ def refill_queue(min_left: int = 2 if FILM else 5) -> None:
         print(f"  added {len(new)} fresh ideas to {STORIES.name}")
 
 
+def uploaded_ids(fmt: str) -> list[str]:
+    """Video ids of this format in done.txt (idea | url | time | format), oldest first."""
+    out = []
+    for line in DONE.read_text(encoding="utf-8").splitlines():
+        m = re.search(r"(?:shorts/|youtu\.be/|watch\?v=)([\w-]{11})", line)
+        if m and line.rsplit("|", 1)[-1].strip() == fmt:
+            out.append(m.group(1))
+    return out
+
+
 def channel_performance(limit: int = 50) -> list[tuple[str, int]]:
     """(title, views) of our recent uploads, most viewed first; [] if unavailable.
     Uses the read-only YouTube access granted when the channel was connected (1 quota unit)."""
     if not (DONE.exists() and os.getenv("YT_CLIENT_ID")):
         return []
-    ids = re.findall(r"(?:shorts/|youtu\.be/)([\w-]{11})", DONE.read_text(encoding="utf-8"))[-limit:]
+    ids = uploaded_ids(FORMAT)[-limit:]
     if not ids:
         return []
     try:
@@ -892,13 +932,15 @@ def channel_performance(limit: int = 50) -> list[tuple[str, int]]:
     except (SystemExit, Exception) as e:  # stats are a bonus, never a reason to fail
         print(f"  channel stats unavailable: {e}")
         return []
-    rows = [(i["snippet"]["title"], int(i.get("statistics", {}).get("viewCount", 0))) for i in items]
+    old = (datetime.now(timezone.utc) - timedelta(days=3)).strftime("%Y-%m-%dT%H:%M:%SZ")  # newer: not found yet
+    rows = [(i["snippet"]["title"], int(i.get("statistics", {}).get("viewCount", 0))) for i in items
+            if str(i["snippet"].get("publishedAt") or "") <= old]
     return sorted(rows, key=lambda r: -r[1])
 
 
 LESSONS = CH_DIR / "lessons.json"
 LESSONS_PROMPT = """You are the growth analyst of the YouTube channel "{channel}". Below are its own videos that have
-been public for at least three days, with their views. Compare the most watched with the least watched and
+been public for at least three days: views | title | first line of the YouTube description. Compare the most watched with the least watched and
 write what future scripts should learn from it.
 
 MOST WATCHED
@@ -912,6 +954,9 @@ RULES
   about HOW a video is told and packaged, so they must work for any topic and any genre: the wording
   of the title, the first spoken line, how concrete or vague things are named, how the payoff is set up.
   Never a lesson that says which topics or genres to make or to drop.
+- These formats are fixed, with their signature question or reveal: an idiom revealed at the end, "what would
+  you do? / Aap kya karte?" dilemmas, unsung jobs, hidden features, specs explained, AI explained, tech news.
+  Never advise against one of them or its question.
 - "lessons": 3 to 5 short instructions for the script writer (max 22 words each), each starting with "Do" or
   "Avoid". Only what this data really shows: if best and worst do not differ in a clear way, return fewer
   lessons, or none.
@@ -929,7 +974,7 @@ def channel_results(limit: int = 50) -> list[dict]:
     """Our recent uploads with views, age in days and the hook line of their description; [] if unavailable."""
     if not (DONE.exists() and os.getenv("YT_CLIENT_ID")):
         return []
-    ids = re.findall(r"(?:shorts/|youtu\.be/|watch\?v=)([\w-]{11})", DONE.read_text(encoding="utf-8"))[-limit:]
+    ids = uploaded_ids("short")[-limit:]  # films and teasers are found in other ways: never mixed in
     if not ids:
         return []
     try:
@@ -998,6 +1043,8 @@ def learn_lessons() -> dict:
     if len(rows) < 8 or rows[0]["views"] < 20:  # too little to learn from: a handful of views is noise
         return saved
     k = min(6, len(rows) // 2)
+    if rows[k - 1]["views"] < 20:  # one lucky video over a row of near-zeros teaches nothing
+        return saved
     show = lambda rs: "\n".join(f'- {r["views"]} views | {r["title"]} | {r["hook"]}' for r in rs)  # noqa: E731
     try:
         ans = json.loads(_strip_fences(ask_ai(LESSONS_PROMPT.format(
@@ -1021,7 +1068,7 @@ def lessons_text() -> str:
     return ("\nLESSONS FROM OUR OWN CHANNEL (how our most watched videos were told. The idea and its genre above "
             "are fixed: use these only for the title, the first line and the telling, and never to exaggerate)\n"
             + "".join(f"- {x}\n" for x in got.get("lessons", []))
-            + ("Openings that worked for us (use the pattern, with new words):\n"
+            + ("Openings of titles and descriptions that worked for us (use the pattern, with new words):\n"
                + "".join(f"- {x}\n" for x in got["openings"]) if got.get("openings") else ""))
 
 
@@ -1162,19 +1209,26 @@ def decide_tier() -> None:
 
 # ================================================================ storyboard + SEO
 
+HINDI_AUDIENCE = NARRATION_LANGUAGE.lower() == "hindi"
+AUDIENCE = ("The audience is in INDIA and watches in Hindi: Indian people, places, homes, food, work and festivals, shown\n"
+            "naturally and with respect, in everyday Hindi anyone in India understands." if HINDI_AUDIENCE else
+            "The audience is in the USA first, then the rest of the world: use everyday situations and settings, people of\n"
+            "varied backgrounds, and simple American English any viewer can read." if TECH else
+            "The audience is GLOBAL (Americas, Europe, Asia, Africa, Middle East): use universal emotions and\n"
+            "settings, characters of varied ethnicities and cultures, no country-specific festivals, slang or\n"
+            "symbols unless the idea itself needs them, and simple English any viewer can read.")
+
 STORYBOARD_PROMPT = """You are the director and growth marketer of "{channel}", a YouTube
 Shorts channel. Videos have NO voiceover and NO dialogue: they tell a story only through
 {images}, very short on-screen captions and music, so anyone in any country can follow.
-The audience is GLOBAL (Americas, Europe, Asia, Africa, Middle East): use universal emotions and
-settings, characters of varied ethnicities and cultures, no country-specific festivals, slang or
-symbols unless the idea itself needs them, and simple English any viewer can read.
+{audience}
 
 Genre: {genre}   ("story" = emotional micro-drama / short film, "explainer" = how something
                   works, "fact" = surprising true fact told visually)
 Idea: {idea}
 
 STORY RULES
-- 9 to 11 scenes, total 45-55 seconds, each scene 3.5-6 seconds.
+- {scene_count} scenes, total {total_s} seconds, each scene {scene_s} seconds.
 - Scene 1 is the HOOK: the most striking image + a caption that creates a question.
 - Clear arc: hook -> build -> turn -> emotional payoff.
 - The final shot visually echoes the first shot, so the Short loops seamlessly when it replays.
@@ -1417,8 +1471,7 @@ PACE = voice_pace()
 _ROOM = (VOICE_SECONDS - (8.0 if FILM else 3.5)) * PACE
 NARRATION_WORDS = (int(_ROOM * 0.86), int(_ROOM * 0.97))
 
-SCREENPLAY_FIX_PROMPT = """You are the script editor of "{channel}", a channel of SILENT videos (no voice;
-pictures, very short captions and music). Rewrite the scenes of this screenplay so that every
+SCREENPLAY_FIX_PROMPT = """You are the script editor of "{channel}", a channel of {kind}. Rewrite the scenes of this screenplay so that every
 problem below is fixed. Keep what already works: the same idea, the same characters and places.
 
 Idea: {idea}
@@ -1873,6 +1926,8 @@ def fix_screenplay(sb: dict, idea: str) -> None:
     try:
         fix = json.loads(_strip_fences(ask_ai(SCREENPLAY_FIX_PROMPT.format(
             channel=CHANNEL_NAME, idea=idea, problems="\n".join(f"- {x}" for x in problems),
+            kind="NARRATED videos (the owner's voice over pictures, very short captions and music)" if VOICED
+            else "SILENT videos (no voice; pictures, very short captions and music)",
             cast=json.dumps([{k: c.get(k) for k in ("id", "name")} for c in sb.get("cast") or []
                              if isinstance(c, dict)], ensure_ascii=False) or "[]",
             locations=json.dumps([l.get("id") for l in sb.get("locations") or [] if isinstance(l, dict)]),
@@ -1973,10 +2028,17 @@ RULES
 - Names of the open-source projects in the script are not yours to change.
 - "flags": one short English line for each thing you changed and why; [] if the script was clean.
 
+- "package" is what viewers read before and after the video: correct any false or unsure claim there in the same
+  way, and keep everything else word for word (same language, same length, line breaks kept).
+
 SCRIPT
 {scenes}
 
-Return ONLY JSON: {{"flags": [str], "scenes": [{{"narration": str, "caption": str}}]}}"""
+PACKAGE
+{package}
+
+Return ONLY JSON: {{"flags": [str], "scenes": [{{"narration": str, "caption": str}}], "package": {{same keys as above}}}}"""
+PACKAGE_KEYS = ("title", "description", "ending", "headline", "subline", "thumbnail_text")
 
 
 def fact_check(sb: dict, idea: str) -> None:
@@ -1989,6 +2051,8 @@ def fact_check(sb: dict, idea: str) -> None:
             f"\nThe narration is in {NARRATION_LANGUAGE}: keep that language and its script; change only what is wrong."
         ).format(
             channel=CHANNEL_NAME, idea=idea, words=CAPTION_WORDS,
+            package=json.dumps({k: sb[k] for k in PACKAGE_KEYS if isinstance(sb.get(k), str) and sb[k].strip()},
+                               ensure_ascii=False, indent=1),
             scenes=json.dumps([{"narration": s.get("narration", ""), "caption": s.get("caption", "")} for s in scenes],
                               ensure_ascii=False, indent=1)))))
         ans = ans if isinstance(ans, dict) else {"scenes": ans}
@@ -2011,6 +2075,12 @@ def fact_check(sb: dict, idea: str) -> None:
         if cap and cap != s.get("caption") and s.get("caption") and len(cap.split()) <= CAPTION_WORDS \
                 and not re.match(r"#\s*\d", s["caption"]):
             s["caption"] = cap
+            changed += 1
+    pack = ans.get("package") if isinstance(ans.get("package"), dict) else {}
+    for k in PACKAGE_KEYS:
+        new, old = str(pack.get(k) or "").strip(), sb.get(k)
+        if isinstance(old, str) and old.strip() and new and new != old.strip() and 0.6 <= len(new) / len(old) <= 1.4:
+            sb[k] = new
             changed += 1
     flags = [" ".join(str(x).split())[:140] for x in ans.get("flags") or [] if str(x).strip()][:8]
     print(f"  fact check: {changed} lines corrected" + ("".join(f"\n    - {x}" for x in flags) if flags else " (script was clean)"))
@@ -2181,7 +2251,7 @@ def package_problems(title: str, thumb: str) -> list[str]:
         out.append(f"the title has {len(title)} characters; search results cut it after about 60")
     if not [w for w in _words(title)[:4] if w not in STOP_WORDS]:
         out.append("the first words of the title are filler; phones show only about 40 characters")
-    caps = [w for w in title.split() if len(w) > 2 and w.isupper()]
+    caps = [w for w in title.split() if w.isalpha() and len(w) > 4 and w.isupper()]  # not OLED, LCD, HDMI, IP68
     if len(caps) > 1:
         out.append("the title shouts in capitals")
     vague = sorted({w for w in _words(f"{title} {thumb}") if w in VAGUE_WORDS})
@@ -2296,7 +2366,6 @@ def polish_package(sb: dict) -> None:
 
 TECH_WORDING = [
     ("they tell a story only through", "they explain technology only through"),
-    ("use universal emotions and\nsettings", "use everyday situations and\nsettings"),
     ("- Clear arc: hook -> build -> turn -> emotional payoff.",
      "- Clear arc: hook (a question) -> how it works, step by step -> the \"aha\" takeaway. Not a drama."),
     ("emotional curiosity", "real curiosity about the technology"),
@@ -2395,10 +2464,20 @@ def narrated(prompt: str) -> str:
     return prompt
 
 
+def short_lengths() -> dict:
+    """Scene count and lengths for a Short's prompt, from the length it will really have (SHORT_SECONDS)."""
+    lo, hi = TOTAL_OK
+    few, many = max(SCENES_OK[0], 9), min(SCENES_OK[1], 11)
+    if FILM or few > many:  # a film's prompt has its own rules
+        few, many = SCENES_OK
+    return {"scene_count": f"{few} to {many}", "total_s": f"{lo:.0f}-{hi:.0f}",
+            "scene_s": f"{max(3.0, lo / many - 1):.1f}-{hi / few + 1:.1f}"}
+
+
 def storyboard(genre: str, idea: str) -> dict:
     series, plot = series_for(idea)
     prompt = STORYBOARD_PROMPT.format(
-        genre=genre, idea=plot, channel=CHANNEL_NAME,
+        genre=genre, idea=plot, channel=CHANNEL_NAME, audience=AUDIENCE, **short_lengths(),
         images=f"{ART_LOOK['art']} images" if ONE_LOOK else "cartoon animation images" if ANIMATED else "cinematic images",
         style_rule=STYLE_RULE_TOON.format(style=STYLE if STYLE_TEST_ON or ONE_LOOK else
                                           ((series or {}).get("style") or GENRE_STYLE.get(genre) or STYLE))
@@ -2473,7 +2552,7 @@ def storyboard(genre: str, idea: str) -> dict:
             per_scene=f"{max(6, NARRATION_WORDS[0] // (52 if LONG_FILM else 22 if FILM else 11))}-"
                       f"{NARRATION_WORDS[1] // (42 if LONG_FILM else 17 if FILM else 8)}",
             total=f"{NARRATION_WORDS[0]}-{NARRATION_WORDS[1]} (never more: the video must stay "
-                  f"{'under ' + str(int(hi)) if FILM else 'around 50'} seconds)",
+                  f"{'under ' + str(int(hi)) if FILM else f'between {lo:.0f} and {hi:.0f}'} seconds)",
             piece="explanation" if TECH else "story", dialect=US_ENGLISH if NARRATION_LANGUAGE.lower() == "english"
             else HINDI_GENDER if NARRATION_LANGUAGE.lower() == "hindi" else "") + "\nVISUAL RULES", 1).replace(
             '"query": str, "caption": str, "seconds": number}]}', '"query": str, "caption": str, "narration": str, '
@@ -2600,7 +2679,23 @@ def storyboard(genre: str, idea: str) -> dict:
 _gemini_img_ok = True
 
 
+PROMPT_MAX = 2040  # Cloudflare reads 2048 characters; whatever comes later is lost
+
+
 def full_prompt(sb: dict, scene: dict | str) -> str:
+    """The picture prompt, with long character descriptions shortened when it would not fit."""
+    for longest in (None, 300, 220, 150, 100):
+        prompt = _full_prompt(sb, scene, longest)
+        if len(prompt) <= PROMPT_MAX:
+            break
+    return prompt
+
+
+def _shorter(text: str, longest: int | None) -> str:
+    return text if not longest or len(text) <= longest else text[:longest].rsplit(" ", 1)[0].rstrip(" ,;")
+
+
+def _full_prompt(sb: dict, scene: dict | str, longest: int | None) -> str:
     """Labelled, structured prompt built from the saved cast/location elements, so every
     shot repeats the exact same character and place descriptions."""
     if isinstance(scene, str):
@@ -2616,12 +2711,14 @@ def full_prompt(sb: dict, scene: dict | str) -> str:
     if ANIMATED:  # the look comes first: image models weigh the start of a prompt most
         look = sb.get("style") or STYLE  # a series or genre may have its own drawn look
         parts.insert(0, look[0].upper() + look[1:])
+    # said early as well: some services read only the first 1000 characters
+    parts.insert(1 if ANIMATED else 0, "No writing anywhere" + ("; every person has two arms and two legs" if ids else ""))
     if ids:
-        parts.append("Characters: " + "; ".join(f"the {names[i]}: {cast[i]}" for i in ids))
+        parts.append("Characters: " + "; ".join(f"the {names[i]}: {_shorter(cast[i], longest)}" for i in ids))
     elif sb.get("characters"):
         parts.append(f"Characters: {sb['characters']}")
     if scene.get("location") in places:
-        parts.append(f"Location: {places[scene['location']]}")
+        parts.append(f"Location: {_shorter(places[scene['location']], longest)}")
     if scene.get("lighting"):
         parts.append(f"Lighting: {scene['lighting']}")
     shape = "widescreen 16:9" if FILM else "vertical 9:16"
@@ -3273,6 +3370,9 @@ def frame_check(sb: dict, imgs: list[Path], sources: dict, seed: int, only: set 
              if isinstance(b, dict) and str(b.get("n", "")).isdigit() and int(b["n"]) - 1 in idx]
     # a film has about 50 pictures, a Short 10: the same share of them may be drawn again (a third)
     cap = max(FRAME_REDRAWS, len(sb["scenes"]) // 3) if FILM else FRAME_REDRAWS
+    if only is None:  # never give a video up with redraws untried: at least down to what the edit can hide
+        cap = max(cap, min(2 * FRAME_REDRAWS, len(found) - max(1, len(sb["scenes"]) // 4)))
+    again: set[int] = set()
     redrawn, still = 0, {i for i, _ in found}
     for i, why in found[:cap]:
         fresh = imgs[i].with_name(f"redo_{i:02d}.png")
@@ -3281,6 +3381,7 @@ def frame_check(sb: dict, imgs: list[Path], sources: dict, seed: int, only: set 
             fresh.replace(imgs[i])
             sources[i] = src
             redrawn += 1
+            again.add(i)
             still.discard(i)
         print(f"    picture {i + 1}: {why} -> {'drawn again' if src else 'waiting for AI Horde' if only is None else 'kept'}")
     # the fast services are used up: AI Horde (free, slower) draws them again, and the new ones are looked at too
@@ -3294,8 +3395,9 @@ def frame_check(sb: dict, imgs: list[Path], sources: dict, seed: int, only: set 
             redrawn += 1
             still.discard(i)
     print(f"  frame check: {len(idx)} pictures looked at, {len(found)} broken, {redrawn} drawn again")
-    if done:
-        still |= frame_check(sb, imgs, sources, seed + 500, only=set(done))
+    again |= set(done)
+    if again and only is None:  # every new picture is looked at once too (a fault there is drawn once more)
+        still |= frame_check(sb, imgs, sources, seed + 500, only=again)
     return still
 
 
@@ -4416,9 +4518,11 @@ def make_thumbnail(sb: dict, src: Path | None, dest: Path) -> None:
     lines.append(cur)
     ffile = font_file(True, " ".join(lines))
     draws = []
+    # capitals are up to 0.75 of the font size wide: a full line at 150 ran off both sides of a vertical video
+    size = min(150, int((W - 80) / (0.75 * max(len(x) for x in lines[:3]))))
     for i, line in enumerate(lines[:3]):
         y = 220 + i * 170
-        draws.append(f"drawtext=fontfile='{ffile}':text='{drawtext_escape(line)}':fontsize=150:expansion=none:"
+        draws.append(f"drawtext=fontfile='{ffile}':text='{drawtext_escape(line)}':fontsize={size}:expansion=none:"
                      f"fontcolor=white:borderw=10:bordercolor=black@0.85:x=(w-text_w)/2:y={y}")
     grad = "drawbox=x=0:y=0:w=iw:h=760:color=black@0.35:t=fill"
     vf = f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},eq=contrast=1.1:saturation=1.15,{grad},{','.join(draws)}"
@@ -4657,7 +4761,13 @@ def custom_scenes(sb: dict, plan: list[dict], lengths: list[float], top: int, se
         ideas: dict[int, str] = {}
         prompt = brief
         for attempt in range(2):
-            got = json.loads(_strip_fences(ask(prompt)))
+            try:
+                got = json.loads(_strip_fences(ask(prompt)))
+            except (Exception, SystemExit) as e:  # noqa: BLE001
+                if not good:
+                    raise
+                print(f"  custom animation: the repair failed ({type(e).__name__}); the good scenes stay")
+                break
             tried, failed = {}, {}
             for raw in (got.get("scenes") if isinstance(got, dict) else got) or []:
                 try:
@@ -5034,6 +5144,7 @@ def build_video(sb: dict, work: Path, recording: Path | None = None,
                              "The next upload check tries again.")
         for i in broken:  # a broken picture is not shown: its scene is cut from a neighbouring good one
             sources[i] = None
+            imgs[i].unlink(missing_ok=True)  # nor may a film's teaser or the thumbnail pick it up later
     clips = action_clips(sb, imgs, sources) if pictures and voice else {}
     moves = second_poses(sb, imgs, sources, base_seed, skip=set(clips)) if pictures and voice else {}
     for i, s in enumerate(scenes):
@@ -5261,8 +5372,8 @@ def upload(video: Path, thumb: Path, meta: dict) -> str:
     try:
         yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(str(thumb), mimetype="image/jpeg")).execute()
         print("Thumbnail set.")
-    except HttpError as e:
-        print(f"Thumbnail not set ({e.status_code}). Verify your channel phone number at "
+    except Exception as e:  # noqa: BLE001 - the video is live: nothing after this may stop it being recorded
+        print(f"Thumbnail not set ({_http_status(e) or type(e).__name__}). Verify your channel phone number at "
               f"youtube.com/verify to enable custom thumbnails.")
     # what YouTube really did: uploads from a Google Cloud project that hasn't passed YouTube's API
     # audit are locked to private whatever was asked
@@ -5270,7 +5381,7 @@ def upload(video: Path, thumb: Path, meta: dict) -> str:
     try:
         items = yt.videos().list(part="status", id=vid).execute().get("items") or []
         meta["privacy"] = items[0]["status"]["privacyStatus"] if items else meta["privacy"]
-    except (HttpError, KeyError) as e:
+    except Exception as e:  # noqa: BLE001
         print(f"  could not re-read the video's status ({e})")
     if meta["privacy"] != PRIVACY:
         print(f"WARNING: YouTube keeps this video {meta['privacy']} although {PRIVACY} was asked. Usually the "
@@ -5403,6 +5514,8 @@ def clip_teasers() -> int:
         except (SystemExit, Exception) as e:  # noqa: BLE001 - one failed teaser must not stop the next
             print(f"  teaser {n} failed ({type(e).__name__}: {str(e)[:160]})")
     print(f"Teasers: {made} of {want} made")
+    if made < want:
+        print(f"::warning title=Teasers::only {made} of {want} teaser Shorts were made; the film itself is up")
     return 0
 
 
@@ -5424,8 +5537,8 @@ def clip_teaser(n: int, plan: dict, run: list[int], film: dict, film_work: Path,
     polish_package(sb)
     voice = work / "voice.wav"
     ff(*sum((["-i", str(x)] for x in pieces), []), "-filter_complex",
-       "".join(f"[{i}:a]" for i in range(len(pieces))) + f"concat=n={len(pieces)}:v=0:a=1",
-       "-ar", "44100", "-ac", "2", str(voice))
+       "".join(f"[{i}:a]" for i in range(len(pieces))) + f"concat=n={len(pieces)}:v=0:a=1,"
+       "loudnorm=I=-16:TP=-1.5:LRA=11", "-ar", "44100", "-ac", "2", str(voice))
     set_grade(film.get("grade", "teal_orange"))
     parts, lengths, report = [], [], {"ai": 0, "stock": 0, "reused": 0, "fallback": 0, "from_film": True}
     for k, (i, s) in enumerate(zip(run, sb["scenes"])):
@@ -5681,7 +5794,29 @@ def main() -> int:
     if style_test_running():
         print(f"  look test: this Short is in the look '{VISUAL_STYLE.split()[0][:30]}' "
               f"({style_test_slot(datetime.now(timezone.utc))} slot)")
-    sb = realify(sb or storyboard(genre, idea))
+    if not sb and not SKIP_UPLOAD:
+        sb = unfinished(idea)
+        reused = bool(sb)
+        if sb:
+            print("Screenplay kept from the last try, which did not finish")
+    else:
+        reused = True
+    if not sb:
+        try:
+            sb = storyboard(genre, idea)
+        except (SystemExit, Exception) as e:  # no AI answered: a screenplay written ahead saves the day's video
+            ready = banked() if not os.getenv("STORY_OVERRIDE") else []
+            if not ready:
+                raise
+            print(f"No new screenplay ({str(e)[:160]}); using one written ahead")
+            genre, idea, sb = ready[0]["genre"], ready[0]["idea"], ready[0]["storyboard"]
+            reused = True
+            print(f"[{genre}] {idea}")
+    sb = realify(sb)
+    if not reused:
+        RETRY_FILE.parent.mkdir(parents=True, exist_ok=True)
+        RETRY_FILE.write_text(json.dumps({"idea": idea, "written": datetime.now(timezone.utc).isoformat(),
+                                          "storyboard": sb}, ensure_ascii=False, indent=1), encoding="utf-8")
     (OUT / "storyboard.json").write_text(json.dumps(sb, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"Title: {sb['title']}  ({len(sb['scenes'])} scenes, mood {sb.get('music_mood')})")
 
@@ -5695,12 +5830,12 @@ def main() -> int:
             raise
         note = (f"The recording {recording.name} in {folder.relative_to(ROOT)}/ can't be used: {e} "
                 "Replace the file and run again." if recording else
-                f"The narration could not be spoken in your voice ({str(e)[:300]}). Nothing was uploaded; "
+                f"The narration or the edit failed ({str(e)[-300:]}). Nothing was uploaded; "
                 "the story stays at the top of the queue and the next run tries again.")
         print(note)
         if os.getenv("GITHUB_STEP_SUMMARY"):
             with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
-                f.write(f"\n**Voice problem.** {note}\n")
+                f.write(f"\n**Video not finished.** {note}\n")
         return 1
     final, thumb = OUT / "short.mp4", OUT / "thumbnail.jpg"
     written_by()

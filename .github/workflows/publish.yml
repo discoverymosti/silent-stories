@@ -139,7 +139,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.cache/huggingface
-          key: voice-model-chatterbox-0.1.7
+          key: voice-chatterbox-0.1.7-Hindi-${{ vars.VOICE_MODEL_REV || '5bb1f6ee' }}
 
       - name: Install voice cloning (your own voice, from voice/sample.*)
         if: (inputs.bank_write || '0') == '0' && steps.due.outputs.go == 'true' && (vars.NARRATION || 'clone') == 'clone' && hashFiles('voice/sample.*', 'channels/tech/voice/sample.*') != ''
@@ -191,9 +191,10 @@ jobs:
           # look test: one of each day's two Shorts in this second look until this date (the last day), the looks
           # swapping time slots daily, to compare views (style_test.txt). STYLE_TEST=0 = off
           STYLE_TEST: ${{ inputs.look && '0' || vars.STYLE_TEST || 'poster' }}
-          STYLE_TEST_UNTIL: ${{ vars.STYLE_TEST_UNTIL || '2027-01-13' }}
+          STYLE_TEST_UNTIL: ${{ vars.STYLE_TEST_UNTIL || '2027-01-16' }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           AIREITER_CODING_KEY: ${{ secrets.AIREITER_CODING_KEY }}  # empty: stories use ANTHROPIC_API_KEY; VIDU_API_KEY is for video only
+          CODING_MODEL: ${{ vars.CODING_MODEL }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           FREESOUND_API_KEY: ${{ secrets.FREESOUND_API_KEY }}
           # no sound effects either (the owner hears them as noise): only the voice and the music; 1 = effects back
@@ -208,7 +209,7 @@ jobs:
           CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
           POLLINATIONS_TOKEN: ${{ secrets.POLLINATIONS_TOKEN }}
           AI_HORDE_KEY: ${{ secrets.AI_HORDE_KEY }}
-          MAX_FALLBACK_SCENES: ${{ vars.MAX_FALLBACK_SCENES || '2' }}
+          MAX_FALLBACK_SCENES: ${{ vars.MAX_FALLBACK_SCENES }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
@@ -253,6 +254,27 @@ jobs:
             VIDEO_FORMAT=teaser python scripts/pipeline.py || echo "::warning::teaser Short failed; the film itself is up"
           fi
 
+      - name: Update story queue
+        # right after the video, and also when it failed: an uploaded video is always recorded (or it would be
+        # made again), and a failed run's Claude spending and screenplay are kept
+        if: always() && (inputs.bank_write || '0') == '0' && steps.due.outputs.go == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add stories.txt films.txt done.txt spend.txt
+          if [ -f video_spend.txt ]; then git add video_spend.txt; fi
+          if [ -f style_test.txt ]; then git add style_test.txt; fi
+          if [ -f music_used.txt ]; then git add music_used.txt; fi
+          if [ -f lessons.json ]; then git add lessons.json; fi
+          if [ -f toon_cast.json ]; then git add toon_cast.json; fi
+          # narration scripts written, and scripts + recordings used up by this run
+          if [ -d voice ] || git ls-files --error-unmatch voice >/dev/null 2>&1; then git add -A voice; fi
+          # screenplays written ahead: the one just used is removed from bank/
+          for d in bank channels/tech/bank; do if [ -e "$d" ] || git ls-files --error-unmatch "$d" >/dev/null 2>&1; then git add -A -- "$d"; fi; done
+          git diff --cached --quiet || git commit -m "chore: published next story [skip ci]"
+          # someone may have edited the queue on github.com during the run
+          for i in 1 2 3 4 5; do git pull --rebase --autostash -q && git push && exit 0; git rebase --abort 2>/dev/null; sleep $((i * 5)); done; exit 1
+
       - name: Cross-post to Instagram, Facebook and X
         if: (inputs.bank_write || '0') == '0' && (success() && steps.due.outputs.go == 'true' && !(github.event_name == 'workflow_dispatch' && inputs.skip_upload && !inputs.only_if_due))
         continue-on-error: true
@@ -267,6 +289,7 @@ jobs:
 
       - name: Keep video as downloadable artifact
         if: (inputs.bank_write || '0') == '0' && (always() && steps.due.outputs.go == 'true')
+        continue-on-error: true
         uses: actions/upload-artifact@v7
         with:
           name: short-${{ github.run_number }}
@@ -285,22 +308,3 @@ jobs:
             out/teaser3/metadata.json
           retention-days: 14
           if-no-files-found: ignore
-
-      - name: Update story queue
-        if: (inputs.bank_write || '0') == '0' && (steps.due.outputs.go == 'true')
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add stories.txt films.txt done.txt spend.txt
-          if [ -f video_spend.txt ]; then git add video_spend.txt; fi
-          if [ -f style_test.txt ]; then git add style_test.txt; fi
-          if [ -f music_used.txt ]; then git add music_used.txt; fi
-          if [ -f lessons.json ]; then git add lessons.json; fi
-          if [ -f toon_cast.json ]; then git add toon_cast.json; fi
-          # narration scripts written, and scripts + recordings used up by this run
-          if [ -d voice ] || git ls-files --error-unmatch voice >/dev/null 2>&1; then git add -A voice; fi
-          # screenplays written ahead: the one just used is removed from bank/
-          for d in bank channels/tech/bank; do if [ -e "$d" ] || git ls-files --error-unmatch "$d" >/dev/null 2>&1; then git add -A -- "$d"; fi; done
-          git diff --cached --quiet || git commit -m "chore: published next story [skip ci]"
-          # someone may have edited the queue on github.com during the run
-          for i in 1 2 3; do git pull --rebase -q && git push && exit 0; sleep 5; done; exit 1

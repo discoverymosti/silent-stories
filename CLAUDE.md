@@ -30,7 +30,7 @@ This repository makes and uploads videos for two YouTube channels, fully automat
 ## The look and the formats
 
 - Entertainment: Madhubani folk paintings (`VISUAL_STYLE=madhubani`), detailed AI pictures, about one minute per Short. The parrot Rangi (`host.json`) is in every Short.
-- Look test, 31 Dec 2026 to 13 Jan 2027 (`STYLE_TEST`, 0 = off; `STYLE_TEST_UNTIL`): each day one Entertainment Short is Madhubani and the other a hand-painted film poster (`poster`), swapping slots daily. `style_test.txt` lists which video had which look; compare the middle value (median) of the views, 10 Shorts each. Films stay Madhubani.
+- Look test, 31 Dec 2026 to 16 Jan 2027 (`STYLE_TEST`, 0 = off; `STYLE_TEST_UNTIL`): each day one Entertainment Short is Madhubani and the other a hand-painted film poster (`poster`), swapping slots daily. `style_test.txt` lists which video had which look; compare the middle value (median) of the views. Films stay Madhubani.
 - Entertainment Short formats: idiom story, "what would you do?" dilemma, unsung Indian job. Tech: hidden feature, spec explained, AI explained, plus daily news.
 - After a narrated film, 2-3 teaser Shorts are cut from the film itself.
 - Bit, a small robot drawn by code, is in the corner of every Tech Short (`TECH_HOST`, 0 = off; hashtag `#BitExplains`).
@@ -48,6 +48,9 @@ This repository makes and uploads videos for two YouTube channels, fully automat
 - New pipeline steps are "best effort": a failed check or rewrite keeps the first draft and never stops a video.
 - Test a change with stand-in data before pushing, then read the first real run's log.
 - `check.yml` runs `scripts/selfcheck.py` on every push to a work branch (scripts load, workflows valid, every setting reaches the "Make the Short" step). A red cross on the pull request means do not merge.
+- Timing: the exact timers are scheduled tasks that must run in a session with access to this repository (on 30 Dec 2026 two were moved to sessions without it and failed for three days). `clock.yml` is the backup on GitHub: one schedule line per hour, because GitHub starts each line only about once a day and about 5 hours late (`UPLOAD_CLOCK`, 0 = off).
+- The step "Update story queue" stays directly after "Make the Short" with `always()`: an upload that is not recorded in `done.txt` is made and uploaded again.
+- A failed video's screenplay is kept in `bank/retry/` and used once by the next try.
 - `retry.yml` starts a failed automatic upload again after 30 minutes, at most twice (`AUTO_RETRY`, 0 = off).
 - The voice model is pinned to one version (`VOICE_MODEL_REV`, `main` = newest).
 - A new setting goes in the `env:` of the step "Make the Short", not only "Is a video due?".

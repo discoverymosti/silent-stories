@@ -118,7 +118,21 @@ def decide(now: datetime, event: str, manual_format: str, schedule: str = "",
            only_if_due: bool = False) -> tuple[bool, str, str]:
     if event not in ("schedule", "repository_dispatch") and not only_if_due:
         return True, manual_format or "short", "manual run"
-    when = (planned_time(schedule, now) if event == "schedule" else None) or now
+    current = due_at(now, now)
+    planned = planned_time(schedule, now) if event == "schedule" else None
+    if planned is None or now - planned <= timedelta(minutes=30):
+        return current
+    # a run that GitHub started hours late: a long video it was planned for still comes first; then the
+    # window that is open NOW (January 2027: late runs counted as the lunchtime Short, went up in the
+    # evening and so filled the evening's place too: one Short a day instead of two); then its own window
+    late = due_at(planned, now)
+    if late[0] and late[1] == "film":
+        return late
+    return current if current[0] else late
+
+
+def due_at(when: datetime, now: datetime) -> tuple[bool, str, str]:
+    """Is a video due in the window that is open at `when`?"""
     late = f", started {(now - when).total_seconds() / 3600:.1f} h late" if now - when > timedelta(minutes=30) else ""
     local = when.astimezone(TZ)  # the windows are in the audience's own time
     for fmt in ("film", "short"):  # where a film and a Short window overlap, the film goes first

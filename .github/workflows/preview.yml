@@ -5,6 +5,7 @@ name: Preview frames
 
 on:
   push:
+    branches-ignore: [main]   # merging a request file must not draw it again
     paths: [previews/request.txt]   # "<channel> <count> [video]" lines, e.g. "main 2" or "tech 1 video"
   workflow_dispatch:
     inputs:

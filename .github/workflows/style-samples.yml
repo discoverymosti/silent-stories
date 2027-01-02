@@ -5,6 +5,7 @@ name: Style samples
 
 on:
   push:
+    branches-ignore: [main]   # merging a request file must not draw it again
     paths: [style-samples/request.txt, style-samples/pose-request.txt, style-samples/check-request.txt, style-samples/vidu-request.txt, style-samples/host-request.txt]
 
 permissions:

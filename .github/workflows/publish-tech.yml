@@ -129,7 +129,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.cache/huggingface
-          key: voice-model-chatterbox-0.1.7
+          key: voice-chatterbox-0.1.7-English-${{ vars.VOICE_MODEL_REV || '5bb1f6ee' }}
 
       - name: Install voice cloning (your own voice, from voice/sample.*)
         if: (inputs.bank_write || '0') == '0' && steps.due.outputs.go == 'true' && (vars.NARRATION || 'clone') == 'clone' && hashFiles('voice/sample.*', 'channels/tech/voice/sample.*') != ''
@@ -170,13 +170,14 @@ jobs:
           DIAGRAMS: ${{ vars.TECH_DIAGRAMS || '1' }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           AIREITER_CODING_KEY: ${{ secrets.AIREITER_CODING_KEY }}  # empty: stories use ANTHROPIC_API_KEY; VIDU_API_KEY is for video only
+          CODING_MODEL: ${{ vars.CODING_MODEL }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
           POLLINATIONS_TOKEN: ${{ secrets.POLLINATIONS_TOKEN }}
           AI_HORDE_KEY: ${{ secrets.AI_HORDE_KEY }}
-          MAX_FALLBACK_SCENES: ${{ vars.MAX_FALLBACK_SCENES || '2' }}
+          MAX_FALLBACK_SCENES: ${{ vars.MAX_FALLBACK_SCENES }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           # no YT_REFRESH_TOKEN here: that secret belongs to the main channel; TECH uses channels/tech/yt_token.enc
@@ -221,31 +222,10 @@ jobs:
           BANK_SAVE_CMD: scripts/bank_save.sh
         run: python scripts/pipeline.py
 
-      - name: Cross-post to Instagram and Facebook
-        if: (inputs.bank_write || '0') == '0' && (success() && steps.due.outputs.go == 'true' && !(github.event_name == 'workflow_dispatch' && inputs.skip_upload && !inputs.only_if_due))
-        continue-on-error: true
-        env:
-          CHANNEL: tech
-          YT_PRIVACY: ${{ vars.YT_PRIVACY || 'public' }}
-          META_APP_SECRET: ${{ secrets.META_APP_SECRET }}
-        run: python scripts/crosspost.py
-
-      - name: Keep video as downloadable artifact
-        if: (inputs.bank_write || '0') == '0' && (always() && steps.due.outputs.go == 'true')
-        uses: actions/upload-artifact@v7
-        with:
-          name: tech-short-${{ github.run_number }}
-          path: |
-            out/short.mp4
-            out/thumbnail.jpg
-            out/metadata.json
-            out/social.txt
-            out/storyboard.json
-          retention-days: 14
-          if-no-files-found: ignore
-
       - name: Update story queue
-        if: (inputs.bank_write || '0') == '0' && (steps.due.outputs.go == 'true')
+        # right after the video, and also when it failed: an uploaded video is always recorded (or it would be
+        # made again), and a failed run's Claude spending and screenplay are kept
+        if: always() && (inputs.bank_write || '0') == '0' && steps.due.outputs.go == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
@@ -260,4 +240,28 @@ jobs:
           for d in bank channels/tech/bank; do if [ -e "$d" ] || git ls-files --error-unmatch "$d" >/dev/null 2>&1; then git add -A -- "$d"; fi; done
           git diff --cached --quiet || git commit -m "chore: TECH published next story [skip ci]"
           # someone may have edited the queue on github.com during the run
-          for i in 1 2 3; do git pull --rebase -q && git push && exit 0; sleep 5; done; exit 1
+          for i in 1 2 3 4 5; do git pull --rebase --autostash -q && git push && exit 0; git rebase --abort 2>/dev/null; sleep $((i * 5)); done; exit 1
+
+      - name: Cross-post to Instagram and Facebook
+        if: (inputs.bank_write || '0') == '0' && (success() && steps.due.outputs.go == 'true' && !(github.event_name == 'workflow_dispatch' && inputs.skip_upload && !inputs.only_if_due))
+        continue-on-error: true
+        env:
+          CHANNEL: tech
+          YT_PRIVACY: ${{ vars.YT_PRIVACY || 'public' }}
+          META_APP_SECRET: ${{ secrets.META_APP_SECRET }}
+        run: python scripts/crosspost.py
+
+      - name: Keep video as downloadable artifact
+        if: (inputs.bank_write || '0') == '0' && (always() && steps.due.outputs.go == 'true')
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: tech-short-${{ github.run_number }}
+          path: |
+            out/short.mp4
+            out/thumbnail.jpg
+            out/metadata.json
+            out/social.txt
+            out/storyboard.json
+          retention-days: 14
+          if-no-files-found: ignore

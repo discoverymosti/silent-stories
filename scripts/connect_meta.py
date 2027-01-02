@@ -112,8 +112,11 @@ def main() -> int:
     if not pages:
         sys.exit("No Facebook Pages found. The token needs pages_show_list and you must be a Page admin.")
     wanted = os.getenv("META_PAGE_NAME", "").strip().lower()
-    page = next((p for p in pages if p["name"].lower() == wanted), pages[0])
     print("Pages you manage: " + ", ".join(p["name"] for p in pages))
+    page = next((p for p in pages if p["name"].lower() == wanted), pages[0] if len(pages) == 1 else None)
+    if page is None:  # never guess: the videos would go to the other channel's Page
+        sys.exit("Not connected: several Pages, and none is named " + (repr(wanted) if wanted else "in the Page name setting")
+                 + ". Set the Page name exactly as listed above and run this again.")
     r = requests.get(f"{GRAPH}/{page['id']}", timeout=30, params={
         "fields": "instagram_business_account{id,username}", "access_token": page["access_token"]})
     if r.status_code >= 400:

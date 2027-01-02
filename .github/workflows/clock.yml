@@ -1,0 +1,79 @@
+name: Upload clock (backup)
+
+# The exact timers live outside GitHub and can stop (30 Dec 2026 - 2 Jan 2027 they did, and no lunchtime
+# Short went up). This is the backup: it asks scripts/due.py whether a video is due on either channel and,
+# if so, starts that channel's upload run. GitHub starts each schedule LINE only about once a day and hours
+# late, so there is one line per hour: some run then lands in every publishing window.
+# Off switch: repository variable UPLOAD_CLOCK = 0.
+
+on:
+  schedule:
+    - cron: "16 0 * * *"
+    - cron: "23 1 * * *"
+    - cron: "30 2 * * *"
+    - cron: "37 3 * * *"
+    - cron: "44 4 * * *"
+    - cron: "51 5 * * *"
+    - cron: "8 6 * * *"
+    - cron: "15 7 * * *"
+    - cron: "22 8 * * *"
+    - cron: "29 9 * * *"
+    - cron: "36 10 * * *"
+    - cron: "43 11 * * *"
+    - cron: "50 12 * * *"
+    - cron: "7 13 * * *"
+    - cron: "14 14 * * *"
+    - cron: "21 15 * * *"
+    - cron: "28 16 * * *"
+    - cron: "35 17 * * *"
+    - cron: "42 18 * * *"
+    - cron: "49 19 * * *"
+    - cron: "6 20 * * *"
+    - cron: "13 21 * * *"
+    - cron: "20 22 * * *"
+    - cron: "27 23 * * *"
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: clock
+  cancel-in-progress: false
+
+jobs:
+  clock:
+    if: (vars.UPLOAD_CLOCK || '1') != '0'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - name: Start what is due
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          EVENT: clock
+          ONLY_IF_DUE: "true"
+          SHORTS_PER_DAY: ${{ vars.SHORTS_PER_DAY || '2' }}
+          FILM_DAY_SHORTS: ${{ vars.FILM_DAY_SHORTS || '0' }}
+        run: |
+          check() {  # channel, workflow file
+            out=$(mktemp)
+            CHANNEL=$1 GITHUB_OUTPUT=$out python3 scripts/due.py
+            grep -q '^go=true' "$out" || return 0
+            format=$(sed -n 's/^format=//p' "$out")
+            runs="repos/$REPO/actions/workflows/$2/runs"
+            busy=$(gh api -X GET "$runs" -f branch=main -f per_page=20 --jq '[.workflow_runs[] | select(.status != "completed")] | length')
+            if [ "$busy" -gt 0 ]; then echo "$1: a run is already going"; return 0; fi
+            since=$(date -u -d '4 hours ago' +%Y-%m-%dT%H:%M:%SZ)
+            failed=$(gh api -X GET "$runs" -f branch=main -f status=failure -f created=">=$since" --jq '.total_count')
+            if [ "$failed" -ge 3 ]; then echo "$1: failed $failed times in 4 hours, not starting it again"; return 0; fi
+            gh api -X POST "repos/$REPO/actions/workflows/$2/dispatches" -f ref=main \
+              -f 'inputs[only_if_due]=true' -f 'inputs[skip_upload]=false' -f "inputs[format]=$format"
+            echo "$1: started the $format upload run" | tee -a "$GITHUB_STEP_SUMMARY"
+          }
+          check main publish.yml
+          check tech publish-tech.yml
