@@ -337,7 +337,7 @@ const SCENES = {
     g.save(); g.globalAlpha *= seg(u, 0.15, 0.5); g.lineCap = 'round'; g.lineWidth = 44; g.strokeStyle = P.panel; g.beginPath(); g.arc(540, cy, r, 0, 7); g.stroke();
     glow(col, 30); g.strokeStyle = col; g.beginPath(); g.arc(540, cy, r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * v / 100 * p + 0.001); g.stroke(); g.restore();
     if (s.icon) icon(s.icon, 540, cy - 120, 96, DIM, seg(u, 0.3, 0.7));
-    text((p >= 1 ? String(+v.toFixed(2)) : Math.round(v * p)) + '%', 540, cy + (s.icon ? 40 : 0), 170, INK, 700, 'center', seg(u, 0.25, 0.6), 420); text(s.label, 540, cy + r + 130, 58, INK, 700, 'center', seg(u, 0.7, 1.1), 920);
+    text((p >= 1 ? String(+v.toFixed(2)) : Math.floor(v * p)) + '%', 540, cy + (s.icon ? 40 : 0), 170, INK, 700, 'center', seg(u, 0.25, 0.6), 420); text(s.label, 540, cy + r + 130, 58, INK, 700, 'center', seg(u, 0.7, 1.1), 920);
   },
   // one thing opened up into its 2-4 parts
   inside(s, u, d, T, z) {

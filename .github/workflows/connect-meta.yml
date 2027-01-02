@@ -28,7 +28,8 @@ jobs:
           META_APP_ID: ${{ secrets.META_APP_ID }}
           META_APP_SECRET: ${{ secrets.META_APP_SECRET }}
           META_USER_TOKEN: ${{ secrets.META_USER_TOKEN }}
-          META_PAGE_NAME: ${{ inputs.channel == 'tech' && vars.TECH_META_PAGE_NAME || vars.META_PAGE_NAME }}
+          # each channel has its own Page: Tech is never connected to the Entertainment Page
+          META_PAGE_NAME: ${{ inputs.channel == 'tech' && (vars.TECH_META_PAGE_NAME || 'Discovery Mosti TECH') || vars.META_PAGE_NAME || 'DiscoveryMosti' }}
           CHANNEL: ${{ inputs.channel }}
         run: |
           pip install -q requests

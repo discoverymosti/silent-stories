@@ -141,20 +141,32 @@ jobs:
           pip install torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
           pip install -r requirements-voice.txt
 
+      - name: Lines already spoken by an earlier try
+        if: (inputs.bank_write || '0') == '0' && steps.due.outputs.go == 'true'
+        continue-on-error: true
+        timeout-minutes: 3
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/.cache/spoken
+          key: spoken-tech-${{ hashFiles('voice/sample.*', 'channels/tech/voice/sample.*') }}-${{ github.run_id }}
+          restore-keys: spoken-tech-${{ hashFiles('voice/sample.*', 'channels/tech/voice/sample.*') }}-
+
       - name: Make the Short
         if: steps.due.outputs.go == 'true'
         # a run that hangs ends as "failed" after this time, so it is tried again (retry.yml) while the window is open
         # (a bank run only writes screenplays and may use the whole time of the job)
         timeout-minutes: ${{ (inputs.bank_write || '0') != '0' && 150 || steps.due.outputs.format == 'film' && 120 || 90 }}
         env:
+          PYTHONUNBUFFERED: "1"   # every line gets its own time, and a run stopped from outside keeps its log
+          VOICE_PITCH_TAKES: ${{ vars.VOICE_PITCH_TAKES }}  # a line spoken far too high or low is said again; 0 = off
           # switches the video maker reads (they are also on the 'Is a video due?' step for due.py)
           FILM_DAY_SHORTS: ${{ vars.FILM_DAY_SHORTS || '0' }}
           SHORT_SECONDS: ${{ vars.SHORT_SECONDS || '55' }}
           HOOK_CHECK: ${{ vars.HOOK_CHECK || '1' }}
+          STORY_TRIES: ${{ vars.STORY_TRIES || '3' }}  # an idea that failed this often lets the next one go first; 0 = off
           TITLE_CHECK: ${{ vars.TITLE_CHECK || '1' }}
           REPEAT_CHECK: ${{ vars.REPEAT_CHECK || '1' }}
           NEWS_ARTICLE: ${{ vars.NEWS_ARTICLE || '1' }}  # a tech-news Short is written from its article; 0 = headline only
-          NEWS_ARTICLE: ${{ vars.NEWS_ARTICLE || '1' }}
           CLAUDE_VISION: ${{ vars.CLAUDE_VISION || '1' }}
           CUSTOM_SCENES: ${{ vars.CUSTOM_SCENES || '3' }}
           FORMAT_MIX: ${{ vars.FORMAT_MIX || '1' }}  # the channel's own formats (hidden, spec, ai); 0 = the old mix, on both channels
@@ -229,10 +241,14 @@ jobs:
           NARRATOR_VOICE: ${{ vars.TECH_NARRATOR_VOICE || 'own' }}
           VOICE_AHEAD: ${{ vars.VOICE_AHEAD || '3' }}
           # how the cloned voice speaks (empty = the owner's chosen 'more expressive' setting); compare by ear with 'Test my cloned voice'
+          # a take much shorter or longer than its letters need is spoken again (0 = the wide limits of before)
+          VOICE_LENGTH_CHECK: ${{ vars.VOICE_LENGTH_CHECK || '1' }}
           VOICE_CFG: ${{ vars.VOICE_CFG }}
           VOICE_MODEL_REV: ${{ vars.VOICE_MODEL_REV }}
           VOICE_EXAGGERATION: ${{ vars.VOICE_EXAGGERATION }}
           VOICE_TEMPERATURE: ${{ vars.VOICE_TEMPERATURE }}
+          # lines already spoken by a failed try are used again by the next one (0 = off)
+          KEEP_VOICE: ${{ vars.KEEP_VOICE || '1' }}
           SKIP_UPLOAD: ${{ github.event_name == 'workflow_dispatch' && !inputs.only_if_due && inputs.skip_upload || 'false' }}
           BANK_WRITE: ${{ !inputs.only_if_due && inputs.bank_write || '0' }}
           BANK_SHARE: ${{ inputs.bank_share }}
@@ -247,6 +263,11 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          # a preview on a work branch keeps its spending only: its queue, pace and lessons would clash with the live
+          # channel's when the branch is merged (2 Jan 2027)
+          if [ "$GITHUB_REF_NAME" != main ] && [ "${{ inputs.skip_upload }}" = true ] && [ "${{ inputs.only_if_due }}" != true ]; then
+            for f in channels/tech/stories.txt channels/tech/films.txt channels/tech/voice/pace.txt channels/tech/lessons.json; do git checkout -q -- "$f" 2>/dev/null || true; done
+          fi
           git add channels/tech/stories.txt channels/tech/films.txt channels/tech/done.txt spend.txt
           if [ -f video_spend.txt ]; then git add video_spend.txt; fi
           if [ -f channels/tech/music_used.txt ]; then git add channels/tech/music_used.txt; fi
@@ -260,6 +281,7 @@ jobs:
           # someone may have edited the queue on github.com, or merged a pull request, during the run. Where both
           # changed the same lines, this run's version wins (-X theirs): an upload must always be recorded, or it
           # is made and uploaded again. About 15 minutes of tries, for the times GitHub itself has trouble
+          git config merge.queue.driver "python3 scripts/merge_queue.py %O %A %B || git merge-file -q %A %O %B"  # the queues, see .gitattributes
           save() {
             git pull --rebase --autostash -q -X theirs || {
               # a file changed on one side and deleted on the other: take it as it is now
@@ -270,6 +292,15 @@ jobs:
           }
           for i in 1 2 3 4 5 6 7 8 9; do if save; then exit 0; fi; sleep $((i * 20)); done
           echo "::error title=Not recorded::the video may be up, but could not be written to done.txt"; exit 1
+
+      - name: Keep the spoken lines for the next try
+        if: (failure() || cancelled()) && (inputs.bank_write || '0') == '0' && steps.due.outputs.go == 'true'
+        continue-on-error: true
+        timeout-minutes: 3
+        uses: actions/cache/save@v4
+        with:
+          path: ~/.cache/spoken
+          key: spoken-tech-${{ hashFiles('voice/sample.*', 'channels/tech/voice/sample.*') }}-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Cross-post to Instagram and Facebook
         if: (inputs.bank_write || '0') == '0' && (success() && steps.due.outputs.go == 'true' && !(github.event_name == 'workflow_dispatch' && inputs.skip_upload && !inputs.only_if_due))

@@ -151,16 +151,29 @@ jobs:
           pip install torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
           pip install -r requirements-voice.txt
 
+      - name: Lines already spoken by an earlier try
+        if: (inputs.bank_write || '0') == '0' && steps.due.outputs.go == 'true'
+        continue-on-error: true
+        timeout-minutes: 3
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/.cache/spoken
+          key: spoken-main-${{ hashFiles('voice/sample.*', 'channels/tech/voice/sample.*') }}-${{ github.run_id }}
+          restore-keys: spoken-main-${{ hashFiles('voice/sample.*', 'channels/tech/voice/sample.*') }}-
+
       - name: Make the Short
         if: steps.due.outputs.go == 'true'
         # a run that hangs ends as "failed" after this time, so it is tried again (retry.yml) while the window is open
         # (a bank run only writes screenplays and may use the whole time of the job)
         timeout-minutes: ${{ (inputs.bank_write || '0') != '0' && 330 || steps.due.outputs.format == 'film' && 240 || 120 }}
         env:
+          PYTHONUNBUFFERED: "1"   # every line gets its own time, and a run stopped from outside keeps its log
+          VOICE_PITCH_TAKES: ${{ vars.VOICE_PITCH_TAKES }}  # a line spoken far too high or low is said again; 0 = off
           # switches the video maker reads (they are also on the 'Is a video due?' step for due.py)
           FILM_DAY_SHORTS: ${{ vars.FILM_DAY_SHORTS || '0' }}
           SHORT_SECONDS: ${{ vars.SHORT_SECONDS || '55' }}
           HOOK_CHECK: ${{ vars.HOOK_CHECK || '1' }}
+          STORY_TRIES: ${{ vars.STORY_TRIES || '3' }}  # an idea that failed this often lets the next one go first; 0 = off
           TITLE_CHECK: ${{ vars.TITLE_CHECK || '1' }}
           REPEAT_CHECK: ${{ vars.REPEAT_CHECK || '1' }}
           CLAUDE_VISION: ${{ vars.CLAUDE_VISION || '1' }}
@@ -234,6 +247,7 @@ jobs:
           CHANNEL_NAME: ${{ vars.CHANNEL_NAME || 'DiscoveryMosti' }}
           CHANNEL_HASHTAG: ${{ vars.CHANNEL_HASHTAG || '#DiscoveryMosti' }}
           VIDEO_FORMAT: ${{ steps.due.outputs.format }}
+          HINDI_TEXT_SCALE: ${{ vars.HINDI_TEXT_SCALE }}  # size of the Hindi captions (default 1.45; 0 = the earlier size)
           SUBTITLES: ${{ vars.SUBTITLES || 'off' }}  # every spoken word on screen, three at a time; off = short captions
           YT_LANGUAGES: ${{ vars.YT_LANGUAGES }}  # titles in other languages; empty = only what suits the voice, 0 = none
           HINGLISH_TITLES: ${{ vars.HINGLISH_TITLES || '1' }}
@@ -258,6 +272,8 @@ jobs:
           NARRATION_LANGUAGE: ${{ vars.NARRATION_LANGUAGE || 'Hindi' }}
           VOICE_AHEAD: ${{ vars.VOICE_AHEAD || '3' }}
           # how the cloned voice speaks (empty = the owner's chosen 'more expressive' setting); compare by ear with 'Test my cloned voice'
+          # a take much shorter or longer than its letters need is spoken again (0 = the wide limits of before)
+          VOICE_LENGTH_CHECK: ${{ vars.VOICE_LENGTH_CHECK || '1' }}
           VOICE_CFG: ${{ vars.VOICE_CFG }}
           VOICE_MODEL_REV: ${{ vars.VOICE_MODEL_REV }}
           # own = characters speak in the owner's own voice, shifted only slightly; stock = the model's stock
@@ -265,6 +281,8 @@ jobs:
           CHARACTER_VOICES: ${{ vars.CHARACTER_VOICES || 'own' }}
           VOICE_EXAGGERATION: ${{ vars.VOICE_EXAGGERATION }}
           VOICE_TEMPERATURE: ${{ vars.VOICE_TEMPERATURE }}
+          # lines already spoken by a failed try are used again by the next one (0 = off)
+          KEEP_VOICE: ${{ vars.KEEP_VOICE || '1' }}
           SKIP_UPLOAD: ${{ github.event_name == 'workflow_dispatch' && !inputs.only_if_due && inputs.skip_upload || 'false' }}
           BANK_WRITE: ${{ !inputs.only_if_due && inputs.bank_write || '0' }}
           BANK_SHARE: ${{ inputs.bank_share }}
@@ -285,6 +303,11 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          # a preview on a work branch keeps its spending only: its queue, pace and lessons would clash with the live
+          # channel's when the branch is merged (2 Jan 2027)
+          if [ "$GITHUB_REF_NAME" != main ] && [ "${{ inputs.skip_upload }}" = true ] && [ "${{ inputs.only_if_due }}" != true ]; then
+            for f in stories.txt films.txt voice/pace.txt lessons.json; do git checkout -q -- "$f" 2>/dev/null || true; done
+          fi
           git add stories.txt films.txt done.txt spend.txt
           if [ -f video_spend.txt ]; then git add video_spend.txt; fi
           if [ -f style_test.txt ]; then git add style_test.txt; fi
@@ -299,6 +322,7 @@ jobs:
           # someone may have edited the queue on github.com, or merged a pull request, during the run. Where both
           # changed the same lines, this run's version wins (-X theirs): an upload must always be recorded, or it
           # is made and uploaded again. About 15 minutes of tries, for the times GitHub itself has trouble
+          git config merge.queue.driver "python3 scripts/merge_queue.py %O %A %B || git merge-file -q %A %O %B"  # the queues, see .gitattributes
           save() {
             git pull --rebase --autostash -q -X theirs || {
               # a file changed on one side and deleted on the other: take it as it is now
@@ -309,6 +333,15 @@ jobs:
           }
           for i in 1 2 3 4 5 6 7 8 9; do if save; then exit 0; fi; sleep $((i * 20)); done
           echo "::error title=Not recorded::the video may be up, but could not be written to done.txt"; exit 1
+
+      - name: Keep the spoken lines for the next try
+        if: (failure() || cancelled()) && (inputs.bank_write || '0') == '0' && steps.due.outputs.go == 'true'
+        continue-on-error: true
+        timeout-minutes: 3
+        uses: actions/cache/save@v4
+        with:
+          path: ~/.cache/spoken
+          key: spoken-main-${{ hashFiles('voice/sample.*', 'channels/tech/voice/sample.*') }}-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Cross-post to Instagram, Facebook and X
         if: (inputs.bank_write || '0') == '0' && (success() && steps.due.outputs.go == 'true' && !(github.event_name == 'workflow_dispatch' && inputs.skip_upload && !inputs.only_if_due))

@@ -80,6 +80,13 @@ SP1, SP2 = (0, 0) if "devanagari" in (os.getenv("CAPTION_FONT") or "").lower() o
 FONT = os.getenv("CAPTION_FONT") or ("Noto Sans Devanagari"  # Hindi captions; it has Latin letters too
                                      if (os.getenv("NARRATION_LANGUAGE") or "").strip().lower() == "hindi"
                                      else "Noto Sans")
+# the Devanagari font draws its letters a third smaller than the Latin one at the same size (28 against 41 pixels
+# at size 86): Hindi text gets a larger size. HINDI_TEXT_SCALE=0 or 1 = the earlier size
+try:
+    TEXT_SCALE = float((os.getenv("HINDI_TEXT_SCALE") or "1.45").replace(",", "."))
+except ValueError:
+    TEXT_SCALE = 1.45
+TEXT_SCALE = min(1.5, max(1.0, TEXT_SCALE)) if "devanagari" in FONT.lower() else 1.0
 FONTS_DIR = os.getenv("FONTS_DIR", "")  # extra fonts folder (static ffmpeg can't rely on system fontconfig)
 CLAUDE_MODEL = os.getenv("CLAUDE_MODEL") or "claude-opus-5-5"
 GEMINI_MODEL = os.getenv("GEMINI_MODEL", "")  # empty = auto-pick newest
@@ -167,8 +174,8 @@ PAID = False  # decided once per run by decide_tier()
 CODING_WHY = ""   # why the Coding Plan did not answer in this run
 CLAUDE_FAILS = 0  # Claude calls that failed this run (a bank run keeps only screenplays Claude wrote)
 # $ per million input / output tokens, for the spend log (an unknown model is costed as the dearest)
-CLAUDE_PRICES = {"claude-fable-5-1": (10.0, 50.0), "claude-opus-5-5": (4.0, 20.0),
-                 "claude-sonnet-5-5": (2.0, 10.0), "claude-haiku-5-5": (0.10, 0.50)}
+CLAUDE_PRICES = {"claude-fable-5-1": (10.0, 50.0), "claude-opus-5-5": (4.0, 20.0), "claude-opus-5-6": (4.0, 20.0),
+                 "claude-sonnet-5-5": (2.0, 10.0), "claude-sonnet-5-6": (2.0, 10.0), "claude-haiku-5-5": (0.10, 0.50)}
 CLAUDE_MAX_TOKENS = 128000  # thinking and answer together: the model's maximum (a Hindi film screenplay ran past 64000)
 CLAUDE_FALLBACK_OK = {"claude-fable-5-1", "claude-opus-5-5", "claude-opus-5", "claude-sonnet-5-5"}
 GEMINI_IMAGE_BUDGET = 10.0  # most a month's paid pictures may cost
@@ -468,7 +475,7 @@ def next_story() -> tuple[str, str] | None:
     if forced:
         genre, _, idea = forced.partition("|")
         return (genre.strip().lower(), idea.strip()) if idea else ("story", genre.strip())
-    first, filmed = None, filmed_ideas()
+    first, filmed, failed = None, filmed_ideas(), failed_tries()
     for line in STORIES.read_text(encoding="utf-8").splitlines():
         line = line.strip()
         if not line or line.startswith("#"):
@@ -478,9 +485,12 @@ def next_story() -> tuple[str, str] | None:
             genre, idea = "story", genre
         item = genre.strip().lower(), idea.strip()
         again = repeat_of(item[1], filmed)
-        if not again:
+        if again:
+            print(f"  idea passed over, it repeats a recent video: {item[1][:80]} ... <-> {again[:80]} ...")
+        elif failed.get(item[1], 0) >= STORY_TRIES > 0:
+            print(f"  idea passed over, it failed {failed[item[1]]} times: {item[1][:80]} ...")
+        else:
             return item
-        print(f"  idea passed over, it repeats a recent video: {item[1][:80]} ... <-> {again[:80]} ...")
         first = first or item
     return first  # a repeat is still better than no video
 
@@ -532,12 +542,42 @@ def banked() -> list[dict]:
                 out.append(d)
         except (OSError, ValueError):
             pass
-    return sorted(out, key=lambda d: d.get("seq", 0))
+    failed = failed_tries()
+    return sorted(out, key=lambda d: (failed.get(d.get("idea"), 0) >= STORY_TRIES > 0, d.get("seq", 0)))
 
 
 # The screenplay of a video that was not finished (broken pictures, a failed voice): the next try uses it once
 # instead of paying Claude for the same story again. Committed by the workflow's "Update story queue" step.
 RETRY_FILE = CH_DIR / "bank" / "retry" / f"{FORMAT}.json"
+
+# How often each idea was tried without an upload. After STORY_TRIES tries (0 = off) the next idea goes first and the
+# failed one waits at its place until the others are used: one story that can't be drawn never stops the channel.
+_tries = (os.getenv("STORY_TRIES") or "3").strip()
+STORY_TRIES = int(_tries) if _tries.isdecimal() else 3
+TRIES_FILE = RETRY_FILE.with_name(f"tries-{FORMAT}.json")
+
+
+def failed_tries() -> dict[str, int]:
+    try:
+        return {k: int(v) for k, v in json.loads(TRIES_FILE.read_text(encoding="utf-8")).items()} if STORY_TRIES else {}
+    except (OSError, ValueError, TypeError, AttributeError):
+        return {}
+
+
+def note_try(idea: str, uploaded: bool = False) -> None:
+    """One more try of this idea; its upload clears the count."""
+    try:
+        n = failed_tries()
+        tried = n.pop(idea, 0)
+        if not uploaded:
+            n[idea] = tried + 1
+        if n and STORY_TRIES:
+            TRIES_FILE.parent.mkdir(parents=True, exist_ok=True)
+            TRIES_FILE.write_text(json.dumps(dict(list(n.items())[-20:]), ensure_ascii=False, indent=1), encoding="utf-8")
+        else:
+            TRIES_FILE.unlink(missing_ok=True)
+    except OSError as e:  # counting is a nicety
+        print(f"  note: this try could not be counted ({e})")
 
 
 def unfinished(idea: str) -> dict | None:
@@ -649,6 +689,7 @@ def mark_done(idea: str, video_id: str | None) -> None:
         f.write(f"{idea} | {(base + video_id) if video_id else 'not uploaded'} | {stamp} | {FORMAT}\n")
     if video_id:
         RETRY_FILE.unlink(missing_ok=True)
+        note_try(idea, uploaded=True)
     if video_id and bank_file(idea).exists():
         bank_file(idea).unlink()
     if video_id and style_test_running() and FORMAT == "short":
@@ -1657,8 +1698,9 @@ FOLK PAINTING + ENGAGEMENT RULES (viewers decide in the first second whether to 
   shadows, glow or light beams.
 - "ground": the colour of the paper in this scene, exactly one of: cream (calm, indoors), sun (day, joy),
   sky (water, rain, a journey), leaf (fields, forest, garden), rose (dawn, dusk, home, love), night (after
-  dark), fire (anger, danger, the turn). The same place at the same time keeps its colour; over the whole video
-  use at least three different ones.
+  dark), fire (anger, danger, the turn). The same place at the same time keeps its colour; when the place or the
+  time changes the colour changes too, so that viewers see at once that the story has moved on. Over the whole
+  video use at least three different ones.
 - "lighting": only the time of day in one to three words ("early morning", "late night").
 - Acting carries the story: every shot shows one clear, exaggerated emotion or action that reads with
   the sound off (wide eyes, raised arms, slumped shoulders, a leap of joy). Never a neutral standing pose.
@@ -2470,7 +2512,10 @@ def hook_fix(sb: dict, idea: str) -> None:
     if VOICED and not max(4, n - 6) <= words <= n + 6:
         print(f"  opening check: {score}/10, but the new line has {words} words (the old one {n}); kept the first draft")
         return
-    if not text["caption"] or len(text["caption"].split()) > CAPTION_WORDS:  # the better line is used all the same
+    plain = lambda c: " ".join(re.sub(r"[^\w\u0900-\u097F ]", " ", str(c or "")).split()).lower()  # noqa: E731
+    cap, later = plain(text["caption"]), [plain(_caption(s)) for s in sb["scenes"][1:]]
+    if (not cap or len(text["caption"].split()) > CAPTION_WORDS  # the better line is used all the same
+            or any(cap in c or c in cap for c in later if len(c.split()) > 2)):  # or it says what a later caption says
         text["caption"] = _caption(first)
     text["image_prompt"] = text["image_prompt"] or str(first.get("image_prompt") or "")
     first.update(text)
@@ -2553,6 +2598,8 @@ def fact_check(sb: dict, idea: str) -> None:
     for k in PACKAGE_KEYS:
         new, old = str(pack.get(k) or "").strip(), sb.get(k)
         if isinstance(old, str) and old.strip() and new and new != old.strip() and 0.6 <= len(new) / len(old) <= 1.4:
+            if k == "description" and sorted(re.findall(r"https?://\S+", new)) != sorted(re.findall(r"https?://\S+", old)):
+                continue  # a link went missing or was changed: the links were looked up, the checker only reads them
             sb[k] = new
             changed += 1
     if unused:
@@ -4007,7 +4054,10 @@ def folk_thumb(pic: Path, ground: str, dest: Path, tall: bool = False) -> Path:
         if tall and folk.tall(pic, dest):
             pic = dest
         if FOLK_PAINT:
-            folk.finish(pic, ground=ground).resize((W, H)).save(dest)
+            painting = folk.Painting(pic, ground)
+            painting.still().resize((W, H)).save(dest)
+            painting.base = painting.front = painting.ink = None  # only its map of figures and faces is needed now
+            _covers[str(dest)] = painting
             return dest
         return pic
     except Exception as e:  # noqa: BLE001
@@ -4062,7 +4112,7 @@ def folk_overlays(sb: dict, starts: list[float], total: float, voice: Path | Non
             w, h = folk.parrot_video(voice, starts[0] + VOICE_LEAD, total, flaps, big, bird, size=0.72 if FILM else 0.8, quiet=quiet)
             edge = round(min(W, H) * 0.048)
             inputs += ["-i", str(bird)]
-            left, side = [], "right"  # the scenes during which he sits on the left
+            left, away, side = [], [], "right"  # the scenes during which he sits on the left, or is not there
             for n, t in enumerate(starts):
                 try:
                     taken = json.loads((work / f"scene_{n:02d}.json").read_text(encoding="utf-8"))
@@ -4071,17 +4121,22 @@ def folk_overlays(sb: dict, starts: list[float], total: float, voice: Path | Non
                 other = "left" if side == "right" else "right"
                 if taken and taken[side] > 0.12 and taken[other] < taken[side] - 0.10:
                     side = other
-                if side == "left" and not FILM:
-                    left.append((t + XF / 2 if n else 0.0, starts[n + 1] + XF / 2 if n + 1 < len(starts) else total + 1))
+                span = (t + XF / 2 if n else 0.0, starts[n + 1] + XF / 2 if n + 1 < len(starts) else total + 1)
+                if FILM and taken and taken[side] > 1.5:
+                    away.append(span)  # a face in both corners: in a film he may leave for this scene
+                elif side == "left":
+                    left.append(span)
             x, y = W - edge - w + 8, edge + 24 if FILM else 200
-            if FILM:  # he opens the story and closes it
-                chain = (f"[0:v][2:v]overlay=0:0:eof_action=repeat[f1];[f1][3:v]overlay={x}:{y}:eof_action=repeat:"
-                         f"enable='between(t,{starts[0]:.2f},{starts[0] + 14:.2f})+gt(t,{total - 14:.2f})'[framed]")
-            elif left:
+            here = (f"(between(t,{starts[0]:.2f},{starts[0] + 14:.2f})+gt(t,{total - 14:.2f}))" if FILM else "1")  # a film: he opens
+            here += "".join(f"*not(between(t,{a:.2f},{b:.2f}))" for a, b in away)                     # the story and closes it
+            if left:
                 when = "+".join(f"between(t,{a:.2f},{b:.2f})" for a, b in left)
                 chain = (f"[0:v][2:v]overlay=0:0:eof_action=repeat[f1];[3:v]split[r][l0];[l0]hflip[l];"
-                         f"[f1][r]overlay={x}:{y}:eof_action=repeat:enable='not({when})'[f2];"
-                         f"[f2][l]overlay={edge - 8}:{y}:eof_action=repeat:enable='{when}'[framed]")
+                         f"[f1][r]overlay={x}:{y}:eof_action=repeat:enable='{here}*not({when})'[f2];"
+                         f"[f2][l]overlay={edge - 8}:{y}:eof_action=repeat:enable='{here}*({when})'[framed]")
+            elif FILM:
+                chain = (f"[0:v][2:v]overlay=0:0:eof_action=repeat[f1];[f1][3:v]overlay={x}:{y}:eof_action=repeat:"
+                         f"enable='{here}'[framed]")
             else:
                 chain = f"[0:v][2:v]overlay=0:0:eof_action=repeat[f1];[f1][3:v]overlay={x}:{y}:eof_action=repeat[framed]"
         print("  painted frame" + (" and Rangi" if RANGI_ON_FRAME else "") + " drawn")
@@ -4720,10 +4775,10 @@ WrapStyle: 0
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Cap,{FONT},{72 if FILM else 86},&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,{SP1},0,1,5,3,2,90,90,{90 if FILM else CAP_MARGIN},1
-Style: End,{FONT},92,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,{SP1},0,1,6,2,5,110,110,0,1
-Style: Title,{FONT},96,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,-1,0,0,0,100,100,{SP2},0,1,0,0,5,160,160,0,1
-Style: Pill,{FONT},{58 if FILM else 68},&H00141414,&H00141414,&H0033D6FF,&H0033D6FF,-1,0,0,0,100,100,{SP1},0,3,14,0,2,90,90,{90 if FILM else CAP_MARGIN},1
+Style: Cap,{FONT},{round((72 if FILM else 86) * TEXT_SCALE)},&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,{SP1},0,1,5,3,2,90,90,{90 if FILM else CAP_MARGIN},1
+Style: End,{FONT},{round(92 * TEXT_SCALE)},&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,{SP1},0,1,6,2,5,110,110,0,1
+Style: Title,{FONT},{round(96 * TEXT_SCALE)},&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,-1,0,0,0,100,100,{SP2},0,1,0,0,5,160,160,0,1
+Style: Pill,{FONT},{round((58 if FILM else 68) * TEXT_SCALE)},&H00141414,&H00141414,&H0033D6FF,&H0033D6FF,-1,0,0,0,100,100,{SP1},0,3,14,0,2,90,90,{90 if FILM else CAP_MARGIN},1
 Style: Sub,{FONT},{76 if FILM else 98},&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,-1,0,0,0,100,100,0,0,1,9,3,2,80,80,{90 if FILM else CAP_MARGIN - 90},1
 Style: PillTop,{FONT},{54 if FILM else 62},&H00141414,&H00141414,&H0033D6FF,&H0033D6FF,-1,0,0,0,100,100,{SP1},0,3,12,0,8,90,90,{190 if FILM else 400},1
 Style: Head,{FONT},{60 if FILM else 74},&H00FFFFFF,&H00FFFFFF,&H1E101010,&H1E101010,-1,0,0,0,100,100,{SP1},0,3,18,0,8,80,80,{60 if FILM else 190},1
@@ -4785,43 +4840,63 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     dest.write_text(header + "\n".join(lines) + "\n", encoding="utf-8")
 
 
-def board_lines(text: str, start: float, end: float) -> list[str]:
-    """A line of text on a cream board with a double line, like the name board on the painted frame."""
-    size, most = 84, W - 2 * 150
-    text = " ".join(ass_escape(text).split())
-    try:
+def line_height(path: str) -> float:
+    """The height of a whole line in this font, as a multiple of its letter size: what the subtitle engine calls the
+    size (read from the font file; Hindi fonts have much room above and below their letters)."""
+    data = Path(path).read_bytes()
+    num = lambda at, n=2: int.from_bytes(data[at:at + n], "big")  # noqa: E731
+    table = {data[12 + 16 * i:16 + 16 * i]: num(20 + 16 * i, 4) for i in range(num(4))}
+    return (num(table[b"OS/2"] + 74) + num(table[b"OS/2"] + 76)) / num(table[b"head"] + 18)
+
+
+def board_size(text: str, size: int, smallest: int, most: float) -> tuple[list[str], int, float, float]:
+    """How a text stands on a painted board: its rows (balanced, as few as possible), the size of its letters, and the
+    board's width and height."""
+    try:  # how wide a text is, for each unit of the size (the subtitle engine's size is the height of a whole line)
         from PIL import ImageFont
-        wide = ImageFont.truetype(font_file(True, text), size).getlength
-    except (ImportError, OSError):
-        wide = lambda t: 0.56 * size * sum(unicodedata.category(c) != "Mn" for c in t)  # noqa: E731
-    while True:
-        rows, cur = [], ""
-        for w in text.split():
-            if cur and wide(f"{cur} {w}") * size / 84 > most:
-                rows.append(cur)
-                cur = w
-            else:
-                cur = f"{cur} {w}".strip()
-        rows.append(cur)
-        if len(rows) <= 3 or size <= 56:
+        font, line = ImageFont.truetype(font_file(True, text), 100), 100 * line_height(font_file(True, text))
+        wide = lambda t: font.getlength(t) / line  # noqa: E731
+    except (ImportError, OSError, KeyError, ZeroDivisionError):
+        wide = lambda t: 0.40 * sum(unicodedata.category(c) != "Mn" for c in t)  # noqa: E731
+    words = text.split() or [""]
+
+    def split(words: list[str], n: int) -> list[str]:  # into n rows whose longest is as short as possible
+        if n == 1:
+            return [" ".join(words)]
+        return min(([" ".join(words[:k])] + split(words[k:], n - 1) for k in range(1, len(words) - n + 2)),
+                   key=lambda rows: max(wide(r) for r in rows))
+    for n in range(1, min(3, len(words)) + 1):
+        rows = split(words, n)
+        fits = min(size, most / max(wide(r) for r in rows))
+        if fits >= 0.82 * size:
             break
-        size -= 7
-    half = min(W / 2 - 80, max(wide(r) for r in rows) * size / 84 / 2 + 64)
-    high = len(rows) * size * 1.42 + 56
-    low = H - 470
+    size = max(smallest, int(fits))
+    return rows, size, min(W - 160, max(wide(r) for r in rows) * size + 130), (len(rows) * BOARD_ROW + 0.24) * size + 44
+
+
+BOARD_ROW = 0.74  # from one row to the next, as a share of the size: Hindi letters with their signs are that high
+
+
+def board_lines(text: str, start: float, end: float, size: int = round(84 * TEXT_SCALE), smallest: int = 56,
+                most: float = W - 2 * 130, at: tuple | None = None) -> list[str]:
+    """A line of text on a cream board with a double line, like the name board on the painted frame.
+    at: the middle of its upper side; without it the board stands above the place of YouTube's own texts."""
+    text = " ".join(ass_escape(text).split())
+    rows, size, wide, high = board_size(text, size, smallest, most)
+    x, y = at or (W / 2, H - 470 - high)
     tags = "\\an7\\pos(0,0)\\fad(220,0)"
 
     def box(inset: float, r: float) -> str:
-        x0, x1, y0, y1 = W / 2 - half + inset, W / 2 + half - inset, low - high + inset, low - inset
+        x0, x1, y0, y1 = x - wide / 2 + inset, x + wide / 2 - inset, y + inset, y + high - inset
         return (f"m {x0 + r:.0f} {y0:.0f} l {x1 - r:.0f} {y0:.0f} b {x1:.0f} {y0:.0f} {x1:.0f} {y0:.0f} {x1:.0f} {y0 + r:.0f} "
                 f"l {x1:.0f} {y1 - r:.0f} b {x1:.0f} {y1:.0f} {x1:.0f} {y1:.0f} {x1 - r:.0f} {y1:.0f} "
                 f"l {x0 + r:.0f} {y1:.0f} b {x0:.0f} {y1:.0f} {x0:.0f} {y1:.0f} {x0:.0f} {y1 - r:.0f} "
                 f"l {x0:.0f} {y0 + r:.0f} b {x0:.0f} {y0:.0f} {x0:.0f} {y0:.0f} {x0 + r:.0f} {y0:.0f}")
     when = f"{ass_time(start)},{ass_time(end)},End,,0,0,0,,"
     return [f"Dialogue: 2,{when}{{{tags}\\1c&HD4EBF7&\\3c&H18120E&\\bord5\\shad0\\p1}}{box(0, 44)}",
-            f"Dialogue: 3,{when}{{{tags}\\1a&HFF&\\3c&H2A30B8&\\bord3\\shad0\\p1}}{box(16, 32)}",
-            f"Dialogue: 4,{when}{{\\an5\\pos({W / 2:.0f},{low - high / 2:.0f})\\fs{size}\\fad(220,0)\\1c&H18120E&\\bord0\\shad0}}"
-            + "\\N".join(rows)]
+            f"Dialogue: 3,{when}{{{tags}\\1a&HFF&\\3c&H2A30B8&\\bord3\\shad0\\p1}}{box(14, 32)}"] + [
+            f"Dialogue: 4,{when}{{\\an5\\pos({x:.0f},{y + high / 2 + (n - (len(rows) - 1) / 2) * BOARD_ROW * size:.0f})\\fs{size}"
+            f"\\fad(220,0)\\1c&H18120E&\\bord0\\shad0}}{row}" for n, row in enumerate(rows)]
 
 
 def progress_dots(scenes: list[dict], starts: list[float], end_start: float) -> list[str]:
@@ -4893,7 +4968,8 @@ def bgm_track(track: Path, seconds: float, dest: Path, cues: list | None = None)
     # a long track doesn't always start at its intro: any point that still leaves enough music
     start = random.uniform(0, length - seconds - 5) if length > seconds + 20 else 0.0
     loop = ["-stream_loop", "-1"] if length - start < seconds + 1 else []
-    af = ("silenceremove=start_periods=1:start_threshold=-50dB,"  # no dead air before the first note
+    af = ("silenceremove=start_periods=1:start_threshold=-50dB"  # no dead air before the first note
+          + (":stop_periods=-1:stop_duration=0.5:stop_threshold=-55dB," if loop else ",") +  # nor where a piece starts over
           f"atrim=duration={seconds:.2f},loudnorm=I=-16:TP=-1.5:LRA=11,"
           f"afade=t=in:d={0.3 if start == 0 else 1.2},afade=t=out:st={max(0.0, seconds - 2.5):.2f}:d=2.5,"
           f"apad=whole_dur={seconds:.2f}")  # never shorter than the picture
@@ -4904,9 +4980,10 @@ def bgm_track(track: Path, seconds: float, dest: Path, cues: list | None = None)
         levels = []
     if levels:
         levels[0] = (0.0, levels[0][1])  # from the first frame, title card included
-        ends = [x[0] for x in levels[1:]] + [seconds + 1]
-        af += ",volume='" + "+".join(f"{0.70 + 0.075 * lv:.3f}*between(t,{a:.2f},{b - 0.001:.3f})"
-                                      for (a, lv), b in zip(levels, ends)) + "':eval=frame"
+        # each change is added to the level before it as a short ramp: no gap between two scenes, no jump
+        af += (f",volume='{0.70 + 0.075 * levels[0][1]:.3f}"
+               + "".join(f"+{0.075 * (lv - was):.4f}*clip((t-{at:.2f})/0.5,0,1)"
+                         for (_, was), (at, lv) in zip(levels, levels[1:])) + "':eval=frame")
     ff(*loop, "-ss", f"{start:.2f}", "-i", str(track), "-map", "0:a:0", "-vn", "-af", af,
        "-t", f"{seconds:.2f}", "-ar", "44100", "-ac", "2", "-c:a", "aac", "-b:a", "192k", str(dest))
     if audio_seconds(dest) < seconds - 1.5:
@@ -5008,7 +5085,7 @@ def pick_music(short: list, story: str) -> tuple | None:
 def library_track(mood: str, genre: str, seconds: float, work: Path, story: str = "") -> tuple[Path, str, str] | None:
     """A royalty-free recording that suits this story: (file, title, credit line), or None if the library
     can't be reached or has nothing suitable. Pieces with singing are skipped (they fight the narration),
-    pieces already used on this channel are avoided, and the piece is long enough not to loop."""
+    pieces already used on this channel are avoided, and a piece starts over at most once."""
     agent = {"User-Agent": "Mozilla/5.0 (compatible; video-pipeline)"}
     try:
         pieces = requests.get(f"{LIBRARY}/pieces.json", headers=agent, timeout=40).json()
@@ -5028,7 +5105,8 @@ def library_track(mood: str, genre: str, seconds: float, work: Path, story: str 
         except (ValueError, KeyError):
             continue
         feels = {x.strip() for x in str(p.get("feel") or "").split(",")}
-        if (not title or title in used or h * 3600 + m * 60 + s < seconds + 8 or feels & avoid
+        if (not title or title in used or feels & avoid
+                or h * 3600 + m * 60 + s < min(seconds + 8, max(150, seconds / 2))  # in a film it may start over once
                 or re.search(r"vocal|voice|choir|sing|fart|speech", f"{p.get('instruments')} {p.get('description')}", re.I)):
             continue
         fit = 2 * len(feels & set(want_genre)) + len(feels & set(want_mood))
@@ -5040,6 +5118,10 @@ def library_track(mood: str, genre: str, seconds: float, work: Path, story: str 
     best = max(x[0] for x in ranked)
     short = [x for x in ranked if x[0] >= best - 1]
     random.shuffle(short)  # variety among the best fits
+    # a film often has only one or two best fits: the AI then also sees the next best pieces, so it really has a choice
+    rest = [x for x in ranked if x[0] < best - 1]
+    random.shuffle(rest)
+    short += sorted(rest, key=lambda x: -x[0])[:max(0, 12 - len(short))]
     _, title, name = short[0][:3]
     picked = pick_music(short[:36], story) if story else None  # the piece that suits THIS story, not just its tags
     if picked:
@@ -5376,7 +5458,10 @@ def mix_voice(voice: Path | None, music: Path, lead: float, total: float, dest: 
         graph += f"[{len(ins) // 2 - 1}:a]apad=whole_dur={total:.2f}" + (
             "[fx0];[fx0][key2]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=500[fx];" if voice else "[fx];")
         layers.append("[fx]")
-    graph += f"{''.join(layers)}amix=inputs={len(layers)}:duration=first:normalize=0,alimiter=limit=0.95[a]"
+    # a narrated video is brought to about -14 LUFS, the level YouTube turns louder videos down to (quieter ones are
+    # not turned up); peaks stay under -1.5 dB
+    graph += (f"{''.join(layers)}amix=inputs={len(layers)}:duration=first:normalize=0,"
+              + ("volume=2dB,alimiter=limit=0.84:level=0[a]" if voice else "alimiter=limit=0.95[a]"))
     ff(*ins, "-filter_complex", graph, "-map", "[a]", "-t", f"{total:.2f}", "-c:a", "aac", "-b:a", "192k", str(dest))
 
 
@@ -5471,9 +5556,53 @@ def drawtext_escape(s: str) -> str:
     return s.replace("\\", "\\\\").replace(":", "\\:").replace("'", "’").replace("%", "\\%")
 
 
+_covers: dict[str, object] = {}  # the painting behind each cover: it knows where its figures and faces are
+
+
+def cover_board(text: str, src: Path, dest: Path, frame: Path) -> bool:
+    """The cover in the channel's own style: the words on a painted board, like the boards in the video, where they
+    hide the least of the faces. False when it could not be made (the plain way is used then)."""
+    try:
+        size, most = round(190 * TEXT_SCALE), W - 2 * (200 if FILM else 130)
+        _, _, wide, high = board_size(" ".join(ass_escape(text).split()), size, 90, most)
+        # low in a film (faces are in the upper half of a wide picture), high on a Short; else wherever a face is free.
+        # The lowest part of a film's cover has YouTube's length label, that of a Short its number of views
+        tops = (H - 96 - high, 96) if FILM else (170, 330, H - 420 - high)
+        sides = (W / 2, edge := wide / 2 + 76, W - edge)
+        painting = _covers.get(str(src))
+
+        def cost(at: tuple) -> float:
+            own = 0.12 * tops.index(at[1]) + (0.06 if at[0] != sides[0] else 0.0)
+            return own + (painting.hides(((at[0] - wide / 2) / W, at[1] / H, (at[0] + wide / 2) / W, (at[1] + high) / H))
+                          if painting else 0.0)
+        at = min(((x, y) for y in tops for x in sides), key=cost)
+        words = dest.with_suffix(".ass")
+        style = f"Style: End,{FONT},92,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,{SP1},0,1,6,2,5,0,0,0,1"
+        words.write_text(f"[Script Info]\nScriptType: v4.00+\nPlayResX: {W}\nPlayResY: {H}\nWrapStyle: 2\n\n[V4+ Styles]\n"
+                         "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, "
+                         "Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, "
+                         f"Alignment, MarginL, MarginR, MarginV, Encoding\n{style}\n\n[Events]\n"
+                         "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n"
+                         + "\n".join(board_lines(text, 0, 9, size=size, smallest=90, most=most, at=at))
+                         .replace("\\fad(220,0)", "") + "\n", encoding="utf-8")
+        ff("-i", str(src), "-i", str(frame), "-filter_complex",
+           f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},eq=contrast=1.06:saturation=1.12[p];"
+           f"[p][1:v]overlay=0:0,ass={words.as_posix()}" + (f":fontsdir={FONTS_DIR}" if FONTS_DIR else "") + "[v]",
+           "-map", "[v]", "-frames:v", "1", "-q:v", "3", str(dest))
+        while dest.stat().st_size > 1_900_000:  # YouTube thumbnail limit 2 MB
+            ff("-i", str(dest), "-q:v", "6", str(dest.with_suffix(".tmp.jpg")))
+            dest.with_suffix(".tmp.jpg").replace(dest)
+        return True
+    except Exception as e:  # noqa: BLE001
+        print(f"  painted cover skipped ({type(e).__name__}: {str(e)[:100]})")
+        return False
+
+
 def make_thumbnail(sb: dict, src: Path | None, dest: Path, frame: Path | None = None) -> None:
     """Frame-sized JPEG (1080x1920 Short / 1920x1080 film): AI image + big punchy text with dark gradient for readability."""
-    text = (sb.get("thumbnail_text") or sb["title"]).upper()
+    text = (str(sb.get("thumbnail_text") or "").strip() or sb["title"]).upper()
+    if frame and src and src.exists() and cover_board(text, src, dest, frame):
+        return
     words, lines, cur = text.split(), [], ""
     for w in words:  # wrap ~12 chars per line
         if len(cur) + len(w) + 1 > (18 if FILM else 12) and cur:
@@ -6714,6 +6843,9 @@ def clip_teaser(n: int, plan: dict, run: list[int], film: dict, film_work: Path,
     with DONE.open("a", encoding="utf-8") as f:
         f.write(f"Teaser {n} of: {film['title']} | https://youtube.com/shorts/{vid} | "
                 f"{datetime.now(timezone.utc):%Y-%m-%dT%H:%MZ} | teaser\n")
+    if report.get("music_title"):  # the film's next teaser gets another piece of music
+        with (CH_DIR / "music_used.txt").open("a", encoding="utf-8") as f:
+            f.write(report["music_title"] + "\n")
     if film_url:  # links in a Short's description cannot be tapped, and the field that can is only in YouTube Studio
         todo = f"https://studio.youtube.com/video/{vid}/edit"
         print(f"  teaser {n}: to lead viewers to the film, open {todo} > Related video > choose the film")
@@ -6808,6 +6940,9 @@ def teaser_main() -> int:
     with DONE.open("a", encoding="utf-8") as f:
         f.write(f"Teaser of: {film['title']} | https://youtube.com/shorts/{vid} | "
                 f"{datetime.now(timezone.utc):%Y-%m-%dT%H:%MZ} | teaser\n")
+    if report.get("music_title"):  # the film's next teaser gets another piece of music
+        with (CH_DIR / "music_used.txt").open("a", encoding="utf-8") as f:
+            f.write(report["music_title"] + "\n")
     return 0
 
 
@@ -6976,7 +7111,11 @@ def main() -> int:
             genre, idea, sb = ready[0]["genre"], ready[0]["idea"], ready[0]["storyboard"]
             reused = True
             print(f"[{genre}] {idea}")
+    if not (sb.get("host") or sb.get("series")):  # written ahead, before the channel had its character
+        seat_host(sb, channel_host())
     sb = realify(sb)
+    if not SKIP_UPLOAD:
+        note_try(idea)
     if not reused:
         RETRY_FILE.parent.mkdir(parents=True, exist_ok=True)
         RETRY_FILE.write_text(json.dumps({"idea": idea, "written": datetime.now(timezone.utc).isoformat(),

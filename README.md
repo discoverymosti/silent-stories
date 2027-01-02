@@ -75,12 +75,23 @@ Run one now: **Actions → Silent Stories - Publish Short → Run workflow → f
 2. **Structured shots:** every scene is labelled data: shot type, action, cast, location, lighting and camera move. It becomes a labelled prompt that repeats the exact saved descriptions.
 3. **One colour grade per film** (warm, cool, teal-orange, golden, muted or noir) is applied to every shot so they cut together.
 
+## The living Madhubani painting (Entertainment)
+Every Entertainment video, Short, film and teaser, is a **Madhubani folk painting that is being painted while the story is told**. This is the channel's own look; no other part of the video is a template from elsewhere.
+- **The picture:** the AI paints only the people and things of the scene on plain coloured paper (`VISUAL_STYLE=madhubani`). `scripts/folk.py` then paints the paper itself: coloured ground that fits the mood and time of day, a striped outline around the figures, and flowers, leaves, birds and fish that grow in and sway (`FOLK_PAINT=0` = the earlier detailed pictures).
+- **The opening:** a Short starts as an ink drawing and the colour flows in during the first second and a half (`FOLK_OPENING=0` = off).
+- **The frame:** a Madhubani border with the channel's name is painted around the video piece by piece as the story goes on, and is complete at the end (`FOLK_FRAME=0` = off).
+- **Rangi:** the parrot sits on a branch of that frame, turns to the picture, moves the beak with the voice and waves at the end. Rangi moves to the other side when a face is in that corner (`RANGI_ON_FRAME=0` = Rangi is drawn into the pictures as before; `CHANNEL_HOST=0` = no Rangi).
+- All of it is drawn by code, costs nothing, and is best effort: when a step fails the video is made the plain way.
+- `VISUAL_STYLE` (or `MAIN_LOOK`) set to another look from the table below switches all of this off.
+
 ## Cartoon / animation look
-Every video is animation, never real or photorealistic people. One look is used for the whole channel so viewers recognise it. **The entertainment channel is drawn in `2d`** (the `relatable` genre and the Guddu series use a bolder, more exaggerated 2D variant); the TECH channel uses `cartoon`.
+Every video is animation, never real or photorealistic people. One look is used for the whole channel so viewers recognise it. The Entertainment channel uses the folk painting above; TECH Shorts are animated diagrams drawn by code (`scripts/diagram`), and its films use `cartoon`. The other looks can be chosen at any time:
 
 | `VISUAL_STYLE` variable | Look |
 |---|---|
-| `2d` *(entertainment channel)* | flat 2D hand-drawn cartoon with bold outlines |
+| `madhubani` *(Entertainment channel)* | the living Madhubani painting described above |
+| `poster` | hand-painted Indian film poster |
+| `2d` | flat 2D hand-drawn cartoon with bold outlines |
 | `cartoon` *(TECH channel)* | 3D animated family-film cartoon: big expressive eyes, rounded shapes, vivid colours |
 | `anime` | anime line art and cel shading |
 | `storybook` | watercolour children's-book illustration |
@@ -110,7 +121,7 @@ YouTube's *reused content* review looks for original commentary, so videos are n
 ## Growth features
 - **Titles for people who understand the video:** a silent video carries its title and description in eight languages (YouTube localizations). A narrated video is for people who understand the voice: an English one has no translations, a Hindi one gets the same Hindi title in Latin letters (Hinglish) for phones set to English. `HINGLISH_TITLES=0` = an English translation instead; `YT_LANGUAGES` (TECH: `TECH_YT_LANGUAGES`) sets your own list, e.g. `es,pt,hi`.
 - **Cover of a Short:** YouTube shows it only when it is set after the video has been processed, so a step after the upload waits for that and sets it (`SHORTS_COVER=0` = off). Its words are Hindi on the Hindi channel (`COVER_LANGUAGE=english` = as before).
-- **Length test (TECH):** one of each day's two Shorts is about 35 seconds long, the other about a minute; they swap time slots daily (`TECH_LENGTH_TEST=0` = off). The log line "watch report" compares them. It needs the free YouTube Analytics API switched on once (see "Paid AI later", step 1; `WATCH_REPORT=0` = off).
+- **Length test (TECH, off):** `TECH_LENGTH_TEST=30` makes one of each day's two Shorts about 35 seconds long and the other about a minute; they swap time slots daily. The log line "watch report" compares them. It needs the free YouTube Analytics API switched on once (see "Paid AI later", step 1; `WATCH_REPORT=0` = off).
 - **Loop-friendly Shorts:** the first frame is the hook image (no fade from black) and the Short ends on its last image with the closing line, not a black card, so replays loop smoothly. The final shot echoes the first.
 - **Learns from your stats:** when new ideas are generated, the AI sees your most and least viewed uploads (read-only YouTube access, 1 quota unit) and leans toward what your audience watches.
 - **Right category:** every main-channel video uploads as *Entertainment*, every Discovery Mosti TECH video as *Science & Technology* (override with `YT_CATEGORY`).
@@ -168,7 +179,9 @@ Silent tech Shorts (AI visuals, captions, original music, no voice), 2 a day, fr
 | `YT_PRIVACY` | `public` (`private` = upload for review, publish in YouTube Studio) |
 | `GEMINI_MODEL` | auto (newest Gemini Flash) |
 | `GEMINI_IMAGE_MODEL` | auto (newest Gemini image model) |
-| `VISUAL_STYLE` | look of the entertainment channel: `2d` (see [Cartoon / animation look](#cartoon--animation-look)); `real` = live-action look |
+| `VISUAL_STYLE` | look of the Entertainment channel: `madhubani` (see [The living Madhubani painting](#the-living-madhubani-painting-entertainment)) |
+| `FOLK_PAINT`, `FOLK_OPENING`, `FOLK_FRAME`, `RANGI_ON_FRAME` | `1` each: the parts of the living painting; `0` = off |
+| `STYLE_TEST` | `0`; `poster` (or another look) = one of each day's two Entertainment Shorts uses that look, for comparing |
 | `TECH_VISUAL_STYLE` | look of the TECH channel: `cartoon` |
 | `VISUAL_MODE` | `ai` (original AI images) or `stock` (Pixabay/Pexels) |
 | `CHANNEL_NAME` | `DiscoveryMosti` (shown on end card) |

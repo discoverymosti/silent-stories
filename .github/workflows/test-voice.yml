@@ -76,5 +76,7 @@ jobs:
       - uses: actions/upload-artifact@v7
         with:
           name: my-cloned-voice
-          path: voices/
+          path: |
+            voices/
+            out/endcheck/*.wav
           retention-days: 7

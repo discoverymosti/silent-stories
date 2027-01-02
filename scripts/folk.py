@@ -354,12 +354,60 @@ def _plain_ground(img: Image.Image, gaps: bool = True) -> tuple[np.ndarray, np.n
     return paper_map, open_, (np.clip((17 - far) / 7, 0, 1) * np.clip(zone * 2, 0, 1)).astype(np.float32)
 
 
+def _flesh(img: Image.Image) -> np.ndarray:
+    """Where a picture has the colours of skin (a yes/no map, full size)."""
+    _, cb, cr = (np.asarray(c, np.float32) for c in img.convert("YCbCr").split())
+    return (cb > 77) & (cb < 122) & (cr > 138) & (cr < 180) & (np.hypot(cb - 128, cr - 128) > 24)
+
+
+def _faces(img: Image.Image) -> list[tuple]:
+    """Where the faces are, as shares of the picture (x0, y0, x1, y1): patches of skin between the ink lines, of a
+    face's size and shape, with the white and the black of eyes in them. A hand now and then counts too."""
+    k = max(2, round(min(img.size) / 256))
+    rgb = np.asarray(img, np.float32)
+    h, w = rgb.shape[0] // k, rgb.shape[1] // k
+
+    def cells(a: np.ndarray) -> np.ndarray:
+        return a[:h * k, :w * k].reshape(h, k, w, k).mean((1, 3), dtype=np.float32)
+    grey, strong = rgb.mean(-1), rgb.max(-1) - rgb.min(-1)
+    skin, white, black = cells(_flesh(img)) > 0.6, cells((grey > 185) & (strong < 45)), cells(grey < 60)
+    seen, found = np.zeros_like(skin), []
+    for y, x in zip(*np.nonzero(skin)):
+        if seen[y, x]:
+            continue
+        patch = np.array(_spread([(y, x)], skin, seen))
+        (y0, x0), (y1, x1) = patch.min(0), patch.max(0) + 1
+        high, wide = int(y1 - y0), int(x1 - x0)
+        if len(patch) < 0.0008 * h * w or wide > 0.6 * w or not 0.5 < high / wide < 3 or len(patch) < 0.25 * high * wide:
+            continue
+        upper = (slice(y0, y0 + max(2, high * 3 // 4)), slice(x0, x1))
+        if white[upper].mean() > 0.012 and black[upper].mean() > 0.03:
+            found.append((x0 / w, y0 / h, x1 / w, y1 / h))
+    return found
+
+
+def _no_clothes(free: np.ndarray, faces: list[tuple]) -> np.ndarray:
+    """A map of empty places without the clothes: a plain shirt or kurta looks like an empty wall, but it lies below
+    a face, and a flower or a fish has no business on it."""
+    h, w = free.shape
+    body = np.zeros_like(free, bool)
+    for x0, y0, x1, y1 in faces:
+        wide, high = x1 - x0, min(y1 - y0, 1.5 * (x1 - x0) * w / h)
+        body[int(y0 * h):int((y0 + 6 * high) * h), max(0, int((x0 - 1.1 * wide) * w)):int((x1 + 1.1 * wide) * w)] = True
+    seen, out = np.zeros_like(free, bool), free.copy()
+    for y, x in zip(*np.nonzero(free & body)):
+        if not seen[y, x]:
+            cells = tuple(zip(*_spread([(y, x)], free, seen)))
+            if body[cells].mean() > 0.5:
+                out[cells] = False
+    return out
+
+
 def _calm(img: Image.Image, skin: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
     """Empty sky, wall, water or ground of a drawn background, and where of it is water (one value per 4 x 4 pixels)."""
     rgb = np.asarray(img, np.float32)
     grey = np.asarray(img.convert("L"), np.float32)
-    _, cb, cr = (np.asarray(c, np.float32) for c in img.convert("YCbCr").split())
-    flesh = (cb > 77) & (cb < 122) & (cr > 138) & (cr < 180) & (np.hypot(cb - 128, cr - 128) > 24)
+    flesh = _flesh(img)
     busy = _blur(np.abs(grey - _blur(grey, 2)) * 6, 6)
     calm = (busy < 30) & ~((_blur(grey, 9) - grey) > 16) & ~skin & ~flesh
     blue = _blur(((rgb[..., 2] > rgb[..., 0] + 6) & (rgb[..., 1] > rgb[..., 0])) * 255.0, 4)[2::4, 2::4] > 128
@@ -400,6 +448,10 @@ class Painting:
         self.plain, self.map = plain is not None, plain
         self.colour, self.front, self.motifs, self.onto = CREAM, None, [], []
         rest, wet = _calm(img, near[idx] >= SKIN_FROM) if motifs and not like else (None, None)
+        self.faces = []
+        if rest is not None:
+            self.faces = _faces(img)
+            rest = _no_clothes(rest, self.faces)
         if plain is None:
             self.busy = ~rest if rest is not None else np.zeros((img.height // 4, img.width // 4), bool)
             self.base = _grey(big + grain)
@@ -455,16 +507,23 @@ class Painting:
         x = np.searchsorted(heads, heads[-1] * (0.50, 0.25, 0.75)[n % 3]) / figure.shape[1]
         return [float(x), float((top + 0.34 * (low - top)) / figure.shape[0]), 1.35]
 
-    def corner(self, cam: tuple, right: bool) -> float:
-        """How much of Rangi's place (0-1, in the upper left or right of what the camera sees) the figures take."""
-        x, y, z = cam
+    def hides(self, box: tuple) -> float:
+        """What something laid over this part of the painting (x0, y0, x1, y1 as shares of it) would hide: 0 = only
+        painted ground, up to 1 = all of it figures, and 2 more for each whole face."""
         figure = ~self.map[0] if self.plain else self.busy
         h, w = figure.shape
+        x0, y0, x1, y1 = box
+        part = figure[max(0, int(y0 * h)):max(0, int(y1 * h) + 1), max(0, int(x0 * w)):max(0, int(x1 * w) + 1)]
+        face = sum(max(0.0, min(x1, c) - max(x0, a)) * max(0.0, min(y1, d) - max(y0, b)) / ((c - a) * (d - b))
+                   for a, b, c, d in self.faces)
+        return (float(part.mean()) if part.size else 0.0) + 2 * face
+
+    def corner(self, cam: tuple, right: bool) -> float:
+        """What Rangi would hide in the upper left or right of what the camera sees (see hides)."""
+        x, y, z = cam
         u, v = ((0.72, 0.97) if right else (0.03, 0.28)), (0.09, 0.27)
         left, top = x - 0.5 / z, y - 0.5 / z
-        part = figure[max(0, int((top + v[0] / z) * h)):int((top + v[1] / z) * h) + 1,
-                      max(0, int((left + u[0] / z) * w)):int((left + u[1] / z) * w) + 1]
-        return float(part.mean()) if part.size else 0.0
+        return self.hides((left + u[0] / z, top + v[0] / z, left + u[1] / z, top + v[1] / z))
 
     # -------------------------------------------------------- drawing
 

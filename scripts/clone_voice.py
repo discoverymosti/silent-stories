@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import sys
 import time
 import wave
@@ -28,6 +29,9 @@ LANGS = {"arabic": "ar", "danish": "da", "german": "de", "greek": "el", "english
          "korean": "ko", "malay": "ms", "dutch": "nl", "norwegian": "no", "polish": "pl", "portuguese": "pt",
          "russian": "ru", "swedish": "sv", "swahili": "sw", "turkish": "tr", "chinese": "zh"}
 WORDS_PER_SECOND = 2.4
+# The usual length of a line in the owner's cloned voice, per letter of its text: measured on 126 lines of
+# December 2026 (every one lay between 0.80 and 1.22 of it). VOICE_LENGTH_CHECK=0 goes back to the wide limits.
+SECONDS_PER_LETTER = {"hi": 0.060, "en": 0.0486}
 
 
 def tail_cut(y, sr: int, expected: float, over: tuple = (1.2, 0.3), after: float = 0.85, dip_ok: bool = True) -> int:
@@ -61,11 +65,13 @@ def tail_cut(y, sr: int, expected: float, over: tuple = (1.2, 0.3), after: float
     return n
 
 
-def voiced_end(y, sr: int) -> int:
+def voiced_end(y, sr: int, whole_word: bool = False) -> int:
     """Where the voice itself stops. Speech is mostly voiced (it has a pitch); a breath, a hiss or a burst
     of noise after the last word has none. Returns the number of samples up to the last voiced moment plus
     a short allowance for a final consonant, so whatever unvoiced sound trails after the speech is dropped,
-    however long or loud it is. All samples are kept when no voice is found at all."""
+    however long or loud it is. All samples are kept when no voice is found at all.
+    whole_word (English): words like "bits", "left" and "laptop" end without a pitch. Sound that goes on after the
+    last voiced moment without a pause, and is over within 0.35 s, is still the word; a breath or hiss is longer."""
     import numpy as np
     y = np.asarray(y, dtype="float32")
     win, hop = int(sr * 0.04), int(sr * 0.01)
@@ -84,7 +90,20 @@ def voiced_end(y, sr: int) -> int:
         if ac[0] > 0 and float(ac[lo:hi].max()) / float(ac[0]) > 0.55:
             last = start + win
             break
-    return len(y) if last < 0 else min(len(y), last + int(sr * 0.12))
+    if last < 0:
+        return len(y)
+    end = last + int(sr * 0.12)
+    if whole_word:
+        n = (len(y) - last) // hop
+        level = np.sqrt(np.mean(y[last:last + n * hop].reshape(n, hop) ** 2, axis=1)) / peak
+        stop = quiet = 0
+        for i in range(n):
+            stop, quiet = (i + 1, 0) if level[i] > 0.1 else (stop, quiet + 1)
+            if quiet > 12:  # a pause of more than 0.12 s: the word is over
+                break
+        if stop <= 35:
+            end = max(end, last + stop * hop + int(sr * 0.06))  # 0.06 s: the fade that follows
+    return min(len(y), end)
 
 
 def fade_out(wav, sr: int, seconds: float = 0.06):
@@ -258,14 +277,63 @@ def main() -> int:
             print(f"  pitch not measured ({str(e)[:80]})")
             return None
 
-    pitch = {}
-    for n, item in enumerate(lines):
+    # Lines already spoken by an earlier try of this video (it failed later, often at its pictures) are used again:
+    # a film's voice takes 40 to 90 minutes, and the film of 20 December was spoken six times in a week.
+    # KEEP_VOICE=1 switches it on (both upload workflows do); their cache steps carry the folder to the next try.
+    store = Path.home() / ".cache/spoken" if (os.environ.get("KEEP_VOICE") or "0").strip() == "1" else None
+    try:  # a failed film comes back on the next film day, up to 7 days later; older lines are not needed any more
+        for f in (store.glob("*") if store else ()):
+            if time.time() - f.stat().st_mtime > 8 * 86400:
+                f.unlink()
+    except OSError:
+        pass
+
+    def kept_take(text: str, voice: str, ref: str, own: bool) -> Path:
+        import hashlib
+        with wave.open(str(sample), "rb") as f:  # only its length: machines differ in the last bits of the sound
+            heard = f.getnframes() * 20 // f.getframerate()
+        what = (text, voice, own, Path(ref).stat().st_size if ref else 0, code, cfg, exaggeration, temperature,
+                VOICE_MODEL_REV, os.environ.get("NARRATOR_VOICE") or "own", heard)
+        return store / (hashlib.sha1(repr(what).encode()).hexdigest() + ".wav")
+
+    # how many more takes the closer length check may ask for in one video (about a minute each); after that the
+    # wide limits count again, so a new voice or setting with another pace can never cost a film its time
+    spare = 0 if (os.environ.get("VOICE_LENGTH_CHECK") or "1").strip() == "0" else max(6, len(lines) // 6)
+    pitch, usual = {}, [0.0]
+
+    def todo():
+        """Every line once. Then the narrator lines spoken far higher or lower than the rest once more, because
+        such a line sounds like another person (English, December: 11 of 260 lines, up to 44 % higher; Hindi:
+        none). At most VOICE_PITCH_TAKES more takes each (default 2, 0 = off), six lines at a time."""
+        yield from enumerate(lines)
+        for _ in range(int(setting("VOICE_PITCH_TAKES", 2))):
+            own = {k: v for k, v in pitch.items() if v and k.startswith("line_")}
+            if len(own) < 5:
+                return
+            usual[0] = sorted(own.values())[len(own) // 2]
+            far = [n for n in range(len(lines)) if not 0.85 <= own.get(f"line_{n:02d}.wav", usual[0]) / usual[0] <= 1.18]
+            for n in far[:6]:
+                print(f"  line_{n:02d}.wav: {own[f'line_{n:02d}.wav']} Hz is far from the usual {usual[0]} Hz; said again")
+                yield n, lines[n]
+
+    for n, item in todo():
         item = item if isinstance(item, dict) else {"text": item}
         text = " ".join(str(item.get("text") or "").split())
         if not text:
             continue
         name, voice, ref = item.get("file") or f"line_{n:02d}.wav", item.get("voice") or "narrator", item.get("ref") or ""
         character = voice != "narrator"
+        try:
+            old = kept_take(text, voice, ref, bool(item.get("own"))) if store else None
+            if old and old.exists() and name not in pitch:  # not when the line is said again for its pitch
+                with wave.open(str(old), "rb") as f:
+                    seconds = f.getnframes() / f.getframerate()
+                pitch[name] = json.loads(old.with_suffix(".json").read_text(encoding="utf-8"))
+                (out / name).write_bytes(old.read_bytes())
+                print(f"  {name} [{voice}]: {seconds:.1f} s of speech kept from an earlier try, pitch {pitch[name]} Hz")
+                continue
+        except Exception as e:  # noqa: BLE001 - a kept line that can't be used is simply spoken again
+            print(f"  {name}: kept line not usable ({str(e)[:80]})")
         try:
             key = ref or voice
             if character and key not in voices:
@@ -278,6 +346,9 @@ def main() -> int:
                     voices[key] = builtin or voices["narrator"]
             model.conds = voices[key if character else "narrator"]
             expected = len(text.split()) / WORDS_PER_SECOND
+            normal = len(text) * SECONDS_PER_LETTER.get(code, 0) if spare > 0 and not character else 0.0
+            # figures and abbreviations ("5G", "USB") take longer to say than to write
+            slow = normal * (1 + (5 * sum(c.isdigit() for c in text) + 3 * len(re.findall("[A-Z](?![a-z])", text))) / len(text))
             best, best_rank = None, (0.0, 0)
             for attempt in range(4):  # a take that is far too long or short is a slip of the model: take it again
                 t1 = time.time()
@@ -294,31 +365,43 @@ def main() -> int:
                 # at a real pause near the time the words should be over (never at a mere dip in loudness).
                 keep = (tail_cut(wav.numpy(), model.sr, expected) if character else
                         tail_cut(wav.numpy(), model.sr, expected, over=(1.35, 0.5), dip_ok=False))
-                keep = min(keep, voiced_end(wav.numpy()[:keep], model.sr))  # and nothing unvoiced trailing after the voice
+                # and nothing unvoiced trailing after the voice (Hindi words end voiced: no exception for them)
+                keep = min(keep, voiced_end(wav.numpy()[:keep], model.sr, whole_word=code == "en" and not character))
                 keep = min(keep, noise_tail(wav.numpy()[:keep], model.sr))  # nor a rough, garbled sound after the last word
                 if wav.numel() - keep > int(model.sr * 0.15):
                     print(f"  {name}: {(wav.numel() - keep) / model.sr:.1f} s of sound after the last word removed")
                 wav = fade_out(wav[:keep], model.sr)
                 seconds = wav.numel() / model.sr
-                longest = (1.2 * expected + 0.3) if character else (1.6 * expected + 0.8)
+                shortest, longest = ((0.3 * expected, 1.2 * expected + 0.3) if character else
+                                     (0.75 * normal, 1.4 * slow + 0.8) if normal else (0.45 * expected, 1.6 * expected + 0.8))
+                # a narration take that ran on for more than 2.5 s after its last word had lost its way
+                lost = bool(normal) and attempt < 2 and (uncut.numel() - wav.numel()) / model.sr > 2.5
                 static = noise_burst(wav.numpy(), model.sr)  # a burst of hiss inside the line: take it again
-                # the real pace is nearer 3.5 words a second than WORDS_PER_SECOND: under 0.45 of the time,
-                # about a third of the words are missing
-                if (0.3 if character else 0.45) * expected <= seconds <= longest and not static:
+                if shortest <= seconds <= longest and not static and not lost:
                     break
-                rank = (static, wav.numel())  # if no take is right, the one with the least noise, then the shortest
+                spare -= bool(normal)
+                # if no take is right: the one with the least noise, then the one nearest to the usual length
+                rank = (static, abs(seconds - (slow or 0.68 * expected)))
                 if seconds >= 0.3 * expected and (best is None or rank < best_rank):
                     best, best_rank = wav, rank
                 print(f"  {name}: take {attempt + 1} " + (f"has {static:.1f} s of noise in it" if static else
-                      f"is {seconds:.1f} s for a {expected:.1f} s line") + ", again")
+                      f"is {seconds:.1f} s for a {slow or expected:.1f} s line"
+                      + (", with much sound after it" if lost else "")) + ", again")
             else:
-                if best is None:
+                if best is None or name in pitch:  # a retake for the pitch is taken only when it is clean
                     raise RuntimeError("could not be spoken properly after 4 takes")
                 wav, seconds = best, best.numel() / model.sr
         except Exception as e:  # noqa: BLE001
+            if name in pitch:  # a second try for the pitch: the first take is there
+                print(f"  {name}: not said again ({str(e)[:120]})")
+                continue
             if not character:
                 sys.exit(f"Line {n + 1} failed ({str(e)[:200]}): {text!r}")
             print(f"  {name}: character line skipped ({str(e)[:120]})")  # the video works without it
+            continue
+        tone = pitch_of(wav)
+        if pitch.get(name) and not (tone and abs(tone - usual[0]) < abs(pitch[name] - usual[0])):
+            print(f"  {name}: {tone} Hz this time, no nearer; the earlier take stays")
             continue
         pcm = (wav.clamp(-1, 1) * 32767).to(torch.int16).numpy().tobytes()
         with wave.open(str(out / name), "wb") as f:
@@ -332,8 +415,18 @@ def main() -> int:
                 f.setsampwidth(2)
                 f.setframerate(model.sr)
                 f.writeframes((uncut.clamp(-1, 1) * 32767).to(torch.int16).numpy().tobytes())
-        pitch[name] = pitch_of(wav)
+        pitch[name] = tone
         print(f"  {name} [{voice}]: {seconds:.1f} s of speech in {time.time() - t1:.0f} s, pitch {pitch[name]} Hz")
+        if store:
+            try:
+                store.mkdir(parents=True, exist_ok=True)
+                old = kept_take(text, voice, ref, bool(item.get("own")))
+                old.with_suffix(".json").write_text(json.dumps(pitch[name]), encoding="utf-8")
+                part = old.with_suffix(".part")
+                part.write_bytes((out / name).read_bytes())
+                part.replace(old)  # complete or not there at all, also when the run is stopped here
+            except Exception as e:  # noqa: BLE001 - keeping a line is a nicety
+                print(f"  {name}: not kept ({str(e)[:80]})")
     (out / "pitch.json").write_text(json.dumps(pitch), encoding="utf-8")
     return 0
 

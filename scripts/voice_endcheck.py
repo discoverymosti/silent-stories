@@ -15,6 +15,7 @@ import os
 import re
 import subprocess
 import sys
+from difflib import SequenceMatcher
 from pathlib import Path
 
 LINES = {
@@ -84,14 +85,14 @@ def main() -> int:
         subprocess.run(["ffmpeg", "-nostdin", "-loglevel", "error", "-y", "-i", str(cut), "-af", CLEAN_TAKE, "-ar", "44100",
                         "-ac", "1", str(used)], check=True)
         h_raw, h_used = heard(raw), heard(used)
-        w_raw, w_used = words(h_raw), words(h_used)
-        # words at the end of the raw take that the used take no longer has
-        k = 0
-        while k < min(len(w_raw), len(w_used)) and w_raw[k] == w_used[k]:
-            k += 1
-        missing = w_raw[len(w_used):] if w_used == w_raw[:len(w_used)] else (w_raw[k:] if len(w_used) < len(w_raw) else [])
-        verdict = "ENDING LOST: " + " ".join(missing) if missing else "ending kept"
-        lost_lines += bool(missing)
+        # only the script's last word counts (speech-to-text spells and splits the other words its own way each time)
+        want = words(text)[-1]
+        was, now = (max((SequenceMatcher(None, want, w).ratio() for w in words(h)[-2:]), default=0.0)
+                    for h in (h_raw, h_used))
+        lost = was >= 0.6 > now
+        verdict = ("ENDING LOST: " + want if lost else
+                   "last word heard differently: " + " ".join(words(h_used)[-1:]) if was > now else "ending kept")
+        lost_lines += lost
         print(f"ENDCHECK line {n + 1}: {len(text.split())} words | raw {seconds(raw):.1f} s -> used {seconds(used):.1f} s | {verdict}")
         print(f"ENDCHECK   script: {text}")
         print(f"ENDCHECK   raw   : {h_raw}")

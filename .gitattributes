@@ -4,9 +4,9 @@ video_spend.txt merge=union
 done.txt merge=union
 channels/tech/done.txt merge=union
 style_test.txt merge=union
-# the idea queues too: an idea added on github.com while a video was being made stopped the run from recording its
-# upload. A used idea that comes back this way leaves the queue by itself (REPEAT_CHECK)
-stories.txt merge=union
-films.txt merge=union
-channels/tech/stories.txt merge=union
-channels/tech/films.txt merge=union
+# the idea queues: an idea used by a run and ideas added on github.com meanwhile are both kept (scripts/merge_queue.py,
+# switched on in the step "Update story queue")
+stories.txt merge=queue
+films.txt merge=queue
+channels/tech/stories.txt merge=queue
+channels/tech/films.txt merge=queue

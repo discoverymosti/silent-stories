@@ -113,7 +113,7 @@ def main() -> int:
         sys.exit("No Facebook Pages found. The token needs pages_show_list and you must be a Page admin.")
     wanted = os.getenv("META_PAGE_NAME", "").strip().lower()
     print("Pages you manage: " + ", ".join(p["name"] for p in pages))
-    page = next((p for p in pages if p["name"].lower() == wanted), pages[0] if len(pages) == 1 else None)
+    page = next((p for p in pages if p["name"].lower() == wanted), pages[0] if len(pages) == 1 and not wanted else None)
     if page is None:  # never guess: the videos would go to the other channel's Page
         sys.exit("Not connected: several Pages, and none is named " + (repr(wanted) if wanted else "in the Page name setting")
                  + ". Set the Page name exactly as listed above and run this again.")

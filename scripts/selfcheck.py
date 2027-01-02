@@ -62,6 +62,19 @@ def settings_reach_maker(workflow: dict, name: str, reads: set[str]) -> None:
         check(True, f"{name}: {len(have & reads)} settings reach '{MAKER}'")
 
 
+class OnceOnly(yaml.SafeLoader):
+    """GitHub refuses a workflow file that gives a name twice, for example the same setting in one "env:" (2 Jan 2027:
+    the Tech uploads would have stopped). The YAML reader alone takes the second one without a word."""
+
+    def construct_mapping(self, node, deep=False):
+        seen = set()
+        for key, _ in node.value:
+            if key.value in seen:
+                raise yaml.YAMLError(f"{key.value!r} is there twice (line {key.start_mark.line + 1}): GitHub refuses the file")
+            seen.add(key.value)
+        return super().construct_mapping(node, deep)
+
+
 def main() -> int:
     print("1. scripts")
     for f in sorted((ROOT / "scripts").rglob("*.py")):
@@ -85,7 +98,7 @@ def main() -> int:
     flows: dict[str, dict] = {}
     for f in sorted((ROOT / ".github/workflows").glob("*.yml")):
         try:
-            flows[f.name] = yaml.safe_load(f.read_text(encoding="utf-8"))
+            flows[f.name] = yaml.load(f.read_text(encoding="utf-8"), OnceOnly)
             ok = isinstance(flows[f.name], dict) and "jobs" in flows[f.name]
         except yaml.YAMLError as e:
             ok = False

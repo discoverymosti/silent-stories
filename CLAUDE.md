@@ -29,8 +29,10 @@ This repository makes and uploads videos for two YouTube channels, fully automat
 
 ## The look and the formats
 
-- Entertainment: Madhubani folk paintings (`VISUAL_STYLE=madhubani`), detailed AI pictures, about one minute per Short. The parrot Rangi (`host.json`) is in every Short.
-- Look test, 31 Dec 2026 to 16 Jan 2027 (`STYLE_TEST`, 0 = off; `STYLE_TEST_UNTIL`): each day one Entertainment Short is Madhubani and the other a hand-painted film poster (`poster`), swapping slots daily. `style_test.txt` lists which video had which look; compare the middle value (median) of the views. Films stay Madhubani.
+- Entertainment, every video: a living Madhubani painting (`VISUAL_STYLE=madhubani`), about one minute per Short. The AI paints only the figures on plain coloured paper; `scripts/folk.py` (code, no AI) paints the ground with moving flowers, birds and fish (`FOLK_PAINT`), opens a Short as an ink drawing that fills with colour (`FOLK_OPENING`) and paints a frame around the video as the story goes on (`FOLK_FRAME`). 0 = off for each. A failed step is made the plain way.
+- The parrot Rangi (`host.json`) sits on that frame, drawn by code, and speaks with the narrator (`RANGI_ON_FRAME`; 0 = drawn into the pictures by the AI).
+- Image models draw the words they are told to avoid: prompts name only what should be there.
+- Look test: off since 2 Jan 2027, when the owner chose Madhubani for everything. `STYLE_TEST=poster` would start it again (one of the day's two Shorts in the other look, swapping slots daily; `style_test.txt` lists which video had which look).
 - Entertainment Short formats: idiom story, "what would you do?" dilemma, unsung Indian job. Tech: hidden feature, spec explained, AI explained, plus daily news.
 - After a narrated film, 2-3 teaser Shorts are cut from the film itself.
 - Bit, a small robot drawn by code, is in the corner of every Tech Short (`TECH_HOST`, 0 = off; hashtag `#BitExplains`).

@@ -63,18 +63,20 @@ jobs:
         run: |
           check() {  # channel, workflow file
             out=$(mktemp)
-            CHANNEL=$1 GITHUB_OUTPUT=$out python3 scripts/due.py
+            CHANNEL=$1 GITHUB_OUTPUT=$out python3 scripts/due.py || return 1
             grep -q '^go=true' "$out" || return 0
             format=$(sed -n 's/^format=//p' "$out")
             runs="repos/$REPO/actions/workflows/$2/runs"
-            busy=$(gh api -X GET "$runs" -f branch=main -f per_page=20 --jq '[.workflow_runs[] | select(.status != "completed" and (.display_title | startswith("Preview only") | not))] | length')
+            busy=$(gh api -X GET "$runs" -f branch=main -f per_page=20 --jq '[.workflow_runs[] | select(.status != "completed" and (.display_title | startswith("Preview only") | not))] | length') || return 1
             if [ "$busy" -gt 0 ]; then echo "$1: a run is already going"; return 0; fi
             since=$(date -u -d '4 hours ago' +%Y-%m-%dT%H:%M:%SZ)
-            failed=$(gh api -X GET "$runs" -f branch=main -f status=failure -f created=">=$since" --jq '.total_count')
+            failed=$(gh api -X GET "$runs" -f branch=main -f status=failure -f created=">=$since" --jq '.total_count') || return 1
             if [ "$failed" -ge 3 ]; then echo "$1: failed $failed times in 4 hours, not starting it again"; return 0; fi
             gh api -X POST "repos/$REPO/actions/workflows/$2/dispatches" -f ref=main \
-              -f 'inputs[only_if_due]=true' -f 'inputs[skip_upload]=false' -f "inputs[format]=$format"
+              -f 'inputs[only_if_due]=true' -f 'inputs[skip_upload]=false' -f "inputs[format]=$format" || return 1
             echo "$1: started the $format upload run" | tee -a "$GITHUB_STEP_SUMMARY"
           }
-          check main publish.yml
-          check tech publish-tech.yml
+          rc=0  # one channel's trouble (GitHub did not answer) never keeps the other channel waiting
+          check main publish.yml || rc=1
+          check tech publish-tech.yml || rc=1
+          exit $rc

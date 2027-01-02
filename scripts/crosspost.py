@@ -223,8 +223,26 @@ def facebook_reel(cred: dict, video: Path, text: str) -> str:
     return vid
 
 
+FB_ONE_REQUEST = 90_000_000  # bytes; the films of 27 and 30 Dec 2026 (over 400 MB) got "413 too large", 93 MB went through
+
+
+def _small_copy(video: Path) -> Path:
+    """The film in 720p, small enough for one request to Facebook."""
+    seconds = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
+                                    str(video)], capture_output=True, text=True, check=True).stdout)
+    rate = min(3000, int(FB_ONE_REQUEST * 8 * 0.95 / seconds / 1000) - 128)
+    small = video.with_name("facebook.mp4")
+    subprocess.run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", str(video), "-vf", "scale=-2:720",
+                    "-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-b:v", f"{rate}k",
+                    "-maxrate", f"{rate}k", "-bufsize", f"{2 * rate}k", "-c:a", "aac", "-b:a", "128k",
+                    "-movflags", "+faststart", str(small)], check=True, timeout=1500)
+    return small
+
+
 def facebook_video(cred: dict, video: Path, title: str, text: str) -> str:
     page, token = cred["page_id"], cred["page_token"]
+    if video.stat().st_size > FB_ONE_REQUEST:
+        video = _small_copy(video)
     if video.stat().st_size > 90_000_000:  # in one request Facebook takes up to 100 MB (413 above it)
         url = f"https://graph-video.facebook.com/{GRAPH.rsplit('/', 1)[-1]}/{page}/videos"
         st = _ok(requests.post(url, timeout=120, data={
