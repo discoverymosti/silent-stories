@@ -40,9 +40,9 @@ import requests
 
 # A typing mistake in a number setting ("55 sec", "$180", "off") must not stop every video of both channels: the number in
 # it is used, "off" is 0 where 0 means off, anything else counts as not set (the default). Plain numbers are left alone.
-_OFF_IS_0 = {"CUSTOM_SCENES", "ACTION_CLIPS", "BANK_WRITE", "PAID_BUDGET_USD", "PAID_CREDIT_USD", "VIDU_BUDGET_USD"}
+_OFF_IS_0 = {"LENGTH_TEST_SECONDS", "CUSTOM_SCENES", "ACTION_CLIPS", "BANK_WRITE", "PAID_BUDGET_USD", "PAID_CREDIT_USD", "VIDU_BUDGET_USD"}
 for _name, _kind in {"CUSTOM_SCENES": int, "MAX_FALLBACK_SCENES": int, "ACTION_CLIPS": int, "CF_FILM_BUDGET": int,
-                     "VOICE_AHEAD": int, "BANK_WRITE": int, "SHORT_SECONDS": float, "PAID_BUDGET_USD": float,
+                     "VOICE_AHEAD": int, "BANK_WRITE": int, "SHORT_SECONDS": float, "LENGTH_TEST_SECONDS": float, "PAID_BUDGET_USD": float,
                      "PAID_CREDIT_USD": float, "PAID_MIN_REVENUE_USD": float, "VIDU_BUDGET_USD": float,
                      "BANK_RESERVE_USD": float, "BANK_SHARE": float}.items():
     _typed = os.getenv(_name) or ""
@@ -1256,6 +1256,12 @@ def uploaded_ids(fmt: str) -> list[str]:
     return out
 
 
+def cut_short(item: dict) -> bool:
+    """A Short that a fault cut to about 13 seconds (16-22 December 2026): it starts again by itself so often that its
+    views say nothing about its title or its telling."""
+    return bool(re.fullmatch(r"PT1?\dS", str((item.get("contentDetails") or {}).get("duration") or "")))
+
+
 def channel_performance(limit: int = 50) -> list[tuple[str, int]]:
     """(title, views) of our recent uploads, most viewed first; [] if unavailable.
     Uses the read-only YouTube access granted when the channel was connected (1 quota unit)."""
@@ -1265,11 +1271,12 @@ def channel_performance(limit: int = 50) -> list[tuple[str, int]]:
     if not ids:
         return []
     try:
-        items = youtube_client().videos().list(part="snippet,statistics", id=",".join(ids),
+        items = youtube_client().videos().list(part="snippet,statistics,contentDetails", id=",".join(ids),
                                                maxResults=50).execute().get("items", [])
     except (SystemExit, Exception) as e:  # stats are a bonus, never a reason to fail
         print(f"  channel stats unavailable: {e}")
         return []
+    items = [i for i in items if not cut_short(i)]
     old = (datetime.now(timezone.utc) - timedelta(days=3)).strftime("%Y-%m-%dT%H:%M:%SZ")  # newer: not found yet
     rows = [(i["snippet"]["title"], int(i.get("statistics", {}).get("viewCount", 0))) for i in items
             if str(i["snippet"].get("publishedAt") or "") <= old]
@@ -1316,11 +1323,12 @@ def channel_results(limit: int = 50) -> list[dict]:
     if not ids:
         return []
     try:
-        items = youtube_client().videos().list(part="snippet,statistics", id=",".join(ids),
+        items = youtube_client().videos().list(part="snippet,statistics,contentDetails", id=",".join(ids),
                                                maxResults=50).execute().get("items", [])
     except (SystemExit, Exception) as e:  # stats are a bonus, never a reason to fail
         print(f"  channel stats unavailable: {e}")
         return []
+    items = [i for i in items if not cut_short(i)]
     now, out = datetime.now(timezone.utc), []
     for i in items:
         try:
@@ -1365,10 +1373,11 @@ def style_report() -> None:
 def watch_report() -> None:
     """What YouTube itself measured in the last 28 days, in a few log lines: where the views came from (does the Shorts
     feed show the videos at all?), how many viewers stayed after the first moment and how much of a video they saw,
-    for short and for long Shorts. The channel's connection already has the permission; the YouTube Analytics API must
-    be switched on once in Google Cloud (free, README "Paid AI later", step 1). Best effort. WATCH_REPORT=0 = off"""
-    if (os.getenv("WATCH_REPORT") or "1").strip() == "0" or not os.getenv("YT_CLIENT_ID"):
+    for short and for long Shorts. The YouTube Analytics API must be switched on once in Google Cloud (free, README
+    "Paid AI later", step 1). Once per run, best effort. WATCH_REPORT=0 = off"""
+    if (os.getenv("WATCH_REPORT") or "1").strip() == "0" or not os.getenv("YT_CLIENT_ID") or hasattr(watch_report, "done"):
         return
+    watch_report.done = True
     try:
         key, end = {"Authorization": f"Bearer {google_token()['access_token']}"}, datetime.now(timezone.utc).date()
 
@@ -1377,8 +1386,10 @@ def watch_report() -> None:
                 "ids": "channel==MINE", "startDate": str(end - timedelta(days=28)), "endDate": str(end),
                 "metrics": metrics, "sort": "-views", **more})
             if r.status_code != 200:
-                raise RuntimeError("switch on the YouTube Analytics API once in Google Cloud, it is free" if r.status_code == 403
-                                   else f"answer {r.status_code}")
+                off = "disabled" in r.text or "accessNotConfigured" in r.text
+                raise RuntimeError("switch on the YouTube Analytics API once in Google Cloud, it is free" if off else
+                                   "this channel's connection has no permission for it: run 'Connect YouTube channel' again"
+                                   if r.status_code == 403 else f"answer {r.status_code}")
             return r.json().get("rows") or []
         ways = ask("views", dimensions="insightTrafficSourceType")
         total = sum(n for _, n in ways)
@@ -1392,8 +1403,9 @@ def watch_report() -> None:
         group: dict = {}
         for i in items:
             m = re.fullmatch(r"PT(?:(\d+)M)?(?:(\d+)S)?", i.get("contentDetails", {}).get("duration", ""))
-            if m:
-                group.setdefault(int(m[1] or 0) * 60 + int(m[2] or 0) <= 45, []).append(seen[i["id"]])
+            sec = int(m[1] or 0) * 60 + int(m[2] or 0) if m else 0
+            if sec >= 20:  # not the Shorts a fault cut to 13 seconds (16-22 December 2026)
+                group.setdefault(sec <= 45, []).append(seen[i["id"]])
         for short, v in sorted(group.items()):
             views, people = sorted(x[0] for x in v), sum(x[1] for x in v)
             print(f"  watch report: {len(v)} Shorts {'up to' if short else 'over'} 45 s: middle value "
@@ -2811,6 +2823,8 @@ def package_problems(title: str, thumb: str) -> list[str]:
         out.append(f"the thumbnail repeats the title ({', '.join(shared)}); it should add new words")
     if len(_words(thumb)) > 4:
         out.append(f"the thumbnail text has {len(_words(thumb))} words; 2-4 read at feed size")
+    if COVER_WORDS.startswith("everyday Hindi") and re.search("[A-Za-z]", thumb):
+        out.append("the thumbnail text is not all in Hindi; write it in everyday Hindi, every word in Devanagari (ATM = एटीएम)")
     return out
 
 
@@ -4896,8 +4910,10 @@ def board_size(text: str, size: int, smallest: int, most: float) -> tuple[list[s
     board's width and height."""
     try:  # how wide a text is, for each unit of the size (the subtitle engine's size is the height of a whole line)
         from PIL import ImageFont
-        font, line = ImageFont.truetype(font_file(True, text), 100), 100 * line_height(font_file(True, text))
-        wide = lambda t: font.getlength(t) / line  # noqa: E731
+        fonts = [(ImageFont.truetype(f, 100), 100 * line_height(f)) for f in (font_file(True, text), font_file(True, "A"))]
+        # the Hindi font has no A-Z: the subtitle engine takes those letters from the other font, where they are wider
+        wide = lambda t: sum(fonts[x[0].isascii() and x[0].isalpha()][0].getlength(x)  # noqa: E731
+                             / fonts[x[0].isascii() and x[0].isalpha()][1] for x in re.findall("[A-Za-z]+|[^A-Za-z]+", t))
     except (ImportError, OSError, KeyError, ZeroDivisionError):
         wide = lambda t: 0.40 * sum(unicodedata.category(c) != "Mn" for c in t)  # noqa: E731
     words = text.split() or [""]
@@ -5651,6 +5667,8 @@ def make_thumbnail(sb: dict, src: Path | None, dest: Path, frame: Path | None = 
     if frame and src and src.exists() and cover_board(text, src, dest, frame):
         return
     words, lines, cur = text.split(), [], ""
+    if not text.isascii() and "devanagari" in FONT.lower():  # that font has no A-Z: such a word would be empty boxes
+        words = [w for w in words if not re.search("[A-Z]", w)] or words
     for w in words:  # wrap ~12 chars per line
         if len(cur) + len(w) + 1 > (18 if FILM else 12) and cur:
             lines.append(cur)
@@ -7171,6 +7189,8 @@ def main() -> int:
     if not (sb.get("host") or sb.get("series")):  # written ahead, before the channel had its character
         seat_host(sb, channel_host())
     sb = realify(sb)
+    if COVER_WORDS.startswith("everyday Hindi") and str(sb.get("thumbnail_text") or "").isascii():
+        polish_package(sb)  # written ahead, when the words on a cover were still English
     if not SKIP_UPLOAD:
         note_try(idea)
     if not reused:

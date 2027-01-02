@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Gives this run's Shorts their own cover picture, after YouTube has processed them.
 
-YouTube uses the cover of a Short only when it is set after the video has been processed (thumbnails.set,
-since 3 November 2026). Set right after the upload, as for a film, it is accepted, but the Short keeps a
-random middle frame. Runs after the upload has been recorded; best effort, always ends with exit code 0.
+YouTube uses the cover of a Short only when it is set after the video has been processed. Set right after the
+upload, as for a film, it is accepted, but the Short keeps an automatic middle frame. Runs after the upload has been
+recorded; best effort, always ends with exit code 0.
 """
 from __future__ import annotations
 
@@ -35,7 +35,7 @@ def main() -> int:
         from googleapiclient.http import MediaFileUpload
         yt, end = p.youtube_client(), time.monotonic() + WAIT_MIN * 60
         while True:
-            got = yt.videos().list(part="status,processingDetails", id=",".join(waiting)).execute()
+            got = yt.videos().list(part="status,processingDetails", id=",".join(waiting)).execute(num_retries=3)
             for item in got.get("items") or []:
                 vid, now = item["id"], state(item)
                 if now == "wait" or vid not in waiting:
@@ -46,7 +46,7 @@ def main() -> int:
                     continue
                 try:
                     res = yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(
-                        thumb, mimetype="image/jpeg")).execute()
+                        thumb, mimetype="image/jpeg")).execute(num_retries=3)
                     used = any("shortsAspectRatio" in x for x in res.get("items") or [])
                     print(f"{vid}: cover set" + ("" if used else " (the answer does not name a Shorts cover)"))
                 except Exception as e:  # noqa: BLE001

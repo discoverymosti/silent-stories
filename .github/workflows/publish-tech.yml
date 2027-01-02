@@ -129,7 +129,7 @@ jobs:
 
       - name: Voice model cache
         if: (inputs.bank_write || '0') == '0' && steps.due.outputs.go == 'true' && (vars.NARRATION || 'clone') == 'clone' && hashFiles('voice/sample.*', 'channels/tech/voice/sample.*') != ''
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: ~/.cache/huggingface
           key: voice-chatterbox-0.1.7-English-${{ vars.VOICE_MODEL_REV || '5bb1f6ee' }}
@@ -145,7 +145,7 @@ jobs:
         if: (inputs.bank_write || '0') == '0' && steps.due.outputs.go == 'true'
         continue-on-error: true
         timeout-minutes: 3
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v5
         with:
           path: ~/.cache/spoken
           key: spoken-tech-${{ hashFiles('voice/sample.*', 'channels/tech/voice/sample.*') }}-${{ github.run_id }}
@@ -299,7 +299,7 @@ jobs:
         if: (failure() || cancelled()) && (inputs.bank_write || '0') == '0' && steps.due.outputs.go == 'true'
         continue-on-error: true
         timeout-minutes: 3
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v5
         with:
           path: ~/.cache/spoken
           key: spoken-tech-${{ hashFiles('voice/sample.*', 'channels/tech/voice/sample.*') }}-${{ github.run_id }}-${{ github.run_attempt }}
