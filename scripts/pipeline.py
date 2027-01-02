@@ -5830,8 +5830,9 @@ in the diagram: show HOW or WHY. Besides "scenes", return:
   {{"title": TITLE, "first": NUMBER OF ITS FIRST SCENE}}. The first chapter begins with scene 1. TITLE: at most 3 words
   and 18 letters, in plain words, saying what this page is about ("The big problem", "Inside the dish"); never "Hook", "Intro",
   "Part 2", "Conclusion" or "Takeaway".
-- "cover": the number of the scene whose drawing makes the best cover picture: one big, clear thing that makes people
-  curious (a hero, orbit, signal, network, inside or compare; never words or a list).
+- "cover": the number of the scene whose drawing makes the best cover picture. Beside it stand the words "{cover}" in
+  giant letters: choose the drawing that belongs to exactly these words, one big, clear thing that makes people curious (a
+  hero, orbit, signal, network, inside or compare; never words or a list).
 """
 
 
@@ -5866,7 +5867,7 @@ def plan_diagrams(sb: dict, book: dict | None = None) -> list[dict] | None:
         answer='{"scenes": [spec, spec, ...], "icons": [ICON, ...], "chapters": [{"title": ..., "first": ...}, ...], "cover": NUMBER}'
         if book is not None else '{"scenes": [spec, spec, ...]}',
         kind="a tech explainer channel" if TECH else "a channel of short narrated stories and facts",
-        story_rules=BOOK_RULES.format(n=len(scenes)) if book is not None else
+        story_rules=BOOK_RULES.format(n=len(scenes), cover=str(sb.get("thumbnail_text") or "").strip() or sb.get("title", "")) if book is not None else
         "" if TECH or sb.get("genre") in ("explainer", "fact") else DIAGRAM_STORY_RULES,
         language="English only" if NARRATION_LANGUAGE.lower() == "english" else
         f"Every word on screen is in {NARRATION_LANGUAGE}, in its own script, exactly as the narration spells it",
@@ -5966,7 +5967,8 @@ RULES FOR THE CODE
 - Animate the whole time: things enter in the first {enter} seconds (never an empty screen after 0.4 s), the
   main action plays through the middle, and something still moves gently at the end (use T for idle motion).
 - Big and bold for a phone: text at least 40 px, lines at least 4 px, the drawing fills most of the area.
-- At most 3 short labels (1-3 words each), no sentences. Text must not overlap other text or run off screen.
+- At most 3 short labels (1-3 words each), no sentences. Text must not overlap other text or run off screen: a letter is
+  about 0.57 x its size wide, a capital 0.7 x (a word of 5 letters at size 80: 230 px).
 - Every number, year, unit and name on screen must be said in the narration of the video. English only.
 - Not allowed (the code is refused): while / do loops, new, this, window, document, Math.random, Date, timers,
   network, template strings (backticks), images, reading pixels. Use for loops with a fixed count (under 400
@@ -6027,7 +6029,8 @@ def _spoken_numbers(text: str) -> set[str]:
                                         "fifteen sixteen seventeen eighteen nineteen".split())}
     small.update({w: 10 * n for n, w in enumerate("twenty thirty forty fifty sixty seventy eighty ninety".split(), 2)})
     big = {"hundred": 100, "thousand": 1000, "million": 10 ** 6, "billion": 10 ** 9, "trillion": 10 ** 12}
-    words = re.findall(r"[a-z]+|[^a-z\s-]", text.lower().replace("a dozen", "twelve").replace("half a ", "zero point five "))
+    low = re.sub(r"\ban? (\w+) and a half\b", r"one point five \1", text.lower()).replace(" and a half", " point five")  # "an hour and a half"
+    words = re.findall(r"[a-z]+|[^a-z\s-]", re.sub(r"\bhalf an? ", "zero point five ", low.replace("a dozen", "twelve")))
     found, below100 = set(), {}
     for i in range(len(words)):  # start at every word, and keep every value on the way
         total = part = 0
@@ -6055,11 +6058,11 @@ def _spoken_numbers(text: str) -> set[str]:
             found.add(f"{total + part}.{dec}" if dec else str(total + part))
             if dec is None and not total and 10 <= part < 100:
                 below100[i, j] = part
+    for say, n in (("(?<!and a )half(?! an? )", "50 0.5"), ("half an hour", "30"), ("(?:a|one)[ -]quarter", "25"), ("three[ -]quarters", "75"), ("(?:a|one)[ -]third", "33"),
+                   ("two[ -]thirds", "67 66"), ("(?:twice|doubled?|doubles)", "2"), ("(?:tripled?|triples)", "3")):
+        if re.search(rf"\b{say}\b(?!-)", text.lower()):
+            found |= set(n.split())  # "half the pixels" may be drawn as 50 %, "twice as fast" as 2x
     found |= {f"{a}{b}" for (_, e), a in below100.items() for (st, _), b in below100.items() if e == st}  # "nineteen seventy-three"
-    for said_so, same in ((r"half", "50 0.5"), (r"(?:a|one) third", "33"), (r"two[ -]thirds", "66 67"), (r"(?:a|one) quarter", "25"),
-                          (r"three[ -]quarters", "75"), (r"twice|doubles?|doubled", "2"), (r"tripled?|triples", "3")):
-        if re.search(rf"\b(?:{said_so})\b", text.lower()):  # "half the pixels" may be drawn as a ring of 50 %
-            found |= set(same.split())
     return found
 
 
@@ -6106,6 +6109,9 @@ def custom_scenes(sb: dict, plan: list[dict], lengths: list[float], top: int, se
                    "The background is dark: draw in A, B, INK and DIM, never in dark colours."),
             scenes="\n".join(f"{i}. {L:.1f} s | {p['type']} | {s.get('narration') or s.get('caption') or ''}"
                              for i, (s, p, L) in enumerate(zip(scenes, plan, lengths), 1)))
+        if FILM:  # on the notebook's sheet, which is shown at 0.8 of its size in a 1920 wide picture
+            brief = brief.replace("Everything below z.bottom belongs to the captions.", "The sheet of paper ends there: whatever is outside is cut off.").replace(
+                "text at least 40 px, lines at least 4 px", "text at least 56 px, lines at least 5 px")
         good: dict[int, dict] = {}
         ideas: dict[int, str] = {}
         prompt = brief
@@ -6325,7 +6331,17 @@ def book_film(sb: dict, work: Path, lengths: list[float], report: dict) -> Path 
             good = [i for i, s in enumerate(film["scenes"]) if (s["spec"].get("fallback") or s["spec"])["type"] in ("hero", "orbit", "network", "inside", "signal", "compare")]
             if not 0 <= chosen < len(scenes):
                 chosen = good[0] if good else 0
-            studio.cover(str(sb.get("thumbnail_text") or "").strip() or sb["title"], chosen, work / "thumbnail.jpg")
+            for i in [chosen] + [x for x in good if x != chosen]:
+                art = film["scenes"][i]["spec"]
+                try:
+                    if art.get("fallback"):  # the drawing that was chosen: one moment of the animation that took its place may be half-way through a movement
+                        studio.swap(i, art["fallback"])
+                    studio.cover(str(sb.get("thumbnail_text") or "").strip() or sb["title"], i, work / "thumbnail.jpg")
+                    break
+                except Exception as e:  # noqa: BLE001 - a finished film is never thrown away for its cover
+                    print(f"  notebook: no cover with scene {i + 1} ({str(e)[:100]})")
+            else:
+                ff("-ss", "1", "-i", str(parts[0]), "-frames:v", "1", "-q:v", "3", str(work / "thumbnail.jpg"))  # the closed notebook
         listing, whole = work / "book.txt", work / "book.mp4"
         listing.write_text("".join(f"file '{p.resolve().as_posix()}'\n" for p in parts), encoding="utf-8")
         ff("-f", "concat", "-safe", "0", "-i", str(listing), "-c", "copy", str(whole))

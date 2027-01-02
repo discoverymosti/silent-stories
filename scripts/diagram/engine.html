@@ -22,7 +22,7 @@ let INK = '#eef3ff', DIM = '#93a0c4', RED = '#ff5d6c', GREEN = '#52e08a';
 const NOTE_PALETTES = [
   { A: '#1f4fd8', B: '#e8590c' }, { A: '#0b7a75', B: '#d9480f' }, { A: '#5f3dc4', B: '#e67700' }, { A: '#1864ab', B: '#c2255c' },
 ].map(c => ({ ...c, bg: ['#f7f2e6', '#ede5d2'], panel: '#fffdf7', line: '#8f8263', node: '#fffaf0' }));
-let NOTE = false, NOW = 0, HILITE = '#3a2f14', HOST = false;
+let NOTE = false, NOW = 0, HILITE = '#3a2f14', HOST = false, FINE = 1;   // FINE: how much larger the small print is (only in the notebook film, where the drawings are shown smaller)
 // hand-drawn wobble: a small offset that changes about six times a second ("boiling" lines)
 const wob = (seed, amp = 3) => NOTE ? (rnd(seed * 1.37 + Math.floor(NOW * 6) * 7.13) - 0.5) * 2 * amp : 0;
 function roughLine(x1, y1, x2, y2) {            // the current path gets a line from 1 to 2, slightly uneven in the notebook look
@@ -81,9 +81,10 @@ async function prepare(spec) {
 // one frame). It gets the canvas and the helpers of this page and nothing else: the page's own objects are
 // hidden from it, and render.py refuses code that names them before it ever arrives here.
 const HIDDEN = ['window', 'document', 'globalThis', 'self', 'fetch', 'XMLHttpRequest', 'WebSocket', 'navigator', 'location', 'Function', 'Image', 'Worker', 'setTimeout', 'setInterval', 'requestAnimationFrame', 'localStorage', 'c', 'IMG', 'ICONS', 'TINTS', 'SCENES', 'CUSTOM', 'setup', 'prepare', 'draw', 'frame',
-  'BK', 'LAYER', 'FLIPS', 'layer', 'bookSetup', 'bookOpen', 'bookPrepare', 'bookFrame', 'bookShot', 'bookSpec', 'bookCover'];
+  'BK', 'LAYER', 'FLIPS', 'layer', 'fresh', 'bookSetup', 'bookOpen', 'bookPrepare', 'bookSheet', 'bookFrame', 'bookShot', 'bookSpec', 'bookCover'];
 const GIVEN = () => ({ text, pill, icon, node, dot, line, rings, mark, glow, rrect, clamp, lerp, ease, out, back, seg, rnd, when, INK, DIM, RED, GREEN, W, H });
 let CUSTOM = { code: null, fn: null }, DIRTY = false;
+function fresh() { g = c.getContext('2d'); if (DIRTY) { delete g.save; delete g.restore; g.reset(); DIRTY = false; } }   // before every picture: whatever custom code left behind (a clip, a dash, also when it was stopped from outside) is gone
 function compileCustom(spec) {
   if (CUSTOM.code === spec.code) return; CUSTOM = { code: spec.code, fn: null };
   try { CUSTOM.fn = new Function('g', 'u', 'd', 'T', 'z', 'A', 'B', 'P', ...Object.keys(GIVEN()), ...HIDDEN, '"use strict";\n{\n' + S(spec.code) + '\n}'); }   // (in a block of its own: a variable named c or H is the scene's business)
@@ -107,7 +108,7 @@ function label(s, x, y, size, color = INK, align = 'center', alpha = 1, maxW = 4
     if (t > fs + 1 || (rows.length > 1 && t >= fs - 1 && wide < best - 2)) { fs = t; rows = two; best = wide; }
   }
   g.font = `700 ${fs}px ${F}`; g.textAlign = align; g.textBaseline = 'middle'; g.lineJoin = 'round'; g.globalAlpha *= clamp(alpha);
-  rows.forEach((r, i) => { const yy = y + (below ? i : i - (rows.length - 1) / 2) * fs * 1.15; if (halo) { g.strokeStyle = P.bg[0]; g.lineWidth = 16; g.strokeText(r, x, yy); } g.fillStyle = color; g.fillText(r, x, yy); }); g.restore();
+  const at = i => y + (below ? i : i - (rows.length - 1) / 2) * fs * 1.15; if (halo) { g.strokeStyle = P.bg[0]; g.lineWidth = 16; rows.forEach((r, i) => g.strokeText(r, x, at(i))); } g.fillStyle = color; rows.forEach((r, i) => g.fillText(r, x, at(i))); g.restore();
 }
 function rrect(x, y, w, h, r) { g.beginPath(); g.roundRect(x, y, w, h, r); }
 function pill(s, x, y, size, color, k = 1, maxW = 900) {            // k: 0..1 pop-in
@@ -279,12 +280,12 @@ const SCENES = {
   equation(s, u, d, T, z) {
     const a = s.a || {}, b = s.b || {}, r = s.result || {}, t1 = 0.25, t2 = Math.max(0.9, d * 0.25), t3 = Math.max(1.7, d * 0.5), y = z.cy - 280;
     const k1 = out(seg(u, t1, t1 + 0.4)), k2 = out(seg(u, t2, t2 + 0.4)), k3 = seg(u, t3, t3 + 0.5);
-    text(a.value, 540, y + 30 * (1 - k1), 104, tint(S(a.value) + ' ' + S(a.label), B), 700, 'center', k1, 940); text(a.label, 540, y + 82, 40, DIM, 400, 'center', k1, 900);
+    text(a.value, 540, y + 30 * (1 - k1), 104, tint(S(a.value) + ' ' + S(a.label), B), 700, 'center', k1, 940); text(a.label, 540, y + 82, 40 * FINE, DIM, 400, 'center', k1, 900);
     text(S(s.op || '×'), 540, y + 180, 84, INK, 700, 'center', k2);
-    text(b.value, 540, y + 290 + 30 * (1 - k2), 104, tint(S(b.value) + ' ' + S(b.label), A), 700, 'center', k2, 940); text(b.label, 540, y + 372, 40, DIM, 400, 'center', k2, 900);
+    text(b.value, 540, y + 290 + 30 * (1 - k2), 104, tint(S(b.value) + ' ' + S(b.label), A), 700, 'center', k2, 940); text(b.label, 540, y + 372, 40 * FINE, DIM, 400, 'center', k2, 900);
     text('=', 540, y + 470, 84, INK, 700, 'center', out(k3));
     g.save(); g.translate(540, y + 600); const sc = 0.75 + 0.25 * back(k3); g.scale(sc, sc); glow(INK, 26 * k3); text(r.value, 0, 0, 136, tint(r.value, INK), 700, 'center', k3, 960); g.restore();
-    text(r.label, 540, y + 700, 44, DIM, 400, 'center', k3, 900);
+    text(r.label, 540, y + 700, 44 * FINE, DIM, 400, 'center', k3, 900);
   },
   // 2-4 points, each with its own icon, arriving one at a time
   list(s, u, d, T, z) {
@@ -309,7 +310,7 @@ const SCENES = {
       g.save(); g.globalAlpha *= clamp(k * 2) * (hi >= 0 && !isHi ? 1 - 0.5 * hk : 1); g.translate(0, -60 * (1 - out(k)));
       g.beginPath(); g.moveTo(cx - hw, y); g.lineTo(cx, y + hh); g.lineTo(cx + hw, y); g.lineTo(cx + hw, y + 26); g.lineTo(cx, y + hh + 26); g.lineTo(cx - hw, y + 26); g.closePath(); g.fillStyle = P.bg[1]; g.fill(); g.lineWidth = 4; g.strokeStyle = col; g.stroke();
       const own = tint(Ls[i], ''); if (isHi) glow(own || B, 40 * hk); g.beginPath(); g.moveTo(cx - hw, y); g.lineTo(cx, y - hh); g.lineTo(cx + hw, y); g.lineTo(cx, y + hh); g.closePath(); g.fillStyle = isHi && hk > 0 && !own ? HILITE : P.node; g.fill(); if (own) { g.save(); g.shadowColor = 'transparent'; g.fillStyle = own + '40'; g.fill(); g.restore(); } g.strokeStyle = col; g.lineWidth = 5; g.stroke(); g.shadowBlur = 0;
-      line(cx + hw + 10, y, cx + hw + 50, y, col, 4, open); label(Ls[i], cx + hw + 64, y, 54, isHi && hk > 0 ? col : INK, 'left', open * k, 1050 - (cx + hw + 64)); g.restore(); }
+      line(cx + hw + 10, y, cx + hw + 50, y, col, 4, open); label(Ls[i], cx + hw + 64, y, 54, isHi && hk > 0 ? col : INK, 'left', open * k, (z.right || 1050) - (cx + hw + 64)); g.restore(); }
   },
   // a hub with 3-6 things around it and traffic on the links
   network(s, u, d, T, z) {
@@ -317,7 +318,7 @@ const SCENES = {
     const pos = N.map((_, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / n + (n % 2 ? 0 : Math.PI / n); return { x: 540 + Math.cos(a) * rx, y: cy + Math.sin(a) * ry }; });
     N.forEach((nd, i) => { const t0 = when(i, n, d, 0.5), p = out(seg(u, t0, t0 + 0.5)), q = pos[i]; line(540, cy, q.x, q.y, P.line, 5, p);
       if (p >= 1) { const inward = dir === 'in' || (dir === 'both' && i % 2), ph = (T * 0.6 + i * 0.37) % 1, f = inward ? 1 - ph : ph; dot(lerp(540, q.x, f), lerp(cy, q.y, f), 12, inward ? B : A, Math.sin(ph * Math.PI)); } });
-    N.forEach((nd, i) => { const t0 = when(i, n, d, 0.5), k = seg(u, t0 + 0.2, t0 + 0.6), q = pos[i]; node(nd.icon, q.x, q.y, 76, tint(nd.label, A), k); label(nd.label, q.x, q.y + 108, 40, INK, 'center', k, 250, true, true); });
+    N.forEach((nd, i) => { const t0 = when(i, n, d, 0.5), k = seg(u, t0 + 0.2, t0 + 0.6), q = pos[i]; node(nd.icon, q.x, q.y, 76, tint(nd.label, A), k); label(nd.label, q.x, q.y + 108, 40 * FINE, INK, 'center', k, 250, true, true); });
     const own = tint(C.label, B); rings(540, cy, T, own, 2, 130, 210, 0.4 * seg(u, 0.3, 0.8)); node(C.icon, 540, cy, 130, own, seg(u, 0.15, 0.6), 0.6); label(C.label, 540, cy + 172, 44, own, 'center', seg(u, 0.4, 0.8), 330, true, true);
   },
   // small things circling a big one
@@ -336,12 +337,12 @@ const SCENES = {
     line(x, y0 - 40, x, y1 + 40, P.line, 8, 1); line(x, y0 - 40, x, y1 + 40, A, 8, p);
     Ps.forEach((pt, i) => { const f = n > 1 ? i / (n - 1) : 0.5, y = lerp(y0, y1, f), reach = (y - (y0 - 40)) / (y1 - y0 + 80), k = seg(p, reach - 0.06, reach + 0.04), last = i === n - 1;
       dot(x, y, 22 * back(k), last ? B : A, k); if (k > 0) rings(x, y, T + i, last ? B : A, 1, 22, 60, 0.5 * k);
-      text(pt.when, x + 80 + 40 * (1 - out(k)), y - 30, 70, last ? B : A, 700, 'left', k, 720); text(pt.label, x + 80 + 40 * (1 - out(k)), y + 44, 44, INK, 400, 'left', k, 740); });
+      text(pt.when, x + 80 + 40 * (1 - out(k)), y - 30, 70, last ? B : A, 700, 'left', k, 720); text(pt.label, x + 80 + 40 * (1 - out(k)), y + 44 * FINE, 44 * FINE, INK, 400, 'left', k, 740); });
   },
   // 1-3 short lines of big type
   words(s, u, d, T, z) {
-    const Ls = (s.lines || []).slice(0, 3).map(x => S(x).toUpperCase()), n = Ls.length, acc = Number.isInteger(s.accent) ? s.accent : n - 1, gap = 175, y0 = Math.max(z.cy - 40 - gap * (n - 1) / 2, s.icon && z.top > 330 ? z.top + 330 : 0);   // under a banner the icon stays clear of its label
-    Ls.forEach((l, i) => { const t0 = 0.2 + i * (s.first ? 0.15 : Math.min(0.7, Math.max(0.3, d * 0.2))), k = seg(u, t0, t0 + 0.35), y = y0 + i * gap, col = i === acc ? tint(l, B) : INK;
+    const Ls = (s.lines || []).slice(0, 3).map(x => S(x).toUpperCase()), n = Ls.length, acc = Number.isInteger(s.accent) ? s.accent : n - 1, gap = 175, air = acc >= 0 && acc < n - 1 ? 26 : 0, y0 = Math.max(z.cy - 40 - (gap * (n - 1) + air) / 2, s.icon && z.top > 330 ? z.top + 330 : 0);   // under a banner the icon stays clear of its label
+    Ls.forEach((l, i) => { const t0 = 0.2 + i * (s.first ? 0.15 : Math.min(0.7, Math.max(0.3, d * 0.2))), k = seg(u, t0, t0 + 0.35), y = y0 + i * gap + (i > acc ? air : 0), col = i === acc ? tint(l, B) : INK;
       g.save(); g.translate(540, y); const sc = 0.6 + 0.4 * back(k); g.scale(sc, sc); if (i === acc) glow(B, 24 * k); const size = text(l, 0, 0, 150, col, 700, 'center', k * 1.5, 930); g.restore();
       if (i === acc) { g.font = `700 ${size}px ${F}`; const w = Math.min(930, g.measureText(l).width) * out(seg(u, t0 + 0.3, t0 + 0.8)); g.fillStyle = A; rrect(540 - w / 2, y + size * 0.62, w, 10, 5); g.fill(); } });
     if (s.icon) node(s.icon, 540, y0 - 250, 100, A, seg(u, 0.1, 0.55), 0.4);
@@ -357,15 +358,16 @@ const SCENES = {
   // one thing opened up into its 2-4 parts
   inside(s, u, d, T, z) {
     const O = s.outer || {}, I = (s.inner || []).slice(0, 4), n = I.length, y0 = z.top + 150, y1 = z.cy + 220, xs = I.map((_, i) => 540 + (i - (n - 1) / 2) * (n === 2 ? 430 : Math.min(300, 880 / Math.max(1, n)))), r = n > 3 ? 84 : 100;
-    I.forEach((it, i) => { const t0 = when(i, n, d, 0.7), p = out(seg(u, t0, t0 + 0.45)); g.save(); g.strokeStyle = P.line; g.lineWidth = 5; g.beginPath(); g.moveTo(540, y0 + 130); g.bezierCurveTo(540, lerp(y0 + 130, y1, 0.5), xs[i], lerp(y0 + 130, y1, 0.4), lerp(540, xs[i], p), lerp(y0 + 130, y1 - r, p)); g.globalAlpha *= clamp(p * 3); g.stroke(); g.restore(); });
+    I.forEach((it, i) => { const t0 = when(i, n, d, 0.7), p = out(seg(u, t0, t0 + 0.45)); g.save(); g.strokeStyle = P.line; g.lineWidth = 5; g.beginPath(); g.moveTo(540, y0 + 130); g.bezierCurveTo(540, lerp(y0 + 130, y1, 0.5 * p), lerp(540, xs[i], p), lerp(y0 + 130, y1, 0.4 * p), lerp(540, xs[i], p), lerp(y0 + 130, y1 - r, p)); g.globalAlpha *= clamp(p * 3); g.stroke(); g.restore(); });
     node(O.icon, 540, y0, 130, tint(O.label, B), seg(u, 0.15, 0.6), 0.5); label(O.label, 540 + 166, y0, 52, tint(O.label, B), 'left', seg(u, 0.4, 0.8), 330);
-    I.forEach((it, i) => { const t0 = when(i, n, d, 0.7), k = seg(u, t0 + 0.25, t0 + 0.65); node(it.icon, xs[i], y1, r, tint(it.label, A), k, 0.3); label(it.label, xs[i], y1 + r + 52, 44, INK, 'center', k, n === 2 ? 400 : Math.min(290, 860 / n), true); });
+    I.forEach((it, i) => { const t0 = when(i, n, d, 0.7), k = seg(u, t0 + 0.25, t0 + 0.65); node(it.icon, xs[i], y1, r, tint(it.label, A), k, 0.3); label(it.label, xs[i], y1 + r + 52, 44 * FINE, INK, 'center', k, n === 2 ? 400 : Math.min(290, 860 / n - (FINE > 1 ? 18 : 0)), true); });
   },
   // drawing code written for this one video (see compileCustom)
   custom(s, u, d, T, z) {
     if (!CUSTOM.fn || CUSTOM.code !== s.code) return;
     DIRTY = true;   // also when the code is stopped from outside, where no finally runs
-    g.save(); try { CUSTOM.fn(g, u, d, T, { top: z.top, bottom: z.bottom, cy: z.cy }, A, B, { ...P, bg: [...P.bg] }, ...Object.values(GIVEN())); } finally { g.restore(); }
+    g.save(); const me = g, save = g.save, restore = g.restore; let open = 0; me.save = () => { open++; save.call(me); }; me.restore = () => { if (open > 0) { open--; restore.call(me); } };   // one g.restore() too few or too many in the code moves nothing else in the picture
+    try { CUSTOM.fn(g, u, d, T, { top: z.top, bottom: z.bottom, cy: z.cy }, A, B, { ...P, bg: [...P.bg] }, ...Object.values(GIVEN())); } finally { delete me.save; delete me.restore; for (; open > 0; open--) me.restore(); me.restore(); }
   },
   // many of the same thing; one can stand out
   grid(s, u, d, T, z) {
@@ -381,8 +383,7 @@ const TIGHT = ['flow', 'signal', 'network', 'orbit', 'equation', 'inside', 'grid
 
 // u: seconds into the scene; d: its length; t0: where the scene starts in the video; top: first free pixel row
 function draw(spec, u, d, t0, top, fadeAt, bottom) {   // bottom: only for a thumbnail, which has no captions to leave room for
-  if (DIRTY) { g.reset(); DIRTY = false; }   // whatever custom code left behind (a clip, a dash) is gone
-  if (spec.first && d > 1.5) u = 1 + u * (d - 1) / d;   // the first scene starts one second in: YouTube shows the very first picture while the Short loads
+  fresh(); if (spec.first && d > 1.5) u = 1 + u * (d - 1) / d;   // the first scene starts one second in: YouTube shows the very first picture while the Short loads
   g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.shadowBlur = 0; const T = (t0 || 0) + u; NOW = T; background(T);
   const zoneTop = (top || 330) + (spec.title ? 150 : 0);
   // a banner on top leaves 770 of the usual 980 pixels: diagrams that need the height are laid out in the usual room and

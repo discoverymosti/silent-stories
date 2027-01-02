@@ -6,7 +6,7 @@
 // closed notebook and ends with everything ticked off on one page.
 //
 // render.py loads this after engine.html: bookSetup(fonts) once, bookOpen(film) once, then for each part of the film
-// bookPrepare(n) and bookFrame(t): any moment t of the film can be drawn on its own.
+// bookPrepare(n), bookSheet(i) for each scene it names, and bookFrame(t): any moment t of the film can be drawn on its own.
 // film: {title, kicker, channel, ending, start, end, total, pages: [{heading, scenes: [i, ...]}],
 //        scenes: [{spec, at, sec, note, icon}]}   (all times in seconds of the film)
 const BW = 1920, BH = 1080, SPINE = 960, PAGE = { y: 76, w: 886, h: 974 }, LX = 66, RX = 968, SHARP = 1.34;
@@ -17,7 +17,7 @@ let BK = null, LAYER = {};
 
 async function bookSetup(o) {
   for (const [name, url] of [['Hand', o.hand], ['Marker', o.marker]]) { const f = new FontFace(name, `url("${url}")`); await f.load(); document.fonts.add(f); }
-  F = MARKER; c.width = BW; c.height = BH; return true;
+  F = MARKER; FINE = 1.25; P = { ...P, bg: ['#fefbf3', P.bg[1]] }; c.width = BW; c.height = BH; return true;
 }
 function layer(w, h, k, paint) {                // a picture drawn once and used in many frames
   const cv = document.createElement('canvas'); cv.width = Math.ceil(w * k); cv.height = Math.ceil(h * k);
@@ -78,9 +78,9 @@ function coverFront() {                          // the closed notebook: dark cl
   g.save(); g.translate(430, 790); g.rotate(-0.07); g.fillStyle = '#ffffff'; g.beginPath(); g.arc(0, 0, 148, 0, 7); g.fill(); g.fillStyle = '#ffe3b8'; g.beginPath(); g.arc(0, 0, 134, 0, 7); g.fill(); bitAt(0, 8, 1.35, 'happy', true, 0.35); g.restore();   // a sticker of Bit
 }
 function fitRows(s, font, size, maxW, most, maxH = 1e9) {   // the largest letters with which a text fits into `most` rows
-  const words = S(s).split(/\s+/); let rows = [];
-  for (; size > 22; size -= 2) { hand(size, font); rows = ['']; for (const w of words) { const t = (rows[rows.length - 1] + ' ' + w).trim(); if (g.measureText(t).width > maxW && rows[rows.length - 1]) rows.push(w); else rows[rows.length - 1] = t; }
-    if (rows.length <= most && rows.length * size * 1.14 <= maxH && rows.every(r => g.measureText(r).width <= maxW)) break; }
+  const words = S(s).split(/\s+/), wide = r => g.measureText(r).width, set = lim => { const rows = ['']; for (const w of words) { const t = (rows[rows.length - 1] + ' ' + w).trim(); if (wide(t) > lim && rows[rows.length - 1]) rows.push(w); else rows[rows.length - 1] = t; } return rows; }; let rows = [];
+  for (; size > 22; size -= 2) { hand(size, font); rows = set(maxW); if (rows.length <= most && rows.length * size * 1.14 <= maxH && rows.every(r => wide(r) <= maxW)) break; }
+  for (let lim = maxW - 12; rows.length > 1 && lim > maxW * 0.4; lim -= 12) { const t = set(lim); if (t.length > rows.length || t.some(r => wide(r) > lim)) break; rows = t; }   // rows of about the same length: never one word alone
   return { size, rows };
 }
 function evenRows(s, font, size, maxW, most, maxH) {   // the same with rows of about equal length: slightly smaller letters are better than one word alone in a row
@@ -106,12 +106,14 @@ async function bookOpen(film) {
   LAYER.wire = layer(BW, BH, SHARP, wire); LAYER.sheet = layer(SHEET.w + 2 * PAD, SHEET.h + 2 * PAD, SHARP, graphSheet); LAYER.cover = layer(PAGE.w, PAGE.h, SHARP, coverFront);
   BK.pages.forEach(layNotes); camera(); return true;
 }
+const UNIT = /^(percent|miles?|km|minutes?|hours?|seconds?|days?|years?|million|billion|thousand|watts?|volts?|amps?|hertz|bits?|bytes?|channels?|times|degrees?|meters?|GB|MB|TB|GHz|MHz|nm|mm|cm)\b/i;
+const NUMBER = /^(one-(third|quarter|half)|(half|twice|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|(twen|thir|for|fif|six|seven|eigh|nine)ty|dozens?|hundreds?|thousands?|millions?|billions?|trillions?)(-(one|two|three|four|five|six|seven|eight|nine|half|thirds|quarters))?|thirds|quarters)[.,;:!?]*$/i;
 function words(s) {                              // a note as words with their look: a label ("Myth:") in colour, numbers marked
   const t = S(s).trim(), m = t.match(/^([^:]{2,22}):\s+(.+)$/), k = kindOf(t), col = k === 'myth' ? RED : k === 'truth' ? GREEN : tint(m && m[1], A), out = [];
   if (m) m[1].split(/\s+/).forEach((w, i, a) => out.push({ t: w + (i === a.length - 1 ? ':' : ''), font: MARKER, col, big: 0.86 }));
-  const rest = (m ? m[2] : t).split(/\s+/); rest.forEach((w, i) => { const num = /\d/.test(w), unit = i > 0 && /\d/.test(rest[i - 1]) && /^(percent|miles?|km|minutes?|hours?|seconds?|days?|years?|million|billion|thousand|watts?|volts?|amps?|hertz|bits?|bytes?|channels?|times|degrees?|meters?|GB|MB|TB|GHz|MHz|nm|mm|cm)\b/i.test(w); out.push({ t: w, font: HAND, col: INK, mark: num || unit, big: 1 }); });
-  const said = w => /^(one-(third|quarter|half)|(half|thirds?|quarters?|twice|double|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|(twen|thir|for|fif|six|seven|eigh|nine)ty|dozens?|hundreds?|thousands?|millions?|billions?|trillions?)(-(one|two|three|four|five|six|seven|eight|nine|half|thirds|quarters))?)[.,;:!?]*$/i.test(w.t), some = out.some(said);   // numbers written as words are marked as well
-  out.forEach((w, i) => { if (w.font === HAND && (said(w) || (some && /^one[.,;:!?]*$/i.test(w.t)) || (i && /^of$/i.test(w.t) && said(out[i - 1]) && out[i + 1] && said(out[i + 1])))) w.mark = true; });
+  const W = (m ? m[2] : t).split(/\s+/), said = w => NUMBER.test(w), some = W.some(said);   // (numbers written as words too: "half", "two of three"; "a third of", but not "the third layer")
+  const num = W.map((w, i) => /\d/.test(w) || said(w) || (/^(third|quarter)$/i.test(w) && /^of$/i.test(S(W[i + 1]))) || (some && /^one[.,;:!?]*$/i.test(w)));
+  W.forEach((w, i) => out.push({ t: w, font: HAND, col: INK, big: 1, mark: num[i] || (num[i - 1] && (UNIT.test(w) || (/^of$/i.test(w) && !!num[i + 1]))) }));
   return out;
 }
 function layNotes(p) {                           // where every word of a page's notes stands
@@ -135,18 +137,19 @@ function look(t) {
 }
 // a scene's diagram in the coordinates of engine.html: the usual 1080 x 980 area (y 330 to 1310) fills the sheet
 function diagram(s, t) {
-  const lag = s.nth ? 0.3 : 0.5, d = Math.max(1, s.sec - lag), u = clamp(t - s.at - lag, 0, d), type = s.spec.type, badge = type === 'words' && s.spec.icon, z = { top: badge ? 330 : 352, bottom: 1290, cy: 821 }; if (t < s.at + lag) return;
-  const beat = s.close && s.write && type !== 'custom' ? Math.min(d, Math.max(2.8, 2 * (s.write - s.at - lag - 1.55))) : d;   // a close-up: everything is drawn before the camera goes back
-  g.save(); g.beginPath(); g.rect(0, 330, 1080, 980); g.clip(); const grid = type === 'grid', zoom = (1 + 0.02 * clamp(u / d)) * (grid ? 0.87 : 1); g.translate(540, grid ? 792 : badge ? 982 : 820);   // (words below an icon: both together stand in the middle)
-  g.scale(zoom, zoom); g.translate(-540, -820);
+  const lag = s.nth ? 0.3 : 0.5, d = Math.max(1, s.sec - lag), u = clamp(t - s.at - lag, 0, d), type = s.spec.type, own = type === 'custom', badge = type === 'words' && s.spec.icon, z = { top: badge ? 330 : 352, bottom: 1290, cy: type === 'layers' ? 809 : 821, right: 1020 }; if (t < s.at + lag) return;
+  const beat = s.close && s.write && !own ? Math.min(d, Math.max(2.8, 2 * (s.write - s.at - lag - 1.55))) : d;   // a close-up: everything is drawn before the camera goes back
+  g.save(); g.beginPath(); g.rect(0, 330, 1080, 980); g.clip(); const grid = type === 'grid', zoom = (1 + 0.02 * clamp(u / d)) * (grid ? 0.87 : own ? 0.95 : 1); g.translate(540, grid ? 792 : badge ? 982 : 820);   // (words below an icon: both together stand in the middle)
+  g.scale(zoom, zoom); g.translate(-540, own ? -831 : -820);
   try { (SCENES[type] || SCENES.words)(s.spec, u, beat, t, z); } catch (e) { console.log('scene error: ' + e); } g.restore();
 }
-async function bookPrepare(n) {                  // the sheets that lie below this part's own sheet, as they looked at their end
-  const need = new Set(), s = BK.scenes[n]; if (s && s.nth) need.add(BK.pages[s.page].scenes[s.nth - 1]);
+async function bookPrepare(n) {                  // which finished sheets this part needs: what lies below its own sheet, and (last) its own
+  const need = new Set(), s = BK.scenes[n]; if (s && s.nth) need.add(BK.pages[s.page].scenes[s.nth - 1]); if (s && !s.nth && n > 0) need.add(n - 1);
   if (s) need.add(n); else if (n >= BK.scenes.length) need.add(BK.scenes.length - 1);
-  if (s && !s.nth && n > 0) need.add(n - 1);
-  BK.sheets = {}; for (const i of need) { const q = BK.scenes[i]; await prepare(q.spec); NOW = q.next; BK.sheets[i] = layer(1080, 980, SHARP * SHEET.k, () => { g.translate(0, -330); diagram(q, q.next); }); }
-  DIRTY = false; if (s) await prepare(s.spec); return true;
+  BK.sheets = {}; for (const i of need) await prepare(BK.scenes[i].spec); return [...need];
+}
+function bookSheet(i) {                          // one of them, as it looks at its end
+  const q = BK.scenes[i]; fresh(); if (q.spec.type === 'custom') compileCustom(q.spec); NOW = q.next; BK.sheets[i] = layer(1080, 980, SHARP * SHEET.k, () => { g.translate(0, -330); diagram(q, q.next); }); return true;
 }
 function sheet(i, t) {                           // a taped sheet with its diagram; the newest one slides in
   const s = BK.scenes[i], from = s.at + (s.nth ? -0.05 : POST - 0.04), p = out(seg(t, from, from + 0.5)); if (p <= 0) return;
@@ -180,15 +183,16 @@ function rightPage(p, t) {
     if (t < s.done + 0.45 && tip) { const away = ease(seg(t, s.done, s.done + 0.45)); pencil(tip[0] + 260 * away, tip[1] + (away ? 120 * away : Math.sin(t * 31) * 5), 1 - away); }
   }
   const at = BK.scenes.findIndex(s => t >= s.at && t < s.next), s = BK.scenes[at]; if (HOST && s && s.page === p) reader(s, t, at);
-  hand(30); g.fillStyle = DIM; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(BK.channel, RX + 62, PAGE.y + PAGE.h - 26);
+  hand(30); g.globalAlpha = opened(t); g.fillStyle = DIM; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(BK.channel, RX + 62, PAGE.y + PAGE.h - 26); g.globalAlpha = 1;
 }
+const opened = t => out(seg(t, BK.start + OPEN[1], BK.start + OPEN[1] + 0.45));   // 0..1 just after the notebook lies open
 function pencil(x, y, alpha) {
   if (alpha <= 0) return; g.save(); g.globalAlpha *= alpha; g.translate(x, y); g.rotate(-0.78); g.shadowColor = 'rgba(60,40,10,0.35)'; g.shadowBlur = 12; g.shadowOffsetX = 10; g.shadowOffsetY = 12;
   g.fillStyle = B; g.fillRect(34, -13, 190, 26); g.shadowColor = 'transparent'; g.fillStyle = 'rgba(255,255,255,0.28)'; g.fillRect(34, -13, 190, 8); g.fillStyle = '#c9ced3'; g.fillRect(224, -13, 18, 26); g.fillStyle = '#ef8f8f'; g.fillRect(242, -12, 24, 24);
   g.fillStyle = '#eccb9c'; g.beginPath(); g.moveTo(34, -13); g.lineTo(0, 0); g.lineTo(34, 13); g.fill(); g.fillStyle = INK; g.beginPath(); g.moveTo(11, -4.4); g.lineTo(0, 0); g.lineTo(11, 4.4); g.fill(); g.restore();
 }
 function reader(s, t, i) {                       // Bit on the right page: he watches the drawing, jumps when a fact is on paper, and thinks aloud in signs
-  const hi = i === 0, bye = i === BK.scenes.length - 1, mood = s.kind === 'myth' ? 'worry' : s.kind === 'truth' || hi || bye ? 'happy' : moodOf(s.spec), jump = s.done ? Math.sin(Math.PI * seg(t, s.done, s.done + 0.45)) * 34 : 0, big = clamp((BK.pages[s.page].free || 300) / 230, 1.5, 2.3), x = RX + PAGE.w - 28 - 60 * big, y = PAGE.y + PAGE.h - 24 - 84 * big + Math.sin(t * 1.8) * 4 - jump, come = s.nth ? 1 : back(seg(t, s.at - 0.1, s.at + 0.3));
+  const hi = i === 0, bye = i === BK.scenes.length - 1, mood = s.kind === 'myth' ? 'worry' : s.kind === 'truth' || hi || bye ? 'happy' : moodOf(s.spec), jump = s.done ? Math.sin(Math.PI * seg(t, s.done, s.done + 0.45)) * 34 : 0, big = clamp((BK.pages[s.page].free || 300) / 230, 1.5, 2.3), x = RX + PAGE.w - 28 - 60 * big, y = PAGE.y + PAGE.h - 24 - 84 * big + Math.sin(t * 1.8) * 4 - jump, come = s.nth ? 1 : back(hi ? seg(t, BK.start + OPEN[1], BK.start + OPEN[1] + 0.45) : seg(t, s.at - 0.1, s.at + 0.3));
   bitAt(x, y, big * come, mood, (hi && t < s.at + 2.4) || (bye && t > s.next - 2.6), t, true);
   const sign = s.kind === 'ask' ? '?' : s.kind === 'myth' ? '?!' : s.kind === 'truth' ? '!' : '', k = back(seg(t, s.at + 1.0, s.at + 1.35)) * (1 - seg(t, s.next - 0.35, s.next - 0.1)); if (!sign || k <= 0) return;
   g.save(); g.translate(x - 86 * big, y - 86 * big); g.scale(k * big / 1.5, k * big / 1.5); g.rotate(-0.05 + 0.03 * Math.sin(t * 2)); g.fillStyle = '#ffffff'; g.strokeStyle = INK; g.lineWidth = 5; g.lineJoin = 'round';
@@ -202,12 +206,12 @@ function recap(t, q) {                           // the last spread, left: every
     const v = seg(t, a + 0.35, a + 0.6); if (v > 0) { g.save(); g.strokeStyle = GREEN; g.lineWidth = 11; g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath(); g.moveTo(LX + 70, y - 4); g.lineTo(lerp(LX + 70, LX + 86, clamp(v * 2)), lerp(y - 4, y + 14, clamp(v * 2))); if (v > 0.5) g.lineTo(lerp(LX + 86, LX + 124, v * 2 - 1), lerp(y + 14, y - 34, v * 2 - 1)); g.stroke(); g.restore(); } });
 }
 function remember(t, q) {                        // the last spread, right: the one sentence to take home
-  const a = q.at + 0.5, k = out(seg(t, a, a + 0.5)), f = q.say = q.say || evenRows(BK.ending, MARKER, 92, PAGE.w - 240, 5, 430), h = f.rows.length * f.size * 1.16, x = RX + 78, y = PAGE.y + 150, w = PAGE.w - 136;
+  const a = q.at + 0.5, k = out(seg(t, a, a + 0.5)), f = q.say = q.say || evenRows(BK.ending, MARKER, 92, PAGE.w - 240, 5, 390), h = f.rows.length * f.size * 1.16, x = RX + 78, y = PAGE.y + 150, w = PAGE.w - 136;
   g.save(); g.globalAlpha *= k; icon('lightbulb', x + 34, PAGE.y + 78, 76, B, 1, 0.08 * Math.sin(t * 2)); hand(56); g.fillStyle = B; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText('Remember', x + 86, PAGE.y + 80); g.restore();
   g.save(); g.strokeStyle = A; g.lineWidth = 7; g.lineCap = 'round'; const b = seg(t, a + 0.1, a + 0.9) * 4; g.beginPath(); [[x, y, x + w, y], [x + w, y, x + w, y + h + 84], [x + w, y + h + 84, x, y + h + 84], [x, y + h + 84, x, y]].forEach((l, i) => { const p = clamp(b - i); if (p > 0) roughLine(l[0], l[1], lerp(l[0], l[2], p), lerp(l[1], l[3], p)); }); g.stroke(); g.restore();
   let left = (t - a - 0.3) * 1500; f.rows.forEach((r, i) => { hand(f.size, MARKER); const wide = g.measureText(r).width, p = clamp(left / wide), yy = y + 42 + f.size * 0.58 + i * f.size * 1.16; if (p > 0) { g.save(); g.beginPath(); g.rect(x + 20, yy - f.size, 30 + wide * p, f.size * 2); g.clip(); g.fillStyle = INK; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(r, x + 44, yy); g.restore(); } left -= wide; });
   g.save(); g.globalAlpha *= out(seg(t, a + 1.2, a + 1.7)); hand(48); g.fillStyle = INK; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(BK.channel, x + 4, PAGE.y + PAGE.h - 150); hand(36); g.fillStyle = DIM; g.fillText(BK.outro || '', x + 4, PAGE.y + PAGE.h - 98); g.restore();
-  if (HOST) bitAt(RX + PAGE.w - 138, PAGE.y + PAGE.h - 168 + Math.sin(t * 1.8) * 5, 1.75, 'happy', true, t);
+  if (HOST) bitAt(RX + PAGE.w - 138, PAGE.y + PAGE.h - 168 + Math.sin(t * 1.8) * 5, 1.75 * back(seg(t, q.at + POST, q.at + POST + 0.4)), 'happy', true, t);
 }
 function tabs(t, cur) {                          // one tab for every chapter, behind the pages: how far the film is
   const n = BK.pages.length, w = Math.min(250, (2 * PAGE.w - 40) / n), x0 = LX + 20, foot = PAGE.y - 12, first = BK.start + OPEN[1];
@@ -242,14 +246,14 @@ function focus(t) {                              // (the camera looks closely: w
   const k = clamp((g.getTransform().a - 1.06) / 0.22); g.setTransform(1, 0, 0, 1, 0, 0); if (k <= 0) return; const gr = g.createLinearGradient(1180, 0, BW, 0); gr.addColorStop(0, 'rgba(24,17,5,0)'); gr.addColorStop(1, `rgba(24,17,5,${0.55 * k})`); g.fillStyle = gr; g.fillRect(1180, 0, BW - 1180, BH);
 }
 function bookFrame(t) {
-  if (DIRTY) { g.reset(); DIRTY = false; } g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.shadowBlur = 0; NOW = t; look(t); spread(t); focus(t);
+  fresh(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.shadowBlur = 0; NOW = t; look(t); spread(t); focus(t);
 }
 // The cover picture (what people click on): the words on strips of paper, the film's best drawing on a tilted sheet, Bit
-async function bookCover(o) {
-  const i = o.scene || 0, s0 = BK.scenes[i], s = s0.spec.effect === 'scan' ? { ...s0, spec: { ...s0.spec, effect: 'pulse' } } : s0, t = s.at + s.sec * 0.82, T = SHEET; await prepare(s.spec); NOW = t; const art = layer(1080, 980, 1.3, () => { g.translate(0, -330); diagram(s, t); }); g.reset(); DIRTY = false;
+function bookCover(o) {                           // (after prepare() of that drawing)
+  const i = o.scene || 0, s0 = BK.scenes[i], s = s0.spec.effect === 'scan' ? { ...s0, spec: { ...s0.spec, effect: 'pulse' } } : s0, t = s.at + s.sec * 0.82, T = SHEET; fresh(); NOW = t; const art = layer(1080, 980, 1.3, () => { g.translate(0, -330); diagram(s, t); }); g.reset(); DIRTY = false;
   g.save(); g.translate(-300, 0); mat(); g.restore(); const v = g.createRadialGradient(1150, 520, 300, 960, 540, 1200); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,0.55)'); g.fillStyle = v; g.fillRect(0, 0, BW, BH);
-  g.save(); g.translate(1368, 556); g.rotate(0.045); const k = 1.16; g.scale(k, k); put(LAYER.sheet, -T.w / 2 - PAD, -T.h / 2 - PAD, T.w + 2 * PAD, T.h + 2 * PAD); g.drawImage(art, -T.w / 2, -T.h / 2, T.w, T.h); g.globalAlpha = 0.85; g.translate(0, -T.h / 2 - 2); g.rotate(-0.05); g.fillStyle = TABS[0]; g.fillRect(-105, -26, 210, 52); g.restore();
-  const say = S(o.words).toUpperCase(); let f = fitRows(say, MARKER, 230, 810, 2, 640); if (f.size < 165) f = fitRows(say, MARKER, 230, 810, 3, 640); if (f.size < 110) f = fitRows(say, MARKER, 140, 810, 4, 640);
+  g.save(); g.translate(1368, 556); g.rotate(0.045); const k = 1.16; g.scale(k, k); put(LAYER.sheet, -T.w / 2 - PAD, -T.h / 2 - PAD, T.w + 2 * PAD, T.h + 2 * PAD); g.drawImage(art, -T.w / 2, -T.h / 2, T.w, T.h); g.globalAlpha = 0.85; g.translate(232, -T.h / 2 - 2); g.rotate(-0.05); g.fillStyle = TABS[0]; g.fillRect(-105, -26, 210, 52); g.restore();
+  const say = S(o.words).toUpperCase(); let f = fitRows(say, MARKER, 230, 810, 2, 640); for (const r of [3, 4]) { const more = f.size < (r < 4 ? 165 : 110) && fitRows(say, MARKER, r < 4 ? 230 : 140, 810, r, 640); if (more && more.size > f.size * 1.1) f = more; }
   const h = f.size * 1.22, y0 = (HOST ? 400 : 540) - (f.rows.length - 1) * h * 0.53; hand(f.size, MARKER);
   f.rows.forEach((r, j) => { const w = g.measureText(r).width + f.size * 0.42, last = j === f.rows.length - 1; g.save(); g.translate(64 + w / 2, y0 + j * h * 1.06); g.rotate((j % 2 ? 1 : -1) * 0.018); g.shadowColor = 'rgba(0,0,0,0.5)'; g.shadowBlur = 24; g.shadowOffsetY = 10; g.fillStyle = last ? '#ffd23f' : '#fffdf6'; g.fillRect(-w / 2, -h / 2, w, h); g.shadowColor = 'transparent'; g.fillStyle = last ? '#b3260d' : INK; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(r, 0, f.size * 0.04); g.restore(); });
   if (HOST) { g.save(); g.fillStyle = '#ffe3b8'; g.beginPath(); g.arc(232, 888, 160, 0, 7); g.fill(); g.lineWidth = 12; g.strokeStyle = '#ffffff'; g.stroke(); bitAt(232, 896, 1.48, 'wow', false, 1, true); g.restore(); }

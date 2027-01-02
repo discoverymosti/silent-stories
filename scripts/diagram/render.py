@@ -216,6 +216,8 @@ def code_words(code: str) -> list[str]:
 
 _SMALL_WORDS = set("a an the and or but of in on at to for from with by per is are was were it its as than that this into your our their".split())
 
+_UNITS = re.compile(r"(?:[KMGT]B|[kMG]?Hz|nm|[cmk]?m|mph|kg|percent|bits?|bytes?|miles?|seconds?|minutes?|hours?|days?|years?|million|billion|watts?|volts?|amps?|times)\b", re.I)
+
 
 def words_spec(text: str) -> dict:
     """The plain stand-in for a scene the AI gave no usable spec for: its words in big type. A note is shown whole; of a
@@ -227,10 +229,10 @@ def words_spec(text: str) -> dict:
         while len(said) > 2 and said[-1].lower() in _SMALL_WORDS:
             said.pop()
 
-    def cost(rows) -> float:  # large letters (no long row), even rows, a new row after a comma and none that ends in "the"
+    def cost(rows) -> float:  # large letters (no long row), even rows, a new row after a comma, none that ends in "the", and "14 GB" stays together
         wide = [len(" ".join(r)) for r in rows]
         return (max(12, *wide) + 0.3 * (max(wide) - min(wide)) + len(rows) / 2 + 4 * sum(w[-1] in stop for r in rows for w in r[:-1])
-                + 3 * sum(r[-1].lower() in _SMALL_WORDS for r in rows[:-1]))
+                + sum(3 * (r[-1].lower() in _SMALL_WORDS) + 4 * (r[-1][-1].isdigit() and bool(_UNITS.match(after[0]))) for r, after in zip(rows, rows[1:])))
 
     ways = [[r for r in (said[:i], said[i:j], said[j:]) if r] for i in range(1, len(said) + 1) for j in range(i, len(said) + 1)]
     lines = [" ".join(r).strip(".,;:\"'\u0964") or "..." for r in min(ways, key=cost)]
@@ -441,7 +443,8 @@ class BookStudio(Studio):
         """The pictures first..last-1 of the film as a silent clip; they belong to scene n (-1 = before the first scene,
         the number of scenes = after the last one)."""
         self.errors.clear()
-        self._call(f"bookPrepare({n})", 30)
+        for i in self._call(f"bookPrepare({n})", 30):
+            self._call(f"bookSheet({i})", 30)  # (a call of its own: behind an "await" no time limit stops code that never ends)
         ff = subprocess.Popen(
             ["ffmpeg", "-nostdin", "-hide_banner", "-loglevel", "error", "-y", "-f", "image2pipe", "-c:v", "mjpeg",
              "-framerate", str(fps), "-i", "-", "-vf", "scale=in_range=pc:out_range=tv:in_color_matrix=bt601:out_color_matrix=bt709,format=yuv420p",
@@ -467,6 +470,7 @@ class BookStudio(Studio):
     def cover(self, words: str, n: int, dest: Path) -> None:
         """The picture people click on: the words, the drawing of scene n, the robot."""
         self.errors.clear()
+        self._call(f"prepare(BK.scenes[{n}].spec)", 20)
         dest.write_bytes(base64.b64decode(self._call(f"bookCover({json.dumps({'words': words, 'scene': n})})", 20)))
         if self.errors:
             raise RuntimeError(f"the cover did not draw cleanly: {self.errors[0][:200]}")
