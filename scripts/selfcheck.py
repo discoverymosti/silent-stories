@@ -62,6 +62,29 @@ def settings_reach_maker(workflow: dict, name: str, reads: set[str]) -> None:
         check(True, f"{name}: {len(have & reads)} settings reach '{MAKER}'")
 
 
+def upload_is_recorded(step: dict, tech: bool) -> bool:
+    """Runs the step "Update story queue" for real, in small throw-away repositories: somebody else changed the same
+    line meanwhile and GitHub refuses the first push. The new line of done.txt must arrive all the same."""
+    ch = "channels/tech/" if tech else ""
+    with tempfile.TemporaryDirectory() as tmp:
+        t = Path(tmp)
+        (t / "bin").mkdir()
+        (t / "bin/sleep").write_text("#!/bin/sh\n")  # no waiting between the tries
+        (t / "step.sh").write_text(step["run"], encoding="utf-8")
+        env = {**os.environ, "PATH": f"{t}/bin:{os.environ['PATH']}", "HOME": tmp, "GIT_CONFIG_GLOBAL": os.devnull,
+               "GIT_CONFIG_SYSTEM": os.devnull, "SIDE": "theirs"}
+        r = subprocess.run(["bash", "-ec", f"""
+            chmod +x bin/sleep; git init -q -b main src; cd src; git config user.name t; git config user.email t@t
+            mkdir -p {ch or './'}voice; for f in {ch}stories.txt {ch}films.txt {ch}done.txt {ch}voice/pace.txt spend.txt; do echo 1 > $f; done
+            cp '{ROOT}/.gitattributes' . 2>/dev/null || true; git add -A; git commit -qm a; cd ..
+            git clone -q --bare src main.git; git clone -q main.git run; git clone -q main.git other
+            cd other; git config user.name o; git config user.email o@o; echo 2 > {ch}voice/pace.txt; git commit -qam b; git push -q; cd ..
+            printf '#!/bin/sh\\n[ -f seen ] || {{ touch seen; exit 1; }}\\n' > main.git/hooks/pre-receive; chmod +x main.git/hooks/pre-receive
+            cd run; echo 'NEW UPLOAD' >> {ch}done.txt; echo 3 > {ch}voice/pace.txt; bash -e ../step.sh || true
+            git -C ../main.git show main:{ch}done.txt"""], cwd=t, env=env, capture_output=True, text=True, timeout=120)
+        return "NEW UPLOAD" in r.stdout
+
+
 class OnceOnly(yaml.SafeLoader):
     """GitHub refuses a workflow file that gives a name twice, for example the same setting in one "env:" (2 Jan 2027:
     the Tech uploads would have stopped). The YAML reader alone takes the second one without a word."""
@@ -118,6 +141,8 @@ def main() -> int:
             check("always()" in str(save.get("if")) and MAKER in names
                   and names.index("Update story queue") == names.index(MAKER) + 1,
                   f"{name}: the upload is recorded right after the video, also when a step fails")
+            check(bool(save.get("run")) and upload_is_recorded(save, "tech" in name),
+                  f"{name}: the upload is recorded although the first push is refused and a line was changed meanwhile")
         else:
             check(False, f"{name} exists")
 

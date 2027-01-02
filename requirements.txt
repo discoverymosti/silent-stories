@@ -5,6 +5,7 @@ google-api-python-client==2.204.1
 google-auth==2.63.7
 google-auth-oauthlib==1.6.0
 requests-oauthlib==2.0.0
-numpy==2.6.0
 pillow==12.3.0
-gradio_client==2.7.2
+# not exact: the voice libraries choose their own version of these two (numba needs numpy below 2.6)
+numpy>=1.24
+gradio_client>=1.3

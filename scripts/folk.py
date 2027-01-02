@@ -518,12 +518,22 @@ class Painting:
                    for a, b, c, d in self.faces)
         return (float(part.mean()) if part.size else 0.0) + 2 * face
 
-    def corner(self, cam: tuple, right: bool) -> float:
-        """What Rangi would hide in the upper left or right of what the camera sees (see hides)."""
+    def seen(self, cam: tuple, box: tuple) -> float:
+        """What something laid over this part of the video picture (x0, y0, x1, y1 as shares) would hide (see hides)."""
         x, y, z = cam
-        u, v = ((0.72, 0.97) if right else (0.03, 0.28)), (0.09, 0.27)
         left, top = x - 0.5 / z, y - 0.5 / z
-        return self.hides((left + u[0] / z, top + v[0] / z, left + u[1] / z, top + v[1] / z))
+        return self.hides((left + box[0] / z, top + box[1] / z, left + box[2] / z, top + box[3] / z))
+
+    def corner(self, cam: tuple, right: bool) -> float:
+        """What Rangi would hide in the upper left or right of what the camera sees."""
+        return self.seen(cam, (0.72 if right else 0.03, 0.09, 0.97 if right else 0.28, 0.27))
+
+    def board_place(self, move: str, crop: list | None) -> float:
+        """Where a board of the closing line (its upper edge, as a share of the height) hides the least at the end of
+        a shot: low, as long as no face is there."""
+        def cost(n: int, y: float) -> float:
+            return 0.1 * n + max(self.seen(_camera(move, k, crop), (0.12, y, 0.88, y + 0.11)) for k in (0.75, 1.0))
+        return min(enumerate((0.645, 0.53, 0.42, 0.30)), key=lambda x: cost(*x))[1]
 
     # -------------------------------------------------------- drawing
 
@@ -730,7 +740,9 @@ def scene_video(job: dict) -> None:
         code = proc.wait()
     if code:
         raise RuntimeError(f"ffmpeg stopped with {code}")
-    Path(job["dest"]).with_suffix(".json").write_text(json.dumps({"left": round(taken[0], 2), "right": round(taken[1], 2)}))
+    Path(job["dest"]).with_suffix(".json").write_text(json.dumps({
+        "left": round(taken[0], 2), "right": round(taken[1], 2),
+        "board": p.board_place(shot.get("move") or "zoom_in", crop)}))
 
 
 OPENING = 1.5  # seconds until the first picture has all its colours

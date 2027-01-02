@@ -260,12 +260,14 @@ jobs:
         # right after the video, and also when it failed: an uploaded video is always recorded (or it would be
         # made again), and a failed run's Claude spending and screenplay are kept
         if: always() && (inputs.bank_write || '0') == '0' && steps.due.outputs.go == 'true'
+        env:
+          PREVIEW: ${{ inputs.skip_upload && !inputs.only_if_due && github.ref_name != 'main' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
           # a preview on a work branch keeps its spending only: its queue, pace and lessons would clash with the live
           # channel's when the branch is merged (2 Jan 2027)
-          if [ "$GITHUB_REF_NAME" != main ] && [ "${{ inputs.skip_upload }}" = true ] && [ "${{ inputs.only_if_due }}" != true ]; then
+          if [ "$PREVIEW" = true ]; then
             for f in channels/tech/stories.txt channels/tech/films.txt channels/tech/voice/pace.txt channels/tech/lessons.json; do git checkout -q -- "$f" 2>/dev/null || true; done
           fi
           git add channels/tech/stories.txt channels/tech/films.txt channels/tech/done.txt spend.txt

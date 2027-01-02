@@ -126,9 +126,9 @@ def decide(now: datetime, event: str, manual_format: str, schedule: str = "",
     planned = planned_times(schedule, now) if event == "schedule" else []
     if not planned or now - planned[0] <= timedelta(minutes=30):
         return current
-    # a run that GitHub started hours late: a long video it was planned for still comes first; then the
-    # window that is open NOW (January 2027: late runs counted as the lunchtime Short, went up in the
-    # evening and so filled the evening's place too: one Short a day instead of two); then its own window
+    # a run that GitHub started hours late: a long video it was planned for still comes first; then the window
+    # that is open NOW, then its own window. This only changes which window the video counts for: a missed
+    # lunchtime Short is not made up for. clock.yml and retry.yml are there so that it is not missed
     late = [due_at(p, now) for p in planned]
     film = next((x for x in late if x[0] and x[1] == "film"), None)
     return film or (current if current[0] else next((x for x in late if x[0]), late[0]))
@@ -172,7 +172,7 @@ def recover(now: datetime) -> str:
         workflow = "publish.yml" if CHANNEL == "main" else f"publish-{CHANNEL}.yml"
         since, fresh = ((now - timedelta(hours=h)).strftime("%Y-%m-%dT%H:%M:%SZ") for h in (30, 6))
         runs = json.loads(get(f"workflows/{workflow}/runs?branch=main&status=failure&per_page=20&created=%3E%3D{since}"))
-        for run in runs["workflow_runs"]:
+        for run in reversed(runs["workflow_runs"]):  # oldest first: the last line of done.txt must be the newest upload
             job = json.loads(get(f"runs/{run['id']}/jobs"))["jobs"][0]
             steps = {s["name"]: s["conclusion"] for s in job["steps"]}
             if steps.get("Update story queue") != "failure" or run["display_title"].startswith("Preview only"):

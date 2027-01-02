@@ -38,16 +38,21 @@ from urllib.parse import quote, unquote
 
 import requests
 
-# A typing mistake in a number setting ("55 sec", "$180", "off", "2.5" for a count) must not stop every video of both
-# channels: the number in it counts, "off" is 0, and anything else counts as not set (the default)
-WHOLE = ("CUSTOM_SCENES", "MAX_FALLBACK_SCENES", "ACTION_CLIPS", "CF_FILM_BUDGET", "VOICE_AHEAD", "BANK_WRITE")
-for _name in WHOLE + ("SHORT_SECONDS", "PAID_BUDGET_USD", "PAID_CREDIT_USD", "PAID_MIN_REVENUE_USD",
-                      "VIDU_BUDGET_USD", "BANK_RESERVE_USD", "BANK_SHARE"):
-    _typed = (os.getenv(_name) or "").strip()
-    _number = re.fullmatch(r"[$₹]?\s*(\d+(?:\.\d+)?)\s*[a-z%$₹]*", _typed, re.I)
-    _used = _number[1] if _number else "0" if _typed.lower() in ("off", "no", "none", "false") else ""
-    _used = _used.split(".")[0] if _name in WHOLE else _used
-    if _used != _typed:
+# A typing mistake in a number setting ("55 sec", "$180", "off") must not stop every video of both channels: the number in
+# it is used, "off" is 0 where 0 means off, anything else counts as not set (the default). Plain numbers are left alone.
+_OFF_IS_0 = {"CUSTOM_SCENES", "ACTION_CLIPS", "BANK_WRITE", "PAID_BUDGET_USD", "PAID_CREDIT_USD", "VIDU_BUDGET_USD"}
+for _name, _kind in {"CUSTOM_SCENES": int, "MAX_FALLBACK_SCENES": int, "ACTION_CLIPS": int, "CF_FILM_BUDGET": int,
+                     "VOICE_AHEAD": int, "BANK_WRITE": int, "SHORT_SECONDS": float, "PAID_BUDGET_USD": float,
+                     "PAID_CREDIT_USD": float, "PAID_MIN_REVENUE_USD": float, "VIDU_BUDGET_USD": float,
+                     "BANK_RESERVE_USD": float, "BANK_SHARE": float}.items():
+    _typed = os.getenv(_name) or ""
+    try:
+        _kind(_typed or 0)
+    except ValueError:
+        _unit = r"(?:usd|dollars?|\$)?" if _name.endswith("_USD") else r"[a-z]*\.?"  # never rupees taken as dollars
+        _m = re.fullmatch(r"\$?\s*(\d+)(\.\d+)?\s*" + _unit, _typed.strip(), re.I)
+        _used = (_m[1] + ("" if _kind is int else _m[2] or "")) if _m else \
+            "0" if _typed.strip().lower() in ("off", "no", "none") and _name in _OFF_IS_0 else ""
         print(f"::warning title=Setting::{_name} should be a plain number; using {_used or 'the default'}")
         os.environ[_name] = _used
 
@@ -533,12 +538,13 @@ def bank_file(idea: str) -> Path:
 
 
 def banked() -> list[dict]:
-    """Screenplays written ahead, oldest first."""
-    out = []
+    """Screenplays written ahead, oldest first. Never one whose video is already up: a bank run can write the top idea
+    ahead while the day's run makes it, and an upload read back from a log leaves its screenplay behind."""
+    out, up = [], set(filmed_ideas(10 ** 6))
     for f in sorted(BANK_DIR.glob("*.json")) if BANK_DIR.exists() else []:
         try:
             d = json.loads(f.read_text(encoding="utf-8"))
-            if d.get("storyboard", {}).get("scenes"):
+            if d.get("storyboard", {}).get("scenes") and d.get("idea") not in up:
                 out.append(d)
         except (OSError, ValueError):
             pass
@@ -1095,7 +1101,8 @@ def refill_queue(min_left: int = 2 if FILM else 5) -> None:
     left = [l for l in lines if l.strip() and not l.lstrip().startswith("#")]
     filmed, ever = filmed_ideas(), set(filmed_ideas(10 ** 6))
     idea_of = lambda l: l.split("|", 1)[-1].strip()  # noqa: E731
-    told = [l for l in left if repeat_of(idea_of(l), filmed) or (REPEAT_CHECK and idea_of(l) in ever
+    # word for word the same idea: always, also with REPEAT_CHECK=0 (a merge can bring a used idea back into the queue)
+    told = [l for l in left if repeat_of(idea_of(l), filmed) or (idea_of(l) in ever
                                                                and not idea_of(l).startswith("Free open-source projects"))]
     if told and len(told) < len(left):  # waiting ideas that were told in the meantime leave the queue
         for l in told:
@@ -3367,9 +3374,11 @@ def scene_ground(sb: dict, s: dict) -> str:
 
 # "A" is a character's id and also the English article: "A giant white bolt splits the sky" is not character A.
 # At the start of a sentence it is the id only before a verb, a participle or a small word ("A stands", "A in the boat").
-_ARTICLE = re.compile(r"(?:^|(?<=[.;:!?] ))A (?=[a-z])(?!(?:[a-z-]*(?:s|ing|ed|ly)|mid-[a-z]+|and|or|with|in|on|at|from|to|of|under|beside|"
-                      r"behind|now|mid|still|is|who|alone|both|then|up|down|front|near|by|as|bent|asleep|awake|afraid|half|frozen|back|"
-                      r"held|caught|seen|shown|sat|stood|knelt)(?![\w-]))")
+# A word like "packed" is a participle of his only before such a small word too ("A packed wall blocks the lane").
+_ARTICLE = re.compile(r"(?:^|(?<=[.;:!?] ))A (?=[a-z])(?!(?:[a-z-]*[^\Wsu]s|[a-z-]*ing|[a-z-]*ly|mid-[a-z]+|and|or|with|in|on|at|from|"
+                      r"to|of|under|over|beside|behind|inside|now|mid|still|is|has|like|who|alone|both|then|up|down|front|near|next|"
+                      r"by|as|bent|asleep|awake|afraid|half|back|held|caught|seen|shown|sat|stood|knelt|[a-z-]+(?:ed|en) "
+                      r"(?:in|on|at|by|to|into|low|behind|beside|under|over|near|against|with|through|up|down|a|the|his|her|its))(?![\w-]))")
 
 
 def _full_prompt(sb: dict, scene: dict | str, longest: int | None) -> str:
@@ -3383,7 +3392,9 @@ def _full_prompt(sb: dict, scene: dict | str, longest: int | None) -> str:
     names = {c["id"]: c.get("name") or "person" for c in sb.get("cast", [])}
     places = {l["id"]: l["look"] for l in sb.get("locations", [])}
     ids = [i for i in scene.get("cast") or [] if i in cast]
-    action = _ARTICLE.sub("\x01 ", scene.get("image_prompt", ""))
+    action = scene.get("image_prompt", "")
+    if "A" in ids:
+        action = _ARTICLE.sub("\x01 ", action)
     for i in ids:  # "A smiles" -> "the old kite maker smiles": no letters for the model to draw
         action = re.sub(rf"(?i:(?:\b(?:the|an?) )?\b{re.escape(names[i])} )\(?\b{re.escape(i)}\b\)?|\b{re.escape(i)}\b", f"the {names[i]}", action)
     action = action.replace("\x01", "A")
@@ -3529,8 +3540,10 @@ def gen_image_cloudflare(prompt: str, dest: Path, seed: int, best: bool = False,
 
 # Cloudflare counts its 10,000 neurons over the last 24-25 hours, not from midnight UTC as its page says: on 6, 7
 # and 17 December the first picture of the day was refused, and on 11 and 24 December a refusal was over about two
-# hours later. When yesterday's pictures leave the count it draws again. 0 = do not wait.
-CF_WAIT_MIN = float(os.getenv("CF_WAIT_MIN") or (30 if FILM else 75))
+# hours later. When yesterday's pictures leave the count it draws again. So a Short waits for it (a picture of AI Horde
+# looks different from the others), a film asks again only while AI Horde works. CF_WAIT_MIN=0: neither of the two.
+CF_WAIT_MIN = float(os.getenv("CF_WAIT_MIN") or (0 if FILM else 75))
+CF_AGAIN = (os.getenv("CF_WAIT_MIN") or "").strip() != "0"
 _cf_waited = 0.0
 
 
@@ -3539,7 +3552,7 @@ def wait_for_cloudflare(jobs: dict, seed: int) -> set:
     A refused request costs nothing; all waiting of a run together stays under CF_WAIT_MIN."""
     global _cf_ok, _cf_waited
     done: set = set()
-    if not jobs or not _cf_used_up:
+    if not jobs or not _cf_used_up or _cf_waited + 5 > CF_WAIT_MIN:
         return done
     while len(done) < len(jobs) and _cf_waited + 5 <= CF_WAIT_MIN:
         if not done:
@@ -3652,6 +3665,7 @@ def gen_image_pollinations(prompt: str, dest: Path, seed: int) -> bool:
 # commercial use, and one model per video so the style stays consistent.
 HORDE = "https://aihorde.net/api/v2"
 HORDE_PARALLEL = int(os.getenv("AI_HORDE_PARALLEL", "4"))
+HORDE_ROOM = 1000  # letters of a prompt it is sent: descriptions are shortened to fit, so that every character is in it
 HORDE_MODELS = [  # best first: (name, sampler settings)
     ("Z-Image-Turbo", {"sampler_name": "k_euler", "cfg_scale": 1.0, "steps": 8}),             # Apache-2.0
     ("Flux.1-Schnell fp8 (Compact)", {"sampler_name": "k_euler", "cfg_scale": 1.0, "steps": 4}),  # Apache-2.0
@@ -3663,7 +3677,7 @@ HORDE_MODELS = [  # best first: (name, sampler settings)
 def _horde_headers() -> dict:
     # anonymous key works; a free account key (AI_HORDE_KEY) gets queue priority
     return {"apikey": os.getenv("AI_HORDE_KEY") or "0000000000",
-            "Client-Agent": "silent-stories:1.0:github.com/discoverymosti/silent-stories"}
+            "Client-Agent": "story-pictures:1.0:none"}
 
 
 def _horde_fetch(job_id: str, dest: Path, hdr: dict) -> bool:
@@ -3684,33 +3698,53 @@ def _horde_fetch(job_id: str, dest: Path, hdr: dict) -> bool:
     return dest.exists()
 
 
-def horde_batch(jobs: dict, minutes: float) -> set:
-    """jobs = {key: (prompt, dest)}: generate on AI Horde, a few at a time. Returns the keys done."""
+def horde_batch(jobs: dict, minutes: float) -> dict:
+    """jobs = {key: (prompt, dest, full prompt)}: generate on AI Horde, a few at a time; Cloudflare, when it was used
+    up, is asked again every 5 minutes meanwhile (that costs nothing). Returns {key: who drew it}."""
+    global _cf_ok
     if not jobs or os.getenv("AI_HORDE", "true") == "false":
-        return set()
+        return {}
     hdr = _horde_headers()
     try:
         online = {m["name"]: m for m in requests.get(f"{HORDE}/status/models", params={"type": "image"},
                                                      headers=hdr, timeout=60).json()}
     except (requests.RequestException, ValueError, KeyError, TypeError) as e:
         print(f"  AI Horde unreachable: {e}")
-        return set()
+        return {}
     usable = [(n, prm) for n, prm in HORDE_MODELS
               if online.get(n, {}).get("count", 0) > 0 and online[n].get("eta", 99999) < 900]
     if not usable:
         print("  AI Horde: no suitable model online right now")
-        return set()
+        return {}
     model, params = usable[0]
     w, h = (1152, 640) if FILM else (640, 1152)  # within the anonymous size limit
     print(f"  AI Horde: {len(jobs)} image(s) on {model} (free community GPUs, can take several minutes)")
-    pending, active, done = list(jobs), {}, set()
+    pending, active, done = list(jobs), {}, {}
     deadline = time.time() + minutes * 60
+    ask_again = time.time() + 300 if _cf_used_up and CF_AGAIN else deadline
     while (pending or active) and time.time() < deadline:
+        if time.time() >= ask_again:
+            ask_again, _cf_ok = time.time() + 300, True
+            for key in pending + list(active):
+                began = time.time()
+                if gen_image_cloudflare(jobs[key][2], jobs[key][1], 7):
+                    done[key] = "cloudflare"
+                elif time.time() - began > 60:
+                    _cf_ok = False  # it hangs: the other pictures must not wait for it one by one
+                if not _cf_ok:
+                    break
+            pending = [k for k in pending if k not in done]
+            for key in [k for k in active if k in done]:  # the volunteers need not draw it any more
+                try:
+                    requests.delete(f"{HORDE}/generate/status/{active.pop(key)}", headers=hdr, timeout=30)
+                except requests.RequestException:
+                    pass
+            continue
         while pending and len(active) < HORDE_PARALLEL:
             key, job_id, status = pending[0], None, None
             try:
                 r = requests.post(f"{HORDE}/generate/async", headers=hdr, timeout=60, json={
-                    "prompt": jobs[key][0][:1000], "params": {**params, "width": w, "height": h, "n": 1},
+                    "prompt": jobs[key][0][:HORDE_ROOM], "params": {**params, "width": w, "height": h, "n": 1},
                     "models": [model], "nsfw": False, "censor_nsfw": True, "r2": True, "slow_workers": True})
                 status = r.status_code
                 job_id = r.json().get("id") if status in (200, 202) else None
@@ -3729,13 +3763,14 @@ def horde_batch(jobs: dict, minutes: float) -> set:
             if chk.get("done") or chk.get("faulted") or chk.get("is_possible") is False:
                 del active[key]
                 if _horde_fetch(job_id, jobs[key][1], hdr):
-                    done.add(key)
+                    done[key] = "ai-horde"
     for job_id in active.values():  # out of time: cancel so the volunteers' queue is freed
         try:
             requests.delete(f"{HORDE}/generate/status/{job_id}", headers=hdr, timeout=30)
         except requests.RequestException:
             pass
-    print(f"  AI Horde: {len(done)}/{len(jobs)} image(s) ready")
+    other = sum(v == "cloudflare" for v in done.values())
+    print(f"  AI Horde: {len(done) - other}/{len(jobs)} image(s) ready" + (f", {other} drawn by Cloudflare after all" if other else ""))
     return done
 
 
@@ -4172,10 +4207,12 @@ down to its foot and each arm from the shoulder to its hand, and write down how 
 hands you can see ("people" below). Count what is drawn, not what a body should have: a raised or bent leg
 next to two standing legs is a THIRD leg. Limbs hidden behind something or cut off by the frame are simply
 not counted. A person with more than 2 legs, 2 feet, 2 arms or 2 hands is BROKEN and goes into "bad".
-An animal that stands on four legs (calf, goat, dog, cat, camel) has "animal": true and rightly has FOUR
-legs: it is broken only with five or more. Write one line for every body, with its name from the character list.
+An animal is different: a calf, goat, dog, cat, camel or elephant rightly has FOUR legs and four feet, an insect
+six. Write in "own_legs" how many legs this kind of body has in nature (person 2, bird 2, calf 4, bee 6, fish or
+snake 0): only MORE legs than that are a fault. Write one line for every single body, never two bodies in one,
+with its name from the character list.
 
-Return ONLY JSON: {"people": [{"n": int, "who": str, "animal": bool, "legs": int, "feet": int, "arms": int, "hands": int}],
+Return ONLY JSON: {"people": [{"n": int, "who": str, "own_legs": int, "legs": int, "feet": int, "arms": int, "hands": int}],
   "bad": [{"n": int, "why": str}]}  ("n" = the picture's number; "bad" is [] if all are fine)"""
 LOOK_PX = int(os.getenv("LOOK_PX") or 768)  # the longer side of the copy the checker sees (448 hid a third leg)
 
@@ -4191,11 +4228,12 @@ def _counted_bad(ans: dict) -> list:
     seen = {str(b.get("n")) for b in bad}
     for person in ans.get("people") or []:
         try:
-            # a calf has four legs (the model says "animal", or counts exactly four legs and no arms or hands)
-            four = person.get("animal") is True or (int(person.get("legs") or 0) == 4
-                                                    and not int(person.get("arms") or 0) + int(person.get("hands") or 0))
-            extra = [k for k in ("legs", "feet", "arms", "hands")
-                     if int(person.get(k) or 0) > (4 if four and k in ("legs", "feet") else 2)]
+            count = {k: int(person.get(k) or 0) for k in ("legs", "feet", "arms", "hands")}
+            # a calf has four legs, a bee six: the checker says how many ("own_legs"); when it does not, exactly
+            # four legs and no arm or hand are an animal's
+            said = re.match(r"\d", str(person.get("own_legs") or ""))
+            own = max(2, int(said.group()) if said else 0, 4 if count["legs"] == 4 and not count["arms"] + count["hands"] else 2)
+            extra = [k for k, n in count.items() if n > (own if k in ("legs", "feet") else 2)]
         except (TypeError, ValueError, AttributeError):
             continue
         if extra and str(person.get("n")) not in seen:
@@ -4330,12 +4368,13 @@ def frame_check(sb: dict, imgs: list[Path], sources: dict, seed: int, only: set 
     # the fast services are used up: AI Horde (free, slower) draws them again, and the new ones are looked at too
     jobs = {i: (full_prompt(sb, sb["scenes"][i]), imgs[i].with_name(f"horde_{i:02d}.png"))
             for i, _ in found[:cap] if i in still} if only is None else {}
-    asked = wait_for_cloudflare(jobs, seed + 9000)
-    done = asked | set(horde_batch({i: j for i, j in jobs.items() if i not in asked}, minutes=25))
+    done = dict.fromkeys(wait_for_cloudflare(jobs, seed + 9000), "cloudflare")
+    done.update(horde_batch({i: (full_prompt(sb, sb["scenes"][i], HORDE_ROOM), j[1], j[0])
+                             for i, j in jobs.items() if i not in done}, minutes=25))
     for i in done:
         if jobs[i][1].exists():
             jobs[i][1].replace(imgs[i])
-            sources[i] = "cloudflare" if i in asked else "ai-horde"
+            sources[i] = done[i]
             redrawn += 1
             still.discard(i)
     print(f"  frame check: {len(idx)} pictures looked at, {len(found)} broken, {redrawn} drawn again")
@@ -4702,7 +4741,7 @@ def action_scene(clip: Path, seconds: float, dest: Path) -> None:
     # the camera moves in slowly over the whole scene: when the clip is over the picture never stands still
     vf = (f"setpts={stretch:.3f}*PTS,fps={FPS},scale={W * 2}:{H * 2}:force_original_aspect_ratio=increase,"
           f"crop={W * 2}:{H * 2},tpad=stop_mode=clone:stop_duration={max(0.0, seconds - d * stretch) + 0.2:.2f},"
-          f"zoompan=z='1+{0.02 * seconds:.3f}*on/{n}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s={W}x{H}:fps={FPS},"
+          f"{'' if FILM else 'format=yuv444p,'}zoompan=z='1+{0.02 * seconds:.3f}*on/{n}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s={W}x{H}:fps={FPS},"
           f"setsar=1,{LOOK if ANIMATED else 'null'},format=yuv420p")
     ff("-i", str(clip), "-t", f"{seconds:.2f}", "-an", "-vf", vf, *ENC, str(dest))
 
@@ -4763,9 +4802,10 @@ CAP_MARGIN = 520  # how far above the bottom edge the captions of a Short sit (c
 def write_captions(scenes: list[dict], starts: list[float], ending: str,
                    end_start: float, end_len: float, dest: Path, title: str = "",
                    title_len: float = 0.0, headline: str = "", subline: str = "", boards: tuple = (False, False),
-                   framed: bool = False) -> None:
+                   framed: bool = False, board_y: float | None = None) -> None:
     """boards: whether a film's title card and its closing card are painted boards (dark words) or black (white words).
-    framed: the video has the channel's painted frame, so a Short's closing line gets a board in the same style."""
+    framed: the video has the channel's painted frame, so a Short's closing line gets a board in the same style.
+    board_y: where that board hides no face (its upper edge, as a share of the height)."""
     dark = ["{\\1c&H0E1218&\\bord0\\shad0}" if b else "" for b in boards]
     header = f"""[Script Info]
 ScriptType: v4.00+
@@ -4831,7 +4871,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         lines.append(f"Dialogue: 1,{ass_time(starts[0])},{ass_time(end_start)},Head,,0,0,0,,{{\\fad(0,250)}}{text}")
     a, b = end_start + 0.5, end_start + end_len - 0.3
     if framed and not FILM and ending.strip():
-        lines += board_lines(ending, end_start + 0.25, end_start + end_len)
+        lines += board_lines(ending, end_start + 0.25, end_start + end_len, top=board_y)
         dest.write_text(header + "\n".join(lines) + "\n", encoding="utf-8")
         return
     lines.append(f"Dialogue: 0,{ass_time(a)},{ass_time(b)},End,,0,0,0,,{{\\fad(600,400)}}{dark[1]}{ass_escape(ending)}")
@@ -4878,12 +4918,13 @@ BOARD_ROW = 0.74  # from one row to the next, as a share of the size: Hindi lett
 
 
 def board_lines(text: str, start: float, end: float, size: int = round(84 * TEXT_SCALE), smallest: int = 56,
-                most: float = W - 2 * 130, at: tuple | None = None) -> list[str]:
+                most: float = W - 2 * 130, at: tuple | None = None, top: float | None = None) -> list[str]:
     """A line of text on a cream board with a double line, like the name board on the painted frame.
-    at: the middle of its upper side; without it the board stands above the place of YouTube's own texts."""
+    at: the middle of its upper side; else top: its upper side as a share of the height, but never lower than just
+    above the place of YouTube's own texts."""
     text = " ".join(ass_escape(text).split())
     rows, size, wide, high = board_size(text, size, smallest, most)
-    x, y = at or (W / 2, H - 470 - high)
+    x, y = at or (W / 2, min(H - 470 - high, H * (top or 1)))
     tags = "\\an7\\pos(0,0)\\fad(220,0)"
 
     def box(inset: float, r: float) -> str:
@@ -5107,7 +5148,7 @@ def library_track(mood: str, genre: str, seconds: float, work: Path, story: str 
         feels = {x.strip() for x in str(p.get("feel") or "").split(",")}
         if (not title or title in used or feels & avoid
                 or h * 3600 + m * 60 + s < min(seconds + 8, max(150, seconds / 2))  # in a film it may start over once
-                or re.search(r"vocal|voice|choir|sing|fart|speech", f"{p.get('instruments')} {p.get('description')}", re.I)):
+                or re.search(r"vocal|voice|choir|\bsing(s|ing|ers?)?\b|\bsung\b|\bfart(s|ing)?\b|speech", f"{p.get('instruments')} {p.get('description')}", re.I)):
             continue
         fit = 2 * len(feels & set(want_genre)) + len(feels & set(want_mood))
         if fit:
@@ -5614,7 +5655,7 @@ def make_thumbnail(sb: dict, src: Path | None, dest: Path, frame: Path | None = 
     ffile = font_file(True, " ".join(lines))
     draws = []
     # capitals are up to 0.75 of the font size wide: a full line at 150 ran off both sides of a vertical video
-    size = min(150, int((W - 80) / (0.75 * max(len(x) for x in lines[:3]))))
+    size = min(150, int((W - 80) / (0.75 * max(1, max(len(x) for x in lines[:3])))))
     rows, step = len(lines[:3]), int(size * 1.25) + 10
     # a film's words stand low: faces are in the upper half of a wide picture (the length badge has the last 130 px)
     top = H - 130 - rows * step if FILM else 220
@@ -6181,10 +6222,15 @@ def finish_video(sb: dict, parts: list[Path], lengths: list[float], work: Path, 
     subs = work / "captions.ass"
     scene_starts = starts[1:] if FILM else starts
     end_start = starts[-1] if FILM else starts[-1] + sb["scenes"][-1]["seconds"] - 0.2
+    try:  # where the board of the closing line hides no face (written by scripts/folk.py)
+        board_y = float(json.loads(parts[-1].with_suffix(".json").read_text(encoding="utf-8"))["board"])
+    except (OSError, ValueError, KeyError, TypeError):
+        board_y = None
     write_captions(sb["scenes"], scene_starts, sb["ending"], end_start, total - end_start, subs,
                    title=sb["title"] if FILM else "", title_len=intro_len,
                    headline=sb.get("headline", ""), subline=sb.get("subline", ""),
-                   boards=(bool(report.get("board_intro")), bool(report.get("board_end"))), framed=FOLK_FRAME and not report.get("drawn"))
+                   boards=(bool(report.get("board_intro")), bool(report.get("board_end"))), framed=FOLK_FRAME and not report.get("drawn"),
+                   board_y=board_y)
     music = work / "music.m4a"
     cues = [(t, s.get("music", "")) for s, t in zip(sb["scenes"], scene_starts)]  # the score follows the scenes
     report["music"] = make_music(sb.get("music_mood", "warm"), total, music, cues,
@@ -6335,10 +6381,13 @@ def build_video(sb: dict, work: Path, recording: Path | None = None,
         thumb_img = work / "thumb_src.jpg"
     pictures = VISUAL_MODE == "ai" and not drawn
     if pictures:  # all images first: fast sources one by one, then AI Horde in one batch
-        # a film is drawn spread out (1, 33, 17, 9, 25 ... the even ones last): when the allowance ends part-way,
-        # every scene left out has a good picture right beside it. In story order the whole rest of the film was
+        # a film is drawn spread out (scenes 1, 48, 33, 17, 9, 25 ... the even ones last): when the allowance ends
+        # part-way, every scene left out has a good picture close to it. In story order the whole rest of the film was
         # cut from the last picture or had none (20 December: scenes 13-24 all picture 12, 25-48 plain colour)
-        for i in sorted(range(len(scenes)), key=lambda i: -((i & -i) or 1024) if FILM else i):
+        order = list(range(len(scenes)))
+        if FILM:
+            order.sort(key=lambda i: -1023 if i == len(scenes) - 1 else -((i & -i) or 1024))
+        for i in order:
             sources[i] = gen_image(full_prompt(sb, scenes[i]), imgs[i], base_seed + i)
         # a Short is shown with frames of the video itself (feed, channel page and search): its uploaded picture is
         # made from scene 1, and the 1,364 neurons of a 9B picture stay for redraws and films. 1 = draw it anyway
@@ -6350,8 +6399,9 @@ def build_video(sb: dict, work: Path, recording: Path | None = None,
         for k in wait_for_cloudflare(missing, base_seed):
             sources[k] = "cloudflare"
             missing.pop(k)
-        for k in horde_batch(missing, minutes=150 if LONG_FILM else 80 if FILM else 45):
-            sources[k] = "ai-horde"
+        for k, who in horde_batch({k: (full_prompt(sb, scenes[k] if k != "thumb" else sb["thumbnail_prompt"], HORDE_ROOM), v[1], v[0])
+                                   for k, v in missing.items()}, minutes=150 if LONG_FILM else 80 if FILM else 45).items():
+            sources[k] = who
     broken: set[int] = set()
     if pictures:
         broken = frame_check(sb, imgs, sources, base_seed)
@@ -6371,7 +6421,7 @@ def build_video(sb: dict, work: Path, recording: Path | None = None,
             if pictures and len(broken) < max(1, len(scenes) // 4):
                 broken.add(i)
         if sources.get("thumb") and thumb_img.exists():  # the picture people click on: looked at like the others
-            one = dict(sb, scenes=[thumb_scene(sb, sb["thumbnail_prompt"])])
+            one = dict(sb, scenes=[thumb_scene(sb, str(sb["thumbnail_prompt"]))])
             if frame_check(one, [thumb_img], {0: sources["thumb"]}, base_seed + 999) or one.get("_hide"):
                 print("  thumbnail picture still broken: the first good picture is used instead")
                 sources["thumb"] = None
@@ -6416,7 +6466,7 @@ def build_video(sb: dict, work: Path, recording: Path | None = None,
             report["stock"] += 1
         elif (near := next((j for d in range(1, len(scenes)) for j in (i - d, i + d)
                             if 0 <= j < len(scenes) and sources.get(j) and imgs[j].exists()), None)) is not None \
-                and ((FILM and abs(near - i) == 1)  # a film may always be cut from the picture right beside it
+                and ((FILM and abs(near - i) <= 2)  # a film may always use a picture from one or two scenes away
                      or report["reused"] < max(1, len(scenes) // 4) + len(broken)):  # else about a quarter of the shots
             if i not in painted:
                 reframe_scene(imgs[near], L, i, part)
@@ -6496,7 +6546,8 @@ def build_metadata(sb: dict, report: dict, genre: str = "story") -> dict:
         "social_caption": sb.get("social_caption", ""),
         "synthetic": bool(report.get("ai")),
         # one category per channel: TECH = Science & Technology (28), main = Entertainment (24)
-        "category_id": os.getenv("YT_CATEGORY") or ("28" if TECH else "24"),
+        # only a number counts: YouTube would refuse every upload for a word like "Comedy"
+        "category_id": re.sub(r"\D", "", os.getenv("YT_CATEGORY") or "") or ("28" if TECH else "24"),
     }
 
 
@@ -6574,7 +6625,7 @@ def _http_status(e: Exception) -> int | None:
 
 
 def upload(video: Path, thumb: Path, meta: dict) -> str:
-    from google.auth.exceptions import TransportError
+    from google.auth.exceptions import RefreshError, TransportError
     from googleapiclient.errors import HttpError
     from googleapiclient.http import MediaFileUpload
     from httplib2 import HttpLib2Error
@@ -6585,9 +6636,9 @@ def upload(video: Path, thumb: Path, meta: dict) -> str:
         for n in range(1, 10):
             try:
                 return call()
-            except (HttpError, OSError, HttpLib2Error, TransportError) as e:
+            except (HttpError, OSError, HttpLib2Error, TransportError, RefreshError) as e:
                 status = _http_status(e)
-                if n == 9 or (status is not None and status < 500):
+                if n == 9 or (status is not None and status < 500) or (isinstance(e, RefreshError) and not e.retryable):
                     raise
                 print(f"  upload hiccup ({e}); retry {n}/8")
                 time.sleep(min(120, 5 * 2 ** n))
