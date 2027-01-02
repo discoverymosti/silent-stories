@@ -183,6 +183,7 @@ jobs:
           # the living Madhubani painting (scripts/folk.py): painted ground and moving flowers, the first picture as an ink
           # drawing that fills with colour, the painted frame, Rangi sitting on it and speaking. 0 switches one of them off
           FOLK_PAINT: ${{ vars.FOLK_PAINT || '1' }}
+          ART_CREDIT: ${{ vars.ART_CREDIT || '1' }}  # a line in the description: inspired by the Madhubani painting of Bihar, made with AI and code
           FOLK_OPENING: ${{ vars.FOLK_OPENING || '1' }}
           FOLK_FRAME: ${{ vars.FOLK_FRAME || '1' }}
           RANGI_ON_FRAME: ${{ vars.RANGI_ON_FRAME || '1' }}

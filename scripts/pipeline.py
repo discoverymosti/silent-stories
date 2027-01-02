@@ -33,6 +33,7 @@ import time
 import unicodedata
 from datetime import datetime, timedelta, timezone
 from html.parser import HTMLParser
+from itertools import combinations
 from pathlib import Path
 from urllib.parse import quote, unquote
 
@@ -354,6 +355,9 @@ ONE_LOOKS = {
         "ground": "flat colour, filled to the edges with rows of painted flowers, leaves, fish and birds",
         "light": "Time and mood, shown only by flat colours",
         "tags": ["madhubani art", "folk art story", "hindi kahani"],
+        "hashtag": "#MadhubaniArt",
+        "credit": "चित्र: बिहार की मधुबनी (मिथिला) चित्रकला से प्रेरित, AI और कंप्यूटर से बने\n"
+                  "Pictures: inspired by the Madhubani (Mithila) painting of Bihar, made with AI and code",
         # with the living painting (scripts/folk.py) the picture model draws only the people and things, on plain
         # paper: the painted ground, its flowers and the double line around the figures are added by code
         "painted": {
@@ -3389,10 +3393,10 @@ def folk_paper(sb: dict) -> str:
 # the painted ground of a scene whose screenplay does not say it (written before the living painting)
 GROUND_WORDS = (("night", r"night|midnight|moon\w*|starlight|stars|dark|lantern|lamp|torchlight"),
                 ("fire", r"fire|flames?|burning|angry|anger|furious|rage|danger|explo\w+|blood"),
-                ("rose", r"dawn|dusk|sunset|sunrise|evening|twilight|golden hour|pink sky"),
+                ("rose", r"dawn|dusk\w*|sunset|sunrise|evening|twilight|golden hour|pink sky"),
                 ("sky", r"rain\w*|storm\w*|river|sea|ocean|lake|pond|boat|water|flood\w*|fog\w*|mist\w*|snow\w*|cold|cool"),
                 ("leaf", r"field|farm|forest|jungle|garden|meadow|orchard|trees?|grass|green shade|village path"),
-                ("sun", r"sun\w*|noon|midday|morning|bright|daylight|golden"))
+                ("sun", r"sun\w*|noon|afternoon|midday|morning|bright|daylight|golden"))
 
 
 def scene_ground(sb: dict, s: dict) -> str:
@@ -3402,6 +3406,8 @@ def scene_ground(sb: dict, s: dict) -> str:
         return said
     place = next((str(l.get("look")) for l in sb.get("locations") or [] if l.get("id") == s.get("location")), "")
     for text in (str(s.get("lighting") or ""), str(s.get("image_prompt") or ""), place):
+        if re.search(r"\b(?:morning|noon|afternoon|midday|daylight|sun|sunny|sunlight|sunset|sunrise|dusk\w*|evening)\b", text, re.I):
+            text = re.sub(r"\bdark\b", " ", text, flags=re.I)  # "noon sun, short dark shadows" is not a night
         for ground, words in GROUND_WORDS:
             if re.search(rf"\b(?:{words})\b", text, re.I):
                 return ground
@@ -4127,7 +4133,7 @@ def folk_thumb(pic: Path, ground: str, dest: Path, tall: bool = False) -> Path:
         if tall and folk.tall(pic, dest):
             pic = dest
         if FOLK_PAINT:
-            painting = folk.Painting(pic, ground)
+            painting = folk.Painting(pic, ground, shape=(W, H))
             painting.still().resize((W, H)).save(dest)
             painting.base = painting.front = painting.ink = None  # only its map of figures and faces is needed now
             _covers[str(dest)] = painting
@@ -4845,6 +4851,7 @@ def write_captions(scenes: list[dict], starts: list[float], ending: str,
     framed: the video has the channel's painted frame, so a Short's closing line gets a board in the same style.
     board_y: where that board hides no face (its upper edge, as a share of the height)."""
     dark = ["{\\1c&H0E1218&\\bord0\\shad0}" if b else "" for b in boards]
+    side = ["280,280" if b else "0,0" for b in boards]  # margins: the words stay inside the lines of a painted board
     header = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {W}
@@ -4867,8 +4874,9 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
     lines = []
     if title:  # film opening card: title, then the channel credit
-        lines.append(f"Dialogue: 0,{ass_time(0.4)},{ass_time(title_len - 0.2)},Title,,0,0,0,,"
-                     f"{{\\fad(700,500)}}{dark[0]}{ass_escape(title)}")
+        shown = ass_escape(title).replace(": ", ":\\N") if boards[0] else ass_escape(title)  # "A: B" stands in two rows
+        lines.append(f"Dialogue: 0,{ass_time(0.4)},{ass_time(title_len - 0.2)},Title,,{side[0]},0,,"
+                     f"{{\\fad(700,500)}}{dark[0]}{shown}")
         lines.append(f"Dialogue: 0,{ass_time(1.1)},{ass_time(title_len - 0.2)},Tag,,0,0,0,,"
                      f"{{\\fad(700,500)}}{dark[0]}{ass_escape(((CHANNEL_NAME + ' deep dive') if TECH else
                                                     ('a ' + CHANNEL_NAME + (' film' if VOICED else ' silent film'))).upper())}")
@@ -4912,7 +4920,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         lines += board_lines(ending, end_start + 0.25, end_start + end_len, top=board_y)
         dest.write_text(header + "\n".join(lines) + "\n", encoding="utf-8")
         return
-    lines.append(f"Dialogue: 0,{ass_time(a)},{ass_time(b)},End,,0,0,0,,{{\\fad(600,400)}}{dark[1]}{ass_escape(ending)}")
+    lines.append(f"Dialogue: 0,{ass_time(a)},{ass_time(b)},End,,{side[1]},0,,{{\\fad(600,400)}}{dark[1]}{ass_escape(ending)}")
     lines.append(f"Dialogue: 0,{ass_time(a + 0.8)},{ass_time(b)},Tag,,0,0,0,,{{\\fad(600,400)}}{dark[1]}"
                  f"{ass_escape(CHANNEL_NAME.upper())}")
     dest.write_text(header + "\n".join(lines) + "\n", encoding="utf-8")
@@ -4925,6 +4933,11 @@ def line_height(path: str) -> float:
     num = lambda at, n=2: int.from_bytes(data[at:at + n], "big")  # noqa: E731
     table = {data[12 + 16 * i:16 + 16 * i]: num(20 + 16 * i, 4) for i in range(num(4))}
     return (num(table[b"OS/2"] + 74) + num(table[b"OS/2"] + 76)) / num(table[b"head"] + 18)
+
+
+# small Hindi words that belong to the word before them, and those that belong to the next one
+CLINGS = set("का की के को में से पर ने तक भी ही तो है हैं हूँ था थी थे नहीं लिए".split())
+LEADS = set("एक दो तीन चार पाँच छह सात आठ नौ दस बीस सौ हर न ना".split())
 
 
 def board_size(text: str, size: int, smallest: int, most: float) -> tuple[list[str], int, float, float]:
@@ -4940,14 +4953,19 @@ def board_size(text: str, size: int, smallest: int, most: float) -> tuple[list[s
         wide = lambda t: 0.40 * sum(unicodedata.category(c) != "Mn" for c in t)  # noqa: E731
     words = text.split() or [""]
 
-    def split(words: list[str], n: int) -> list[str]:  # into n rows whose longest is as short as possible
-        if n == 1:
-            return [" ".join(words)]
-        return min(([" ".join(words[:k])] + split(words[k:], n - 1) for k in range(1, len(words) - n + 2)),
-                   key=lambda rows: max(wide(r) for r in rows))
+    def breaks(rows: list[str]) -> int:  # best after a comma, worst inside a phrase ("के / लिए")
+        ends = [(a.split()[-1], b.split()[0].strip(",;:।.?!")) for a, b in zip(rows, rows[1:])]
+        return sum(0 if a[-1] in ",;:।.?!" else 3 if a in LEADS or b in CLINGS else 1 for a, b in ends)
+
+    def split(words: list[str], n: int) -> list[str]:  # into n rows that break well, without much smaller letters for it
+        ways = [[" ".join(words[a:b]) for a, b in zip((0, *cuts), (*cuts, len(words)))]
+                for cuts in combinations(range(1, len(words)), n - 1)]
+        long = [max(wide(r) for r in rows) for rows in ways]
+        room = max(1.08 * min(long), most / size)
+        return min((breaks(rows), x, rows) for rows, x in zip(ways, long) if x <= room)[2]
     for n in range(1, min(3, len(words)) + 1):
         rows = split(words, n)
-        fits = min(size, most / max(wide(r) for r in rows))
+        fits = min(size, most / max(0.01, *(wide(r) for r in rows)))
         if fits >= 0.82 * size:
             break
     size = max(smallest, int(fits))
@@ -6777,10 +6795,26 @@ def chapter_lines(report: dict) -> str:
     return "\n\nChapters\n" + "\n".join(f"{t // 60}:{t % 60:02d} {name}" for t, name in kept) if len(kept) >= 3 else ""
 
 
+# what a painted video is not: stories written before this look call themselves a cartoon
+NOT_PAINTED = r"cartoon|कार्टून|\b3d\b|\banime\b"
+
+
+def painted_words(text: str) -> str:
+    """A title or description without the word for a look that the video does not have."""
+    text = re.sub(rf"#\S*(?:{NOT_PAINTED})\S*[ \t]*", "", text, flags=re.I)
+    return re.sub(rf"(?:{NOT_PAINTED})[ \t]+(?=\w)", "", text, flags=re.I).strip()
+
+
 def build_metadata(sb: dict, report: dict, genre: str = "story") -> dict:
     sb["title"], sb["description"] = plain(sb["title"]), plain(sb["description"])
     hashtags = [t for t in (clean_hashtag(h) for h in sb.get("hashtags") or []) if len(t) > 1]
-    hashtags = list(dict.fromkeys(hashtags + [CHANNEL_TAG, "#ShortFilm" if FILM else "#Shorts"]))[:6]
+    if ONE_LOOK:
+        for k in ("title", "description", "social_caption"):
+            sb[k] = painted_words(str(sb.get(k) or "")) or sb.get(k) or ""
+        hashtags = [t for t in hashtags if not re.search(NOT_PAINTED, t, re.I)]
+        hashtags = hashtags[:3] + [x for x in [ART_LOOK.get("hashtag")] if x] + hashtags[3:]
+        sb["tags"] = [t for t in sb.get("tags") or [] if not re.search(NOT_PAINTED, str(t), re.I)]
+    hashtags = list(dict.fromkeys(hashtags[:4] + [CHANNEL_TAG, "#ShortFilm" if FILM else "#Shorts"]))[:6]
     tags, total = [], 0
     extra = ["tech explained", "technology", "tech shorts"] if TECH else (["narrated story", "storytelling", "short film"] if VOICED else ["silent stories", "no words story", "short film"])
     if ONE_LOOK:
@@ -6791,7 +6825,9 @@ def build_metadata(sb: dict, report: dict, genre: str = "story") -> dict:
         if t and t.lower() not in (x.lower() for x in tags) and total + len(t) + 3 < 480:
             tags.append(t)
             total += len(t) + 3
-    credit = f"\n\n{report['music_credit']}" if report.get("music_credit") else ""  # required by the music's licence
+    # the folk art that the pictures come from (ART_CREDIT=0: not), and the music, whose licence asks for it
+    art = ART_LOOK.get("credit") if (os.getenv("ART_CREDIT") or "1").strip() != "0" else ""
+    credit = "".join(f"\n\n{x}" for x in (art, report.get("music_credit")) if x)
     description = f"{sb['description'].strip()}{chapter_lines(report)}{credit}\n\n{' '.join(hashtags)}"
     title = sb["title"].strip()[:90]
     return {

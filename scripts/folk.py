@@ -328,6 +328,8 @@ def _plain_ground(img: Image.Image, gaps: bool = True) -> tuple[np.ndarray, np.n
     if len(near) < 0.40 * len(ring):
         return None
     paper = near.mean(0)
+    if paper[0] < 27:  # lightness under 45 (of 100): the shadows of a drawn night, not paper. Hair and dark clothes are as dark
+        return None
     away = np.linalg.norm(lab - paper, axis=-1)
     # thin ink lines vanish at this size, yet they are what keeps the paper out of a white shirt
     grey = np.asarray(img.convert("L").filter(ImageFilter.MinFilter(3)).resize(small.size, Image.Resampling.BOX), np.float32)
@@ -409,7 +411,7 @@ def _calm(img: Image.Image, skin: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
     grey = np.asarray(img.convert("L"), np.float32)
     flesh = _flesh(img)
     busy = _blur(np.abs(grey - _blur(grey, 2)) * 6, 6)
-    calm = (busy < 30) & ~((_blur(grey, 9) - grey) > 16) & ~skin & ~flesh
+    calm = (busy < 30) & (grey > 26) & ~((_blur(grey, 9) - grey) > 16) & ~skin & ~flesh  # black: a suit or hair, no wall
     blue = _blur(((rgb[..., 2] > rgb[..., 0] + 6) & (rgb[..., 1] > rgb[..., 0])) * 255.0, 4)[2::4, 2::4] > 128
     blue[:int(len(blue) * 0.42)] = False  # blue higher up is the sky
     return _hangs_on_edge(_blur(calm * 255.0, 2)[2::4, 2::4] > 153), blue
@@ -420,9 +422,14 @@ class Painting:
     with their double line in front of it. `scale`: the painting is this much larger than the picture."""
 
     def __init__(self, src: Path | Image.Image, ground: str = "cream", seed: int = 1, scale: float = 1.5,
-                 pull: float = 0.5, flat: float = 0.6, motifs: bool = True, like: Painting | None = None):
-        """like: the painting of another moment of the same scene; its colours are used again (much faster)."""
-        img = (Image.open(src) if not isinstance(src, Image.Image) else src).convert("RGB")
+                 pull: float = 0.5, flat: float = 0.6, motifs: bool = True, like: Painting | None = None,
+                 shape: tuple | None = None):
+        """like: the painting of another moment of the same scene; its colours are used again (much faster).
+        shape: the width and height of the video; a picture of another shape is made to fit (self.fitted)."""
+        img = drawn = (Image.open(src) if not isinstance(src, Image.Image) else src).convert("RGB")
+        if shape:
+            img = _in_shape(img, *shape)
+        self.fitted = img is not drawn
         self.seed, self.up = seed, scale
         w, h = self.size = int(img.width * scale) // 2 * 2, int(img.height * scale) // 2 * 2
         rgb = np.asarray(img, np.float32)
@@ -644,7 +651,8 @@ def _camera(move: str, k: float, crop: list | None) -> tuple[float, float, float
     if crop:  # a closer shot on a part of the picture: its middle and how much closer
         cx, cy, closer = crop
         z *= closer
-        x, y = cx + (x - 0.5) / closer, cy + (y - 0.5) / closer
+        edge = 0.5 / closer  # a part close to the side: the whole move has room (at the picture's edge it stood still)
+        x, y = min(1 - edge, max(edge, cx)) + (x - 0.5) / closer, cy + (y - 0.5) / closer
     half = 0.5 / z
     return min(1 - half, max(half, x)), min(1 - half, max(half, y)), z
 
@@ -692,14 +700,14 @@ def scene_video(job: dict) -> None:
     paintings: dict[str, tuple] = {}
     for shot in job["shots"]:
         if shot["picture"] not in paintings:
-            p = Painting(Path(shot["picture"]), job.get("ground", "cream"), job.get("seed", 1))
+            p = Painting(Path(shot["picture"]), job.get("ground", "cream"), job.get("seed", 1), shape=(w, h))
             p.dress()
             layers = (p.front.convert("RGB"), p.front.getchannel("A")) if p.front is not None else None
             paintings[shot["picture"]] = (p, _Sprites(p), layers)
     first = paintings[job["shots"][0]["picture"]][0]
     ink, order = (first.drawing(), paint_order(*first.size)) if opening else (None, None)
     clips = {shot["clip"]: _clip_layers(Path(shot["clip"]), paintings[shot["picture"]][0])
-             for shot in job["shots"] if shot.get("clip")}
+             for shot in job["shots"] if shot.get("clip") and not paintings[shot["picture"]][0].fitted}
     proc = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{w}x{h}",
                              "-r", str(fps), "-i", "-", *job["enc"], job["dest"]], stdin=subprocess.PIPE)
     at, taken = 0, [0.0, 0.0]
@@ -770,27 +778,59 @@ def board(w: int, h: int, dest: Path) -> None:
     im.save(dest)
 
 
-def tall(src: Path, dest: Path, w: int = 768, h: int = 1344) -> bool:
-    """A widescreen picture on a tall sheet of its own paper, as large as its figures allow: as a painting it is one
-    vertical picture, with flowers above and below. False when the picture has a drawn background (no plain paper)."""
-    img = Image.open(src).convert("RGB")
+def _sheet(img: Image.Image, w: int, h: int) -> Image.Image | None:
+    """A picture on a larger sheet of its own paper, as large as its figures allow: as a painting it is one picture,
+    with flowers in the added room. None when it has a drawn background (no plain paper), or figures that are cut off
+    at both sides of a wide sheet."""
     plain = _plain_ground(img, gaps=False)
     if plain is None:
-        return False
+        return None
     paper = np.asarray(img.resize((img.width // 4, img.height // 4), Image.Resampling.BOX), float)[plain[0]].mean(0)
     figure = ~plain[0]
     cols, rows = np.nonzero(figure.mean(0) > 0.03)[0] * 4, np.nonzero(figure.mean(1) > 0.03)[0] * 4
     if not len(cols) or not len(rows):
-        return False
+        return None
     wide, high = cols[-1] + 4 - cols[0], rows[-1] + 4 - rows[0]
-    k = max(w * 1.15 / img.width, min(1.7, w * 1.05 / wide, h * 0.74 / high))  # the figures fill the width, or the height
+    cut = figure[:, :3].mean() > 0.05, figure[:, -3:].mean() > 0.05
+    if w < h:  # the figures fill the width, or the height; never a seam of paper beside the picture
+        k = max(w * 1.15 / img.width, min(1.7, w * 1.05 / wide, h * 0.74 / high))
+    elif all(cut):
+        return None
+    else:
+        k = max(h * 1.02 / img.height, min(1.7, w * 0.9 / wide, h * 1.02 / high))
     x, y = (cols[0] + wide / 2) * k, (rows[0] + high / 2) * k
     img = img.resize((round(img.width * k), round(img.height * k)), Image.Resampling.LANCZOS)
     sheet = Image.new("RGB", (w, h), tuple(int(v) for v in paper))
-    left = min(0, max(w - img.width, round(w / 2 - x)))  # never a seam of paper beside the picture
-    sheet.paste(img, (left, round(h * 0.47 - y)))
-    sheet.save(dest)
-    return True
+    if w < h:
+        at = min(0, max(w - img.width, round(w / 2 - x))), round(h * 0.47 - y)
+    else:  # a figure that is cut off at one side stands at that side of the sheet
+        at = 0 if cut[0] else w - img.width if cut[1] else round(w / 2 - x), min(0, max(h - img.height, round(h / 2 - y)))
+    sheet.paste(img, at)
+    return sheet
+
+
+def tall(src: Path, dest: Path, w: int = 768, h: int = 1344) -> bool:
+    """A widescreen picture on a tall sheet of its own paper; False when that isn't possible."""
+    sheet = _sheet(Image.open(src).convert("RGB"), w, h)
+    if sheet is not None:
+        sheet.save(dest)
+    return sheet is not None
+
+
+def _in_shape(img: Image.Image, w: int, h: int) -> Image.Image:
+    """The picture in the shape of the video (one service draws only squares, and a stretched face looks wrong): with
+    more of its own paper, or cut around the faces when its background is drawn."""
+    if abs(img.width * h / (img.height * w) - 1) < 0.04:  # a few pixels: nobody sees them
+        return img
+    sheet = _sheet(img, 768, 1344) if w < h else _sheet(img, 1344, 768)
+    if sheet is not None:
+        return sheet
+    k = min(img.width / w, img.height / h)
+    a, b, faces = int(w * k) // 4 * 4, int(h * k) // 4 * 4, _faces(img)
+    x = (sum(f[0] + f[2] for f in faces) / len(faces) * img.width - a) / 2 if faces else (img.width - a) / 2
+    y = min(f[1] for f in faces) * img.height - 0.14 * b if faces else (img.height - b) / 3
+    x, y = int(min(img.width - a, max(0, x))), int(min(img.height - b, max(0, y)))
+    return img.crop((x, y, x + a, y + b))
 
 
 # ---------------------------------------------------------------- the channel's painted frame
@@ -1038,7 +1078,13 @@ def parrot(beak: float = 0.0, blink: bool = False, wing: float = 0.0, tilt: floa
         x, y = 74 + k * 10, 108 + 17 * math.sin(math.pi * k / 7)
         dot(x, y, 7.2, YELLOW if k % 2 else RED, 2 * s)
         dot(x - 1.8, y - 2, 1.6, WHITE)
-    return im.resize((BIRD_W, BIRD_H), Image.Resampling.LANCZOS)
+    bird, out = Image.new("RGBA", (BIRD_W, BIRD_H)), Image.new("RGBA", (BIRD_W, BIRD_H))
+    bird.paste(im.resize((BIRD_W - 12, BIRD_H - 16), Image.Resampling.LANCZOS), (12, 9))  # room for the line around him
+    for far, colour in ((4.6, INK), (3.4, WHITE)):  # the double line of the art: he stands out from flowers, leaves and cloth
+        edge = bird.getchannel("A").filter(ImageFilter.GaussianBlur(far)).point(lambda v: min(255, max(0, v - 8) * 14))
+        out.alpha_composite(Image.merge("RGBA", (*(Image.new("L", out.size, c) for c in colour), edge)))
+    out.alpha_composite(bird)
+    return out
 
 
 def _loudness(voice: Path, voice_at: float, n: int, fps: int) -> np.ndarray:
