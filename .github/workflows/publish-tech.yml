@@ -146,6 +146,8 @@ jobs:
           SHORT_SECONDS: ${{ vars.SHORT_SECONDS || '55' }}
           HOOK_CHECK: ${{ vars.HOOK_CHECK || '1' }}
           TITLE_CHECK: ${{ vars.TITLE_CHECK || '1' }}
+          REPEAT_CHECK: ${{ vars.REPEAT_CHECK || '1' }}
+          NEWS_ARTICLE: ${{ vars.NEWS_ARTICLE || '1' }}
           CLAUDE_VISION: ${{ vars.CLAUDE_VISION || '1' }}
           CUSTOM_SCENES: ${{ vars.CUSTOM_SCENES || '3' }}
           DIAGRAM_LOOK: ${{ vars.TECH_LOOK || 'notebook' }}
