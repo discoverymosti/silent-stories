@@ -5826,7 +5826,12 @@ def plan_diagrams(sb: dict, book: dict | None = None) -> list[dict] | None:
         scenes="\n".join(f"{i}. says: {s.get('narration') or s.get('caption') or ''}"
                          + (f"  |  note: {s.get('caption') or '(none)'}" if book is not None else "")
                          + f"  |  was to show: {s['image_prompt'][:140]}" for i, s in enumerate(scenes, 1)))
-    again = ""
+    def accept(plan, got):
+        if book is not None and isinstance(got, dict):
+            book.update({k: got.get(k) for k in ("icons", "chapters", "cover")})
+        return plan
+
+    again, spare = "", None  # spare: a first plan that is good enough if the second answer is not
     for attempt in range(2):
         try:
             got = json.loads(_strip_fences(ask_ai(ask(again))))
@@ -5847,6 +5852,10 @@ def plan_diagrams(sb: dict, book: dict | None = None) -> list[dict] | None:
             if not spec:  # this scene's key words in big type instead
                 spec, plain = dg.words_spec(s.get("caption") or s.get("narration") or sb["title"]), plain + 1
             plan.append(spec)
+        marks = got.get("chapters") if isinstance(got, dict) else None
+        few = book is not None and not (isinstance(marks, list) and sum(isinstance(c, dict) for c in marks) > 2)
+        if plain <= len(scenes) // 3 and attempt == 0 and (unsaid or few):
+            spare = plan, got
         if unsaid and attempt == 0:
             print(f"  diagrams: {'; '.join(unsaid)[:200]}, which nobody says: asking again")
             again = ("\nYour last plan was refused: " + "; ".join(unsaid) + ", which the narration does not say. Every number on "
@@ -5855,10 +5864,12 @@ def plan_diagrams(sb: dict, book: dict | None = None) -> list[dict] | None:
         if plain > len(scenes) // 3:
             print(f"  diagrams: {plain} of {len(scenes)} specs were unusable" + ("; asking again" if attempt == 0 else ""))
             continue
-        if book is not None and isinstance(got, dict):
-            book.update({k: got.get(k) for k in ("icons", "chapters", "cover")})
-        return plan
-    return None
+        if few and attempt == 0:
+            print("  diagrams: the plan has no chapters: asking again")
+            again = '\nYour last plan was refused: its "chapters" were missing. Return "scenes", "icons", "chapters" and "cover".\n'
+            continue
+        return accept(plan, got)
+    return accept(*spare) if spare else None
 
 
 # CUSTOM_SCENES (default 3; 0 = off): in every code-drawn Short, Claude writes fresh animation code for the
@@ -6181,7 +6192,8 @@ def book_pages(chapters, scenes: list[dict], most: int = 4) -> list[dict]:
         if 0 <= first < n and title and len(title) <= 30:
             marks.setdefault(first, title)
     if len(marks) < 3:  # no usable chapters: pages of the same size
-        marks = {i: f"Page {i // most + 1}" for i in range(0, n, most)}
+        return [{"heading": f"Page {i // most + 1}", "scenes": list(range(i, min(n, i + most))),
+                 "recap": next((s["caption"] for s in scenes[i:i + most] if s.get("caption")), "")} for i in range(0, n, most)]
     firsts = sorted(marks)
     if firsts[0] > 0:
         marks[0] = marks.pop(firsts[0])

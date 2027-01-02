@@ -184,7 +184,7 @@ function reader(s, t, i) {                       // Bit on the right page: he wa
 function recap(t, q) {                           // the last spread, left: every chapter ticked off
   const P0 = BK.pages.filter(p => !p.last), n = P0.length, step = Math.min(112, 800 / n), y0 = PAGE.y + 190;
   P0.forEach((p, i) => { const a = q.at + 0.55 + i * 0.16, k = out(seg(t, a, a + 0.35)), y = y0 + i * step; if (k <= 0) return; g.save(); g.globalAlpha *= k; rrect(LX + 60, y - 27, 54, 54, 8); g.fillStyle = '#ffffff'; g.fill(); g.lineWidth = 5; g.strokeStyle = INK; g.stroke();
-    const f = fitRows(p.heading, HAND, 62, PAGE.w - 230, 1); hand(f.size); g.fillStyle = INK; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(f.rows[0], LX + 146 + 30 * (1 - k), y + 2); g.restore();
+    const f = fitRows(p.recap || p.heading, HAND, 62, PAGE.w - 230, 1); hand(f.size); g.fillStyle = INK; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(f.rows[0], LX + 146 + 30 * (1 - k), y + 2); g.restore();
     const v = seg(t, a + 0.35, a + 0.6); if (v > 0) { g.save(); g.strokeStyle = GREEN; g.lineWidth = 11; g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath(); g.moveTo(LX + 70, y - 4); g.lineTo(lerp(LX + 70, LX + 86, clamp(v * 2)), lerp(y - 4, y + 14, clamp(v * 2))); if (v > 0.5) g.lineTo(lerp(LX + 86, LX + 124, v * 2 - 1), lerp(y + 14, y - 34, v * 2 - 1)); g.stroke(); g.restore(); } });
 }
 function remember(t, q) {                        // the last spread, right: the one sentence to take home
