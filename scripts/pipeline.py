@@ -1740,6 +1740,8 @@ FOLK PAINTING + ENGAGEMENT RULES (viewers decide in the first second whether to 
   biggest one in the last two scenes.
 - Every character wears clothes of one strong colour with a simple pattern, different from everyone else's,
   and one thing nobody else has, so that each is known at a glance.
+- Faith with respect: gods, idols, prayer and rituals are never shown, joked about or part of the quarrel. A temple, a
+  mosque, a church or a festival may be the place where something happens, seen from outside.
 """
 
 
@@ -2683,7 +2685,8 @@ def gender_check(sb: dict) -> None:
         ans = json.loads(_strip_fences(ask_ai(GENDER_CHECK_PROMPT.format(
             channel=CHANNEL_NAME, n=len(scenes),
             cast=json.dumps([{"name": c.get("name"), "look": str(c.get("look") or "")[:120]} for c in sb.get("cast") or []
-                             if isinstance(c, dict)], ensure_ascii=False) or sb.get("characters") or "see the lines",
+                             if isinstance(c, dict)] + ([{"name": "रंगी (Rangi)", "look": "the channel's parrot, a male bird"}]
+                             if RANGI_ON_FRAME else []), ensure_ascii=False),
             scenes=json.dumps([{"narration": s.get("narration", ""), **({"dialogue": s["dialogue"], "speaker":
                                s.get("dialogue_voice", "")} if s.get("dialogue") else {})} for s in scenes],
                               ensure_ascii=False, indent=1)), creative=False)))
@@ -2709,7 +2712,7 @@ def gender_check(sb: dict) -> None:
 
 FOLK_MATCH_RULES = """- Every picture is a flat folk painting of people and things on plain paper: name who does what with which
   things, and at most three things of the place. No scenery, view, crowd in the distance, shadow, glow or light beam.
-"""
+""" if FOLK_PAINT else ""
 if RANGI_ON_FRAME:  # the narration may name him, and this editor does not see him in the cast
     FOLK_MATCH_RULES += """- Rangi (रंगी) is the channel's parrot. He tells the story from the painted frame and is drawn there later: a line
   that names him shows the story's own people or things, never him and no parrot or person in his place.
@@ -2732,8 +2735,7 @@ def match_pictures(sb: dict, idea: str) -> None:
             locations=json.dumps([{k: l.get(k) for k in ("id", "look")} for l in sb.get("locations") or []
                                   if isinstance(l, dict)], ensure_ascii=False),
             scenes=json.dumps([{k: s.get(k) for k in keys if s.get(k)} for s in scenes],
-                              ensure_ascii=False, indent=1)).replace("\nSCENES\n", FOLK_MATCH_RULES + "\nSCENES\n" if FOLK_PAINT
-                                                                     else "\nSCENES\n", 1))))
+                              ensure_ascii=False, indent=1)).replace("\nSCENES\n", FOLK_MATCH_RULES + "\nSCENES\n", 1))))
         fix = fix.get("scenes") if isinstance(fix, dict) else fix  # some models answer with the bare list
         if not isinstance(fix, list) or len(fix) != len(scenes):
             raise ValueError(f"{len(fix) if isinstance(fix, list) else 'no'} scenes came back for {len(scenes)}")

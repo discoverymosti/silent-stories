@@ -200,7 +200,7 @@ On a day with a long video the Shorts stay out (see *The long videos*). Each win
 
 ## Second channel: Discovery Mosti TECH
 Narrated videos about technology in American English, from the same repo and with the same AI keys.
-- **The look:** every Short is an animated diagram drawn by code (`scripts/diagram`), not by a picture AI: cream graph paper, ink and marker colours (`TECH_LOOK=neon` = the earlier dark look). For up to 3 scenes the AI writes new animation code; if that code fails its trial, the ready-made diagram stays (`CUSTOM_SCENES`). Bit, a small robot, is in the corner (`TECH_HOST=0` = off; hashtag `#BitExplains`). If drawing is not possible, AI pictures are used.
+- **The look:** every Short is an animated diagram drawn by code (`scripts/diagram`), not by a picture AI: cream graph paper, ink and marker colours, handwritten labels (`TECH_LOOK=neon` = the earlier dark look, `TECH_LETTERS=plain` = a computer font). For up to 3 scenes the AI writes new animation code; if that code fails its trial, the ready-made diagram stays (`CUSTOM_SCENES`). Bit, a small robot, is in the corner (`TECH_HOST=0` = off; hashtag `#BitExplains`). If drawing is not possible, AI pictures are used.
 - **The deep dive** (Saturday): an open notebook with a page for every chapter; the chapters also stand in the description, so YouTube shows them on the time line (`TECH_FILM_LOOK=pictures` = AI pictures, as before).
 - **Genres:** in turn `hidden` (the secret job of a small detail), `spec` (one number on the box explained) and `ai` (why AI does something odd); and once a day `news`, a widely read story from the Hacker News front page, written from its article and with the source linked in the description. Only stories about technology itself are taken, no politics or company drama. Your own lines can also use `explainer`, `tip`, `product`, `list`, `myths`, `hacks` and `versus`.
 - **Lists of free GitHub projects:** the line `repos | Free open-source projects on GitHub that replace paid apps` lists five or six real projects. Names and links come from GitHub and go into the description; none appears twice (`channels/tech/repos_used.txt`).
@@ -256,6 +256,7 @@ Nothing has to be set: each variable has a working default. Change one in the re
 |---|---|---|
 | `TECH_DIAGRAMS` | `1` | Shorts are diagrams drawn by code. `0` = AI pictures. |
 | `TECH_LOOK` | `notebook` | The look of these diagrams: `notebook` (cream graph paper) or `neon` (dark). |
+| `TECH_LETTERS` | `hand` | Words in the diagrams in the same handwriting as in the deep dive. `plain` = a computer font. |
 | `TECH_FILM_LOOK` | `notebook` | The deep dive is an open notebook drawn by code. `pictures` = AI pictures, as before. |
 | `TECH_VISUAL_STYLE` | `cartoon` | The look of the AI pictures, when they are used instead of drawings. |
 | `TECH_HOST` | `1` | Bit, the small robot. `0` = off. |

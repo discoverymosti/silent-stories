@@ -12,7 +12,7 @@
 const BW = 1920, BH = 1080, SPINE = 960, PAGE = { y: 76, w: 886, h: 974 }, LX = 66, RX = 968, SHARP = 1.34;
 const PRE = 0.62, POST = 0.34, OPEN = [-1.0, 0.25];   // a page turns from PRE seconds before its first word to POST after it; the cover likewise
 const SHEET = { x: 509, y: 590, w: 864, h: 784, k: 0.8 }, TABS = ['#f4b942', '#7cc6a4', '#8fb6ee', '#f19a8b', '#c5a7ea', '#e9d27a', '#8fd0d8', '#f2b0cf'];
-const HAND = 'Hand, Explainer, sans-serif', MARKER = 'Marker, Explainer, sans-serif';
+const HAND = 'Hand, Explainer, Spare, sans-serif', MARKER = 'Marker, Explainer, Spare, sans-serif';
 let BK = null, LAYER = {};
 
 async function bookSetup(o) {

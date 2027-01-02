@@ -171,6 +171,7 @@ jobs:
           CUSTOM_SCENES: ${{ vars.CUSTOM_SCENES || '3' }}
           FORMAT_MIX: ${{ vars.FORMAT_MIX || '1' }}  # the channel's own formats (hidden, spec, ai); 0 = the old mix, on both channels
           DIAGRAM_LOOK: ${{ vars.TECH_LOOK || 'notebook' }}
+          DIAGRAM_LETTERS: ${{ vars.TECH_LETTERS || 'hand' }}  # hand = the labels in the deep dive's handwriting, plain = a computer font
           DIAGRAM_HOST: ${{ vars.TECH_HOST || '1' }}
           FILM_LOOK: ${{ vars.TECH_FILM_LOOK || 'notebook' }}  # the weekly deep dive: an open notebook drawn by code; pictures = AI pictures
           FIRST_PICTURE: ${{ vars.FIRST_PICTURE || '1' }}

@@ -56,7 +56,8 @@ async function setup(o) {
   P = (NOTE ? NOTE_PALETTES : PALETTES)[(o.palette || 0) % PALETTES.length]; A = P.A; B = P.B; BGKIND = (o.bg || 0) % 3; ICONS = o.icons || {};
   if (o.fonts) { try {
     for (const [w, url] of [[400, o.fonts.regular], [700, o.fonts.bold]]) if (url) { const f = new FontFace('Explainer', `url("${url}")`, { weight: String(w) }); await f.load(); document.fonts.add(f); }
-    F = 'Explainer, "DejaVu Sans", sans-serif'; } catch (e) { console.log('font not loaded: ' + e); } }
+    if (o.fonts.spare) { const f = new FontFace('Spare', `url("${o.fonts.spare}")`, { weight: '100 900' }); await f.load(); document.fonts.add(f); }   // signs that the handwriting lacks
+    F = 'Explainer, Spare, "DejaVu Sans", sans-serif'; } catch (e) { console.log('font not loaded: ' + e); } }
   return true;
 }
 function iconKey(name, color) { return name + '|' + color; }
@@ -95,7 +96,11 @@ function text(s, x, y, size, color = INK, weight = 700, align = 'center', alpha 
 }
 function label(s, x, y, size, color = INK, align = 'center', alpha = 1, maxW = 400, below = false, halo = false) {
   s = S(s); if (!s || alpha <= 0) return; g.save(); let rows = [s], fs = fit(s, size, maxW); const w = s.split(' ');
-  for (let i = 1; i < w.length && fs < size * 0.9; i++) { const two = [w.slice(0, i).join(' '), w.slice(i).join(' ')], t = Math.min(fit(two[0], size * 0.9, maxW), fit(two[1], size * 0.9, maxW)); if (t > fs + 1) { fs = t; rows = two; } }
+  for (let i = 1, best = 0; i < w.length && (rows.length > 1 || fs < size * 0.9); i++) {    // two rows when that makes the letters larger; of equal ones the most even pair
+    const two = [w.slice(0, i).join(' '), w.slice(i).join(' ')], t = Math.min(fit(two[0], size * 0.9, maxW), fit(two[1], size * 0.9, maxW));
+    g.font = `700 ${t}px ${F}`; const wide = Math.max(g.measureText(two[0]).width, g.measureText(two[1]).width);
+    if (t > fs + 1 || (rows.length > 1 && t >= fs - 1 && wide < best - 2)) { fs = t; rows = two; best = wide; }
+  }
   g.font = `700 ${fs}px ${F}`; g.textAlign = align; g.textBaseline = 'middle'; g.lineJoin = 'round'; g.globalAlpha *= clamp(alpha);
   rows.forEach((r, i) => { const yy = y + (below ? i : i - (rows.length - 1) / 2) * fs * 1.15; if (halo) { g.strokeStyle = P.bg[0]; g.lineWidth = 16; g.strokeText(r, x, yy); } g.fillStyle = color; g.fillText(r, x, yy); }); g.restore();
 }

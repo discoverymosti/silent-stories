@@ -275,11 +275,20 @@ class Studio:
             self.page.goto((HERE / "engine.html").as_uri())
             self.cdp = self.page.context.new_cdp_session(self.page)
             self.page.evaluate("o => setup(o)", {"palette": self.seed % 4, "bg": (self.seed // 4) % 3, "icons": ICONS, "look": self.look, "host": self.host,
-                                                 "fonts": _font_urls(self.fonts_dir, self.devanagari)})
+                                                 "fonts": self._letters()})
         except Exception:
             self._pw.stop()
             raise
         return self
+
+    def _letters(self) -> dict:
+        """The font of the labels: in the notebook look the same handwriting as in the deep dive (DIAGRAM_LETTERS=plain: not);
+        signs that it lacks come from the computer font ("spare")."""
+        plain, hand = _font_urls(self.fonts_dir, self.devanagari), HERE / "fonts" / "marker.woff2"
+        if self.look == "notebook" and not self.devanagari and os.getenv("DIAGRAM_LETTERS", "hand") != "plain" and hand.exists():
+            url = "data:font/woff2;base64," + base64.b64encode(hand.read_bytes()).decode()
+            return {"regular": url, "bold": url, "spare": plain.get("bold") or plain.get("regular")}
+        return plain
 
     def __exit__(self, *exc):
         try:
